@@ -7,6 +7,8 @@
 
 #include <stdio.h>
 
+#define BMP_PALETTE_COLOR_COUNT 256
+
 // clang-format off
 GZ_ENUM_BEGIN(BitmapPaletteIndex)
     BMP_TRANSPARENT_INDEX = 1
@@ -53,7 +55,7 @@ typedef struct BmpFile {
 // An 8-bit bitmap resource: DIB header and palette followed by pixel rows.
 typedef struct BitmapResource {
     BITMAPINFOHEADER info;
-    RGBQUAD colors[256];
+    RGBQUAD colors[BMP_PALETTE_COLOR_COUNT];
     u8 pixels[];
 } BitmapResource;
 
@@ -69,7 +71,7 @@ typedef struct BitmapResource {
         DWORD* rgb = (source);                                                                     \
         DWORD* pal = (destination);                                                                \
         i32 color;                                                                                 \
-        for (color = 0; color < 256; color++) {                                                    \
+        for (color = 0; color < BMP_PALETTE_COLOR_COUNT; color++) {                                \
             pal[color] = BMP_PALETTE_ENTRY(rgb[color]);                                            \
         }                                                                                          \
     } while (0)

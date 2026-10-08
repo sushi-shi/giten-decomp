@@ -7,11 +7,10 @@ exist, then regenerate and verify `source` from the accepted commit. A cleanup
 is complete only when its declarations, producers, consumers, review records,
 and exported source agree.
 
-This is an implementation plan. The proposed tooling and source changes below
-are not already implemented. Existing commands are identified separately from
-proposed extensions. Current inventories belong in ignored `build/` reports;
-this document defines the work and acceptance criteria rather than freezing
-counts or scores.
+This implementation plan defines the review workflow and acceptance criteria.
+The coverage tools and source-export verification below are available; semantic
+review remains incomplete until their evidence ledgers pass. Current inventories
+belong in ignored `build/` reports rather than frozen counts or scores here.
 
 ## Scope and ownership
 
@@ -81,7 +80,7 @@ applied changes, including HoMM1 `fda31d09` and `443c0166`, and HoMM2
 `766393b3f`, `ab607ae14`, and `d2ea73ab1`. The external briefs are supporting
 context, not instructions to copy their old worktree or release procedures.
 
-## Starting gaps in Giten
+## Review boundaries in Giten
 
 Giten already has `GZ_ENUM_*` domains, width-preserving retail annotations,
 an enum reuse ledger, an AST constants floor, deferred-identity reporting,
@@ -93,22 +92,22 @@ The remaining gaps have distinct consequences:
 1. `config/constants.tsv` has a zero open floor, but kept rows can contain
    `@identity-TODO` and wildcard spellings. Zero open means accounted for by
    the ledger, not that every meaning is recovered.
-2. Macro replacement lists are reported separately and do not participate in
-   the constants floor or its gate. An unused macro can contain unreviewed
-   decisions even when every compiled AST site is accounted for.
-3. `verify/enum_reuse.py` inventories enum members, while named macros and
-   `const` integers can duplicate or contradict those domains.
-4. There is no HoMM2-style per-file constants checklist or dedicated semantic
-   naming review ledger. `unique-names` checks symbol identity consistency,
-   not whether a function's name tells the truth.
+2. Macro replacement lists have their own census, ledger and `--macro-gate`,
+   separate from the AST constants floor. An unused macro can still contain
+   pending decisions when every compiled AST site is accounted for.
+3. `verify/enum_reuse.py` includes named macros and integer `const` declarations
+   alongside enums. Equal values remain reuse leads, not domain identity.
+4. Per-file constants and semantic naming ledgers require human evidence.
+   `unique-names` checks symbol identity consistency, not whether a function's
+   name tells the truth.
 5. Strict enum parsing can fall back to the retail view. C enums also allow
    conversions that a scoped C++ enum would reject. A successful census is
    not a complete proof that domains never mix.
 6. Several prose inventories refer to earlier field spellings and unit
    counts. Resolve their anchors against current source before opening work.
-7. The current `source` exporter does not cover all source forms now present
-   on main. The source branch therefore needs a repair phase, not merely a
-   final regeneration command.
+7. The `source` exporter covers resources and enum annotations, with both
+   build modes checked against main. Every accepted batch must repeat that
+   parity check; a prior export does not prove the current revision.
 
 ## Phase 0 Restore a reproducible review environment
 
@@ -128,18 +127,11 @@ giten verify status
 ```
 
 Resolve local inputs using the [quickstart](../../README.md#quickstart) and
-the pinned toolchain/runtime/library contracts. A planning-time shell attempt
-reported missing `msdis100.dll`; the default `build/local/toolchain` directory
-was absent. Compile-database generation then tried the unavailable
-`.#giten-toolchain` flake attribute. Restore the configured local toolchain
-first; if that obsolete fallback still needs changing, make it a focused
-tooling correction with an actionable error. Do not silently select a
-different compiler or SDK.
-
-The structural enum-domain audit and source-only macro census ran, but AST
-constants and enum-reuse audits could not run without the compile database.
-Regenerate them after setup; previous ledger decisions are not a fresh census.
-No full build or source-object parity was established during planning.
+the pinned toolchain/runtime/library contracts. If local compiler/runtime
+inputs are missing, restore those configured inputs first. Compile-database
+generation must report an actionable setup error; do
+not silently select a different compiler or SDK. A structural enum audit or
+source-only macro census cannot replace current AST analysis or build parity.
 
 ### Generate the worklists
 
@@ -179,17 +171,11 @@ the same form that `source` users will receive.
 
 ### Resource script support
 
-`giten branch source --working-tree` currently stops with:
-
-```text
-source files the export does not handle: ['src/Giten/Giten.rc']
-```
-
-Extend `scripts/giten/branch/export.py`'s supported source inventory to include
-the tracked resource script. Keep `include/Giten/Resource.h` and resource-ID
-references consistent. Treat `.rc` as resource source, with appropriate
-formatting and preprocessing; do not route it through assumptions that only
-hold for a C function body.
+The exporter includes the tracked resource script and rejects unsupported
+source forms. Keep `include/Giten/Resource.h` and resource-ID references
+consistent. Treat `.rc` as resource source, with appropriate formatting and
+preprocessing; do not route it through assumptions that only hold for a C
+function body.
 
 Align the standalone build with the main build's recovered resource path:
 extract payloads from the user's original `DDS.EXE` into ignored output,
@@ -199,23 +185,22 @@ support rather than importing the matching scripts wholesale. Preserve
 resource ordering, IDs, language, and payload bytes. Validate against both
 main's candidate resource section and `giten rsrc check`.
 
-The current exported `build.py` instead constructs a `.res` directly from the
-original executable. Merely exporting `.rc` while leaving that path unchanged
-would leave cleaned resource names disconnected from the standalone build.
-Make the recovered script the build input before declaring resource cleanup
-complete. Keep binary resource payloads, executables, libraries, and images
-out of the generated branch.
+The standalone build extracts original resource payloads and compiles the
+exported `.rc`; the recovered script remains the build input. Merely exporting
+`.rc` while linking a directly reconstructed `.res` would disconnect cleaned
+resource names from that build. Keep binary resource payloads, executables,
+libraries, and images out of the generated branch.
 
 ### Complete enum macro lowering
 
-The current exporter handles `GZ_ENUM_BEGIN/END`, `BEGIN_SPLIT/END_SPLIT`, and
-`GZ_ENUM_STORAGE`, but the headers also define and use:
+The exporter must continue to handle `GZ_ENUM_BEGIN/END`,
+`BEGIN_SPLIT/END_SPLIT`, and `GZ_ENUM_STORAGE`, together with:
 
 - `GZ_ENUM_FLAGS_BEGIN/END`;
 - `GZ_ENUM_CONST_BEGIN/END`;
 - `GZ_ENUM_PARAM`, `GZ_ENUM_RETURN`, and `GZ_ENUM_LOCAL`.
 
-Teach the exporter each retail expansion. A flags domain becomes its retail
+Preserve each annotation's retail expansion. A flags domain becomes its retail
 typedef enum; a constant group becomes its anonymous enum; parameter, return,
 local, and storage annotations become their proven retail scalar type.
 Preserve enum and member names and explicit values. Update residual-scaffolding
@@ -306,14 +291,14 @@ definitions and `#undef` cases; do not report a value from an unrelated view.
 Probe declarations never enter the real MSVC build or committed game source.
 
 Extend the reuse ledger with newly discovered macro/const groups as pending,
-preserving every existing member and decision. An additive `--extend-ledger`
-operation is a proposed extension; Giten currently has `--init-ledger`.
+preserving every existing member and decision. Use the additive `--extend-ledger`
+operation to append pending groups; reserve `--init-ledger` for a missing ledger.
 Do not reinitialize the existing ledger. Retired members require an explicit
 decision and an absence check, not an alias invented to satisfy the ledger.
 
 ### Macro literal dispositions
 
-Keep `macro_literals.tsv` as the written-source census. Add a proposed
+Keep `macro_literals.tsv` as the written-source census. Maintain the
 `config/reviews/macro-literals.tsv` decision ledger, keyed by file, macro,
 definition/view context, token role or occurrence, and spelling. Include
 decisions for `name`, `keep-structural`, `keep-formula`, and `deferred`, with
@@ -325,8 +310,8 @@ a null pointer, result code, initializer, and wrapper condition can require
 different decisions. A macro replacement change must invalidate affected
 review coverage without depending only on line numbers.
 
-Add a proposed macro review gate to the existing constants command. It must
-detect new unreviewed sites, stale rows, mismatched decisions, and removed
+Use `giten verify constants --macro-gate` alongside the AST constants gate.
+It must detect new unreviewed sites, stale rows, mismatched decisions, and removed
 replacement names. Keep the macro floor separate from the existing AST floor
 so wider coverage cannot erase or raise that established floor. A definition
 such as `#define SCREEN_WIDTH 640` already names a quantity; reviewing its
@@ -334,7 +319,7 @@ meaning is different from naming the `640` a second time.
 
 ### Per-file and naming review records
 
-Add proposed `config/reviews/constants.tsv` with one row per current project
+Maintain `config/reviews/constants.tsv` with one row per current project
 source/header/resource file. Use `pending`, `reviewed`, `reviewed-deferred`,
 and a narrowly justified `third-party` status. Record the reviewed source or
 semantic digest, covered views, and evidence note. `reviewed` requires full
@@ -344,7 +329,7 @@ source, new macro sites, or new conditional coverage invalidates completion.
 An imported-file exemption must identify real provenance and must not exempt
 locally authored integration code.
 
-Add proposed `config/reviews/naming.tsv` for semantic decisions about
+Maintain `config/reviews/naming.tsv` for semantic decisions about
 functions and related identifiers. Its fields should identify the current
 owner/declaration, optional retail RVA, identifier kind, current name,
 decision, name provenance, contract, evidence anchors, and unresolved
@@ -354,13 +339,13 @@ Git records previous spellings; do not turn the ledger into a campaign diary.
 Generate the naming coverage inventory from claims plus source declarations,
 definitions, and macro helpers. Reconcile unclaimed helpers, declaration-only
 targets, callback tables, and compiler-generated/library exclusions explicitly.
-A proposed `giten verify naming` can enforce coverage, current anchors, and
+`giten verify naming` enforces coverage, current anchors, and
 consistent rename completion. It cannot certify semantics automatically.
 
-Keep new checks standalone while their coverage is being established. Wire
-them into an explicit cleanup verification path once useful and affordable;
-do not claim they run in `giten build verify` until the tier actually includes
-them. Existing constants and enum-reuse checks are standalone today.
+Keep new checks standalone while their coverage is being established. Run
+`giten verify semantic-cleanup --jobs 4` to refresh both constants views, named
+values, naming coverage and file reviews. These standalone semantic audits do
+not run in `giten build verify`; that command verifies matching and modeling.
 
 **Exit:** every in-scope written site and named value has a traceable inventory
 entry; failed or missing coverage cannot masquerade as success; existing

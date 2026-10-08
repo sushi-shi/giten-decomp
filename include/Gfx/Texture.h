@@ -21,7 +21,7 @@ GZ_ENUM_END(TextureShade);
 // handle (0 until loaded), the material the ramp device draws it with
 // (plain, dark and lit), the loaded .bmp file and its transparent bottom margin.
 typedef struct Texture {
-    PALETTEENTRY palette[256];
+    PALETTEENTRY palette[BMP_PALETTE_COLOR_COUNT];
     i32 width; // the loaded width, at most 512
     LPDIRECTDRAWSURFACE sourceSurface;
     LPDIRECT3DTEXTURE2 source;

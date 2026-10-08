@@ -88,7 +88,7 @@ FILE* SeekBitmap(FILE* fp, i16 skip, i32 limit, u32* size) {
 RVA(0x00056bd0, 0x20a)
 b32 LoadBitmapToSurface16(BmpFile* bmp, IDirectDrawSurface** surface, DWORD* colorKey) {
     DDSURFACEDESC desc;
-    u16 colors[256];
+    u16 colors[BMP_PALETTE_COLOR_COUNT];
     DDCOLORKEY key;
     u8* src;
     u8* dst;
@@ -115,7 +115,7 @@ b32 LoadBitmapToSurface16(BmpFile* bmp, IDirectDrawSurface** surface, DWORD* col
     src = GetBitmapPixels(bmp) + (bmp->info.biHeight - 1) * bmp->info.biWidth;
     memset(colors, 0, sizeof(colors));
     palette = bmp->colors;
-    count = bmp->info.biClrUsed ? bmp->info.biClrUsed : 256;
+    count = bmp->info.biClrUsed ? bmp->info.biClrUsed : BMP_PALETTE_COLOR_COUNT;
     for (i = 0; i < count; i++) {
         colors[i] = PackSurfaceColor(palette[i].rgbRed, palette[i].rgbGreen, palette[i].rgbBlue);
     }
@@ -194,7 +194,7 @@ b32 LoadBitmapToSurface8(
 RVA(0x00056f30, 0x1e7)
 b32 CopyResourceBitmap16(BitmapResource* bmp, IDirectDrawSurface** surface, i32 x, i32 y) {
     DDSURFACEDESC desc;
-    u16 colors[256];
+    u16 colors[BMP_PALETTE_COLOR_COUNT];
     DDCOLORKEY key;
     RGBQUAD* palette;
     DWORD count;
@@ -213,7 +213,7 @@ b32 CopyResourceBitmap16(BitmapResource* bmp, IDirectDrawSurface** surface, i32 
     palette = bmp->colors;
     count = bmp->info.biClrUsed;
     if (count == 0) {
-        count = 256;
+        count = BMP_PALETTE_COLOR_COUNT;
     }
     for (i = 0; i < count; i++) {
         colors[i] = PackSurfaceColor(palette[i].rgbRed, palette[i].rgbGreen, palette[i].rgbBlue);

@@ -8,8 +8,8 @@ evidence before a semantic replacement.
 | Family | Examples and current evidence |
 | --- | --- |
 | Serialized packing | `PackMidiVolumeMessage` in `include/Sound/MidiStream.h` uses named Control Change status and Channel Volume controller, with structural byte shifts 16 and 8. The [MIDI controller table](https://midi.org/midi-1-0-control-change-messages) and [WinMM short-message layout](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/nf-mmeapi-midioutshortmsg) establish those fields. `TEXT_ATTR` in `include/Text/TextAttr.h` shifts foreground and dim nibbles by 8 and 4. `GetEffectBitmapOffsetY` in `include/Platform/Scene3D.h` reads the high byte of BMP metadata. These are format encodings; byte positions remain structural. |
-| Resource geometry | `GetSceneSpriteOffsetX` in `include/Gfx/Blit.h` reflects around x=79, `GetTextGlyphWidth` chooses 8 or 16 pixels, and `GetResourceBitmapLastRow` subtracts one row. The values are dimensions and coordinate arithmetic, not enum values. |
-| Palette and bitmap formats | `ConvertBitmapPalette` in `include/Gfx/Bitmap.h` iterates 256 BMP colours; the hardware palette's `PALETTE_SIZE` is 16 and is a different array. `BMP_PALETTE_ENTRY` shifts `PC_RESERVED` into the high byte. The two palette sizes must stay distinct. |
+| Resource geometry | `GetSceneSpriteOffsetX` in `include/Gfx/Blit.h` computes 79-offsetX for any nonzero flags, and `GetSceneSpriteOffsetY` shifts offsetY by three. Their coordinate units and original flag contract require the interpreted PC-98 blitter and header producers; Windows only copies the legacy header. `GetTextGlyphWidth` chooses 8 or 16 pixels, and `GetResourceBitmapLastRow` subtracts one to find the last zero-based row. Its width-byte stride preserves the resource-copy assumption rather than general DIB padding/orientation handling. |
+| Palette and bitmap formats | `ConvertBitmapPalette` in `include/Gfx/Bitmap.h` iterates `BMP_PALETTE_COLOR_COUNT` BMP colours, shared with resource/texture palette storage and the 16-bit converters' default colour count. The hardware palette's `PALETTE_SIZE` is 16 and is a different array. `BMP_PALETTE_ENTRY` shifts `PC_RESERVED` into the high byte; 24 is the structural flag-byte position. The [BMP colour-table rules](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-bitmapinfoheader) and [PALETTEENTRY layout](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/ns-wingdi-paletteentry) support those distinct meanings. |
 | Numeric predicates and masks | `IsPalettizedSurface` in `include/Gfx/DDraw.h` compares bit depth with 16. `IsScreenFadeIn` in `include/Platform/ScreenFade.h` tests bit 0 of fade modes; substituting the enum member `SCREEN_FADE_FROM_BLACK` would falsely present a bit mask as one fade mode. `GetPixelMask` in `include/Util/PixelMask.h` reduces a pixel index modulo eight. |
 | Input bit positions | `include/Platform/Joystick.h` gives `JOY_LEFT` bit value `0x04`, while `JOY_SIDESTEP` shifts the button position `4` by `JOY_BUTTON_SHIFT` to reach a different bit in the same packed input word. Equal source digits do not identify the same action. `MOUSE_BUTTON_STATE_UP` in `include/Input/Mouse.h` is a single button's nibble state; `MOUSE_BUTTONS_NONE` is the whole polled button bit set. Both are zero but denote different quantities. |
 | Vertex and projection indexing | `SetQuadColor`, `SetQuadSpecular`, `TranslateBillboard`, and `ProjectBillboardRect` in `include/Platform/Scene3D.h` address four ordered vertices and their projected corners with numeric indices. No semantic vertex enum has been recovered. |
@@ -20,9 +20,10 @@ evidence before a semantic replacement.
 
 The number 80 also crosses unrelated representations: `GetPanelTextCell`
 uses `TEXT_PLANE_MAX_COLS` as a row stride, `GAUGE_WIDTH` in
-`src/Text/font.cpp` counts drawn pixels, and `GetSceneSpriteOffsetX` mirrors
-around pixel coordinate 79. The common number does not merge text columns,
-gauge width, and sprite placement into one domain.
+`src/Text/font.cpp` counts drawn pixels, and `GetSceneSpriteOffsetX` reflects
+an encoded offset around 79. The common number does not merge text columns,
+gauge width, and legacy sprite placement into one domain. The original sprite
+coordinate units are not established by the disabled Windows blitter.
 
 `src/Platform/winmain.cpp` also has the `SetDistanceLight` macro's float
 coefficients and address annotations. Its values describe lighting arithmetic
