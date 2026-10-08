@@ -9,6 +9,8 @@
 #define HANDLE_COUNT 1024
 #define HANDLE_NONE 0
 #define HANDLE_FIRST 1
+// The read mask retains unsigned 32-bit expression promotion.
+#define HANDLE_SIZE_MASK 0xffffu
 
 GZ_ENUM_FLAGS_BEGIN(HandleFlags, u16)
     HANDLE_FREE = 0,
@@ -41,10 +43,10 @@ i32 CreateArrayHandle(u16 count, u16 size);
 i32 NewBlockHandle(u16 size);
 i32 NewStringHandle(const char* text);
 i32 ResizeHandle(i32 handle, u32 size);
-b32 FreeHandle(i32 handle);
+i32 FreeHandle(i32 handle);
 void* HandlePtr(i32 handle);
 i32 SetHandlePtr(i32 handle, void* ptr, u16 size);
-b32 ClearHandle(i32 handle);
+i32 ClearHandle(i32 handle);
 void* HandleWritePtr(i32 handle);
 void* HandleReadPtr(i32 handle);
 void* HandleAccessPtr(i32 handle);

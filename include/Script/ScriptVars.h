@@ -60,7 +60,7 @@ void ClearScriptLongVars(void);
 void SaveSystemVars(u32* vars, u32* systemFlagWord);
 void RestoreSystemVars(u32* vars, u32* systemFlagWord);
 void ClearSystemVars(void);
-b32 FreeCallFrame(i32 frame);
+i32 FreeCallFrame(i32 frame);
 i16 AccessScriptReg(i16 write, i16 index, i16 value);
 i32 NewCallFrame(void);
 i32 FreeCallFrames(i32 stack);

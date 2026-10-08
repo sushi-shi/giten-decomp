@@ -184,3 +184,34 @@ north above the origin and south below it. `GridDistance` uses the maximum
 absolute coordinate difference, with the existing signed-word narrowing.
 `FilterTextMarks` returns a borrowed shared buffer; zero `keepMarks` stops at
 Shift-JIS `＠`, while any nonzero value skips the mark and continues copying.
+
+## List and handle result contracts
+
+Pointer-list nodes begin with `next`/`prev` pointers. `ListAppend` takes the
+address of the head pointer and returns the previous tail, or that pointer
+storage when the list was empty. The first node's `prev` points to the same
+head-pointer storage, so unlinking it updates the caller's head.
+`ListUnlink` and `ListPopLast` return detached nodes without freeing payloads.
+
+Handle-list nodes instead begin with two `i32` handle links. Appending returns
+the resulting head handle; popping writes the detached tail through its output
+parameter and returns the remaining head. `HandleListUnlink` clears the
+removed node's links and returns the remaining head, without freeing the
+node's memory. The two list families retain their separate ABIs and results.
+
+`FreeHandle` frees a nonzero handle's payload, clears its table entry and
+returns `HANDLE_NONE` as an `i32` handle. Existing callers assign that result
+back to handle storage. `ClearHandle` returns the same sentinel after clearing
+metadata, but does not free the payload. Neither result is a success Boolean.
+Registration scans slots `HANDLE_FIRST` through `HANDLE_COUNT-1`; a full table
+returns the empty handle without releasing the supplied pointer.
+
+The table records size in a native word even when allocation requests use
+`u32`. `GetHandleSize` recovers those low sixteen bits with an unsigned read mask,
+`HANDLE_SIZE_MASK`; it does not recover a larger allocation's full byte count.
+Single-block allocation and reallocation requests also narrow to `u16` at
+their platform-helper boundary; array allocation multiplies its two native
+word arguments before the metadata size narrows.
+Read/write pointer wrappers borrow the same stored pointer without locking or
+copying. The unused access wrapper's distinct purpose and the original utility
+TU ownership remain explicitly deferred pending independent witnesses.

@@ -3,8 +3,8 @@
 
 #include <rva.h>
 
-// Doubly linked lists of nodes that start with their `next` and `prev`
-// pointers; a list is held as a pointer to its first node.
+// Nodes start with next/prev pointers. ListAppend takes the address of the
+// head pointer; the first node's prev points to that pointer storage.
 typedef struct ListNode {
     struct ListNode* next;
     struct ListNode* prev;
@@ -17,12 +17,12 @@ void* ListNext(void* node);
 void* ListLast(void* node);
 void ListInsertAfter(void* pos, void* node);
 
-// Links `node` after the last node of the list `*list` (or makes it the
-// first); returns that last node (or the list head).
+// Links the chain at node after the tail of *list; returns the previous tail,
+// or the head-pointer storage when empty. list and node must be nonnull.
 void* ListAppend(void* list, void* node);
 
-// Unlinks `node` from its list (a first node's `prev` is the list head
-// itself) and returns it.
+// Detaches node, clears both links and returns it without freeing storage.
+// A first node's prev points to the head-pointer storage. node must be nonnull.
 void* ListUnlink(void* node);
 
 // Unlinks and returns the last node of the list that `node` starts.

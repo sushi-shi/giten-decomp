@@ -40,7 +40,7 @@ u32 HandleSize(i32 handle) {
 
 RVA(0x00004430, 0x12)
 u32 GetHandleSize(i32 handle) {
-    return GetHandleEntry(handle)->size & 0xFFFFu;
+    return GetHandleEntry(handle)->size & HANDLE_SIZE_MASK;
 }
 
 RVA(0x00004450, 0x1c)
@@ -118,18 +118,18 @@ i32 SetHandlePtr(i32 handle, void* ptr, u16 size) {
 }
 
 RVA(0x00004620, 0x2a)
-b32 FreeHandle(i32 handle) {
+i32 FreeHandle(i32 handle) {
     if (handle == HANDLE_NONE) {
-        return false;
+        return HANDLE_NONE;
     }
     FreeBlock(HandlePtr(handle));
     return ClearHandle(handle);
 }
 
 RVA(0x00004650, 0x16)
-b32 ClearHandle(i32 handle) {
+i32 ClearHandle(i32 handle) {
     SetHandleEntry(handle, NULL, 0, HANDLE_FREE);
-    return false;
+    return HANDLE_NONE;
 }
 
 RVA(0x00004670, 0xe)

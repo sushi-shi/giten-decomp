@@ -1974,7 +1974,7 @@ i32 FreeCallFrames(i32 stack) {
 }
 
 RVA(0x0003c1e0, 0xe)
-b32 FreeCallFrame(i32 frame) {
+i32 FreeCallFrame(i32 frame) {
     return FreeHandle(frame);
 }
 
