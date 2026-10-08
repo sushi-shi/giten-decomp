@@ -61,3 +61,10 @@ numeric sites, including those whose reason still says `@identity-TODO`;
 `--deferred-list [FILTER]` lists those sites and `build/gen/constants_kept.tsv`
 records the matching reason for every kept site. Macro replacement lists
 have a [separate source-spelling census](todos/macro-literals.md).
+
+Each AST site also records a `context_key` and readable `context_label` for
+the declaration receiving its value. `build/gen/constant_contexts.tsv` groups
+sites by that identity. Arithmetic, bounds, and bitwise operations remain in
+the key so a mask used to form an argument is distinct from a direct argument
+value. Shared destinations are review leads: an integer transport or generic
+buffer API can legitimately carry several unrelated domains.

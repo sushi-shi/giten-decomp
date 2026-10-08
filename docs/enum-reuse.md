@@ -24,6 +24,12 @@ multiple domains, `--json` for the full evaluated census, and `--no-report`
 to avoid writing derived files. The command reads the existing
 `build/clangd/compile_commands.json`; it does not compile the game.
 
+`--extend-ledger` appends newly inventoried domains as pending while keeping
+earlier snapshots and decisions. New members of an existing domain continue
+to fail its coverage check until that domain's review explicitly accounts for
+them. Initialization is only for a missing ledger; do not reinitialize a
+reviewed worklist.
+
 ## Decisions
 
 `config/reviews/enum-reuse.tsv` snapshots each starting enum block and all its

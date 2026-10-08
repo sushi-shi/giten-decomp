@@ -77,6 +77,8 @@ class Site:
     review_group: str
     review_context: str
     reason: str
+    context_key: str = ""
+    context_label: str = ""
 
     @property
     def proven(self) -> bool:
@@ -791,6 +793,7 @@ def _scan_entry(payload):
     entry, repo_text = payload
     repo = Path(repo_text)
     import clang.cindex as cidx
+    from giten.verify.constant_context import semantic_context
 
     path = _source_path(entry, repo)
     if not path.is_file():
@@ -859,10 +862,12 @@ def _scan_entry(payload):
                         site_null_available)
                     review_group, review_context = _review_group(
                         cidx, node, stack, scope, value, cls)
+                    context_key, context_label = semantic_context(cidx, node, stack)
                     sites.append(Site(
                         str(rel), node.location.line, node.location.column,
                         node.location.offset, function, scope, spelling, value,
-                        cls, repl, context, review_group, review_context, reason))
+                        cls, repl, context, review_group, review_context, reason,
+                        context_key, context_label))
         for child in node.get_children():
             walk(child, stack + (node,))
 
@@ -936,12 +941,29 @@ def write_report(path: Path, sites: list[Site]) -> None:
     fields = list(asdict(sites[0]).keys()) if sites else [
         "file", "line", "column", "offset", "function", "scope",
         "spelling", "value", "classification", "replacement",
-        "context_type", "review_group", "review_context", "reason"]
+        "context_type", "review_group", "review_context", "reason",
+        "context_key", "context_label"]
     lines = ["\t".join(fields)]
     for site in sites:
         row = asdict(site)
         lines.append("\t".join("" if row[name] is None else str(row[name])
                                for name in fields))
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_context_report(path: Path, sites: list[Site]) -> None:
+    """Group occurrences by declaration identity, preserving operation roles."""
+    from collections import defaultdict
+    contexts = defaultdict(list)
+    for site in sites:
+        if is_counted(site) and site.context_key:
+            contexts[site.context_key].append(site)
+    lines = ["context_key\tcontext_label\tsites\tvalues\tlocations"]
+    for key, members in sorted(contexts.items()):
+        values = ";".join(sorted({site.spelling for site in members}))
+        locations = ";".join(f"{site.file}:{site.line}:{site.column}" for site in members)
+        lines.append("\t".join((key, members[0].context_label, str(len(members)),
+                                values, locations)))
     path.write_text("\n".join(lines) + "\n")
 
 
@@ -1247,6 +1269,7 @@ def main(argv=None) -> int:
         write_open_report(OPEN_REPORT, remaining)
         write_kept_report(KEPT_REPORT, retained)
         write_macro_report(MACRO_REPORT, macro_sites)
+        write_context_report(BUILD / "gen/constant_contexts.tsv", sites)
     if args.list is not None:
         for site in remaining:
             if args.list in site.file or args.list in site.function:

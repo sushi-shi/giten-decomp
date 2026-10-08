@@ -576,6 +576,36 @@ def _parse_members(text: str, *, source_enum: str) -> tuple[dict[str, int], list
     return members, findings
 
 
+def extend_ledger(path: Path, constants: list[Constant]) -> int:
+    """Append new domains as pending without rewriting reviewed snapshots."""
+    from giten.core import tsv
+    banner, header, rows = tsv.read(path)
+    if tuple(header) != LEDGER_FIELDS:
+        raise ValueError(f"{path}: unexpected ledger schema")
+    existing = {row["source_enum"] for row in rows}
+    claimed = set()
+    for row in rows:
+        members, errors = _parse_members(row["members"], source_enum=row["source_enum"])
+        redirects, redirect_errors = _parse_reuse(row["member_reuse"], source_enum=row["source_enum"])
+        if errors or redirect_errors:
+            raise ValueError("; ".join(errors + redirect_errors))
+        claimed.update(redirects.get(name, f"{row['source_enum']}::{name}") for name in members)
+    added = 0
+    for domain, members in sorted(_members_by_enum(constants).items()):
+        new = [member for member in members if f"{domain}::{member.name}" not in claimed]
+        if not new or domain in existing:
+            # Changes within an existing domain require its explicit review;
+            # the checker continues to report those unclaimed additions.
+            continue
+        rows.append({"source_enum": domain,
+                     "members": ";".join(f"{member.name}={member.value}" for member in new),
+                     "decision": "pending", "current_enums": domain,
+                     "member_reuse": "", "reason": ""})
+        added += 1
+    tsv.write(path, banner, list(LEDGER_FIELDS), rows)
+    return added
+
+
 def _parse_reuse(text: str, *, source_enum: str) -> tuple[dict[str, str], list[str]]:
     """Parse ``OLD=target-source-enum::TARGET`` member provenance entries."""
     reuse = {}
@@ -698,8 +728,11 @@ def main(argv=None) -> int:
                         help="print the selected constants as JSON")
     parser.add_argument("--no-report", action="store_true",
                         help="do not write build/gen derived reports")
-    parser.add_argument("--init-ledger", action="store_true",
+    ledger_actions = parser.add_mutually_exclusive_group()
+    ledger_actions.add_argument("--init-ledger", action="store_true",
                         help="create the complete pending review ledger; refuse overwrite")
+    ledger_actions.add_argument("--extend-ledger", action="store_true",
+                                help="append new domains as pending, preserving earlier decisions")
     parser.add_argument("--jobs", type=int,
                         default=min(4, multiprocessing.cpu_count()),
                         help="parallel libclang translation-unit workers")
@@ -752,6 +785,13 @@ def main(argv=None) -> int:
             return 2
         print(f"[enum-reuse] initialized {LEDGER.relative_to(REPO)} with "
               f"{len(blocks)} pending row(s)", file=sys.stderr)
+    if args.extend_ledger:
+        try:
+            added = extend_ledger(LEDGER, constants)
+        except (OSError, ValueError) as exc:
+            print(f"[enum-reuse] FATAL: {exc}")
+            return 2
+        print(f"[enum-reuse] appended {added} pending domain(s)", file=sys.stderr)
     findings = check_ledger(LEDGER, constants)
     for finding in findings[:20]:
         print(f"   {finding}", file=sys.stderr)
