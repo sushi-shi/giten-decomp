@@ -59,6 +59,7 @@
 #include <Game/WorldMap.h>
 #include <Gfx/ScreenMode.h>
 #include <Gfx/ScreenSave.h>
+#include <Gfx/TextureLoad.h>
 #include <Gfx/Vram.h>
 #include <Input/Mouse.h>
 #include <Math/FieldSubcell.h>
@@ -1091,9 +1092,9 @@ void LoadEnemyGroupSlot(GZ_ENUM_PARAM(FieldLayerIndex, i16) layer, i16 kind) {
     request.flags = 0;
     data = LoadImageFile(&request, &size);
     if (base == 0xb80) {
-        DecodeLayerImageAlt(data, layer, size);
+        LoadEnemyLayerFallbackPictures(data, layer, size);
     } else {
-        DecodeLayerImage(data, layer, size);
+        LoadEnemyLayerTextures(data, layer, size);
     }
     FreeImageFile(data);
 }

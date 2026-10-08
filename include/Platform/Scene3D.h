@@ -10,6 +10,7 @@
 #include <Game/ViewDirection.h>
 #include <Game/WallKind.h>
 #include <Gfx/DDError.h>
+#include <Gfx/EnemyPicture.h>
 #include <Gfx/ScreenDimensions.h>
 #include <Gfx/ScreenLayer.h>
 #include <Gfx/Sprite.h>
@@ -212,12 +213,6 @@ void RenderEnemy(BOOL shade, BOOL anyCell, BOOL byDistance);
 // @identity-TODO: the turn animation's step (0..30, written by the turn step
 // 0x44a970); enemies switch image past step 15.
 extern u32 g_turnStep;
-
-// The 2D enemy pictures drawn when a texture is too wide for the device
-// (512x256 each); the last one is the big enemy.
-#define ENEMY_PICTURE_COUNT 6
-#define ENEMY_PICTURE_BIG 5
-extern Picture g_enemyPictures[ENEMY_PICTURE_COUNT];
 
 struct Mesh;
 i32 AnimateDoor(struct Mesh* mesh);

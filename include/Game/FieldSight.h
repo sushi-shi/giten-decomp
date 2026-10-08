@@ -78,16 +78,6 @@ void* FreeImageFile(void* data);
 // @identity-TODO: allocates a layer's image slots (seven 6-byte cells).
 u32 AllocLayerImage(void);
 
-// @identity-TODO: decode a loaded picture into layer `layer`; 0x458040 is
-// used for picture base 0xb80, 0x457f20 for the rest.
-struct BmpFile;
-
-RVA_DECL(0x00058040)
-void DecodeLayerImageAlt(struct BmpFile* data, i16 layer, i32 size);
-
-RVA_DECL(0x00057f20)
-b16 DecodeLayerImage(struct BmpFile* data, i16 layer, i32 size);
-
 // @identity-TODO: a helper of the random spawn: the cell code under the party.
 i16 GetPartyCellCode(void);
 

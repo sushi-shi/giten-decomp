@@ -749,7 +749,7 @@ void LoadWallTextures(i16 wallSet, i16 variant) {
 }
 
 RVA(0x00057f20, 0x112)
-b16 DecodeLayerImage(BmpFile* data, i16 layer, i32 size) {
+b16 LoadEnemyLayerTextures(BmpFile* data, GZ_ENUM_PARAM(FieldLayerIndex, i16) layer, i32 size) {
     b32 loaded = true;
     BmpFile* bmp = data;
     i32 frame;
@@ -791,7 +791,11 @@ b16 DecodeLayerImage(BmpFile* data, i16 layer, i32 size) {
 }
 
 RVA(0x00058040, 0xc4)
-void DecodeLayerImageAlt(BmpFile* data, i16 layer, i32 size) {
+void LoadEnemyLayerFallbackPictures(
+    BmpFile* data,
+    GZ_ENUM_PARAM(FieldLayerIndex, i16) layer,
+    i32 size
+) {
     BmpFile* bmp;
     i32 frame;
     u32 consumed;
@@ -825,7 +829,7 @@ void DecodeLayerImageAlt(BmpFile* data, i16 layer, i32 size) {
         consumed += bitmapSize;
     }
     consumed = 0;
-    for (frame = 0; frame < 6; frame++) {
+    for (frame = 0; frame < ENEMY_PICTURE_COUNT; frame++) {
         if (consumed > size) {
             break;
         }

@@ -78,6 +78,7 @@
 #include <Gfx/Render.h>
 #include <Gfx/ScreenLayer.h>
 #include <Gfx/ScreenSave.h>
+#include <Gfx/TextureLoad.h>
 #include <Gfx/VramAccess.h>
 #include <Giten/Resource.h>
 #include <Input/Mouse.h>

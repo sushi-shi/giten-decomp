@@ -3,6 +3,7 @@
 
 #include <Enums.h>
 #include <Gfx/Bitmap.h>
+#include <Gfx/TextureLoad.h>
 #include <Ints.h>
 #include <Platform/Com.h>
 #include <Platform/Direct3D.h>
@@ -56,7 +57,6 @@ typedef struct Texture {
 
 // The frames of each enemy layer's texture, and the field-object texture slots.
 #define ENEMY_TEXTURE_FRAMES 5
-#define ENEMY_TEXTURE_LAYER_COUNT 2
 #define OBJECT_TEXTURE_COUNT 6
 
 #ifdef __cplusplus
@@ -71,7 +71,7 @@ extern "C" {
     extern Texture g_npcTexture;        // w\npc.bmp
     // @identity-TODO: roles inferred only from the renderer reading them.
     extern Texture g_roomTexture;
-    extern Texture g_enemyTextures[ENEMY_TEXTURE_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
+    extern Texture g_enemyTextures[FIELD_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
     extern Texture g_objectTextures[OBJECT_TEXTURE_COUNT];
 
     BmpFile* CacheTextureBitmap(Texture* texture, const char* bitmapOrPath, b32 fromFile);

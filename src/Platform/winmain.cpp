@@ -639,7 +639,7 @@ DATA(0x00084800)
 Texture g_roomTexture;
 
 DATA(0x00084d20)
-Texture g_enemyTextures[ENEMY_TEXTURE_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
+Texture g_enemyTextures[FIELD_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
 
 DATA(0x00088010)
 Hotspot g_hotspots[64];
@@ -1510,7 +1510,7 @@ void ReleaseGraphics(void) {
     ReleaseTexture(&g_stairsUpTexture);
     ReleaseTexture(&g_stairsDownTexture);
     ReleaseTexture(&g_darkWallTexture);
-    for (i = 0; i < ENEMY_TEXTURE_LAYER_COUNT; i++) {
+    for (i = 0; i < FIELD_LAYER_COUNT; i++) {
         for (j = 0; j < ENEMY_TEXTURE_FRAMES; j++) {
             ReleaseTexture(&g_enemyTextures[i][j]);
         }
@@ -2806,8 +2806,8 @@ void RenderEnemy(BOOL shade, BOOL anyCell, BOOL byDistance) {
                         rect.bottom = s_enemySizes[anim][1] / 2 + 178;
                         g_renderTarget->Blt(
                             &rect,
-                            g_enemyPictures[ENEMY_PICTURE_BIG].surface,
-                            &g_enemyPictures[ENEMY_PICTURE_BIG].rect,
+                            g_enemyPictures[ENEMY_PICTURE_LIT].surface,
+                            &g_enemyPictures[ENEMY_PICTURE_LIT].rect,
                             DDBLT_KEYSRC | DDBLT_WAIT,
                             NULL
                         );
@@ -4313,7 +4313,7 @@ void RestoreTextures(void) {
     RestoreTexture(&g_textBoxTexture);
     RestoreTexture(&g_roomTexture);
     texture = g_enemyTextures[0];
-    for (i = 0; i < ENEMY_TEXTURE_LAYER_COUNT; i++) {
+    for (i = 0; i < FIELD_LAYER_COUNT; i++) {
         for (j = 0; j < ENEMY_TEXTURE_FRAMES; j++) {
             RestoreTexture(texture);
             texture++;

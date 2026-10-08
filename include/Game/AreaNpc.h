@@ -162,15 +162,6 @@ extern "C" {
     GZ_ENUM_RETURN(FieldEffectResult, i16) RaiseTargetFlag25(void);
     GZ_ENUM_RETURN(FieldEffectResult, i16) RaiseTargetFlag26(void);
 
-    // The six object textures (g_objectTextures): load `image` into slot `slot`
-    // (0..5), and release them all.
-    // @identity-TODO: label-only until the texture TU claims them.
-
-    RVA_DECL(0x00058110)
-    void LoadObjectTexture(void* image, i16 slot);
-    RVA_DECL(0x00058190)
-    void ReleaseObjectTextures(void);
-
     void DrawAreaNpcs(void);
     u32 GetNpcTexture(i16 slot);
     u32 DrawNpcAt(i16 x, i16 y, i16 depth, AreaNpc* npc, i16 index);
