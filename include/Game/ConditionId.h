@@ -44,7 +44,9 @@ GZ_ENUM_BEGIN(ConditionId)
     CONDITION_INJURY = 34,
     CONDITION_COUNT = 35,
     CONDITION_LIST_END = -1,
-    CONDITION_NONE = -1
+    CONDITION_NONE = -1,
+    // Retail list lookup uses zero for no match, overlapping CONDITION_ASH.
+    CONDITION_LIST_NO_MATCH = 0
 GZ_ENUM_END(ConditionId);
 // clang-format on
 

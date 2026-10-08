@@ -197,7 +197,6 @@ src/Game/fieldobj.c	SpawnMapObject	-1	*	*	a map cell code of -1 holds nothing; -
 src/Game/fieldobj.c	GetLiveObject	0	*	*	the object checks are not bypassed
 src/Game/fieldobj.c	GetLiveObject	-1	*	*	no live object
 src/Game/fieldobj.c	RespawnFieldObject	-1	*	*	no object spawned
-src/Game/fieldobj.c	GetObjectLifeState	0	*	*	no object in play; GetObjectLifeState counts 1 per live object and 2 per fallen one, and DrawFieldObjects sums the counts
 src/Game/fieldobj.c	RelativeFacing	*	*	*	quarter-turn arithmetic on ViewDirection values: add a half turn and wrap to 0..3
 src/Game/fieldobj.c	GetApproachOffset	-80	store	*	@identity-TODO: the approach offset outside the table's five steps
 src/Game/fieldobj.c	GetApproachOffset	-4	*	*	the table covers steps 0..-4
@@ -401,9 +400,7 @@ src/Game/treasurebox.c	SpawnActorGroup	-1	*	*	@identity-TODO: the second group s
 src/Game/treasurebox.c	RunAnalyzeWindow	0	call-argument	SetTextPlaneCursor*	the plane's top left
 src/Game/treasurebox.c	RunAnalyzeWindow	2	*	*	the yes/no menu's two rows
 src/Game/treasurebox.c	RunAnalyzeWindow	0	call-argument	InitWordList*	an empty word list
-src/Game/itemrecord.c	ApplyEquipmentRegen	0	existing-symbol	enum	0 from GetFatalCondition/LastConditionIn means none found; LastConditionIn cannot tell condition 0 (ash) from none, so it is not CONDITION_ASH
 src/Game/character.c	AgeConditions	0	existing-symbol	enum	a loop over every condition starts at condition 0
-src/Game/character.c	IsPartyMemberFallen	0	existing-symbol	enum	0 from GetFatalCondition/LastConditionIn means none found; LastConditionIn cannot tell condition 0 (ash) from none, so it is not CONDITION_ASH
 *	*	0	trivial-function-literal	0 store [xy]	a coordinate reset to the origin
 *	*	0	trivial-function-literal	0 store p[xy]	a coordinate reset to the origin
 *	*	0	trivial-function-literal	0 store s[xyz]	a coordinate reset to the origin

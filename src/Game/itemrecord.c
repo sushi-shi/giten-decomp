@@ -1788,7 +1788,7 @@ PoolRegen ApplyEquipmentRegen(CharacterCore* character) {
     AddItemRegen(GetCharacterEquipment(character)[EQUIP_SLOT_WEAPON].item, &regen);
     AddItemRegen(GetCharacterEquipment(character)[EQUIP_SLOT_GUN].item, &regen);
     AddItemRegen(GetCharacterEquipment(character)[EQUIP_SLOT_AMMO].item, &regen);
-    if (GetFatalCondition(GetCharacterConditions(character)) == 0) {
+    if (GetFatalCondition(GetCharacterConditions(character)) == CONDITION_LIST_NO_MATCH) {
         FillPool(GetCharacterHpPool(character), regen.hp, POOL_FILL_TO_DOUBLE_MAX);
         FillPool(GetCharacterMpPool(character), regen.mp, POOL_FILL_TO_DOUBLE_MAX);
     }

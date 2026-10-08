@@ -727,7 +727,7 @@ GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeState(FieldObject* object) {
     if (FindLayerOfKind(object->actor.core.id) < 0) {
         return OBJECT_LIFE_ABSENT;
     }
-    return (GetFatalCondition(GetFieldObjectConditions(object)) != 0) + OBJECT_LIFE_ACTIVE;
+    return (GetFatalCondition(GetFieldObjectConditions(object)) != CONDITION_LIST_NO_MATCH) + OBJECT_LIFE_ACTIVE;
 }
 
 RVA(0x0000df30, 0x11)

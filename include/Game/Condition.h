@@ -52,6 +52,7 @@ GZ_ENUM_BEGIN(ConditionAddResult)
 GZ_ENUM_END(ConditionAddResult)
 
 GZ_ENUM_RETURN(ConditionAddResult, i16) AddCondition(ConditionSet* conditions, GZ_ENUM_PARAM(ConditionId, i16) condition);
+// Retail returns CONDITION_LIST_NO_MATCH for both no match and matched ash.
 GZ_ENUM_RETURN(ConditionId, i16) LastConditionIn(ConditionSet* conditions, const GZ_ENUM_STORAGE(ConditionId, i16) * list);
 void ClearConditionList(ConditionSet* conditions, const GZ_ENUM_STORAGE(ConditionId, i16) * list);
 GZ_ENUM_RETURN(ConditionId, i16) GetDisablingCondition(ConditionSet* conditions);
@@ -59,8 +60,7 @@ void ClearBattleConditions(ConditionSet* conditions);
 void ClearLeaveConditions(ConditionSet* conditions);
 void ClearAllConditions(ConditionSet* conditions);
 
-// The last of the fatal conditions (ash, dead, dying) the set holds, else 0:
-// LastConditionIn over the list {0, 1, 2}.
+// Retail's last fatal condition result inherits the ash/no-match overlap.
 GZ_ENUM_RETURN(ConditionId, i16) GetFatalCondition(ConditionSet* conditions);
 
 // Escalating or easing a condition changes nothing, changes the mild state,

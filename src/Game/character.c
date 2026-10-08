@@ -1578,10 +1578,9 @@ GZ_ENUM_RETURN(ConditionId, i16) GetFatalCondition(ConditionSet* conditions) {
     return LastConditionIn(conditions, s_fatalConditions);
 }
 
-// The last condition of `list` that is set, or 0.
 RVA(0x0003edf0, 0x43)
 GZ_ENUM_RETURN(ConditionId, i16) LastConditionIn(ConditionSet* conditions, const GZ_ENUM_STORAGE(ConditionId, i16) * list) {
-    GZ_ENUM_LOCAL(ConditionId, i16) found = 0;
+    GZ_ENUM_LOCAL(ConditionId, i16) found = CONDITION_LIST_NO_MATCH;
     i16 i;
     for (i = 0; list[i] != CONDITION_LIST_END; i++) {
         if (HasCondition(conditions, list[i])) {
@@ -2294,7 +2293,7 @@ i16 IsPartyMemberFallen(i16 index) {
     if (!character) {
         return -1;
     }
-    return GetFatalCondition(GetCharacterConditions(character)) != 0;
+    return GetFatalCondition(GetCharacterConditions(character)) != CONDITION_LIST_NO_MATCH;
 }
 
 // Handles fallen and emptied members after a fight: a fallen non-human (not

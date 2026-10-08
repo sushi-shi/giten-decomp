@@ -38,6 +38,15 @@ naming rule.
 The [enum reuse review](enum-reuse.md) compares evaluated values across
 domains and records which equal-value declarations actually share a type.
 
+Result sentinels can overlap valid domain members. `LastConditionIn` returns
+the last held member of its list, or `CONDITION_LIST_NO_MATCH` (zero). That
+sentinel overlaps `CONDITION_ASH`; it does not use `CONDITION_NONE` (-1).
+Its fatal and blocking wrappers inherit the ambiguity, and their truth-tested
+callers retain retail behavior. `HasCondition(..., CONDITION_ASH)` tests the
+actual bit and has no such ambiguity. Keep the result sentinel and condition
+identity distinct in source even though their values are equal; replacing the
+sentinel with ash or changing it to -1 would misstate or alter the contract.
+
 ## Codegen constraint
 
 cl 5.0's output depends on the declarations a unit reads. An added
