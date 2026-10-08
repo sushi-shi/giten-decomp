@@ -83,7 +83,6 @@ void UpdateFieldHud(i16 x, i16 y, i16 direction);
 // @identity-TODO: label-only until 0x457380, 0x457520 and 0x4572e0 are
 // reconstructed.
 struct Picture;
-struct Texture;
 struct IDirectDrawSurface;
 RVA_DECL(0x00057380)
 b32 CreatePicture(
@@ -98,13 +97,6 @@ RVA_DECL(0x00057520)
 b32 LoadPictureFile(struct Picture* picture, const char* path);
 RVA_DECL(0x000572e0)
 b32 DrawResourceBitmap(struct IDirectDrawSurface* surface, u16 bitmap);
-b32 LoadTexture(struct Texture* texture, const char* name, b32 fromFile);
-
-// Releases a texture's surfaces, palette and textures.
-// @identity-TODO: label-only (0x4576d0, the texture TU).
-RVA_DECL(0x000576d0)
-void ReleaseTexture(struct Texture* texture);
-
 // Frees text plane `plane` (returns -1), and the font's glyph scratch
 // surface (font.cpp).
 i16 FreeTextPlane(u16 plane);

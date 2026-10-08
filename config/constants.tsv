@@ -503,7 +503,7 @@ src/Platform/winmain.cpp	RenderStatusMode	*	*	*	rendering: screen and world geom
 src/Platform/winmain.cpp	RenderTBox	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	RenderViewMode	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	ResetCamera	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
-src/Platform/winmain.cpp	RestoreTextures	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
+src/Platform/winmain.cpp	RestoreTextures	0	*	*	Zero starts each texture traversal counter and addresses the first enemy texture row; layer, frame and object-slot extents use their owner constants.
 src/Platform/winmain.cpp	RotateByDirection	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	ShadeMesh	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	StartScreenFade	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
@@ -516,7 +516,6 @@ src/Platform/winmain.cpp	GetSavePath	*	*	*	Win32/DirectX API arguments and resul
 src/Platform/winmain.cpp	LoadGraphics	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	MainWindowProc	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	PlayMusic	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
-src/Platform/winmain.cpp	ReleaseGraphics	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	ResetDisplayGlobals	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	RestoreScreenMode	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	WinMain	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume

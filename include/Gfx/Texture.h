@@ -56,6 +56,7 @@ typedef struct Texture {
 
 // The frames of each enemy layer's texture, and the field-object texture slots.
 #define ENEMY_TEXTURE_FRAMES 5
+#define ENEMY_TEXTURE_LAYER_COUNT 2
 #define OBJECT_TEXTURE_COUNT 6
 
 #ifdef __cplusplus
@@ -70,12 +71,14 @@ extern "C" {
     extern Texture g_npcTexture;        // w\npc.bmp
     // @identity-TODO: roles inferred only from the renderer reading them.
     extern Texture g_roomTexture;
-    extern Texture g_enemyTextures[2][ENEMY_TEXTURE_FRAMES];
+    extern Texture g_enemyTextures[ENEMY_TEXTURE_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
     extern Texture g_objectTextures[OBJECT_TEXTURE_COUNT];
 
-    BmpFile* OpenTextureBitmap(Texture* texture, const char* name, b32 fromFile);
+    BmpFile* CacheTextureBitmap(Texture* texture, const char* bitmapOrPath, b32 fromFile);
+    b32 LoadTexture(Texture* texture, const char* bitmapOrPath, b32 fromFile);
+    void ReleaseTexture(Texture* texture);
     void RestoreTexture(Texture* texture);
-    void ShadeTexture(Texture* texture, TextureShade shade);
+    void CreateTextureShadeMaterial(Texture* texture, TextureShade shade);
 
 #ifdef __cplusplus
 }

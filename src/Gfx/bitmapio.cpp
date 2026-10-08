@@ -400,7 +400,7 @@ static float s_textureDiffuse[TEXTURE_SHADE_COUNT][3] = {
 };
 
 RVA(0x00057590, 0x131)
-void ShadeTexture(Texture* texture, TextureShade shade) {
+void CreateTextureShadeMaterial(Texture* texture, TextureShade shade) {
     D3DMATERIAL material;
     HRESULT result;
     if (g_deviceType != D3D_DEVICE_RAMP) {
@@ -454,13 +454,11 @@ void ReleaseTexture(Texture* texture) {
 #define TEXTURE_MAX_WIDTH 512
 #define TEXTURE_MAX_HEIGHT 256
 
-// Loads texture `texture` from bitmap `name`: a system-memory surface gets the
-// bitmap (8-bit through a palette, else 16-bit with its colour key), a device
-// surface of the same shape loads it, and the ramp device gets its shades.
-// With `fromFile` the bitmap was read from a file and is freed here. Returns
-// FALSE on any failure.
+// API-forced: bitmapOrPath is a path only when fromFile == true; otherwise
+// it transports a borrowed BMP. A file allocation is distinct from the
+// retained texture->image copy, and only the former is freed here.
 RVA(0x000577a0, 0x2c2)
-b32 LoadTexture(Texture* texture, const char* name, b32 fromFile) {
+b32 LoadTexture(Texture* texture, const char* bitmapOrPath, b32 fromFile) {
     BmpFile* bmp;
     BITMAPINFOHEADER* header;
     DDSURFACEDESC desc;
@@ -468,7 +466,7 @@ b32 LoadTexture(Texture* texture, const char* name, b32 fromFile) {
     HRESULT result;
     IDirect3DTexture2** source;
 
-    bmp = OpenTextureBitmap(texture, name, fromFile);
+    bmp = CacheTextureBitmap(texture, bitmapOrPath, fromFile);
     if (bmp == NULL) {
         return false;
     }
@@ -542,13 +540,13 @@ b32 LoadTexture(Texture* texture, const char* name, b32 fromFile) {
     if (IDirect3DTexture2_GetHandle(texture->texture, g_d3dDevice, &texture->handle) != D3D_OK) {
         return false;
     }
-    ShadeTexture(texture, TEXTURE_SHADE_NORMAL);
-    ShadeTexture(texture, TEXTURE_SHADE_LIT);
+    CreateTextureShadeMaterial(texture, TEXTURE_SHADE_NORMAL);
+    CreateTextureShadeMaterial(texture, TEXTURE_SHADE_LIT);
     return true;
 }
 
 RVA(0x00057a70, 0xb1)
-BmpFile* OpenTextureBitmap(Texture* texture, const char* name, b32 fromFile) {
+BmpFile* CacheTextureBitmap(Texture* texture, const char* bitmapOrPath, b32 fromFile) {
     BmpFile* bmp;
     u8* pixels;
     i32 row;
@@ -557,13 +555,13 @@ BmpFile* OpenTextureBitmap(Texture* texture, const char* name, b32 fromFile) {
         return NULL;
     }
     if (fromFile == true) {
-        bmp = ReadBitmapFile(name);
+        bmp = ReadBitmapFile(bitmapOrPath);
         if (bmp == NULL) {
             return NULL;
         }
     } else {
         // API-forced: borrowed BMP input when the argument is not a path.
-        bmp = reinterpret_cast<BmpFile*>(const_cast<char*>(name));
+        bmp = reinterpret_cast<BmpFile*>(const_cast<char*>(bitmapOrPath));
     }
     texture->image = static_cast<BmpFile*>(AllocClearedLong(1, bmp->file.bfSize));
     if (texture->image == NULL) {
@@ -814,7 +812,7 @@ void DecodeLayerImageAlt(BmpFile* data, i16 layer, i32 size) {
             break;
         }
         bitmapSize = bmp->file.bfSize;
-        OpenTextureBitmap(
+        CacheTextureBitmap(
             &g_enemyTextures[layer][frame],
             // API-forced: borrowed BMP input, selected by fromFile = FALSE.
             reinterpret_cast<const char*>(bmp),

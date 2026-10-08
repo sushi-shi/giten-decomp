@@ -639,7 +639,7 @@ DATA(0x00084800)
 Texture g_roomTexture;
 
 DATA(0x00084d20)
-Texture g_enemyTextures[2][ENEMY_TEXTURE_FRAMES];
+Texture g_enemyTextures[ENEMY_TEXTURE_LAYER_COUNT][ENEMY_TEXTURE_FRAMES];
 
 DATA(0x00088010)
 Hotspot g_hotspots[64];
@@ -1510,8 +1510,8 @@ void ReleaseGraphics(void) {
     ReleaseTexture(&g_stairsUpTexture);
     ReleaseTexture(&g_stairsDownTexture);
     ReleaseTexture(&g_darkWallTexture);
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 5; j++) {
+    for (i = 0; i < ENEMY_TEXTURE_LAYER_COUNT; i++) {
+        for (j = 0; j < ENEMY_TEXTURE_FRAMES; j++) {
             ReleaseTexture(&g_enemyTextures[i][j]);
         }
     }
@@ -4313,14 +4313,14 @@ void RestoreTextures(void) {
     RestoreTexture(&g_textBoxTexture);
     RestoreTexture(&g_roomTexture);
     texture = g_enemyTextures[0];
-    for (i = 0; i < 2; i++) {
-        for (j = 0; j < 5; j++) {
+    for (i = 0; i < ENEMY_TEXTURE_LAYER_COUNT; i++) {
+        for (j = 0; j < ENEMY_TEXTURE_FRAMES; j++) {
             RestoreTexture(texture);
             texture++;
         }
     }
     texture = g_objectTextures;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < OBJECT_TEXTURE_COUNT; i++) {
         RestoreTexture(texture);
         texture++;
     }
