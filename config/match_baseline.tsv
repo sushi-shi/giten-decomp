@@ -38,7 +38,7 @@ bitmapio	50	45
 bitset	5	5
 blit	18	17
 character	171	164
-clock	74	72
+clock	74	73
 d3dapp	41	37
 datafile	19	19
 debugmenu	3	3
@@ -46,15 +46,15 @@ devicesettings	2	2
 displayconfig	2	2
 equipeffect	2	2
 eventflags	28	28
-fieldmain	59	55
+fieldmain	59	56
 fieldobj	141	138
-fieldscreen	103	102
-fieldview	69	66
+fieldscreen	103	103
+fieldview	69	68
 font	150	145
 fusion	114	111
 gameloop	7	7
 gamestate	7	7
-handle	33	32
+handle	33	33
 itemrecord	109	108
 joystick	2	2
 menubox	12	12
@@ -69,7 +69,7 @@ nibble	4	3
 partyaction	117	112
 playtime	4	4
 pool	6	6
-recordcache	43	40
+recordcache	43	39
 savegame	10	10
 screensave	9	9
 scriptactor	202	202
@@ -206,9 +206,9 @@ character	_AttachEquipItem	100.0000	100.0000	2	ast4:323d15267af5	0x40590	100.000
 character	_BuildStatusSlots	100.0000	100.0000	3	ast4:d5ef212a60ff	0x40f40	100.0000	
 character	_CalcGunAccuracyStat	100.0000	100.0000	3	ast4:d1f986db0e56	0x3d2c0	100.0000	
 character	_CalcGunEvasionStat	100.0000	100.0000	3	ast4:52177ff8f0e7	0x3d340	100.0000	
-character	_CalcMagicAccuracyStat	100.0000	100.0000	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
+character	_CalcMagicAccuracyStat	100.0000	99.8182	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
 character	_CalcMagicDefenseStat	100.0000	99.8461	4	ast4:090fb8d5e01c	0x3d530	100.0000	
-character	_CalcMagicEvasionStat	100.0000	99.8182	3	ast4:44073d208ebc	0x3d510	100.0000	
+character	_CalcMagicEvasionStat	100.0000	100.0000	3	ast4:44073d208ebc	0x3d510	100.0000	
 character	_CalcMagicPowerStat	100.0000	100.0000	3	ast4:f7a2cf1ab61a	0x3d4f0	100.0000	
 character	_CalcMaxHp	100.0000	89.7083	3	ast4:6956e0955c43	0x3cec0	100.0000	
 character	_CalcMaxMp	100.0000	99.9487	6	ast4:3d497b4e0976	0x3cf70	100.0000	
@@ -376,7 +376,7 @@ clock	_CreateImagePanel	100.0000	100.0000	4	ast4:9bb78193ac21	0x226d0	100.0000
 clock	_CreateKindPanel	100.0000	100.0000	4	ast4:2a787680b556	0x227c0	100.0000	
 clock	_CreatePositionedPanel	100.0000	100.0000	2	ast4:2991c76a7efb	0x22910	100.0000	
 clock	_CreateSequentialPanel	100.0000	100.0000	4	ast4:bda2e42d1a63	0x22870	100.0000	
-clock	_DecodeAreaMap	100.0000	96.6570	16	ast4:16c4c5728279	0x21470	100.0000	
+clock	_DecodeAreaMap	100.0000	100.0000	16	ast4:16c4c5728279	0x21470	100.0000	
 clock	_FindCellKind	100.0000	100.0000	1	ast4:b62158c0f65a	0x21850	100.0000	
 clock	_FindTreasureBoxAt	100.0000	100.0000	2	ast4:a49ea29d4129	0x22560	100.0000	
 clock	_GetAreaLevelCount	100.0000	100.0000	1	ast4:c56d67c3ed6f	0x21710	100.0000	
@@ -546,7 +546,7 @@ fieldmain	_HasAutoMoves	100.0000	100.0000	2	ast4:8c3f457d419d	0x127a0	100.0000
 fieldmain	_HasQueuedObjectEvents	100.0000	100.0000	1	ast4:a4d2903e9995	0x13c00	100.0000	
 fieldmain	_LoadFieldEventTable	100.0000	100.0000	2	ast4:cf8316f6d7ba	0x13d10	100.0000	
 fieldmain	_LoadFieldImage	100.0000	100.0000	2	ast4:8a8ba8e62637	0x144c0	100.0000	
-fieldmain	_LoadFieldMemory	100.0000	87.0270	2	ast4:aec093adb5c5	0x13ca0	100.0000	
+fieldmain	_LoadFieldMemory	100.0000	100.0000	2	ast4:aec093adb5c5	0x13ca0	100.0000	
 fieldmain	_MarkFieldViewCells	100.0000	100.0000	1	ast4:4f0707083593	0x13d70	100.0000	
 fieldmain	_MarkLevelEvent	100.0000	100.0000	1	ast4:dc2cad1634dc	0x13b20	100.0000	
 fieldmain	_MarkVisibleFieldCells	100.0000	100.0000	4	ast4:58c9fb00253c	0x13d90	100.0000	
@@ -749,7 +749,7 @@ fieldscreen	_DdsRowHandler	100.0000	100.0000	2	ast4:597ed93fea0b	0x14b90	100.000
 fieldscreen	_DefenceCommand	100.0000	100.0000	3	ast4:fcd0e329927b	0x153b0	100.0000	
 fieldscreen	_DiscardWorldMapScreenSave	100.0000	100.0000	1	ast4:c68232b36509	0x167d0	100.0000	
 fieldscreen	_DrawFieldMessage	100.0000	100.0000	7	ast4:b5463de1fb97	0x160c0	100.0000	
-fieldscreen	_DrawPanel	100.0000	99.8947	5	ast4:bca9378a0ab8	0x15940	100.0000	
+fieldscreen	_DrawPanel	100.0000	100.0000	5	ast4:bca9378a0ab8	0x15940	100.0000	
 fieldscreen	_DrawPanelRow	100.0000	100.0000	4	ast4:f3695090acbf	0x159a0	100.0000	
 fieldscreen	_DrawWorldMapBlock	100.0000	100.0000	1	ast4:a2faa92a1a36	0x16460	100.0000	
 fieldscreen	_DropLayerImage	100.0000	100.0000	1	ast4:99e83718a6f9	0x16910	100.0000	
@@ -846,7 +846,7 @@ fieldview	_ClampToShort	100.0000	100.0000	1	ast4:cb23e0a07b3f	0xb8b0	100.0000
 fieldview	_ClampToUShort	100.0000	100.0000	1	ast4:89fbb53095eb	0xb8d0	100.0000	
 fieldview	_ClampUShort	100.0000	100.0000	1	ast4:2ebe300c3c6c	0xb890	100.0000	
 fieldview	_ClearDrawTable	100.0000	100.0000	1	ast4:e136af251477	0xbdd0	100.0000	
-fieldview	_Direction4	100.0000	86.6667	1	ast4:7a9cd9287fb4	0xbb10	100.0000	
+fieldview	_Direction4	100.0000	100.0000	1	ast4:7a9cd9287fb4	0xbb10	100.0000	
 fieldview	_DistanceFromParty	100.0000	100.0000	1	ast4:e1108a05e738	0xbe50	100.0000	
 fieldview	_FilterTextMarks	100.0000	100.0000	2	ast4:067cc7bd6755	0xbc30	100.0000	
 fieldview	_FloodViewCells	100.0000	100.0000	3	ast4:f3b5d328e5e5	0xc120	100.0000	
@@ -867,7 +867,7 @@ fieldview	_GetWorldBlockX	100.0000	100.0000	1	ast4:f8229efbeba5	0xcd30	100.0000
 fieldview	_GetWorldBlockY	100.0000	100.0000	1	ast4:d8e5ca90e527	0xcd50	100.0000	
 fieldview	_GetWorldCellAt	100.0000	100.0000	2	ast4:ae961068308a	0xcd70	100.0000	
 fieldview	_GetWorldMapBlock	100.0000	100.0000	1	ast4:8a8bce3c314f	0xccf0	100.0000	
-fieldview	_GridDistance	100.0000	99.2941	1	ast4:49fb4d8573cf	0xbbe0	100.0000	
+fieldview	_GridDistance	100.0000	100.0000	1	ast4:49fb4d8573cf	0xbbe0	100.0000	
 fieldview	_IsCellInViewCone	100.0000	100.0000	3	ast4:1b1689f499d1	0xcba0	100.0000	
 fieldview	_IsWorldCellInMap	100.0000	100.0000	2	ast4:18bc817be615	0xce50	100.0000	
 fieldview	_ListAppend	100.0000	100.0000	1	ast4:e95a56217680	0xbd30	100.0000	
@@ -1205,7 +1205,7 @@ handle	_HandleReadPtr	100.0000	100.0000	1	ast4:82345e73151f	0x4680	100.0000
 handle	_HandleSize	100.0000	100.0000	1	ast4:44104fa8ae72	0x4420	100.0000	
 handle	_HandleWritePtr	100.0000	100.0000	1	ast4:82345e73151f	0x4670	100.0000	
 handle	_IsHandleUsed	100.0000	100.0000	3	ast4:34dd14b01ab3	0x44b0	100.0000	
-handle	_NewArrayHandle	100.0000	99.8182	1	ast4:b7914805d7f7	0x44f0	100.0000	
+handle	_NewArrayHandle	100.0000	100.0000	1	ast4:b7914805d7f7	0x44f0	100.0000	
 handle	_NewBlockHandle	100.0000	100.0000	1	ast4:b3755df79d65	0x4540	100.0000	
 handle	_NewHandle	100.0000	100.0000	2	ast4:092c4e130349	0x4470	100.0000	
 handle	_NewStringHandle	100.0000	100.0000	1	ast4:6500dea617ee	0x4560	100.0000	
@@ -1581,7 +1581,7 @@ recordcache	_BuildLearnableSkillRanks	100.0000	100.0000	7	ast4:d9ad0d1440af	0x2e
 recordcache	_CacheSkill	100.0000	100.0000	3	ast4:94191c267e2e	0x2e840	100.0000	
 recordcache	_CanUseSkill	100.0000	100.0000	4	ast4:fd7fb10b2bf2	0x2e630	100.0000	
 recordcache	_CheckSkillArea	100.0000	100.0000	2	ast4:93685f9a71bb	0x2e580	100.0000	
-recordcache	_CompareSkillRanks	100.0000	100.0000	1	ast4:efce7d1b3642	0x2e380	100.0000	
+recordcache	_CompareSkillRanks	100.0000	95.5000	1	ast4:efce7d1b3642	0x2e380	100.0000	
 recordcache	_CopySkillHeader	100.0000	100.0000	1	ast4:d372cceca41b	0x2e540	100.0000	
 recordcache	_CopySkillList	100.0000	100.0000	6	ast4:09259520b47c	0x2df60	100.0000	
 recordcache	_CopyWordArray	100.0000	100.0000	3	ast4:21df7697bec9	0x2dc60	100.0000	

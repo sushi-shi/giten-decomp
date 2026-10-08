@@ -13,9 +13,6 @@
 // The path of save slot `slot` in the Windows directory (LoadGame).
 void GetSavePath(char* path, i16 slot);
 
-// count * size bytes with a 32-bit size, zero-filled; NULL when exhausted.
-void* AllocClearedLong(u16 count, u32 size);
-
 // Stops the playing music stream.
 // @identity-TODO: the word argument is never read.
 void StopMusic(i16 unused);

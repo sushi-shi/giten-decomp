@@ -215,3 +215,26 @@ word arguments before the metadata size narrows.
 Read/write pointer wrappers borrow the same stored pointer without locking or
 copying. The unused access wrapper's distinct purpose and the original utility
 TU ownership remain explicitly deferred pending independent witnesses.
+
+## Heap and legacy element pools
+
+The platform heap helpers are declared together in `Mem/Alloc.h`.
+`AllocCleared` takes two native word arguments; `AllocClearedLong` keeps a
+word count and a full dword element size. Both allocate a byte array and clear
+it when nonnull. `ReallocBlock` uses CRT reallocation with a word byte size;
+`FreeBlock` preserves the observed scalar-delete referent and returns null.
+The original owning platform TU remains an identity TODO.
+
+The legacy element pools are separate from character HP/MP pools. Their
+protocol names four pool entries, sixteen chunk-handle slots and 256 elements
+per chunk. Allocation computes a ceiling quotient and uses the low-byte
+remainder; lookup masks the chunk index to four bits and returns a chunk base,
+without applying the element's within-chunk offset. The size table derives
+four kinds of eight-row cells from their complete row types.
+
+These Windows entries have no observed consumer. Their pointer-versus-handle
+transport is contradictory, and the zero-result entry's signature/purpose is
+unproved. Preserve those bounded identity TODOs, the accepted one-past-end
+reset index, unchecked oversized chunk counts and orphan decoder storage.
+Naming the protocol does not establish an original API signature or justify
+repairing the unused implementation without an independent witness.

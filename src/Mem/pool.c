@@ -14,7 +14,7 @@
 // Eight-row screen cells with four, three, two or one colour planes.
 // @bug: ResetPool admits index 4, beyond the four pool entries.
 DATA(0x00064288)
-static const i16 s_poolElementSizes[4] =
+static const i16 s_poolElementSizes[ELEMENT_POOL_COUNT] =
     {8 * sizeof(CellRow), 8 * sizeof(CellRow3), 8 * sizeof(CellRow2), 8 * sizeof(CellRow1)};
 
 // @identity-TODO: the original names are unknown; the decoder has no Windows reader.
@@ -47,13 +47,13 @@ void AllocatePool(ElementPool* pools, i16 index, u16 count) {
     ResetPool(pools, index);
     pools[index].count = count;
     size = pools[index].elementSize;
-    chunks = count >> 8;
-    if (count & 0xff) {
+    chunks = count >> ELEMENT_POOL_CHUNK_SHIFT;
+    if (count & ELEMENT_POOL_SLOT_MASK) {
         chunks++;
     }
     remaining = count;
     for (chunk = 0; chunk < chunks; chunk++) {
-        u16 part = min(remaining, 256);
+        u16 part = min(remaining, ELEMENT_POOL_CHUNK_CAPACITY);
         i32 handle = AllocArrayHandle(part, size);
         ElementPool* writable = HandleWritePtr((i32)pools);
         writable[index].chunks[chunk] = handle;
@@ -64,7 +64,7 @@ void AllocatePool(ElementPool* pools, i16 index, u16 count) {
 RVA(0x000034e0, 0x3f)
 void ResetPool(ElementPool* pools, i16 index) {
     ElementPool* pool;
-    if (index < 0 || index > 4) {
+    if (index < 0 || index > ELEMENT_POOL_COUNT) {
         return;
     }
     pool = &pools[index];
@@ -78,9 +78,9 @@ void ResetPool(ElementPool* pools, i16 index) {
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00003520, 0x2b)
 ElementPool* CreatePools(void) {
-    ElementPool* pools = AllocCleared(1, 4 * sizeof(ElementPool));
+    ElementPool* pools = AllocCleared(1, ELEMENT_POOL_COUNT * sizeof(ElementPool));
     i16 index;
-    for (index = 0; index < 4; index++) {
+    for (index = 0; index < ELEMENT_POOL_COUNT; index++) {
         ResetPool(pools, index);
     }
     return pools;
@@ -97,7 +97,7 @@ b32 GetLegacyPoolResetResult(void) {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00003560, 0xe)
-b32 FreePools(i32 pools) {
+i32 FreePools(i32 pools) {
     return FreeHandle(pools);
 }
 
@@ -108,5 +108,7 @@ b32 FreePools(i32 pools) {
 RVA(0x00003570, 0x32)
 void* GetPoolChunk(i32 pools, i16 index, u32 id) {
     ElementPool* poolArray = HandleReadPtr(pools);
-    return HandleWritePtr(poolArray[index].chunks[(id >> 8) & 0xf]);
+    return HandleWritePtr(
+        poolArray[index].chunks[(id >> ELEMENT_POOL_CHUNK_SHIFT) & ELEMENT_POOL_CHUNK_MASK]
+    );
 }

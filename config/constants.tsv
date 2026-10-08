@@ -566,7 +566,6 @@ src/Game/fieldview.c	FilterTextMarks	0x8197	comparison-or-bound	*	Shift-JIS '＠
 src/Util/bitset.c	SetBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
 src/Util/bitset.c	ClearBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
 src/Util/bitset.c	ToggleBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
-src/Mem/pool.c	*	*	*	*	the dead element-pool API: four pools of 256-element chunks (index >> 8, low byte), sixteen chunks each; the size table ends at 0
 src/File/datafile.c	SetCryptKey	8	*	*	the crypt key folds the seed's high byte into its low byte
 src/File/datafile.c	ReadCryptWord	8	*	*	a little-endian word from two crypt bytes
 src/File/datafile.c	Read*Handle	1	call-argument	AllocArrayHandle(*argument 2	a byte array (element size 1)
@@ -1365,3 +1364,4 @@ src/Game/statestack.c	RunPictureTransition	0x2d	call-argument	StartDebugScene(i1
 src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, i16, i16) argument 2	the fixed scene script starts at entry zero
 src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, i16, i16) argument 3	@identity-TODO: fixed scene script call argument three is zero
 src/Game/statestack.c	RunPictureTransition	0	trivial-function-literal	0 store s_sceneHold	clears the scene hold before returning to field exploration
+src/Mem/pool.c	s_poolElementSizes	8	data-or-extent	*	Each cell element contains eight rows of the corresponding complete CellRow/CellRow3/CellRow2/CellRow1 type; this factor is a row count, not a byte bit count.
