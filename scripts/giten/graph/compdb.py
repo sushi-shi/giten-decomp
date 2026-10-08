@@ -44,7 +44,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -66,8 +65,7 @@ DEFINES = ["/D_X86_", "/DWIN32", "/D_WINDOWS", "/D_MBCS"]
 def resolve_include_dirs() -> tuple[Path, Path, str]:
     """(msvc_include, dx_include, provenance) for the era toolchain headers.
 
-    Prefers the dev shell's $MSVC_DIR/$DXSDK_DIR; otherwise builds
-    .#giten-toolchain and reads the include dirs off the store path.
+    The toolchain is a user-supplied input, selected by the dev shell.
     """
     try:
         msvc_inc = msvc_dir() / "include"
@@ -76,24 +74,11 @@ def resolve_include_dirs() -> tuple[Path, Path, str]:
             return msvc_inc, dx_inc, "env ($MSVC_DIR / $DXSDK_DIR)"
     except RuntimeError:
         pass
-    print("[compdb] MSVC_DIR/DXSDK_DIR not in env - "
-          "running `nix build .#giten-toolchain` ...", file=sys.stderr)
-    try:
-        out = subprocess.check_output(
-            ["nix", "build", ".#giten-toolchain", "--no-link",
-             "--print-out-paths"], cwd=str(REPO), text=True,
-        ).strip().splitlines()
-    except (subprocess.CalledProcessError, FileNotFoundError) as e:
-        raise SystemExit(
-            "[compdb] ERROR: could not resolve the toolchain headers. Run "
-            "inside `nix develop` (sets MSVC_DIR/DXSDK_DIR), or ensure "
-            f"`nix build .#giten-toolchain` works.\n  cause: {e}") from e
-    root = Path(out[-1])
-    msvc_inc, dx_inc = root / "msvc" / "include", root / "dx" / "Include"
-    if not msvc_inc.is_dir() or not dx_inc.is_dir():
-        raise SystemExit(f"[compdb] ERROR: toolchain at {root} is missing "
-                         f"msvc/include or dx/Include.")
-    return msvc_inc, dx_inc, f"nix build .#giten-toolchain ({root})"
+    raise SystemExit(
+        "[compdb] ERROR: toolchain headers are unavailable. Supply "
+        "msvc/include and dx/Include under build/local/toolchain, or set "
+        "GITEN_TOOLCHAIN before entering `nix develop`; the shell sets "
+        "MSVC_DIR and DXSDK_DIR. See README.md#quickstart.")
 
 
 def build_lowercase_mirror(real: Path, mirror: Path) -> Path:

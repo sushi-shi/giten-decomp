@@ -564,7 +564,7 @@ def emit(out: Path | None = None) -> tuple[int, int]:
             w.build(frag, "labels", inputs=u["source"],
                     implicit=[*headers_by_unit[u["unit"]],
                               f"{graph.BASE_DIR}/{u['unit']}.obj", MANIFEST,
-                              COMPDB, *LABELS_MODS],
+                              COMPDB, RETAIL_EXE, *LABELS_MODS],
                     variables={"unit": u["unit"]})
         w.newline()
 
