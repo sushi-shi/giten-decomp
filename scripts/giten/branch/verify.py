@@ -121,6 +121,7 @@ def verify(output: Path, repo: Path, commit: str, fixes: bool) -> None:
     for fixed in [False, True] if fixes else [False]:
         label = "fixed" if fixed else "retail"
         command = [sys.executable, "build.py", *(["--fixes"] if fixed else [])]
+        command += ["--prefix", str(output / "build/wineprefix")]
         command += ["--exe", exe] if link else ["--compile-only"]
         if link:
             from giten.tool.link_runtime import contract

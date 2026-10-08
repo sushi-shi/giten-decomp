@@ -90,7 +90,9 @@ Generation reads the committed `HEAD`; `--ref` selects another revision.
 but cannot publish. Output goes to `build/branch/<name>`.
 
 `--verify` builds the export with its own `build.py`: the retail game, and
-for `source` also the fixed one. Every object must equal the matching
+for `source` also the fixed one. Compilation uses the export's own Wine
+prefix under its build directory, preserving main's toolchain registry.
+Every object must equal the matching
 build's object for the same decision, `build/objdiff/base` or, for a unit
 the play build recompiles, `build/play/obj`, apart from the COFF timestamp
 and the `.file` record, which holds the source path. With `GITEN_RETAIL_EXE`
