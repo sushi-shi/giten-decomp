@@ -265,7 +265,7 @@ include/Util/Debug.h	pending	0c10b72af03452996cd921041b4d4de2f2242cc1b4b0cef4921
 include/Util/Level.h	pending	7b6a2db977b4e8a083fcac37e0be9afc38dc3f1cb049273b130063d8012e2d64	fixed;retail		
 include/Util/List.h	pending	67bffe9928ee81dc30aa365c6a15acaaf70f9637bc53e5f087c4410c5b60d542	fixed;retail		
 include/Util/BitMask.h	reviewed	42f473132a444c5bb18ffa3e1177aed6816183fec558ca5d8d381f65fc405cf3	fixed;retail	Shared general bit-mask declaration and accessor use the pinned CRT CHAR_BIT=8 and one minus-one mask formula. The complete table payload is MSB-first and serves every bitset, draw-cell and image-mask caller. No pixel-specific domain or moved data storage is fabricated.	
-include/Util/Range.h	pending	8fa2d741e4dd6ffab8f8aa91b2f894f3c9a37da359303ffb76214b4514164f3c	fixed;retail		
+include/Util/Range.h	reviewed	94c3062ad92de2102a2944f90f164814cf91a66e39939285cd9a316361cc82d7	fixed;retail	Complete declared helper family reviewed in both views. Native widths and units, sample input versus incremented draw count, integer conversion before saturation, random scaling versus returned percentage, direction ties, and borrowed filter buffer are explicit in naming contracts. The existing 256-byte declaration agrees with its definition and unchanged filter consumer; no storage is moved.	
 include/Util/Scratch.h	pending	68a2317f39c6fce50fe3db7493bb91bd8e3f4ac264b3f0d10ac6548bd9c21b5c	fixed;retail		
 include/Util/Text.h	pending	24ad20542b38ac006cae4324c9718c5561b2a61a36cc05d89d7a0c2e33570560	fixed;retail		
 include/Util/WordList.h	pending	01a4c8a5f6134a7209daf56eff31933d5feeffcfdf4d458a8ac8c7bdabed50b0	fixed;retail		

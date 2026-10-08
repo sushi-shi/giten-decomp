@@ -155,3 +155,32 @@ elements. Its serialization counts elements and returns missing elements;
 flag-bank serialization instead returns missing bytes. These two variable
 families do not share storage or set-mark semantics. Original TU ownership
 remains deferred where the source marks it unproved.
+
+## Numeric helper contracts
+
+`RandomAverage(lo, hi, samples)` increments the signed-word `samples` input
+before drawing. Zero requests one draw, one requests two, and so on for the
+supported positive count range. Both the accumulated sum and `hi-lo` narrow to
+`i16`; `RandomUpTo` then narrows its range to `u8`. The apparent `lo..hi`
+interval therefore does not describe arbitrary out-of-range inputs. Keep the
+retail narrowing, modulo bias, and invalid-count behavior.
+
+`RandomPercent(value, lo, hi)` returns a scaled value. It draws a percentage
+in the offset interval `100+lo..100+hi`, multiplies before dividing by 100,
+and increments only when the signed remainder is at least 50. Negative
+remainders retain truncation toward zero. This differs from `RoundToInt`,
+which rounds representable finite halves away from zero. `RoundToShort`
+performs the integer conversion before saturating to the signed-word range.
+
+`CappedIncrease` and `CappedDecrease` return allowed changes; their callers
+apply those changes to storage. They do not repair a value already outside
+the relevant bound. `ClampDelta` also returns a displacement, rather than a
+final position. Ordinary clamp helpers test the lower bound first; the delta
+helper tests the upper bound first. Preserve those priorities for reversed
+bounds instead of silently sorting them.
+
+`Direction4` chooses north for a zero vector. Exact diagonal ties choose
+north above the origin and south below it. `GridDistance` uses the maximum
+absolute coordinate difference, with the existing signed-word narrowing.
+`FilterTextMarks` returns a borrowed shared buffer; zero `keepMarks` stops at
+Shift-JIS `＠`, while any nonzero value skips the mark and continues copying.
