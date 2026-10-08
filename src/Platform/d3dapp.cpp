@@ -1526,7 +1526,7 @@ i16 MapEffectSoundId(i16 id) {
 }
 
 RVA(0x00048c30, 0xb0)
-i16 MapSoundEffectId(i16 id) {
+i16 MapScriptSoundId(i16 id) {
     if (id == 11) {
         return 25;
     }
@@ -1609,7 +1609,7 @@ void ReleaseDirectInput(void) {
 }
 
 RVA(0x00048e20, 0x3d)
-void AcquireInput(BOOL acquire) {
+void SetInputAcquired(BOOL acquire) {
     SetInputDeviceAcquired(g_mouseDevice, acquire);
     SetInputDeviceAcquired(g_keyboardDevice, acquire);
 }

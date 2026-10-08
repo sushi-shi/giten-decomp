@@ -851,7 +851,7 @@ b16 RunFieldExploration(void) {
                     if (count < 0) {
                         s_eventRunning = true;
                     }
-                    PlaySoundEffect(0x1b);
+                    PlaySoundEffect(SOUND_STOP);
                     ResetRosterBattleState();
                     CloseFieldWindows();
                     if (g_fieldBattleActive) {
@@ -1003,7 +1003,7 @@ void PollFieldCommand(void) {
 RVA(0x00013600, 0x31)
 void CancelFieldMap(void) {
     if (g_fieldBattleActive) {
-        PlaySoundEffect(0x1b);
+        PlaySoundEffect(SOUND_STOP);
         CloseFieldWindows();
         PlayLevelMusic();
     }

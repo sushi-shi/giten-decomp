@@ -17,7 +17,7 @@ existing named boundary until the payload path is established.
 | Wait input mask | `StepWaitState` in `src/Game/waitstate.c` consumes only bits 1 and 2 for left-button conditions and always accepts right down. Callers pass 0, 10, 0x3c, and 0xffff; `OpWaitMessage` also forwards an operand-derived mask. | The meaning of the extra bits and whether raw caller values are authored masks or inactive arguments remains unresolved. |
 | Cell codes | `s_cellKinds` in `src/Game/clock.c` contains raw codes 0x8b, 0x8c, and 0x8f. `CellCode.h` records that their authored roles remain unknown. | A table dispatch for `CELL_EVENT_FLOOR_PROPERTY` proves their event family, not distinct semantic names. |
 | Party panel layer slots | `s_layerOrder` in `src/Platform/winmain.cpp` contains `SCREEN_LAYER_FIRST_PANEL + 1` through `+ 5` as typed `ScreenLayerSlot` values. | The six panel slot positions are proven, but the individual panel identities are not; casts at this index construction keep that boundary visible. |
-| Sound IDs | `MapEffectSoundId` and `MapSoundEffectId` in `src/Platform/d3dapp.cpp` compare fifteen numeric IDs each; ID 59 maps to different outputs in the two directions. | The numeric comparisons need resource or caller evidence before a named sound enum or shared conversion table is justified. |
+| Sound IDs | `MapEffectSoundId` and `MapScriptSoundId` in `src/Platform/d3dapp.cpp` compare fifteen numeric IDs each; ID 59 maps to different outputs in effect-command and game-script callers. | The numeric comparisons need resource or caller evidence before a named sound enum or shared conversion table is justified. |
 
 Several strict C enum warnings are expected for bit sets: `PanelFlags`,
 `PaletteUpdateFlags` and `CellKindFlags` are combined or cleared

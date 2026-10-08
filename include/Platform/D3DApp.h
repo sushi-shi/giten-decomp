@@ -46,7 +46,7 @@ DWORD __fastcall ZBufferDepth(D3DDEVICEDESC* desc);
 b32 InitDirect3D(void);
 b32 InitDirectSound(void);
 b32 InitDirectInput(void);
-void AcquireInput(BOOL acquire);
+void SetInputAcquired(BOOL acquire);
 GZ_ENUM_RETURN(MouseButtonBits, u8) PollMouseButtons(void);
 void ClearScreenSurfaces(void);
 void ReleaseDirectX(void);

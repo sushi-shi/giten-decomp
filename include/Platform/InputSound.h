@@ -46,7 +46,6 @@ void ReleaseDirectInput(void);
 // The sound effects: ids 1..SOUND_COUNT-1.
 // @identity-TODO: what the looping effects are is unrecovered.
 #define SOUND_COUNT 0x70
-#define SOUND_STOP 0x1b
 #define SOUND_LOOP_FIRST 0x52
 #define SOUND_LOOP_SECOND 0x5d
 

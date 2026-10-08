@@ -1,7 +1,7 @@
 # giten constants work list - numeric constants kept on purpose, one row each,
 # with the reason. Every other AST-exposed numeric spelling in src/ and include/
 # is open until it is named (enumerator, macro, NULL, true/false). Numeric tokens
-# inside macro replacement lists have a separate, not-yet-gated census.
+# inside macro replacement lists are reviewed by the separate --macro-gate.
 # `giten verify constants --list [FILTER]` prints the open ones; the floor
 # never rises (`--update-floor` lowers it). Columns (tab-separated; `*` matches
 # anything; every field takes a glob): file owner spelling group detail reason.
@@ -440,8 +440,8 @@ src/Game/treasurebox.c	s_mapIcons	*	data-or-extent	*	automap icon rows: exit, st
 *	*	*	call-argument	OffsetMapCoord(*argument 4	an offset across the facing, in cells
 *	*	*	call-argument	OffsetMapCoord(*argument 5	an offset along the facing, in cells
 *	*	*	call-argument	GetCellWallStop(*argument 2	a quarter-turn count from the facing
-src/Platform/d3dapp.cpp	Map*SoundId	*	*	*	a sound number the platform layer remaps between the game's and its WAVE table (the sounds have no names)
-src/Platform/d3dapp.cpp	MapSoundEffectId	*	*	*	a sound number the platform layer remaps between the game's and its WAVE table (the sounds have no names)
+src/Platform/d3dapp.cpp	MapScriptSoundId	*	*	*	@identity-TODO: SCRIPT_OP_PLAY_SOUND_EFFECT translates game-script IDs to PlaySoundEffect selectors; fifteen input IDs are remapped and other IDs pass through. ID 59 maps to 5, while the effect-command remapper maps it to 100. Identify the script labels and corresponding WAVE resources before naming individual IDs or unifying the mappings.
+src/Platform/d3dapp.cpp	MapEffectSoundId	*	*	*	@identity-TODO: EFFECT_SOUND translates effect-command IDs to PlaySoundEffect selectors; fifteen input IDs are remapped and other IDs pass through. ID 59 maps to 100, while the game-script remapper maps it to 5. Identify the effect records and corresponding WAVE resources before naming individual IDs or unifying the mappings.
 src/Platform/d3dapp.cpp	ZBufferDepth	*	*	*	a z-buffer bit depth
 src/Platform/d3dapp.cpp	*	*	store	store to operator()()	a D3DMATRIX element value
 src/Platform/d3dapp.cpp	*	*	store	store to g_*Loss	the bits a colour channel loses in the pixel format

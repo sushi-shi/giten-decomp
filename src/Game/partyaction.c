@@ -1395,7 +1395,7 @@ b16 RunFieldEncounter(void) {
             PrevGamePhase();
             break;
         case FIELD_ENCOUNTER_PHASE_REWARDS:
-            PlaySoundEffect(0x1b);
+            PlaySoundEffect(SOUND_STOP);
             NextGamePhase();
             ResetRosterStatModifiers();
             if (s_fieldEntryState <= FIELD_MAP_ENDED) {
@@ -1428,7 +1428,7 @@ b16 RunFieldEncounter(void) {
             }
             break;
         case FIELD_ENCOUNTER_PHASE_TEAR_DOWN:
-            PlaySoundEffect(0x1b);
+            PlaySoundEffect(SOUND_STOP);
             RestoreScreenMode();
             ClearSelectedHotspot();
             ResetFieldObjects();
@@ -1580,7 +1580,7 @@ b16 RunFieldState(void) {
             PrevGamePhase();
             return UpdateFieldScreen(false);
         case FIELD_ENCOUNTER_PHASE_REWARDS:
-            PlaySoundEffect(0x1b);
+            PlaySoundEffect(SOUND_STOP);
             NextGamePhase();
             ResetRosterStatModifiers();
             if (s_fieldEntryState < FIELD_MAP_ENDED) {
@@ -1616,7 +1616,7 @@ b16 RunFieldState(void) {
             }
             break;
         case FIELD_ENCOUNTER_PHASE_TEAR_DOWN:
-            PlaySoundEffect(0x1b);
+            PlaySoundEffect(SOUND_STOP);
             CloseMessageWindow();
             ResetFieldObjects();
             ResetFieldLayer(FIELD_LAYER_SECOND);

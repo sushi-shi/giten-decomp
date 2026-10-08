@@ -677,7 +677,7 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 OpSetWindowCursor(window);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_PLAY_SOUND_EFFECT:
-                PlaySoundEffect(MapSoundEffectId(ReadScriptValue()));
+                PlaySoundEffect(MapScriptSoundId(ReadScriptValue()));
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_PLAY_MUSIC:
                 PlayMusic(ReadScriptValue(), true);

@@ -8,6 +8,7 @@
 // Sound effects and music.
 
 #define SOUND_CANCEL 2
+#define SOUND_STOP 0x1b
 
 RVA_DECL(0x00048b80)
 i16 MapEffectSoundId(i16 id);
@@ -15,7 +16,7 @@ i16 MapEffectSoundId(i16 id);
 RVA_DECL(0x000489f0)
 void PlaySoundEffect(i16 sound);
 
-i16 MapSoundEffectId(i16 id);
+i16 MapScriptSoundId(i16 id);
 
 // @identity-TODO: Every caller pushes a second argument (e.g. 1) that the body never reads; its
 // role is unrecovered.

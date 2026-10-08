@@ -4344,7 +4344,7 @@ LRESULT CALLBACK MainWindowProc(HWND window, UINT message, WPARAM wparam, LPARAM
             break;
         case WM_ACTIVATEAPP:
             s_appActive = wparam;
-            AcquireInput(s_appActive);
+            SetInputAcquired(s_appActive);
             if (s_appActive) {
                 if (g_savedClipRect.right != 0) {
                     RestoreCursorClip(&g_windowRect);
