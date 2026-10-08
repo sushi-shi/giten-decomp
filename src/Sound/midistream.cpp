@@ -119,7 +119,7 @@ void CMidiStream::FreeBuffers() {
 }
 
 RVA(0x00055c90, 0xb7)
-b32 CMidiStream::ReadFormat(void* data, DWORD size, int part) {
+b32 CMidiStream::ReadFormat(void* data, DWORD size, GZ_ENUM_PARAM(MidiPart, int) part) {
     if (data == NULL) {
         return false;
     }
@@ -187,7 +187,7 @@ b32 CMidiStream::ConvertBuffer(MIDIHDR* dst, MIDIHDR* src) {
 }
 
 RVA(0x00055e50, 0x262)
-b32 CMidiStream::ReadBuffers(void* data, DWORD size, int part) {
+b32 CMidiStream::ReadBuffers(void* data, DWORD size, GZ_ENUM_PARAM(MidiPart, int) part) {
     if (data == NULL) {
         return false;
     }
@@ -244,7 +244,7 @@ b32 CMidiStream::ReadBuffers(void* data, DWORD size, int part) {
 }
 
 RVA(0x000560c0, 0x10d)
-b32 CMidiStream::LoadFile(LPCSTR path, int part) {
+b32 CMidiStream::LoadFile(LPCSTR path, GZ_ENUM_PARAM(MidiPart, int) part) {
     b32 result = false;
     HANDLE file = CreateFile(
         path,
@@ -375,7 +375,7 @@ b32 CMidiStream::SetVolume(const DWORD volume, DWORD* channelVolumes) {
     m_volume = volume;
     if (channelVolumes != NULL) {
         m_channelVolumes = channelVolumes;
-        for (int channel = 0; channel < 16; channel++) {
+        for (int channel = 0; channel < MIDI_CHANNEL_COUNT; channel++) {
             if (m_channelVolumes[channel] != 0) {
                 if (midiOutShortMsg(
                         GetMidiOutputHandle(m_stream),
@@ -387,7 +387,7 @@ b32 CMidiStream::SetVolume(const DWORD volume, DWORD* channelVolumes) {
             }
         }
     } else {
-        for (int channel = 0; channel < 16; channel++) {
+        for (int channel = 0; channel < MIDI_CHANNEL_COUNT; channel++) {
             if (midiOutShortMsg(
                     GetMidiOutputHandle(m_stream),
                     PackMidiVolumeMessage(channel, volume)
@@ -489,7 +489,7 @@ b32 CMidiStream::Restore() {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00056730, 0x26)
-b32 CMidiStream::Pause() {
+b32 CMidiStream::StopForRestore() {
     MidiPlayState state = m_state;
     if (!Stop()) {
         m_state = state;

@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <EnumDomain.h>
 #include <Enums.h>
 #include <Platform/WinMM.h>
 
@@ -35,7 +36,13 @@ struct MidiStreamBuffer {
 
 #define GetMidiOutputHandle(stream) reinterpret_cast<HMIDIOUT>(stream)
 
-#define PackMidiVolumeMessage(channel, volume) (((volume) << 16) | (0xb0 + (channel)) | (7 << 8))
+#define MIDI_STATUS_CONTROL_CHANGE 0xb0
+#define MIDI_CONTROLLER_CHANNEL_VOLUME 7
+#define MIDI_CHANNEL_COUNT 16
+
+#define PackMidiVolumeMessage(channel, volume)                                                     \
+    (((volume) << 16) | (MIDI_STATUS_CONTROL_CHANGE + (channel))                                   \
+     | (MIDI_CONTROLLER_CHANNEL_VOLUME << 8))
 
 // clang-format off
 GZ_ENUM_BEGIN(MidiPart)
@@ -64,17 +71,17 @@ public:
     b32 Play(LPCSTR intro, LPCSTR loop, BOOL looping, DWORD volume, DWORD* channelVolumes);
     b32 Replay(BOOL looping, DWORD volume, DWORD* channelVolumes);
     b32 Stop();
-    b32 Pause();
+    b32 StopForRestore();
     b32 Restore();
     b32 SetVolume(DWORD volume, DWORD* channelVolumes);
 
 protected:
     b32 CloseStream();
     void FreeBuffers();
-    b32 ReadFormat(void* data, DWORD size, int part);
+    b32 ReadFormat(void* data, DWORD size, GZ_ENUM_PARAM(MidiPart, int) part);
     b32 ConvertBuffer(MIDIHDR* dst, MIDIHDR* src);
-    b32 ReadBuffers(void* data, DWORD size, int part);
-    b32 LoadFile(LPCSTR path, int part);
+    b32 ReadBuffers(void* data, DWORD size, GZ_ENUM_PARAM(MidiPart, int) part);
+    b32 LoadFile(LPCSTR path, GZ_ENUM_PARAM(MidiPart, int) part);
     b32 OpenStream();
     b32 QueueBuffers();
     b32 Prepare();
@@ -100,6 +107,8 @@ protected:
     BOOL m_looping;
     BOOL m_prepared;
     MidiPlayState m_state;
+    // @identity-TODO: the original roles and grouping of these four DWORDs
+    // are unproven. Constructors zero the first and last; no other use is known.
     DWORD m_reserved1;
     DWORD m_reserved2[2];
     DWORD m_reserved3;
