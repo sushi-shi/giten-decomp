@@ -7,6 +7,13 @@ it does not prove that branch destinations or effects agree. Compare the
 banked source and current owner translation unit before changing a proven type
 or helper solely to recover register allocation.
 
+The [translation-unit context investigation](../patterns/tu-state-probe-family-decides-reachability.md)
+proposes a symbol-number hash explanation for commutative operand-order
+differences and gives minimal-pair and IL controls to reproduce it. Validate
+those controls before using the reported count windows diagnostically. Even a
+reproduced window constrains declaration counts, not the identities of missing
+declarations; it does not justify retaining probe symbols.
+
 | Function (retail RVA) | Current evidence and next check |
 | --- | --- |
 | `LoadBitmapToSurface16` (`0x056bd0`) | The unchanged body has an exact bank. Both objects have 174 instructions, three calls, ten branches, two returns and six relocations. The first difference at `+0xb8` exchanges stack homes for two `PackSurfaceColor` channel-shift values; the inlined palette loop then exchanges `al`/`dl` for its blue and green byte loads while retaining the same shifts, stores and row walk. `CopyResourceBitmap16` in the same unit uses the same inline helper and has its own banked exact match, so changing that helper's channel order for one caller is unsupported. Trace the bitmap I/O translation-unit state or an authentic cursor lifetime before changing the shared helper. |
