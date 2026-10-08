@@ -82,13 +82,17 @@ def check_clock(paths: list[Path], at: str) -> None:
 
 def link(args: list[str], *, cwd: Path | None = None,
          expect: list[Path] = (), timeout: float | None = None,
-         at: str | None = None, native_runtime: bool = False) -> str:
+         at: str | None = None, native_runtime: bool = False,
+         runtime: Path | None = None) -> str:
     """Run link.exe with `args`; verify every `expect` path exists after."""
+    if runtime is not None and not native_runtime:
+        raise ToolError("an explicit LINK runtime requires native_runtime")
     ensure_link_deps()
     executable, environment = era_tool("link.exe"), None
     if native_runtime:
         from giten.tool import link_runtime
-        executable, environment = link_runtime.prepare()
+        executable, environment = (link_runtime.prepare(runtime) if runtime is not None
+                                   else link_runtime.prepare())
     argv = clock_args(["wine", str(executable), *args], at)
     expect = [Path(p) for p in expect]
     for p in expect:

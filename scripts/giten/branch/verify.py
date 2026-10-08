@@ -122,6 +122,12 @@ def verify(output: Path, repo: Path, commit: str, fixes: bool) -> None:
         label = "fixed" if fixed else "retail"
         command = [sys.executable, "build.py", *(["--fixes"] if fixed else [])]
         command += ["--exe", exe] if link else ["--compile-only"]
+        if link:
+            from giten.tool.link_runtime import contract
+            from giten.graph.static_libraries import read_contract
+            command += ["--runtime", str(repo / contract()["artifact"])]
+            for library in read_contract():
+                command += ["--library", f"{library.library}={repo / library.artifact}"]
         print(f"[branch] {label}: building {output}", flush=True)
         subprocess.run(command, cwd=output, check=True)
         built = output / ("build/fixes" if fixed else "build")

@@ -123,7 +123,7 @@ def _install_runtime(source: Path, prefix: Path, digest: str) -> None:
     _copy(source, target, digest)
 
 
-def prepare() -> tuple[Path, dict[str, str]]:
+def prepare(runtime: Path | None = None) -> tuple[Path, dict[str, str]]:
     """Return the verified LINK clone and its dedicated-prefix environment.
 
     Prefix reuse requires serialized LINK calls. It is separate from the
@@ -131,7 +131,7 @@ def prepare() -> tuple[Path, dict[str, str]]:
     Setup runs before the caller freezes the linker clock.
     """
     spec = contract()
-    runtime = REPO / spec["artifact"]
+    runtime = Path(runtime) if runtime is not None else REPO / spec["artifact"]
     root = BUILD / "link-runtime"
     appdir, prefix = root / "bin", root / "prefix"
     source_bin = wine.toolchain_root() / "bin"

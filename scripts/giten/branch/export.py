@@ -11,6 +11,8 @@ the same files as in the matching build. `classic` also decides GITEN_BUGFIX and
 
 from __future__ import annotations
 
+import ast
+import csv
 import io
 import json
 import re
@@ -72,6 +74,13 @@ CLAIMS = {
     "GZ_ENUM_BEGIN_SPLIT": (2, lambda a: f"typedef enum {a[0]} {{"),
     "GZ_ENUM_END_SPLIT": (1, lambda a: f"}} {a[0]};"),
     "GZ_ENUM_STORAGE": (2, lambda a: a[1]),
+    "GZ_ENUM_FLAGS_BEGIN": (2, lambda a: f"typedef enum {a[0]} {{"),
+    "GZ_ENUM_FLAGS_END": (1, lambda a: f"}} {a[0]};"),
+    "GZ_ENUM_CONST_BEGIN": (1, lambda a: "enum {"),
+    "GZ_ENUM_CONST_END": (1, lambda a: "};"),
+    "GZ_ENUM_PARAM": (2, lambda a: a[1]),
+    "GZ_ENUM_RETURN": (2, lambda a: a[1]),
+    "GZ_ENUM_LOCAL": (2, lambda a: a[1]),
 }
 OBJECT_MACROS = {"OVERRIDE": ""}
 SCAFFOLD_WORDS = set(CLAIMS) | set(OBJECT_MACROS) | {"GITEN_EMIT_META", "GZ_STRICT_ENUMS"}
@@ -79,7 +88,7 @@ SCAFFOLD_WORDS = set(CLAIMS) | set(OBJECT_MACROS) | {"GITEN_EMIT_META", "GZ_STRI
 #: link.exe settings of the matching tree's candidate and play links
 #: (giten.graph.link), which build.py repeats.
 LINK_FLAGS = ["/NOLOGO", "/SUBSYSTEM:WINDOWS", "/BASE:0x400000", "/INCREMENTAL:NO",
-              "/ENTRY:WinMainCRTStartup", "/FIXED", "/OPT:NOREF", "/OPT:NOICF"]
+              "/FIXED", "/OPT:REF", "/OPT:ICF"]
 
 #: Nothing that could carry game content may enter a generated branch.
 PAYLOAD_SUFFIXES = {".exe", ".dll", ".res", ".rsrc", ".bin", ".cue", ".iso", ".img",
@@ -116,6 +125,7 @@ def clean_source(text: str, resolved: dict[str, bool]) -> str:
         text = resolve_conditionals(text, resolved)
     text = rewrite_macros(text, CLAIMS, OBJECT_MACROS)
     residue = words(text) & (SCAFFOLD_WORDS | (set(resolved) if resolved else set()))
+    residue.update(word for word in words(text) if word.startswith("GZ_ENUM_"))
     if residue:
         raise ValueError(f"unremoved scaffolding: {sorted(residue)}")
     return finish(text)
@@ -146,9 +156,17 @@ def clang_format(files: dict[str, bytes], style: str) -> dict[str, bytes]:
             return dict(pool.map(run, sorted(files)))
 
 
-def build_manifest(manifest: dict, fixes: bool) -> bytes:
+def build_manifest(manifest: dict, fixes: bool, files: dict[str, bytes]) -> bytes:
     units = []
-    for unit in sorted(manifest["unit"], key=lambda u: u["unit"]):
+    order = list(csv.DictReader(
+        (line for line in files["config/retail/link_order.tsv"].decode().splitlines()
+         if line.strip() and not line.startswith("#")), delimiter="\t"))
+    owned = {unit["unit"]: unit for unit in manifest["unit"]}
+    names = [row["unit"] for row in order]
+    if len(names) != len(set(names)) or set(names) != set(owned):
+        raise ValueError("retail link order does not cover the unit manifest exactly")
+    for name in names:
+        unit = owned[name]
         flags = manifest["flags"][unit["flags"]]
         if any(re.match(r"/[DUIF]", flag) for flag in flags):
             raise ValueError(f"{unit['unit']}: unsupported flag in profile {unit['flags']}")
@@ -156,9 +174,20 @@ def build_manifest(manifest: dict, fixes: bool) -> bytes:
     from giten.graph import PLAY_DEFINES
     from giten.graph.link import LINK_LIBS
     data = {"include": ["include"], "units": units,
-            "link": {"flags": LINK_FLAGS, "libraries": LINK_LIBS}}
+            "resource_script": "src/Giten/Giten.rc",
+            "link": {"flags": LINK_FLAGS, "libraries": LINK_LIBS,
+                     "runtime": tomllib.loads(files["config/retail/link_runtime.toml"].decode()),
+                     "imports": list(csv.DictReader(
+                         (line for line in files["config/retail/imports.tsv"].decode().splitlines()
+                          if line.strip() and not line.startswith("#")), delimiter="\t")),
+                     "static_libraries": list(csv.DictReader(
+                         (line for line in files["config/retail/link_libraries.tsv"].decode().splitlines()
+                          if line.strip() and not line.startswith("#")), delimiter="\t"))}}
     if fixes:
         data["fixes"] = PLAY_DEFINES
+        # Main's play graph supplies an explicit alphabetic object list;
+        # the retail candidate instead consumes link_order.tsv.
+        data["link"]["fixes_order"] = sorted(owned)
     return (json.dumps(data, indent=2) + "\n").encode()
 
 
@@ -167,6 +196,9 @@ def generate(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
     resolved = RESOLVED[variant]
     manifest = tomllib.loads(files["config/units.toml"].decode())
     sources = {unit["source"] for unit in manifest["unit"]}
+    resource_script = "src/Giten/Giten.rc"
+    if resource_script not in files:
+        raise ValueError("missing recovered resource script")
     headers = {name for name in files if name.startswith("include/") and name.endswith(".h")
                and name not in SCAFFOLD_HEADERS}
     if any(name.startswith("vendor/") and PurePosixPath(name).name != ".clang-format"
@@ -174,6 +206,7 @@ def generate(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
         raise ValueError("vendor/ has content; the export does not handle vendored code")
     unsupported = [name for name in files if name.startswith(("src/", "include/"))
                    and name not in sources and name not in headers
+                   and name != resource_script
                    and name not in SCAFFOLD_HEADERS]
     if unsupported:
         raise ValueError(f"source files the export does not handle: {sorted(unsupported)}")
@@ -189,6 +222,7 @@ def generate(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
             raise ValueError(f"{name}: missing from the matching tree")
         cleaned[name] = text.encode()
     output = clang_format(cleaned, style)
+    output[resource_script] = clean_source(files[resource_script].decode("utf-8"), resolved).encode()
     output[".clang-format"] = style.encode()
     for name, data in files.items():
         if name.startswith(TEMPLATE):
@@ -204,13 +238,67 @@ def generate(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
             else:
                 output[relative] = data
     output["LICENSE"] = files["LICENSE"]
-    output["build.json"] = build_manifest(manifest, fixes=variant == "source")
+    output.update(build_support(files))
+    output["build.json"] = build_manifest(manifest, fixes=variant == "source", files=files)
     lock = json.loads(files["flake.lock"])
     nixpkgs = lock["nodes"][lock["nodes"]["root"]["inputs"]["nixpkgs"]]
     output["flake.lock"] = (json.dumps({
         "nodes": {"nixpkgs": nixpkgs, "root": {"inputs": {"nixpkgs": "nixpkgs"}}},
         "root": "root", "version": lock["version"]}, indent=2) + "\n").encode()
     check(output, variant)
+    return output
+
+
+def build_support(files: dict[str, bytes]) -> dict[str, bytes]:
+    """Export the PE/resource and era-tool primitives used by the standalone build.
+
+    Their algorithms come from the same revision as the game; only package
+    imports and the standalone contract location change. Matching, delinking,
+    scoring, and analysis commands are not part of the exported build.
+    """
+    modules = {
+        "pe": "core/pe.py", "resource_tree": "rsrc/tree.py",
+        "resource_payloads": "rsrc/payloads.py", "wine": "tool/wine.py",
+        "link": "tool/link.py", "link_runtime": "tool/link_runtime.py",
+        "import_contract": "graph/import_contract.py",
+    }
+    replacements = {
+        "giten.core.paths": "build_support.paths",
+        "giten.core.pe": "build_support.pe",
+        "giten.rsrc.tree": "build_support.resource_tree",
+        "giten.tool.wine": "build_support.wine",
+        "giten.tool": "build_support",
+        "giten.delink.implib": "build_support.import_binding",
+    }
+    output = {"build_support/__init__.py": b'class ToolError(RuntimeError):\n    pass\n'}
+    for name, module in modules.items():
+        text = files[f"scripts/giten/{module}"].decode()
+        if name == "resource_payloads":
+            text = text[:text.index("\ndef exe_from_disc(")]
+        elif name in {"wine", "link"}:
+            text = text[:text.index("\ndef main(")]
+        elif name == "link_runtime":
+            start = text.index("\ndef contract(")
+            end = text.index("\ndef _validated(", start)
+            text = text[:start] + '''
+def contract() -> dict:
+    import json
+    return _validated(json.loads((REPO / "build.json").read_text())["link"]["runtime"])
+
+''' + text[end:]
+            text = text.replace('CONTRACT = RETAIL / "link_runtime.toml"',
+                                'CONTRACT = REPO / "build.json"')
+        for old, new in replacements.items():
+            text = text.replace(old, new)
+        output[f"build_support/{name}.py"] = text.encode()
+    binding = files["scripts/giten/delink/implib.py"].decode()
+    functions = [ast.get_source_segment(binding, node) for node in ast.parse(binding).body
+                 if isinstance(node, ast.FunctionDef)
+                 and node.name in {"_member_symbols", "_coff_import_ordinal_and_imp"}]
+    if len(functions) != 2:
+        raise ValueError("missing SDK ordinal import readers")
+    output["build_support/import_binding.py"] = (
+        "import struct\n\n" + "\n\n".join(functions) + "\n").encode()
     return output
 
 

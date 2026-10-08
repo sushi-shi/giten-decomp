@@ -38,7 +38,8 @@ In every source and header the generator:
   `RVA_COMPGEN`, `RVA_DYNINIT`, `DATA_MESSAGE_MAP`, `OVERRIDE`) and replaces
   `DATA_COMPGEN(rva, value)` by `value`;
 - expands the enum-domain macros to MSVC 5.0's spelling: `typedef enum X {`,
-  `} X;`, and the storage type for `GZ_ENUM_STORAGE`;
+  `} X;`, anonymous constant groups, and the retail scalar type for storage,
+  parameter, return, and local annotations;
 - formats the result with the tree's clang-format style.
 
 `include/rva.h`, `include/Enums.h` and `include/EnumDomain.h` stay as
@@ -56,16 +57,26 @@ A conditional that mixes a fix flag with anything but `defined`, `!`, `&&` and
 fails generation.
 
 `build.py` compiles every unit with its `units.toml` profile under Wine with
-the user's MSVC 5.0 and DirectX 6 SDK, and links with the flags and libraries
-of the candidate link (`giten.graph.link`), in the same object order.
+the user's MSVC 5.0 and DirectX 6 SDK. Its `build.json` carries the reviewed
+object order, candidate link flags, and pinned static-library/runtime
+contracts, including the observed import hints serialized into copies of
+authentic SDK archives. It links with the authentic DirectX Foundations GUID archive and
+the original disc's native CRT in a separate Wine prefix, with the original
+link clock. `--library dxguid.lib=PATH` and `--runtime PATH` select those
+user-supplied inputs. No SDK archive or DLL is included in the export.
+
+`build_support/` contains the PE/resource readers and era-tool drivers from
+the exported revision, with standalone paths and package imports. They are
+the same algorithms main uses; no matching or analysis framework is exported.
 
 ## Resources
 
 No generated branch carries game content. The generator refuses binary files
-and resource or image suffixes. `build.py` reads the resources from the
-user's original `DDS.EXE` (`--exe` or `GITEN_RETAIL_EXE`) into an ignored
-`build/DDS.res` at build time, as `giten link` does. A recovered resource
-script can enter the exports as text; its payloads cannot.
+and resource or image suffixes. `build.py` extracts the original resource
+payloads from the user's `DDS.EXE` (`--exe` or `GITEN_RETAIL_EXE`) into an
+ignored build directory, then compiles the exported `src/Giten/Giten.rc`
+with RC.EXE. The recovered resource script and ID header are source; payloads
+never enter the exported branch.
 
 ## Commands
 
