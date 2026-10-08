@@ -13,6 +13,7 @@
 - [Permutation experiments](permuter.md) and [compiler patterns](patterns/INDEX.md).
 - [Enum domains](enum-domains.md): declaring and typing proven value domains.
 - [Enum reuse review](enum-reuse.md): comparing equal values and recording semantic dedup decisions.
+- [Enum constant and function naming cleanup plan](todos/semantic-cleanup-plan.md): HoMM1/HoMM2 methods, main/source delivery, and verification.
 - [Source markers](comment-markers.md), [todo ledgers](todos/README.md), and [configuration](../config/README.md).
 
 Keep command options in `--help`, schemas beside their implementation, inputs

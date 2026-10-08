@@ -1,5 +1,10 @@
 # Todo ledgers
 
+[Enum constant and function naming cleanup plan](semantic-cleanup-plan.md)
+adapts the HoMM1 and HoMM2 review methods to main and the generated `source`
+branch, including inventory gaps, export repairs, evidence requirements, and
+completion checks.
+
 [Reconstruction cleanup](reconstruction-cleanup.md) maps the KF1 and Gruntz
 review methods to Giten's live worklists and records unresolved source models.
 [Script and equipment matching boundaries](script-equipment-matching.md) records
