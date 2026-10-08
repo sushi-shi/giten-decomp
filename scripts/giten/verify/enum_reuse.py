@@ -24,18 +24,18 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import multiprocessing
 import re
 import sys
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from itertools import combinations
 from pathlib import Path
 
 from giten.core.paths import BUILD, REPO
-from giten.verify.constants import _flags, _require_cl_mode, _source_path
+from giten.verify.constants import _source_path
 from giten.verify.srcscan import blank_comments
 
 
@@ -116,6 +116,12 @@ class Constant:
     storage: str
     expression: str
     contexts: tuple[str, ...]
+    category: str = "enum"
+    views: tuple[str, ...] = ()
+    use_contexts: tuple[str, ...] = ()
+    type: str = ""
+    width: int = 0
+    signed: bool = True
 
 
 def _project_files(repo: Path):
@@ -239,84 +245,6 @@ def scan_blocks(*, repo: Path = REPO, paths=None) -> list[Block]:
     return sorted(blocks, key=lambda block: (block.file, block.offset))
 
 
-def _scan_entry(payload):
-    entry, repo_text = payload
-    repo = Path(repo_text)
-    import clang.cindex as cidx
-
-    path = _source_path(entry, repo)
-    args = _flags(entry)
-    try:
-        _require_cl_mode(args)
-    except RuntimeError as exc:
-        return [], f"{path}: {exc}"
-    try:
-        tu = cidx.Index.create().parse(str(path), args=args)
-    except cidx.TranslationUnitLoadError as exc:
-        return [], f"{path}: libclang could not load TU: {exc}"
-    errors = [diag for diag in tu.diagnostics if diag.severity >= cidx.Diagnostic.Error]
-    if errors:
-        return [], f"{path}: parse error: {errors[0]}"
-
-    context = str(path.relative_to(repo))
-    constants = []
-    for node in tu.cursor.walk_preorder():
-        if node.kind != cidx.CursorKind.ENUM_CONSTANT_DECL or node.location.file is None:
-            continue
-        source = Path(node.location.file.name).resolve()
-        try:
-            rel = str(source.relative_to(repo))
-        except ValueError:
-            continue
-        if not rel.startswith(("src/", "include/")):
-            continue
-        parent = node.semantic_parent
-        parent_file = ""
-        parent_offset = -1
-        parent_name = ""
-        if parent is not None:
-            parent_name = parent.spelling
-            if parent.location.file is not None:
-                parent_path = Path(parent.location.file.name).resolve()
-                try:
-                    parent_file = str(parent_path.relative_to(repo))
-                except ValueError:
-                    parent_file = ""
-                parent_offset = parent.location.offset
-        constants.append(RawConstant(
-            node.enum_value, node.spelling, rel, node.location.line,
-            node.location.column, node.location.offset, parent_name,
-            parent_file, parent_offset, context,
-        ))
-    return constants, None
-
-
-def scan_entries(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
-    payloads = [(entry, str(repo.resolve())) for entry in entries]
-    rows: dict[tuple[str, int, int], RawConstant] = {}
-    contexts: dict[tuple[str, int, int], set[str]] = defaultdict(set)
-    errors = []
-    if jobs <= 1:
-        results = map(_scan_entry, payloads)
-        pool = None
-    else:
-        pool = ProcessPoolExecutor(max_workers=jobs)
-        results = pool.map(_scan_entry, payloads)
-    try:
-        for constants, error in results:
-            if error:
-                errors.append(error)
-                continue
-            for constant in constants:
-                key = (constant.file, constant.offset, constant.value)
-                rows.setdefault(key, constant)
-                contexts[key].add(constant.context)
-    finally:
-        if pool is not None:
-            pool.shutdown()
-    return rows, contexts, errors
-
-
 def _join(raw, contexts, blocks):
     by_member = {}
     by_name = defaultdict(list)
@@ -356,44 +284,118 @@ def _join(raw, contexts, blocks):
     return constants, uncovered_source, uncovered_ast
 
 
-def collect(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1):
+def collect(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1,
+            views=("retail", "fixed")):
     if not cdb.is_file():
-        raise FileNotFoundError(f"{cdb}: no compile database; run giten configure")
+        raise FileNotFoundError(f"{cdb}: no compile database; run `python3 -m giten.graph.compdb`")
     entries = json.loads(cdb.read_text())
     entries = [
         entry for entry in entries
-        if Path(entry["file"]).suffix in (".c", ".cpp")
-        and str(entry["file"]).replace("\\", "/").startswith("src/")
+        if _source_path(entry, repo).suffix in (".c", ".cpp")
+        and _source_path(entry, repo).is_relative_to(repo.resolve() / "src")
     ]
     if not entries:
-        raise RuntimeError(f"{cdb}: no project C++ translation units")
+        raise RuntimeError(f"{cdb}: no project C/C++ translation units")
+    actual = {_source_path(entry, repo) for entry in entries}
+    expected = {path.resolve() for path in (repo / "src").rglob("*")
+                if path.is_file() and path.suffix in (".c", ".cpp")}
+    if actual != expected or len(actual) != len(entries):
+        raise RuntimeError(f"{cdb}: incomplete, stale, or repeated source units; regenerate the compile database")
     blocks = scan_blocks(repo=repo)
-    raw, contexts, errors = scan_entries(entries, repo=repo, jobs=jobs)
+    from giten.verify.named_values import collect as collect_values
+    values, macros, coverage, errors = collect_values(entries, repo, jobs=jobs, views=views)
+    raw, contexts, metadata = {}, defaultdict(set), defaultdict(list)
+    for value in values:
+        key = (value.file, value.offset, value.value)
+        metadata[(value.category, *key)].append(value)
+        if value.category == "enum":
+            raw[key] = RawConstant(value.value, value.name, value.file, value.line,
+                                   value.column, value.offset, value.parent_name,
+                                   value.parent_file, value.parent_offset, value.unit)
+            contexts[key].add(value.unit)
     constants, uncovered_source, uncovered_ast = _join(raw, contexts, blocks)
-    return constants, blocks, uncovered_source, uncovered_ast, errors
+    enriched = []
+    for constant in constants:
+        details = metadata[("enum", constant.file, constant.offset, constant.value)]
+        enriched.append(replace(constant,
+                                views=tuple(sorted({value.view for value in details})),
+                                use_contexts=tuple(sorted({use for value in details for use in value.uses})),
+                                type=details[0].type, width=details[0].width, signed=details[0].signed))
+    for key, details in sorted(metadata.items()):
+        if key[0] == "enum":
+            continue
+        value = details[0]
+        enriched.append(Constant(value.value, value.name, value.file, value.line,
+                                 value.column, value.offset, f"{value.file}:{value.domain}",
+                                 value.domain, value.category, value.type, value.expression,
+                                 tuple(sorted({detail.unit for detail in details})), value.category,
+                                 tuple(sorted({detail.view for detail in details})),
+                                 tuple(sorted({use for detail in details for use in detail.uses})),
+                                 value.type, value.width, value.signed))
+    constant_sites = {(value.file, value.offset) for value in values if value.category == "macro"}
+    for macro in macros:
+        checked = [row for row in coverage if (row.file, row.offset) == (macro.file, macro.offset)]
+        if not macro.numeric or (macro.file, macro.offset) in constant_sites:
+            continue
+        statuses = {row.status for row in checked}
+        if statuses & {"unreached", "unresolved", "undefined-at-end"} and not statuses & {
+                "non-expression", "non-integer", "nonconstant"}:
+            errors.append(f"{macro.file}:{macro.line}: numeric macro {macro.name} was not evaluated: "
+                          + "; ".join(sorted(statuses)))
+    collect.last_coverage = coverage
+    enriched.sort(key=lambda row: (row.value, row.file, row.offset, row.category))
+    return enriched, blocks, uncovered_source, uncovered_ast, errors
 
 
 def _write_tsv(path: Path, fieldnames: tuple[str, ...], rows) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fieldnames, dialect="excel-tab",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    from giten.core.tsv import write_text
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=fieldnames, dialect="excel-tab",
+                            lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    write_text(path, stream.getvalue())
 
 
 def write_report(path: Path, constants: list[Constant]) -> None:
     fields = (
         "value", "hex", "name", "file", "line", "column", "offset",
         "source_enum", "domain", "kind", "storage", "expression", "contexts",
+        "category", "views", "use_contexts", "type", "width", "signed",
     )
     rows = []
     for constant in constants:
         row = asdict(constant)
         row["hex"] = hex(constant.value)
         row["contexts"] = ";".join(constant.contexts)
+        row["views"] = ";".join(constant.views)
+        row["use_contexts"] = ";".join(constant.use_contexts)
         rows.append({name: row[name] for name in fields})
     _write_tsv(path, fields, rows)
+
+
+def write_value_report(constants: list[Constant]) -> None:
+    fields = ("value", "hex", "name", "category", "domain", "file", "line",
+              "views", "type", "width", "signed", "use_contexts")
+    grouped = defaultdict(list)
+    for constant in constants:
+        grouped[constant.value].append(constant)
+    rows, records = [], []
+    for value, members in sorted(grouped.items(), key=lambda pair: (-len(pair[1]), pair[0])):
+        for member in members:
+            record = asdict(member)
+            records.append(dict(record))
+            record["hex"] = hex(value)
+            for field in ("views", "use_contexts"):
+                record[field] = ";".join(record[field])
+            rows.append({field: record[field] for field in fields})
+    _write_tsv(BUILD / "gen/constant_values.tsv", fields, rows)
+    from giten.core.tsv import write_text
+    write_text(BUILD / "gen/constant_values.json", json.dumps(records, indent=2) + "\n")
+    coverage = getattr(collect, "last_coverage", ())
+    _write_tsv(BUILD / "gen/named_macro_coverage.tsv",
+               ("file", "offset", "name", "unit", "view", "status", "detail"),
+               [asdict(row) for row in coverage])
 
 
 def _literal_counts(path: Path) -> dict[int, Counter]:
@@ -414,14 +416,25 @@ def write_collision_report(path: Path, constants: list[Constant], literals_path:
     for constant in constants:
         by_value[constant.value].append(constant)
     literals = _literal_counts(literals_path)
+    literal_contexts = defaultdict(set)
+    if literals_path.is_file():
+        with literals_path.open(newline="") as stream:
+            for literal in csv.DictReader(stream, dialect="excel-tab"):
+                if literal.get("value") and literal.get("context_key"):
+                    literal_contexts[int(literal["value"])].add(literal["context_key"])
     fields = (
         "value", "hex", "declarations", "domains", "members",
-        "function_literal_sites", "literal_groups",
+        "function_literal_sites", "literal_groups", "shared_named_contexts",
+        "shared_literal_contexts",
     )
     rows = []
     for value, declarations in sorted(by_value.items()):
         domains = sorted({row.source_enum for row in declarations})
         literal_groups = literals.get(value, Counter())
+        contexts = defaultdict(set)
+        for declaration in declarations:
+            for context in declaration.use_contexts:
+                contexts[context].add(declaration.source_enum)
         if len(domains) < 2 and not literal_groups:
             continue
         rows.append({
@@ -434,19 +447,24 @@ def write_collision_report(path: Path, constants: list[Constant], literals_path:
             "function_literal_sites": sum(literal_groups.values()),
             "literal_groups": ";".join(f"{name}={count}"
                                        for name, count in sorted(literal_groups.items())),
+            "shared_named_contexts": ";".join(sorted(context for context, owners in contexts.items()
+                                                       if len(owners) > 1)),
+            "shared_literal_contexts": ";".join(sorted(set(contexts) & literal_contexts[value])),
         })
     _write_tsv(path, fields, rows)
 
 
-def write_pair_report(path: Path, constants: list[Constant]) -> None:
+def write_pair_report(path: Path, constants: list[Constant], *, include_named: bool = False) -> None:
     """Rank enum pairs by shared evaluated values without asserting identity."""
     by_domain = defaultdict(list)
     for constant in constants:
+        if not include_named and constant.category != "enum":
+            continue
         by_domain[constant.source_enum].append(constant)
     fields = (
         "left", "right", "left_members", "right_members", "shared_values",
         "shared_count", "min_coverage_pct", "exact_value_set",
-        "exact_value_sequence",
+        "exact_value_sequence", "shared_named_contexts", "shared_named_context_count",
     )
     rows = []
     for left_name, right_name in combinations(sorted(by_domain), 2):
@@ -456,7 +474,9 @@ def write_pair_report(path: Path, constants: list[Constant]) -> None:
         right_values = {row.value for row in right}
         shared = sorted(left_values & right_values)
         exact_set = left_values == right_values
-        if len(shared) < 2 and not exact_set:
+        shared_contexts = sorted({use for row in left for use in row.use_contexts}
+                                 & {use for row in right for use in row.use_contexts})
+        if len(shared) < 2 and not exact_set and not shared_contexts:
             continue
         coverage = 100.0 * len(shared) / min(len(left_values), len(right_values))
         rows.append({
@@ -472,8 +492,11 @@ def write_pair_report(path: Path, constants: list[Constant]) -> None:
                 "yes" if [row.value for row in left] == [row.value for row in right]
                 else "no"
             ),
+            "shared_named_contexts": ";".join(shared_contexts),
+            "shared_named_context_count": len(shared_contexts),
         })
     rows.sort(key=lambda row: (
+        -row["shared_named_context_count"],
         row["exact_value_sequence"] != "yes",
         row["exact_value_set"] != "yes",
         -float(row["min_coverage_pct"]),
@@ -502,7 +525,7 @@ def _member_roles(members: list[Constant]) -> dict[tuple[int, tuple[str, ...]], 
 
 def write_role_pair_report(path: Path, constants: list[Constant]) -> None:
     """Shortlist equal values with equal member roles; still only review leads."""
-    by_domain = _members_by_enum(constants)
+    by_domain = _members_by_enum([row for row in constants if row.category == "enum"])
     roles = {name: _member_roles(members) for name, members in by_domain.items()}
     fields = ("left", "right", "matching_roles", "left_count", "right_count", "role_coverage_pct")
     rows = []
@@ -544,21 +567,27 @@ def init_ledger(path: Path, constants: list[Constant], blocks: list[Block]) -> N
         raise FileExistsError(f"{path}: review ledger already exists")
     by_enum = _members_by_enum(constants)
     rows = []
-    for block in blocks:
-        members = by_enum.get(block.source_enum, ())
+    domains = [block.source_enum for block in blocks]
+    domains.extend(sorted(set(by_enum) - set(domains)))
+    for domain in domains:
+        members = by_enum.get(domain, ())
         rows.append({
-            "source_enum": block.source_enum,
-            "members": ";".join(f"{row.name}={row.value}" for row in members),
+            "source_enum": domain,
+            "members": _snapshot(members),
             "decision": "pending",
-            "current_enums": block.source_enum,
+            "current_enums": domain,
             "member_reuse": "",
             "reason": "",
         })
     _write_tsv(path, LEDGER_FIELDS, rows)
 
 
-def _parse_members(text: str, *, source_enum: str) -> tuple[dict[str, int], list[str]]:
-    members = {}
+def _snapshot(members: list[Constant]) -> str:
+    return ";".join(dict.fromkeys(f"{row.name}={row.value}" for row in members))
+
+
+def _parse_members(text: str, *, source_enum: str) -> tuple[dict[str, set[int]], list[str]]:
+    members = defaultdict(set)
     findings = []
     for item in filter(None, text.split(";")):
         if "=" not in item:
@@ -570,10 +599,10 @@ def _parse_members(text: str, *, source_enum: str) -> tuple[dict[str, int], list
         except ValueError:
             findings.append(f"{source_enum}: invalid value in snapshot {item!r}")
             continue
-        if name in members:
-            findings.append(f"{source_enum}: duplicate snapshot member {name}")
-        members[name] = value
-    return members, findings
+        if value in members[name]:
+            findings.append(f"{source_enum}: duplicate snapshot member/value {name}={value}")
+        members[name].add(value)
+    return dict(members), findings
 
 
 def extend_ledger(path: Path, constants: list[Constant]) -> int:
@@ -598,7 +627,7 @@ def extend_ledger(path: Path, constants: list[Constant]) -> int:
             # the checker continues to report those unclaimed additions.
             continue
         rows.append({"source_enum": domain,
-                     "members": ";".join(f"{member.name}={member.value}" for member in new),
+                     "members": _snapshot(new),
                      "decision": "pending", "current_enums": domain,
                      "member_reuse": "", "reason": ""})
         added += 1
@@ -629,10 +658,9 @@ def check_ledger(path: Path, constants: list[Constant]) -> list[str]:
     """Prove that every starting member has a reviewed, value-preserving home."""
     if not path.is_file():
         return [f"{path}: missing review ledger (run --init-ledger once)"]
-    current = {
-        f"{row.source_enum}::{row.name}": row.value
-        for row in constants
-    }
+    current = defaultdict(set)
+    for constant in constants:
+        current[f"{constant.source_enum}::{constant.name}"].add(constant.value)
     claimed = set()
     findings = []
     seen = set()
@@ -675,7 +703,7 @@ def check_ledger(path: Path, constants: list[Constant]) -> list[str]:
                     f"{source_enum}: {decision} decision cannot redirect members")
 
             target_enums = set()
-            for name, value in members.items():
+            for name, values in members.items():
                 target = reuse.get(name, f"{source_enum}::{name}")
                 target_enum, separator, target_name = target.rpartition("::")
                 if not separator or not target_enum or not target_name:
@@ -686,10 +714,10 @@ def check_ledger(path: Path, constants: list[Constant]) -> list[str]:
                 if target not in current:
                     findings.append(
                         f"{source_enum}: {name} has no current target {target}")
-                elif current[target] != value:
+                elif current[target] != values:
                     findings.append(
-                        f"{source_enum}: {name}={value} maps to {target}="
-                        f"{current[target]}")
+                        f"{source_enum}: {name} values {sorted(values)} map to {target}="
+                        f"{sorted(current[target])}")
                 claimed.add(target)
             declared_enums = set(filter(None, row["current_enums"].split(";")))
             if target_enums != declared_enums:
@@ -726,6 +754,10 @@ def main(argv=None) -> int:
                         help="print only values declared in two or more domains")
     parser.add_argument("--json", action="store_true",
                         help="print the selected constants as JSON")
+    parser.add_argument("--by-value", action="store_true",
+                        help="print all selected named integer values")
+    parser.add_argument("--view", choices=("retail", "fixed"), action="append",
+                        help="select compilation views (default: both)")
     parser.add_argument("--no-report", action="store_true",
                         help="do not write build/gen derived reports")
     ledger_actions = parser.add_mutually_exclusive_group()
@@ -739,11 +771,13 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         constants, blocks, uncovered_source, uncovered_ast, errors = collect(
-            jobs=max(1, args.jobs))
+            jobs=max(1, args.jobs), views=tuple(args.view or ("retail", "fixed")))
     except (FileNotFoundError, RuntimeError, ValueError) as exc:
         print(f"[enum-reuse] FATAL: {exc}")
         return 2
     if errors or uncovered_source or uncovered_ast:
+        if not args.no_report:
+            write_value_report(constants)
         for error in errors[:10]:
             print(f"   {error}")
         for block, member in uncovered_source[:10]:
@@ -770,12 +804,14 @@ def main(argv=None) -> int:
             "blocks": len(blocks),
             "constants": [asdict(row) for row in selected],
         }, indent=2))
-    elif args.value or args.duplicates:
+    elif args.value or args.duplicates or args.by_value:
         _print_tsv(selected)
     if not args.no_report:
         write_report(REPORT, constants)
+        write_value_report(constants)
         write_collision_report(COLLISION_REPORT, constants, BARE_CONSTANTS)
         write_pair_report(PAIR_REPORT, constants)
+        write_pair_report(BUILD / "gen/named_domain_pairs.tsv", constants, include_named=True)
         write_role_pair_report(ROLE_PAIR_REPORT, constants)
     if args.init_ledger:
         try:

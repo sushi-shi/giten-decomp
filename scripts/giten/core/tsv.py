@@ -53,6 +53,11 @@ def write(path: Path | str, banner: list[str], header: list[str],
         fields = [row.get(h, "") for h in header] if isinstance(row, dict) else row
         out.append("\t".join(str(f) for f in fields))
     text = "\n".join(out) + "\n"
+    return write_text(path, text)
+
+
+def write_text(path: Path | str, text: str) -> bool:
+    """Publish UTF-8 text atomically, only when its content changed."""
     path = Path(path)
     if path.is_file() and path.read_text() == text:
         return False

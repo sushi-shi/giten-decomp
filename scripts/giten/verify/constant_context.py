@@ -8,10 +8,19 @@ argument is distinct from a value passed directly to that argument.
 from __future__ import annotations
 
 
+def _same_expression(left, right):
+    # clang_Cursor_getArgument and clang_visitChildren attach different
+    # enclosing-declaration metadata (data[0]) to the same Expr. Stmt pointer
+    # plus TU identity establishes that node; source extents do not, because
+    # several siblings expanded from one macro can share an extent.
+    return (left.kind == right.kind and left.data[1] == right.data[1]
+            and left.data[2] == right.data[2])
+
+
 def _contains(outer, inner, ancestors):
     # Macro-expanded siblings can have identical source extents. Only the
     # cursor's actual ancestor path establishes which argument/operand owns it.
-    return outer == inner or any(outer == parent for parent in ancestors)
+    return _same_expression(outer, inner) or any(_same_expression(outer, parent) for parent in ancestors)
 
 
 def _identity(node):
