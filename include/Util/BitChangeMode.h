@@ -3,7 +3,7 @@
 
 #include <EnumDomain.h>
 
-// How ModifyEventFlag changes a flag bit.
+// Retail sign dispatch accepts negative toggle, zero clear, positive set.
 GZ_ENUM_BEGIN_SPLIT(BitChangeMode, i16)
     BIT_CHANGE_TOGGLE = -1,
     BIT_CHANGE_CLEAR = 0,

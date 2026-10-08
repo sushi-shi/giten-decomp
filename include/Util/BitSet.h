@@ -6,6 +6,7 @@
 
 // Bit arrays, leftmost (most significant) bit of each byte first.
 b32 TestBit(u8* bits, i16 index);
+// Preserve the previous bit state; unsigned indices narrow in TestBit.
 b32 SetBit(u8* bits, u16 index);
 b32 ClearBit(u8* bits, u16 index);
 b32 ToggleBit(u8* bits, u16 index);

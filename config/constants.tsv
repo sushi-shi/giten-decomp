@@ -7,6 +7,7 @@
 # anything; every field takes a glob): file owner spelling group detail reason.
 # group/detail are the census' review_group/review_context columns.
 #floor	0
+src/Gfx/vram.c	GetMaskPixelBit	0	trivial-function-literal	0 return	No bit selected when the requested byte column or line lies outside the inclusive mask rectangle; otherwise return the raw MSB-first power-of-two mask, not a normalized Boolean.
 src/Text/font.cpp	s_halfWidthGlyphs	*	data-or-extent	*	glyph bitmap rows: one byte of pixels per row of each 8x16 half-width glyph
 src/Text/font.cpp	s_planeLayouts	*	data-or-extent	*	text window geometry: screen position and size in pixels, text grid in cells
 src/Text/font.cpp	s_textPalette	*	data-or-extent	*	RGB colour components of the 16 text colours
@@ -133,7 +134,7 @@ src/Platform/winmain.cpp	s_cellCorner	*	data-or-extent	*	room cell corner offset
 src/Platform/winmain.cpp	s_cameraOffsets	*	data-or-extent	*	camera offset per facing in world units
 src/Platform/winmain.cpp	s_billboardAxes	*	data-or-extent	*	billboard axis per facing
 src/Game/treasurebox.c	s_unusedWordTable	*	data-or-extent	*	unread words (@identity-TODO)
-src/Gfx/vram.c	g_pixelMasks	*	data-or-extent	*	bit of each pixel in a byte, most significant first
+src/Gfx/vram.c	g_msbBitMasks	*	data-or-extent	table entry	The eight MSB-first bit weights shared by general bitsets, draw cells and image masks; CHAR_BIT names the extent. These payload bytes preserve the table and its ordered referents.
 src/Platform/winmain.cpp	s_turnImageCodesRight	*	data-or-extent	*	image variant per turn step (negative mirrors)
 src/Platform/winmain.cpp	s_turnImageCodesLeft	*	data-or-extent	*	image variant per turn step (negative mirrors)
 src/Text/font.cpp	s_padPositions	*	data-or-extent	*	navigation pad button positions in pixels
@@ -562,7 +563,9 @@ src/Game/fieldview.c	RandomPercent	*	*	*	percent arithmetic: scale by 100, round
 src/Game/fieldview.c	Capped*	0	trivial-function-literal	0 return	no change applied
 src/Game/fieldview.c	FilterTextMarks	0	trivial-function-literal	*	an empty string / the text's terminator
 src/Game/fieldview.c	FilterTextMarks	0x8197	comparison-or-bound	*	Shift-JIS '＠', the text mark (see Range.h); a wide character constant would not be the same code
-src/Util/bitset.c	*	*	*	*	byte and bit of a bit index (8 bits per byte)
+src/Util/bitset.c	SetBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
+src/Util/bitset.c	ClearBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
+src/Util/bitset.c	ToggleBit	3	bitwise-or-packing	operator >> index	Unsigned bit index to byte offset: shift by log2(CHAR_BIT), preserving the retail unsigned quotient and the separately narrowed TestBit call.
 src/Mem/pool.c	*	*	*	*	the dead element-pool API: four pools of 256-element chunks (index >> 8, low byte), sixteen chunks each; the size table ends at 0
 src/File/datafile.c	SetCryptKey	8	*	*	the crypt key folds the seed's high byte into its low byte
 src/File/datafile.c	ReadCryptWord	8	*	*	a little-endian word from two crypt bytes

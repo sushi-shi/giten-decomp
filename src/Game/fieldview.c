@@ -14,8 +14,8 @@
 #include <Gfx/ScreenDimensions.h>
 #include <Input/Mouse.h>
 #include <Platform/PlatformApi.h>
+#include <Util/BitMask.h>
 #include <Util/List.h>
-#include <Util/PixelMask.h>
 #include <Util/Range.h>
 #include <Util/Text.h>
 
@@ -436,7 +436,7 @@ void ClearDrawTable(void) {
 // Sets draw cell `index` in the bitmap.
 RVA(0x0000bdf0, 0x23)
 void MarkDrawCell(i16 index) {
-    s_drawTable[(i16)(index / 8)] |= GetPixelMask(index);
+    s_drawTable[(i16)(index / CHAR_BIT)] |= GetMsbBitMask(index);
 }
 
 // Whether x/y is a drawn view cell seen from the party.

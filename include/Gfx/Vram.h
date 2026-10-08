@@ -4,7 +4,7 @@
 #include <Gfx/ImageHandle.h>
 #include <Gfx/Palette.h>
 #include <Ints.h>
-#include <Util/PixelMask.h>
+#include <Util/BitMask.h>
 
 #include <stdio.h>
 
@@ -42,7 +42,7 @@ void GetMaskColumn(u8* out, i16 column, i16 line);
 u8 GetMaskByte(i16 column, i16 line);
 void ReadMaskColumn(u8* out, i16 column, i16 line);
 void WriteMaskColumn(const u8* src, i16 column, i16 line, i16 set);
-i16 TestMaskPixel(i16 x, i16 line);
+i16 GetMaskPixelBit(i16 x, i16 line);
 
 void ResetUpperPalette(void);
 PaletteState* SavePaletteState(PaletteState* state, i16 mode);

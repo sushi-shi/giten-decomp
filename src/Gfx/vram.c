@@ -22,7 +22,7 @@
 // @identity-TODO: shared with the map-bit helpers further on; the first
 // user in link order is here, which does not prove ownership.
 DATA(0x00064280)
-const u8 g_pixelMasks[8] = {0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01};
+const u8 g_msbBitMasks[CHAR_BIT] = {0x80, 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01};
 
 // Storage for the mask as loaded from its data file and for the working copy.
 DATA(0x00071700)
@@ -177,14 +177,14 @@ void WriteMaskColumn(const u8* src, i16 column, i16 line, i16 set) {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00002e50, 0x68)
-i16 TestMaskPixel(i16 x, i16 line) {
+i16 GetMaskPixelBit(i16 x, i16 line) {
     u16 pixel = x;
-    i16 column = x / 8;
+    i16 column = x / CHAR_BIT;
     if (!IsMaskColumnInBounds(s_mask, column) || s_mask->rect.top > line
         || s_mask->rect.bottom < line) {
         return 0;
     }
-    return s_mask->bits[GetMaskGridOffset(s_mask, column, line)] & GetPixelMask(pixel);
+    return s_mask->bits[GetMaskGridOffset(s_mask, column, line)] & GetMsbBitMask(pixel);
 }
 
 // @early-stop: retail keeps an 8-step word-store loop through base+offset;
