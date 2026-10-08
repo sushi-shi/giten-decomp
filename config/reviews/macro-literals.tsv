@@ -1,0 +1,969 @@
+file	macro	definition	condition	occurrence	spelling	decision	replacement	reason	next_evidence
+include/Game/ActionWait.h	IsActionWaitMarked	bbcd25051d7ebd44d522ffde4636af5ecf49a44c373aa360bb6011b8e5f06deb	ifndef GITEN_GAME_ACTIONWAIT_H	1	0	pending			
+include/Game/ActionWait.h	IsActionWaitPending	d90ece831e87858fc1033e30b5e3d6e6e1d092c4a7eb966e2cef53dc9f684d10	ifndef GITEN_GAME_ACTIONWAIT_H	1	0	pending			
+include/Game/ActionWait.h	IsActionWaitPickable	4fa04e839a533551b24658bea0de483e5b23ec81ff596b054d6f70a841cf9fb5	ifndef GITEN_GAME_ACTIONWAIT_H	1	1	pending			
+include/Game/ActionWait.h	IsActionWaitPickable	4fa04e839a533551b24658bea0de483e5b23ec81ff596b054d6f70a841cf9fb5	ifndef GITEN_GAME_ACTIONWAIT_H	2	1	pending			
+include/Game/ActionWait.h	ResetActionWaitDelay	c45026e2203636bc8d1e375a01172744ad466be0e84d2a4a1f0004730bdb7d04	ifndef GITEN_GAME_ACTIONWAIT_H	1	0xff	pending			
+include/Game/ActionWait.h	ClearActionWait	6eba09a00b4f6c57578c90075bad6a7eba37c11585e031d0376b84e43c606a32	ifndef GITEN_GAME_ACTIONWAIT_H	1	0	pending			
+include/Game/ActionWait.h	ClearActionWait	6eba09a00b4f6c57578c90075bad6a7eba37c11585e031d0376b84e43c606a32	ifndef GITEN_GAME_ACTIONWAIT_H	2	0	pending			
+include/Game/ActionWait.h	ClearActionWait	6eba09a00b4f6c57578c90075bad6a7eba37c11585e031d0376b84e43c606a32	ifndef GITEN_GAME_ACTIONWAIT_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	1	0	pending			
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	2	0	pending			
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	3	0	pending			
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	4	0	pending			
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	5	0	pending			
+include/Game/Alignment.h	InitAlignmentInfo	c5ffead10ff90e4e3af2b9e00f67b051bf996ceb977b4328beb8e141ff73583a	ifndef GITEN_GAME_ALIGNMENT_H	6	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Analyze.h	ANALYZE_ROSTER_ENTRY	378127a72b02e89e99e5559a399d1bef99be71c73e51c0895867b618b63b2e89	ifndef GITEN_GAME_ANALYZE_H	1	15	pending			
+include/Game/AreaMap.h	CELL_LIST_X_END	ce41c597ad1dc30eb78e503059200dd808da8ede5425dac31f2d405d940cae88	ifndef GITEN_GAME_AREAMAP_H	1	0xff	pending			
+include/Game/AreaMap.h	GetMapSpawnX	c367e637ae850800c00a33b9a9162d3fd57cec290cd1e5ec000737bc2ba92afa	ifndef GITEN_GAME_AREAMAP_H	1	0x7f	pending			
+include/Game/AreaMap.h	GetMapSpawnLayer	1fb8e3f49cb0cbd546c200d2d78c59d661fbbfece01340ca31d7dd971e65e662	ifndef GITEN_GAME_AREAMAP_H	1	7	pending			
+include/Game/AreaMap.h	CELL_FIELD_NONE	3b7acb327c74c39a795f47864aafa258c92e380cf3453517fa0c37c8511b8a58	ifndef GITEN_GAME_AREAMAP_H	1	-1	pending			
+include/Game/AreaNpc.h	AREA_NPC_COUNT	b7adfeb171b692c7e9808eb3cfbdd87dfb0d3ed2325c002b4f0bc46dc543243c	ifndef GITEN_GAME_AREANPC_H	1	16	pending			
+include/Game/AreaNpc.h	AREA_NPC_SLOT_NONE	fd727411527e104691bf1aa6a4eb4f2172347648c9c0579970c9182b2d02fd35	ifndef GITEN_GAME_AREANPC_H	1	-1	pending			
+include/Game/AreaNpc.h	NPC_TEXTURE_SLOTS	8ef8b501aa7ff06dfa246bde6a3371581cdfaf3f129c38861416446543732663	ifndef GITEN_GAME_AREANPC_H	1	6	pending			
+include/Game/AreaNpc.h	CELL_OBJECT_INDEX_NONE	38e680c9835aee46d75006cd192adf4bcce594c7115952a356c84af53fec47f5	ifndef GITEN_GAME_AREANPC_H	1	-1	pending			
+include/Game/Attack.h	ApplyAttackAccuracyConditions	0a2cfd2bf4c39d3a96a976f9ce6eb191e9f19bf72dd7365146b8c143b734bea1	ifndef GITEN_GAME_ATTACK_H	1	4	pending			
+include/Game/Attack.h	ApplyAttackAccuracyConditions	0a2cfd2bf4c39d3a96a976f9ce6eb191e9f19bf72dd7365146b8c143b734bea1	ifndef GITEN_GAME_ATTACK_H	2	1	pending			
+include/Game/Attack.h	ApplyAttackAccuracyConditions	0a2cfd2bf4c39d3a96a976f9ce6eb191e9f19bf72dd7365146b8c143b734bea1	ifndef GITEN_GAME_ATTACK_H	3	1	pending			
+include/Game/Attack.h	ApplyAttackAccuracyConditions	0a2cfd2bf4c39d3a96a976f9ce6eb191e9f19bf72dd7365146b8c143b734bea1	ifndef GITEN_GAME_ATTACK_H	4	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Attack.h	ApplyWeaponPowerConditions	2dacbb90ec27c95552df084dbff6b627e63f7b76e27398304ba09024db863ddb	ifndef GITEN_GAME_ATTACK_H	1	2	pending			
+include/Game/Attack.h	ApplyWeaponPowerConditions	2dacbb90ec27c95552df084dbff6b627e63f7b76e27398304ba09024db863ddb	ifndef GITEN_GAME_ATTACK_H	2	2	pending			
+include/Game/Attack.h	ApplyWeaponPowerConditions	2dacbb90ec27c95552df084dbff6b627e63f7b76e27398304ba09024db863ddb	ifndef GITEN_GAME_ATTACK_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	1	2	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	2	2	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	3	-20	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	4	20	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	5	100	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	6	0	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	7	0x7fffffff	pending			
+include/Game/Attack.h	FinalizeAttackDamage	d8d744f401e45d98c04e60743862aef43fbf13356a0d968d4596a3ee5ce6aa2b	ifndef GITEN_GAME_ATTACK_H	8	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Attack.h	ApplyFacingDamageBonus	04bdb39fba39a00d4fcc3143722c025d24343b287b6b0e39f29423cea3de70d5	ifndef GITEN_GAME_ATTACK_H	1	1.5	pending			
+include/Game/Attack.h	ApplyFacingDamageBonus	04bdb39fba39a00d4fcc3143722c025d24343b287b6b0e39f29423cea3de70d5	ifndef GITEN_GAME_ATTACK_H	2	1.2	pending			
+include/Game/Attack.h	ApplyFacingDamageBonus	04bdb39fba39a00d4fcc3143722c025d24343b287b6b0e39f29423cea3de70d5	ifndef GITEN_GAME_ATTACK_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Automap.h	AUTOMAP_VIEW_WIDTH	a7b4ed07ca5a7dfc95cf8997b0028cff387b3e55a0b6196f9f8e0cf6fc6fcc57	ifndef GITEN_GAME_AUTOMAP_H	1	38	pending			
+include/Game/Automap.h	AUTOMAP_VIEW_HEIGHT	5416091fe5f45acb2c63035ea7cd9756b9dc7a7b19cf3d450d9ceaad918ec459	ifndef GITEN_GAME_AUTOMAP_H	1	18	pending			
+include/Game/Automap.h	MAP_OVERLAY_SIZE	0c3bf515ea6f1e1658e92739363825ab1026c22d7665296297790277eafe8709	ifndef GITEN_GAME_AUTOMAP_H	1	7	pending			
+include/Game/Automap.h	MAP_OVERLAY_X	3e1d9b12198ad60d13f433f5195a27f6c8af5352e6b2e9f3b220890dabeb2ec5	ifndef GITEN_GAME_AUTOMAP_H	1	1	pending			
+include/Game/Automap.h	MAP_OVERLAY_Y	b20739ebb77c10f2689e8391a2ecfddda9ea4b3d9950546898a9f4f34fed3267	ifndef GITEN_GAME_AUTOMAP_H	1	14	pending			
+include/Game/AutomapData.h	AUTOMAP_CELL_HIDDEN	097cafef5cb0c615d674e3af016cdf9750cd294c7ad761d02337dee7d34cc3d2	ifndef GITEN_GAME_AUTOMAPDATA_H	1	0x100	pending			
+include/Game/BagItems.h	BAG_ENTRY_COUNT	b3743867e6b0eb0c4e143d287e50cbc252627a7c3abdd7adca1aebba75445ed1	ifndef GITEN_GAME_BAGITEMS_H	1	64	pending			
+include/Game/BagItems.h	BAG_ORDINARY_ENTRY_COUNT	38f8891428be38545aba80b46836938e737e60fbd9577ddbea21a630ca0e55fb	ifndef GITEN_GAME_BAGITEMS_H	1	48	pending			
+include/Game/BagItems.h	ITEM_STACK_MAX	4447469a996328d4a5f3bf6a20270355afeacbb001d8f87c3361224bde98a023	ifndef GITEN_GAME_BAGITEMS_H	1	99	pending			
+include/Game/BagItems.h	ITEM_POOL_SIZE	e3a0661d4d9667480868b1838cad6da6c832733f0b52daee0fcd37c12ed9fd48	ifndef GITEN_GAME_BAGITEMS_H	1	64	pending			
+include/Game/BattleStat.h	BATTLE_STATS_PER_GROUP	9800332aac57cb65a53e39dfbe0a0b48c83e59afb44a64914c92c911304ef44a	ifndef GITEN_GAME_BATTLESTAT_H	1	6	pending			
+include/Game/CellCode.h	CELL_STAIRS_NEAR	c36ac4484cc0c4dfe5a0b544fac027988d8954611714c1c6567bf5724f3e7030	ifndef GITEN_GAME_CELLCODE_H	1	0x08	pending			
+include/Game/Character.h	CHARACTER_SLOT_COUNT	d3e87e39d5bbaec84a747aea33302b53c6d6ad5ec528bdd6ef4ae1e91d1f710b	ifndef GITEN_GAME_CHARACTER_H	1	16	pending			
+include/Game/Character.h	CHARACTER_SLOT_FUSION_RESULT	880ad6b30468cd8f358836cee91bc516c3c6327287e019fc2874ce3124284abf	ifndef GITEN_GAME_CHARACTER_H	1	-1	pending			
+include/Game/CharacterCore.h	EmptyItemSlot	cb0554592fbddfb45e89b17ddca67db34c93f45454465378199033e4dc2d057d	ifndef GITEN_GAME_CHARACTERCORE_H	1	0	pending			
+include/Game/CharacterCore.h	FAMILIARITY_MAX	64ffe332fff0e5d70cebb7bcee738c5a211d5db869c85531d0813c62aa9e8239	ifndef GITEN_GAME_CHARACTERCORE_H	1	0x3f	pending			
+include/Game/CharacterCore.h	HUMAN_ID_LIMIT	d0bfc65e29693136d165b1b5940fbee9ec999fa25ffa1e8d579897ad91494f7f	ifndef GITEN_GAME_CHARACTERCORE_H	1	32	pending			
+include/Game/CharacterCore.h	AFFILIATION_COUNT	058266a94d3fe7cf6405e9b4b9d889d8de11f949ae238754715470fe42f43276	ifndef GITEN_GAME_CHARACTERCORE_H	1	3	pending			
+include/Game/CharacterCore.h	AFFILIATION_NONE	9e169a1d2b92927b14e89a9fbd13439c80d1518360b930482d86d95952d646e0	ifndef GITEN_GAME_CHARACTERCORE_H	1	-1	pending			
+include/Game/CharacterCore.h	AbsorbShieldDamage	69aa841c70dec0ae49c29cfc296221d3ea1f949613b01527288625308130f237	ifndef GITEN_GAME_CHARACTERCORE_H	1	0	pending			
+include/Game/CharacterCore.h	AbsorbShieldDamage	69aa841c70dec0ae49c29cfc296221d3ea1f949613b01527288625308130f237	ifndef GITEN_GAME_CHARACTERCORE_H	2	0	pending			
+include/Game/CharacterCore.h	AbsorbShieldDamage	69aa841c70dec0ae49c29cfc296221d3ea1f949613b01527288625308130f237	ifndef GITEN_GAME_CHARACTERCORE_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/CharacterCore.h	SetCharacterResult	23f741e9f02f41fff710601f47ff53543e0c08ddf518f520309beb8472157225	ifndef GITEN_GAME_CHARACTERCORE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/CharacterCore.h	IsCharacterHpLow	bc29bfd1dd1e6b1531b7ef8e8890ea7560bbfbcde15bdc522474b68b5a72860f	ifndef GITEN_GAME_CHARACTERCORE_H	1	5	pending			
+include/Game/Clock.h	MOON_PHASE_COUNT	105f5c052b54306895bc1911f8159d6f43a929e4977546cb3c2c7f67a99a4900	ifndef GITEN_GAME_CLOCK_H	1	28	pending			
+include/Game/Clock.h	MOON_PHASE_TICKS	6afc78ecc06acc6718f5e4ec62506fc0069daaed10b455a0c775e3894e49ddcd	ifndef GITEN_GAME_CLOCK_H	1	0x5f0	pending			
+include/Game/Condition.h	AccumulateConditionBits	bff7cfdb248df835fd3176efc559f20ee2722dc5bda986fda6a0cf8e88dc4383	ifndef GITEN_GAME_CONDITION_H	1	0	pending			
+include/Game/Condition.h	AccumulateConditionBits	bff7cfdb248df835fd3176efc559f20ee2722dc5bda986fda6a0cf8e88dc4383	ifndef GITEN_GAME_CONDITION_H	2	5	pending			
+include/Game/Condition.h	AccumulateConditionBits	bff7cfdb248df835fd3176efc559f20ee2722dc5bda986fda6a0cf8e88dc4383	ifndef GITEN_GAME_CONDITION_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/DemonTable.h	DEMON_FLAG_HIGH_SHIFT	586f0dc5e3f88dd9e01203f781cb12851a614f515c9188a2278f6918177bcabc	ifndef GITEN_GAME_DEMONTABLE_H	1	4	pending			
+include/Game/FieldLayer.h	FIELD_LAYER_SCRIPT_COUNT	3d7f0b4de542242e800b41dfc86e6c24ed732268f5119bf748141de8cb60b0e8	ifndef GITEN_GAME_FIELDLAYER_H	1	32	pending			
+include/Game/FieldLayerIndex.h	FIELD_LAYER_COUNT	3986bef83ddf56fee5ae385f227870afabf9d138a4e3e682c020ad743c663afa	ifndef GITEN_GAME_FIELDLAYERINDEX_H	1	2	pending			
+include/Game/FieldObject.h	FIELD_OBJECT_COUNT	ab52647949af684256237797ace839b046fe1c3dfa8a7dd20be0eb31502ec7cf	ifndef GITEN_GAME_FIELDOBJECT_H	1	16	pending			
+include/Game/FieldObject.h	FIELD_OBJECT_INDEX_NONE	d132c5d655d83122812b1f2183a22e98d5cc32045f8ddd34a5bb45e210575ba4	ifndef GITEN_GAME_FIELDOBJECT_H	1	-1	pending			
+include/Game/FieldObject.h	OBJECT_KIND_END	b4e39c3ffc506c57f8161c56bc1bb794c03c0d5f3932a9ccb9e7758e6c9e8286	ifndef GITEN_GAME_FIELDOBJECT_H	1	0x2020	pending			
+include/Game/FieldObject.h	OBJECT_SKILL_COUNT	b23148d0ec3ba22fe5167771c0a9611651f7205504060b473409c286112e47b4	ifndef GITEN_GAME_FIELDOBJECT_H	1	8	pending			
+include/Game/FieldObject.h	FIELD_LAYER_NONE	678c1017e466652791c3a6f6684515326ed91d57f4c123c88e67f002d19749de	ifndef GITEN_GAME_FIELDOBJECT_H	1	-1	pending			
+include/Game/FieldObject.h	FIELD_OBJECT_NO_EVENT	81b8df0670ce2088f0e72168e0d69dc1582c8eef8bc01af0e4e91b6379ee347c	ifndef GITEN_GAME_FIELDOBJECT_H	1	-1	pending			
+include/Game/FieldObject.h	FIELD_OBJECT_NO_FLAG	8dde8f3ff44f1c87cdf662b84c08ceb34607eeaaebfd3d1130735f363045bae0	ifndef GITEN_GAME_FIELDOBJECT_H	1	0xff	pending			
+include/Game/FieldObject.h	SetObjectDirection	7fdf69e7201bd334713410291bbb3c22462088ad9e3027089d5d4d43c5543cea	ifndef GITEN_GAME_FIELDOBJECT_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/FieldObject.h	GetFieldTargetCoord	e3490f2adca48aee61e86a53eaf5cb2ff2774b9cf16e99775e8eed0f52b34b55	ifndef GITEN_GAME_FIELDOBJECT_H	1	0	pending			
+include/Game/FieldObject.h	SetFieldSkillCandidate	efb0cd188ca33a49c1cb25763482a458a05aed38688ff98ff6d78f4f73e04cc0	ifndef GITEN_GAME_FIELDOBJECT_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/FieldObject.h	InitFieldSkillCandidate	d4e3d504ad52280a6a736ab0c472f3e09723f576a5577d6ff1d22804772d1b51	ifndef GITEN_GAME_FIELDOBJECT_H	1	-1	pending			
+include/Game/FieldObject.h	InitFieldSkillCandidate	d4e3d504ad52280a6a736ab0c472f3e09723f576a5577d6ff1d22804772d1b51	ifndef GITEN_GAME_FIELDOBJECT_H	2	0x7fff	pending			
+include/Game/FieldView.h	OppositeDirection	5850a81506d760c103340c22e6872ed476d2f0757605d4209e9cda87fb87dd6c	ifndef GITEN_GAME_FIELDVIEW_H	1	2	pending			
+include/Game/FieldView.h	OppositeDirection	5850a81506d760c103340c22e6872ed476d2f0757605d4209e9cda87fb87dd6c	ifndef GITEN_GAME_FIELDVIEW_H	2	3	pending			
+include/Game/Fusion.h	FUSION_SUMMARY_KIND_BITS	67b3caba700ba2a72c79101f3a493ca7cdec8a8fce9aea9abfa2808458034c87	ifndef GITEN_GAME_FUSION_H	1	9	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	1	-1	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	2	0	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	3	0	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	4	0	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	5	0	pending			
+include/Game/Fusion.h	ReturnFusionBytePair	a68a62e9dd2be89ea88a4a49370f7e88806caff6a176e777bf0c6f6f8facb439	ifndef GITEN_GAME_FUSION_H	6	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	1	-1	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	2	-1	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	3	0	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	4	0	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	5	0	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	6	0	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	7	1	pending			
+include/Game/Fusion.h	ReturnFusionWordPair	737646522a60167f45715d888ea83f681fbcbe9aa43d47bbf884c165af97daea	ifndef GITEN_GAME_FUSION_H	8	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/GameState.h	PARTY_SIZE	07acb56415d0ec4b9e900c46ae4cc76a57578fae42f399bddc00328da97f2e79	ifndef GITEN_GAME_GAMESTATE_H	1	6	pending			
+include/Game/GameState.h	PARTY_ROW_SIZE	babac94a21ad4f4e95c4e40077e6f22da42d451cee08fe30ca33b7faa5d4c7ec	ifndef GITEN_GAME_GAMESTATE_H	1	3	pending			
+include/Game/GameState.h	ROSTER_SIZE	07a4cac4b6b922230a8aba9d44820048d7cffdbc66e2928e0699557b7270a43e	ifndef GITEN_GAME_GAMESTATE_H	1	32	pending			
+include/Game/GameState.h	ROSTER_LEADER	b591a5ef6a8582f3d8073915c8d1aaeabf86bf94c54b6e5ed8ae61d63d2db4c1	ifndef GITEN_GAME_GAMESTATE_H	1	0	pending			
+include/Game/GameState.h	PARTY_SLOT_EMPTY	ad9cadbdeda80b84038a0d80d322155737256a11da6c9217f2d70d9bcf8f4315	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
+include/Game/GameState.h	ROSTER_SLOT_NONE	d0b82215d3bb601bf976d8fda4081c57fd530ef9746e1ac33fc7d5672745620b	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
+include/Game/GameState.h	PARTY_POSITION_NONE	d429edf3286a50fc5133045f301e2d5e9ded76752eb9931720152f56c050271e	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
+include/Game/GameState.h	CHARACTER_ID_NONE	bdbfba2eafcd35e09b47663032c0df9d7b3af14d5bd05e28d8dbad407284b795	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
+include/Game/GemItemIndex.h	GEM_ITEM_INDEX_NONE	3fc313d2869a8b4da4f96b01d4b521e8e4150501a8ee6e83057cfdacf2012191	ifndef GITEN_GAME_GEMITEMINDEX_H	1	-1	pending			
+include/Game/GemItems.h	GEM_ITEM_COUNT	6e04eaa8a06082901658eafa6342d58ea99251aed9fdb6e5e8277c6b1db3c8ef	ifndef GITEN_GAME_GEMITEMS_H	1	16	pending			
+include/Game/Growth.h	GetAffiliationGrowthStat	8d0f78e7ccce5c8d50230a466412745347268187ca8b4ff193a27509219a5521	ifndef GITEN_GAME_GROWTH_H	1	1	pending			
+include/Game/InfoBar.h	ClearLocationCaption	35783c4887eb2acdad676d14bae5d3ad076c676f96957dc0b40aea7851cb811a	ifndef GITEN_GAME_INFOBAR_H	1	8	pending			
+include/Game/InfoBar.h	ClearLocationCaption	35783c4887eb2acdad676d14bae5d3ad076c676f96957dc0b40aea7851cb811a	ifndef GITEN_GAME_INFOBAR_H	2	8	pending			
+include/Game/ItemEffect.h	RestoreEffectAllowsCondition	7b83b047606cf14ed57539f9ba349ca2033a6edc4fa2f358e56f24c543e633ed	ifndef GITEN_GAME_ITEMEFFECT_H	1	1	pending			
+include/Game/ItemMenu.h	ITEM_STOCK_END	52bb449e714015745822acdbac2b89cfb301b884b96e755b01582f679ae2bedf	ifndef GITEN_GAME_ITEMMENU_H	1	-1	pending			
+include/Game/ItemMenu.h	ITEM_MENU_ROWS	a3c9732421c31b6378172c3c375e1a9d1b1b5d51ebd8e63863ce82ea8cfe9c0d	ifndef GITEN_GAME_ITEMMENU_H	1	9	pending			
+include/Game/ItemMenu.h	ITEM_PRICE_DIVISOR_BUY	aec1bb7d6450fdd6e049af2ce2adbf367b8b652f49636570ed4658bd43c406fb	ifndef GITEN_GAME_ITEMMENU_H	1	1	pending			
+include/Game/ItemMenu.h	ITEM_PRICE_DIVISOR_SELL	190db15a39a1b111a39a78c89112df5bd12a978c727102d759fdf076921fd1b9	ifndef GITEN_GAME_ITEMMENU_H	1	4	pending			
+include/Game/ItemMenu.h	ITEM_MENU_TOTAL_VAR	8c616dbb6216f02e07faebbb64b577127d662db3ed636f031636de421621efbe	ifndef GITEN_GAME_ITEMMENU_H	1	0x11	pending			
+include/Game/ItemRecord.h	GetItemDamagePower	220e4c93991adcf59f249547a6a71b460be28904b4eead105843e5ad81f10407	ifndef GITEN_GAME_ITEMRECORD_H	1	0xd	pending			
+include/Game/ItemRecord.h	GetItemAttackAttribute	af8b9831f57ecc33c216d42a0dbfef7396006a8f42b449a4aa809d13d84e9766	ifndef GITEN_GAME_ITEMRECORD_H	1	0xf	pending			
+include/Game/ItemRecord.h	GetWeaponHitModifier	35542b2c332ed8e10ee1afc8fd31f6046ff34e761687827d4927f1a4082f45fa	ifndef GITEN_GAME_ITEMRECORD_H	1	0x1c	pending			
+include/Game/ItemRecord.h	GetItemSkillId	55ccc0ad1185f010208528f32b3f3a902fe57c1b11b51d5245e1c38afff38799	ifndef GITEN_GAME_ITEMRECORD_H	1	0x13	pending			
+include/Game/ItemRecord.h	GetItemPassiveEffectCode	d6b1ec38465f2c458afbf551edf12812f7f61262ae62d67c88b8549b66229834	ifndef GITEN_GAME_ITEMRECORD_H	1	0x25	pending			
+include/Game/ItemRecord.h	GetGemPassiveEffectCode	a994c95cc10ef0798d1ba10e68719e21c82a09127099c48cf40fac3889d5cdd9	ifndef GITEN_GAME_ITEMRECORD_H	1	0xb	pending			
+include/Game/ItemStack.h	ClearItemStack	61c211863493064830924b3684a072d3ef8141574743eea6a916e119a597d65f	ifndef GITEN_GAME_ITEMSTACK_H	1	0	pending			
+include/Game/ItemStack.h	ClearItemStack	61c211863493064830924b3684a072d3ef8141574743eea6a916e119a597d65f	ifndef GITEN_GAME_ITEMSTACK_H	2	0	pending			
+include/Game/ItemStack.h	ClearItemStack	61c211863493064830924b3684a072d3ef8141574743eea6a916e119a597d65f	ifndef GITEN_GAME_ITEMSTACK_H	3	0	pending			
+include/Game/ItemStack.h	ClearItemStack	61c211863493064830924b3684a072d3ef8141574743eea6a916e119a597d65f	ifndef GITEN_GAME_ITEMSTACK_H	4	0	pending			
+include/Game/ItemStack.h	ClearItemStack	61c211863493064830924b3684a072d3ef8141574743eea6a916e119a597d65f	ifndef GITEN_GAME_ITEMSTACK_H	5	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/LevelUp.h	ShowPendingLevelUpMessage	0335ba83c22b884bac06d4880348be4402b008df2b6ab61ddfb45ed330fba361	ifndef GITEN_GAME_LEVELUP_H	1	0x3c	pending			
+include/Game/LevelUp.h	ShowPendingLevelUpMessage	0335ba83c22b884bac06d4880348be4402b008df2b6ab61ddfb45ed330fba361	ifndef GITEN_GAME_LEVELUP_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/MapArea.h	MAP_AREA_COUNT	ad8636231ad512d4418738b9cbc2f0bb35759828afeee0ee7d7531cab4181ca4	ifndef GITEN_GAME_MAPAREA_H	1	256	pending			
+include/Game/MapCoord.h	MAP_COORD_NONE	7406d65cbb558e4f8ad7132043ac1e7177ea25a43e1cac5872b8bef899c813e7	ifndef GITEN_GAME_MAPCOORD_H	1	-1	pending			
+include/Game/PartyAction.h	RANDOM_COMBATANT_NONE	ae17c7a3c3a7627240d3a94ed0b11d6470b33ae4c73245c890bdba9929305199	ifndef GITEN_GAME_PARTYACTION_H	1	-100	pending			
+include/Game/PartyAction.h	CONDITION_ACTION_MASK	23ff5159f661787faba7b8a777b3c942db13f1faac096c0daf2451e3df9bdb38	ifndef GITEN_GAME_PARTYACTION_H	1	0xf	pending			
+include/Game/PartyAction.h	CONDITION_ACTION_FLAGS_MASK	d9cdd293c0f775efbf4318f8aff19d2e28583125098fe0aa44fe2a2f7a69cc55	ifndef GITEN_GAME_PARTYACTION_H	1	0xf0	pending			
+include/Game/PartyAction.h	PANEL_COMMAND_ROWS	db6b7f5360f1ac4997fbdc42269b311aec30f15dbcaf412652e810088df3ddd3	ifndef GITEN_GAME_PARTYACTION_H	1	8	pending			
+include/Game/PartyAction.h	PANEL_COMMAND_COUNT	19589c0cb38a65785346d6f57b264dfe9a6f3c7e9b47f0eb5b9246bdfd7806df	ifndef GITEN_GAME_PARTYACTION_H	1	9	pending			
+include/Game/PartyCommand.h	ACTOR_COMMAND_COUNT	b7dd57b30ea855ac31d74b430fa51cc696a677a78d979d0742b66fe5b96172e2	ifndef GITEN_GAME_PARTYCOMMAND_H	1	8	pending			
+include/Game/PartyCommand.h	ACTOR_COMMAND_MENU_ROWS	4d642f58d35e1f39255e388047ca5b7b08bef1a6148091af0d8536158c346093	ifndef GITEN_GAME_PARTYCOMMAND_H	1	1	pending			
+include/Game/PartyReorder.h	REORDER_PICK_PENDING	dbc0a3c1a61008301f1efa6d2e7bc12a79a43a1fd9d56ff17926c05b6fcb1cb2	ifndef GITEN_GAME_PARTYREORDER_H	1	-1	pending			
+include/Game/PartyReorder.h	REORDER_PICK_CANCELLED	edffc2049af258473024f03fe12b85d6edbce1dd9e44bb272b7b14cf89d97aab	ifndef GITEN_GAME_PARTYREORDER_H	1	-2	pending			
+include/Game/RoomRegion.h	REGION_GRID_SIZE	ac064716dcb677a9ac937238130b476c6dbd8b575f55c9bdb847f0050524d599	ifndef GITEN_GAME_ROOMREGION_H	1	64	pending			
+include/Game/RoomRegion.h	REGION_NONE	d02a5f775c8acf71f6e6a80d8467b063d22f2befb0b7a9a570b142c16dddbed3	ifndef GITEN_GAME_ROOMREGION_H	1	0xff	pending			
+include/Game/RoomRegion.h	REGION_DOOR	c342a42aef9d16ea5b8e5613173ee0428229c5364394106d5637e76374ff12ed	ifndef GITEN_GAME_ROOMREGION_H	1	0x80	pending			
+include/Game/RoomRegion.h	ROOM_ENTRY_SIZE	24ee8e32d327046794d8d1ce03fae1472c9187d4912e0116c9bda19924427096	ifndef GITEN_GAME_ROOMREGION_H	1	0x1f	pending			
+include/Game/RoomRegion.h	DOOR_ENTRY_SIZE	9fdb37274ecae076d1ab95be040698998f99248f4448be101c3ed6ed13d69d3d	ifndef GITEN_GAME_ROOMREGION_H	1	0xd	pending			
+include/Game/SaveGame.h	SAVE_TEXT_SIZE	1cd33045855ef6c28e20922a0bd0f0e8165de7ad6e2faaeb25c2cc015b6484e3	ifndef GITEN_GAME_SAVEGAME_H	1	32	pending			
+include/Game/SaveGame.h	SAVE_FORMAT_VERSION	945694297b09f4ed61e4bb9cdafb0355623aec277da808cba50cbca8710d17d4	ifndef GITEN_GAME_SAVEGAME_H	1	4	pending			
+include/Game/SavedMapPosition.h	SetSavedMapPosition	288c0543dfe0a0734df81751757bb693e8abe9dfae70cb4a883f2f1c9bd2802b	ifndef GITEN_GAME_SAVEDMAPPOSITION_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/Skill.h	SKILL_KIND_BITS	bf805e31c8c3df4b9c04ee11ffa0a0492922460b1c5d5956801cad9c4d0be664	ifndef GITEN_GAME_SKILL_H	1	6	pending			
+include/Game/Skill.h	SKILL_MODE_BITS	31da0e639cf9c6b372f9bb42ba508144a752173220939f29b91db1749f3a0489	ifndef GITEN_GAME_SKILL_H	1	2	pending			
+include/Game/Skill.h	SKILL_COST_WHOLE_MP	f67c082d84d5afdca4829023d6ebc154865d4dc41d9299920335df019438bede	ifndef GITEN_GAME_SKILL_H	1	0x7f	pending			
+include/Game/Skill.h	SKILL_COST_WHOLE_HP	e6ed099eb989925c711271928faf5e378ce825097c89ed8ff2d0578a7b6c3f63	ifndef GITEN_GAME_SKILL_H	1	0x80	pending			
+include/Game/SkillList.h	SKILL_LIST_END	210acd5ffbfb91e69a10e6007ba1ce47d2dc5e19149919b16993dd3a17d498f1	ifndef GITEN_GAME_SKILLLIST_H	1	-1	pending			
+include/Game/SkillList.h	SKILL_LIST_CAPACITY	dd69b4068e8cd0386ebb85e59cbc561772661847002f741364d07ed5886b6541	ifndef GITEN_GAME_SKILLLIST_H	1	30	pending			
+include/Game/SkillUse.h	TARGET_LIST_END	ef0957e3875758081829ee7532c1dccbb37530584fc36d8cd21871259a82e6af	ifndef GITEN_GAME_SKILLUSE_H	1	-0x8000	pending			
+include/Game/SkillUse.h	ResetBattleTally	dacbc43d28290a026562c0444664e18057d7638d0361b2bdef46abb50fa83c0f	ifndef GITEN_GAME_SKILLUSE_H	1	0	pending			
+include/Game/SkillUse.h	ResetBattleTally	dacbc43d28290a026562c0444664e18057d7638d0361b2bdef46abb50fa83c0f	ifndef GITEN_GAME_SKILLUSE_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Game/StateStack.h	GAME_STATE_STACK_DEPTH	78cc2c523c081380b8752e0c41e55d2f9ee0b4ef67aa8d0a0e4df81d4fa472bc	ifndef GITEN_GAME_STATESTACK_H	1	32	pending			
+include/Game/TargetCountMode.h	TARGET_COUNT_NIBBLE_MASK	434400e273a031101003f3ce54c7923576c2a474ee0e48db0d75b07fbaa666fb	ifndef GITEN_GAME_TARGETCOUNTMODE_H	1	0xf	pending			
+include/Game/TargetCountMode.h	TARGET_COUNT_MODE_SHIFT	dc164d01951363071bdf3f0dcbc7e0545db963b8b793aae198a054556e872c63	ifndef GITEN_GAME_TARGETCOUNTMODE_H	1	4	pending			
+include/Game/TargetFlags.h	TARGET_SELECT_FIELD_OR_ROSTER	7db744cc76729ffb72f5a5c7569855c05fc847f42890f0586ff8a7e7138d0934	ifndef GITEN_GAME_TARGETFLAGS_H	1	0x10	pending			
+include/Game/TargetFlags.h	TARGET_SELECT_ROSTER_ONLY	91d352d2fe2e6f768d7125d6433abd65bde3fafa02e0f4874e656becf6f49ee7	ifndef GITEN_GAME_TARGETFLAGS_H	1	0x11	pending			
+include/Game/TargetFlags.h	TARGET_SELECT_PARTY_OR_ROSTER	2eb0cb9f65b6ef29a87b088378927d79a0355eedf3bc69d8b4da273b02053ef6	ifndef GITEN_GAME_TARGETFLAGS_H	1	0x30	pending			
+include/Game/TreasureBox.h	TREASURE_BOX_END	a85c0bb1213bc1d48e0536e075a06f22b62e5f7ea15f4eec572ea6864ca5b0b3	ifndef GITEN_GAME_TREASUREBOX_H	1	0xff	pending			
+include/Game/WorldMap.h	WORLD_BLOCK_WIDTH	9936d73b732775d4e51279358626029bb75b165f19cec22993b5ba3f1429d7ad	ifndef GITEN_GAME_WORLDMAP_H	1	288	pending			
+include/Game/WorldMap.h	WORLD_BLOCK_HEIGHT	51af456e64890cd9361391b12618d4ba42e5304a6db16b27296161c50f4947f5	ifndef GITEN_GAME_WORLDMAP_H	1	200	pending			
+include/Game/WorldMap.h	WORLD_BLOCK_COLUMNS	ffd1fd2c4a1cca2fdc3c845b9eee5a2628bd0a8d7a30a786009d09c1eabc0fe1	ifndef GITEN_GAME_WORLDMAP_H	1	8	pending			
+include/Game/WorldMap.h	WORLD_BLOCK_ROWS	d250503f439bc09f715383b8745c78f7832b54329778dc5f5b5e8d4c05ecc757	ifndef GITEN_GAME_WORLDMAP_H	1	11	pending			
+include/Game/WorldMap.h	WORLD_ENCOUNTER_GROUPS	7873c3874082760c057e0dda897be8476c539bffea053552bbf3d3c092b25084	ifndef GITEN_GAME_WORLDMAP_H	1	6	pending			
+include/Game/WorldMap.h	WORLD_ENCOUNTER_CELL_WIDTH	2bc65f65bd36bda648c175c11a85a44b116d429278c3a9e007c412faf76bbc57	ifndef GITEN_GAME_WORLDMAP_H	1	32	pending			
+include/Game/WorldMap.h	WORLD_ENCOUNTER_CELL_HEIGHT	622ceba4beda69788b5c2cb9fce0d2658b50aba781cf82a53df46e78c5230251	ifndef GITEN_GAME_WORLDMAP_H	1	40	pending			
+include/Gfx/Bitmap.h	GetBitmapRect	1b355b8ba752f6a2570633dfd26ea45451667ca91f06426378658ece818cb0a4	ifndef GITEN_GFX_BITMAP_H	1	0	pending			
+include/Gfx/Bitmap.h	GetBitmapRect	1b355b8ba752f6a2570633dfd26ea45451667ca91f06426378658ece818cb0a4	ifndef GITEN_GFX_BITMAP_H	2	0	pending			
+include/Gfx/Bitmap.h	GetBitmapRect	1b355b8ba752f6a2570633dfd26ea45451667ca91f06426378658ece818cb0a4	ifndef GITEN_GFX_BITMAP_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/Bitmap.h	GetResourceBitmapLastRow	75e3fe192be50446a7caf48512367e1827ad2bfe5faf57bebb67072ff6be37af	ifndef GITEN_GFX_BITMAP_H	1	1	pending			
+include/Gfx/Bitmap.h	BMP_PALETTE_ENTRY	2008ca662b063a1947417b57e7fca07ce5c55145bde4ba2a2d644978c670f8b6	ifndef GITEN_GFX_BITMAP_H	1	24	pending			
+include/Gfx/Bitmap.h	ConvertBitmapPalette	b1ebbf2922cc25f0b494f2ad4d2ba4c81645f86a2503f8119b905abd00f09e3d	ifndef GITEN_GFX_BITMAP_H	1	0	pending			
+include/Gfx/Bitmap.h	ConvertBitmapPalette	b1ebbf2922cc25f0b494f2ad4d2ba4c81645f86a2503f8119b905abd00f09e3d	ifndef GITEN_GFX_BITMAP_H	2	256	pending			
+include/Gfx/Bitmap.h	ConvertBitmapPalette	b1ebbf2922cc25f0b494f2ad4d2ba4c81645f86a2503f8119b905abd00f09e3d	ifndef GITEN_GFX_BITMAP_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/Blit.h	GetSceneSpriteOffsetX	cff94fc1a1b550bcf84877246c879cc340e1cf3f859bbc925ac76d7a2fa11718	ifndef GITEN_GFX_BLIT_H	1	79	pending			
+include/Gfx/Blit.h	GetSceneSpriteOffsetY	7b05c87b3dd9c97f13c06309a317834e1790de05a995deb24af39419286f1a99	ifndef GITEN_GFX_BLIT_H	1	3	pending			
+include/Gfx/D3DState.h	SetDeviceAlphaBlend	47e9617667edfebdf5d87c874b1a9b83154f970b14439c2adea0c9f6b36b6fbd	ifndef GITEN_GFX_D3DSTATE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/D3DState.h	SetTextureFiltering	a21e84620857e421f8e85a741c3d2b6563f3f338f1f76d88c00df9d0425674ec	ifndef GITEN_GFX_D3DSTATE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/DDError.h	TraceD3DCallError	9e89d55ad0569a5096e8e27ce4a73294ea0fd900de615bf0542d8e36637a533d	ifndef GITEN_GFX_DDERROR_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/DDraw.h	IsPalettizedSurface	f16f9d0e745851de197447963eb54b56b842c5b353f15068dc4a6b5346b511e2	ifndef GITEN_GFX_DDRAW_H	1	16	pending			
+include/Gfx/DDraw.h	InitOffscreenSurfaceDesc	1d701257528aaa1f546682fca604d80d6b847f2ebd52e368eac437129b4ef1c3	ifndef GITEN_GFX_DDRAW_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/DDraw.h	WriteSurfacePixel16	243728fffb94e7cbed46e59c3691c833ef1dc19c56362ebf1a3c50893c20e8ae	ifndef GITEN_GFX_DDRAW_H	1	1	pending			
+include/Gfx/Motion.h	EFFECT_SLOTS	b938e7680c5ef20b2daf3a785ca736ade03ec8d5de23bd4819f32b44473eceeb	ifndef GITEN_GFX_MOTION_H	1	1	pending			
+include/Gfx/Motion.h	EFFECT_IMAGE_SETS	19e29bccaaa2125ca16c7abf55c8e83e8f400e65022b74e0593da351b1c71dcf	ifndef GITEN_GFX_MOTION_H	1	1	pending			
+include/Gfx/Motion.h	EFFECT_ID_NONE	51775f85ea03a81e1bb934a885d36ae3afb4dacb6533760f70bf60dc70be2784	ifndef GITEN_GFX_MOTION_H	1	-1	pending			
+include/Gfx/Motion.h	EFFECT_FRAMES	38fddce22d72122f24913fcdadb0bf3a57e98b8212be8fb83cf644465dc7f259	ifndef GITEN_GFX_MOTION_H	1	7	pending			
+include/Gfx/Motion.h	ApplyEffectPalette	a7ce4d4f67ab5b8b78060ad42e76fd04fb02b6ed4ea5ca9b8e4a7c68d1a9487e	ifndef GITEN_GFX_MOTION_H	1	2	pending			
+include/Gfx/Motion.h	ApplyEffectPalette	a7ce4d4f67ab5b8b78060ad42e76fd04fb02b6ed4ea5ca9b8e4a7c68d1a9487e	ifndef GITEN_GFX_MOTION_H	2	0	pending			
+include/Gfx/Motion.h	ApplyEffectPalette	a7ce4d4f67ab5b8b78060ad42e76fd04fb02b6ed4ea5ca9b8e4a7c68d1a9487e	ifndef GITEN_GFX_MOTION_H	3	1	pending			
+include/Gfx/Motion.h	ApplyEffectPalette	a7ce4d4f67ab5b8b78060ad42e76fd04fb02b6ed4ea5ca9b8e4a7c68d1a9487e	ifndef GITEN_GFX_MOTION_H	4	1	pending			
+include/Gfx/Palette.h	PALETTE_SIZE	c2b2481f1fe95c2f87be96608d9892c42a0e5fcf398be2af8e67bb448a98d808	ifndef GITEN_GFX_PALETTE_H	1	16	pending			
+include/Gfx/Palette.h	PALETTE_ENTRY_NONE	fa5c488b07e2d3126c71289e2435ad3b0769c412db0c68be1d04c281c5996317	ifndef GITEN_GFX_PALETTE_H	1	0xff	pending			
+include/Gfx/Scene.h	LoadRequestedScenePicture	2624c00e168525164a891dfaff427e3a2a21ebeef20b02f940932291b0d6893a	ifndef GITEN_GFX_SCENE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/ScreenLayer.h	SCREEN_LAYER_COUNT	a9f6c373ef1d71fead7ac65330a81277b300f0a21fc833704d031ee1c410e62c	ifndef GITEN_GFX_SCREENLAYER_H	1	15	pending			
+include/Gfx/ScreenLayer.h	PARTY_PANEL_COUNT	b6a72893a3c40a3366aaeb145afc650264308a2ab8d2b958dd1e4ad28d04f258	ifndef GITEN_GFX_SCREENLAYER_H	1	6	pending			
+include/Gfx/ScreenLayer.h	BlitScreenLayer	4e702b013c6d81baa39501000537c7acc274c0ab9146386ac2d2e1115a1cc581	ifndef GITEN_GFX_SCREENLAYER_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/Sprite.h	SPRITE_GROUP_COUNT	f5337d39b0efb0a13f0c8825f971a677fcadfcf0803cb407bee3ca394bd703c7	ifndef GITEN_GFX_SPRITE_H	1	32	pending			
+include/Gfx/Sprite.h	SPRITE_FRAME_COUNT	5fe5c5fcfab820d86a828b2d95105c6811b7054c6c50d14645af3ebc55a4f9df	ifndef GITEN_GFX_SPRITE_H	1	16	pending			
+include/Gfx/Sprite.h	SPRITE_SLOT_COUNT	b1020d4ff85ba9d7d0eed5c562a30653cd1ac5cd248ffa37dcdc40d73a48a8ef	ifndef GITEN_GFX_SPRITE_H	1	32	pending			
+include/Gfx/Sprite.h	SPRITE_UNPLACED	c2ed540f030dc4c3fa4ed7c1630a5286292a2a4f59cf823c04bc245070035faf	ifndef GITEN_GFX_SPRITE_H	1	-1	pending			
+include/Gfx/Sprite.h	IsSpriteFrameIndexOutOfRange	b04f1bb38f7aac126c71793aadb3142e7f87b9be41d0b1a990ca2d1257f236c9	ifndef GITEN_GFX_SPRITE_H	1	0	pending			
+include/Gfx/Sprite.h	IsSpriteFrameIndexOutOfRange	b04f1bb38f7aac126c71793aadb3142e7f87b9be41d0b1a990ca2d1257f236c9	ifndef GITEN_GFX_SPRITE_H	2	1	pending			
+include/Gfx/Sprite.h	IsSpriteFrameIndexOutOfRange	b04f1bb38f7aac126c71793aadb3142e7f87b9be41d0b1a990ca2d1257f236c9	ifndef GITEN_GFX_SPRITE_H	3	0	pending			
+include/Gfx/Sprite.h	IsSpriteFrameIndexOutOfRange	b04f1bb38f7aac126c71793aadb3142e7f87b9be41d0b1a990ca2d1257f236c9	ifndef GITEN_GFX_SPRITE_H	4	1	pending			
+include/Gfx/Texture.h	HasTextureHandle	e75a7a7574e2a8d7f633395c1fdbcd38b6d3ff5b5d075975b8c699bb6d378e4c	ifndef GITEN_GFX_TEXTURE_H	1	0	pending			
+include/Gfx/Texture.h	ReleaseTextureSurfaces	a81c744ac14d09307652e84f6b5ffe6a3924d6b571b6ebb746bca862b489a544	ifndef GITEN_GFX_TEXTURE_H	1	0	pending			
+include/Gfx/Texture.h	ReleaseTextureSurfaces	a81c744ac14d09307652e84f6b5ffe6a3924d6b571b6ebb746bca862b489a544	ifndef GITEN_GFX_TEXTURE_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/Texture.h	ENEMY_TEXTURE_FRAMES	619b4ec14eab48909b04c03ffaa0292c6c69e094725e85f24c5fec219c5c569b	ifndef GITEN_GFX_TEXTURE_H	1	5	pending			
+include/Gfx/Texture.h	OBJECT_TEXTURE_COUNT	308f599ddc065f0cb14569798a373c78bbcd3bac6e2dbe721a7d8077e3f70461	ifndef GITEN_GFX_TEXTURE_H	1	6	pending			
+include/Gfx/Texture.h	SelectNpcBillboardTexture	b389b2c2903211ac5de957721be6f7cae9cc2ca6fd5d36c87df2447b26534d3e	ifndef GITEN_GFX_TEXTURE_H	1	0	pending			
+include/Gfx/Texture.h	SelectNpcBillboardTexture	b389b2c2903211ac5de957721be6f7cae9cc2ca6fd5d36c87df2447b26534d3e	ifndef GITEN_GFX_TEXTURE_H	2	1	pending			
+include/Gfx/Texture.h	SelectNpcBillboardTexture	b389b2c2903211ac5de957721be6f7cae9cc2ca6fd5d36c87df2447b26534d3e	ifndef GITEN_GFX_TEXTURE_H	3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Gfx/VramCell.h	PackCellRow	c02cc54ba2be3ef3f9cc61d8f4bde5b97211c21c811d7bfebdb2b53c5f138e8c	ifndef GITEN_GFX_VRAMCELL_H	1	0	pending			
+include/Gfx/VramCell.h	PackCellRow	c02cc54ba2be3ef3f9cc61d8f4bde5b97211c21c811d7bfebdb2b53c5f138e8c	ifndef GITEN_GFX_VRAMCELL_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Giten/Resource.h	IDB_BITMAP1	08bc2f5d6e727e07b3a0f91a9678cffec98d9bfb7ac5ddd4d775ed86462850c9	ifndef GITEN_GITEN_RESOURCE_H	1	101	pending			
+include/Giten/Resource.h	IDB_BITMAP2	683e229abf7eb58fb5458f9ac66e0765599d4baf307e68c12bbc671352bf35c6	ifndef GITEN_GITEN_RESOURCE_H	1	102	pending			
+include/Giten/Resource.h	IDB_BITMAP3	0abc4c8e0eb332fd0565914a7c65fbf3ae404e8e97b452c92a4d735905149f82	ifndef GITEN_GITEN_RESOURCE_H	1	103	pending			
+include/Giten/Resource.h	IDB_BITMAP4	d54d58222fed3a91b0e8720f00756b6f5761e06387a432c347362cc5cf876076	ifndef GITEN_GITEN_RESOURCE_H	1	104	pending			
+include/Giten/Resource.h	IDB_BITMAP5	ae98c9b80b3d496b137474336a6ab9ab2713eee7c82e4af84cfeed5e8a2e7431	ifndef GITEN_GITEN_RESOURCE_H	1	106	pending			
+include/Giten/Resource.h	IDB_BITMAP6	70b4fcadec392ece5ca708c8be9fa40d71f17dbdd81f195367d4e3c5edf403ba	ifndef GITEN_GITEN_RESOURCE_H	1	107	pending			
+include/Giten/Resource.h	IDB_BITMAP7	2ff348c2980794b1dd3245d9b8c379a152de7ede0df1f29e493c9dec184132d8	ifndef GITEN_GITEN_RESOURCE_H	1	108	pending			
+include/Giten/Resource.h	IDB_BITMAP8	fb95e74d50d54c2966007e85c492f7ea3ef385ea6a352e48dd8b07e2c2fa9d1e	ifndef GITEN_GITEN_RESOURCE_H	1	109	pending			
+include/Giten/Resource.h	IDB_BITMAP9	c1441d997a9eff26a9d4234d3fe196d7001c824e98d26a7ad756249f4b918474	ifndef GITEN_GITEN_RESOURCE_H	1	110	pending			
+include/Giten/Resource.h	IDB_BITMAP10	9c9978b653ec402e0473b78acfa4269088193f2cf02b3dca915c9c72f6c0b669	ifndef GITEN_GITEN_RESOURCE_H	1	111	pending			
+include/Giten/Resource.h	IDB_BITMAP11	a4e1dcc2ed3778742ed1f97e0c26449e5df7303f4150434cb253a749abb4d95b	ifndef GITEN_GITEN_RESOURCE_H	1	112	pending			
+include/Giten/Resource.h	IDB_BITMAP12	b259641767702f091fb03ffd937ba0949d29253d0143643a5e7f312ed54657f6	ifndef GITEN_GITEN_RESOURCE_H	1	113	pending			
+include/Giten/Resource.h	IDB_BITMAP13	0b03ee6d025305c10eb6702378840fd29369d434f2d09aa3c5d5d528bfcf2074	ifndef GITEN_GITEN_RESOURCE_H	1	117	pending			
+include/Giten/Resource.h	IDB_BITMAP14	8de398605870c3d6a434b40af64b9473a967441628b75c8ae5068595e2254186	ifndef GITEN_GITEN_RESOURCE_H	1	119	pending			
+include/Giten/Resource.h	IDB_BITMAP15	49c205a9a033dfce29a2e328b02d152dcca71a4032a07850e2acae6b706b73ac	ifndef GITEN_GITEN_RESOURCE_H	1	120	pending			
+include/Giten/Resource.h	IDB_BITMAP16	1018113fa51e1081b2b86d5176c82dbef2f4b0e7fb5a28e484975068d9c5da1d	ifndef GITEN_GITEN_RESOURCE_H	1	121	pending			
+include/Giten/Resource.h	IDB_BITMAP17	f8985faabe24372e99d8bfeec2bf719d08bbbf0ef786e558e1e783c6cb09df7e	ifndef GITEN_GITEN_RESOURCE_H	1	122	pending			
+include/Giten/Resource.h	IDB_BITMAP18	ce69617fb7dc64e9dbddea52158165b5a9dae7c3591b6ddcb4fd8da11906dcba	ifndef GITEN_GITEN_RESOURCE_H	1	123	pending			
+include/Giten/Resource.h	IDB_BITMAP19	7a4cbb43ff9abed931547101131a1f4e21cf6ed5b34c8fca3132a6cf391964b9	ifndef GITEN_GITEN_RESOURCE_H	1	169	pending			
+include/Giten/Resource.h	IDB_BITMAP20	97972353cde021cb421b463fe7550edbfb79222813a1f5fd3a13831418db4225	ifndef GITEN_GITEN_RESOURCE_H	1	170	pending			
+include/Giten/Resource.h	IDB_BITMAP21	53a9e2300b1226a665fa5e1e0a5ec28b7952eda1639169cb0d89911dc6bf69bc	ifndef GITEN_GITEN_RESOURCE_H	1	171	pending			
+include/Giten/Resource.h	IDB_BITMAP22	7b25bce4ea2658717a5c6e3d459fbbf8e3118fa7c64570b187ed221babd8bfbb	ifndef GITEN_GITEN_RESOURCE_H	1	172	pending			
+include/Giten/Resource.h	IDB_BITMAP23	bd7dd1dc1ce417715dd1f840d8db2f4b0ea200d581b326032e5a533bbd40f259	ifndef GITEN_GITEN_RESOURCE_H	1	173	pending			
+include/Giten/Resource.h	IDB_BITMAP24	02d9e4091ceeed3e203d6b7c0aec501f12a2cce5714fdee83d52fa220ccc395d	ifndef GITEN_GITEN_RESOURCE_H	1	174	pending			
+include/Giten/Resource.h	IDB_BITMAP25	690e89318221302891bca303a1dafdf75fa3e23474114bcabbe414949c42abed	ifndef GITEN_GITEN_RESOURCE_H	1	175	pending			
+include/Giten/Resource.h	IDB_BITMAP26	ea87ac9eba343281f630f150b22f225d7881302a96e97a4d3301ae3d1d45ec63	ifndef GITEN_GITEN_RESOURCE_H	1	176	pending			
+include/Giten/Resource.h	IDB_BITMAP27	bc043895af4627e835c5ab23994a0b7d5248d9d47a3a408c6c9df262f481e5d2	ifndef GITEN_GITEN_RESOURCE_H	1	181	pending			
+include/Giten/Resource.h	IDB_BITMAP28	045b4ff519a3fa5d3ad4546b100a9f9293aa1192f5af08d218a6f72e166f70c7	ifndef GITEN_GITEN_RESOURCE_H	1	182	pending			
+include/Giten/Resource.h	IDB_BITMAP29	4ad4019e09530bfc615011bb7731b5a207206168e8c8f7b40c1754a2cb21e2eb	ifndef GITEN_GITEN_RESOURCE_H	1	219	pending			
+include/Giten/Resource.h	IDB_BITMAP30	edbeec8734b5a03142b497f3f19c3630e2cf46316460bdf4fe14e05f0a0f66a5	ifndef GITEN_GITEN_RESOURCE_H	1	220	pending			
+include/Giten/Resource.h	IDB_BITMAP31	d6380a73d5ac4d00835c20fd6d814e2f0e4d9eb15df9a6592ada286ca6c5692a	ifndef GITEN_GITEN_RESOURCE_H	1	221	pending			
+include/Giten/Resource.h	IDB_BITMAP32	53c37affb7c1a33029fcaf5120e9f44606a4fdb99f0dc927ac88eefb4415820c	ifndef GITEN_GITEN_RESOURCE_H	1	222	pending			
+include/Giten/Resource.h	IDB_BITMAP33	5ab85e5e9bad6e29321b073f6e68f372a261d2983f015b733ba8baa0007eaf4f	ifndef GITEN_GITEN_RESOURCE_H	1	223	pending			
+include/Giten/Resource.h	IDB_BITMAP34	f111340d917f4b9edf4c278d690b02434d1bcbd93bf39f3bb63b02229f9bf026	ifndef GITEN_GITEN_RESOURCE_H	1	225	pending			
+include/Giten/Resource.h	IDB_BITMAP35	09c64ade09d87f4394274c5ec3c66939dea156e4eb73c0054f31ca1e7df65b18	ifndef GITEN_GITEN_RESOURCE_H	1	226	pending			
+include/Giten/Resource.h	IDB_BITMAP36	4772f61bc293265087d1177256ea9bd0ace56ccf2e6887d6ee916db62bc14184	ifndef GITEN_GITEN_RESOURCE_H	1	227	pending			
+include/Giten/Resource.h	IDB_BITMAP37	ddb5dcd998568fce4c3741efa6a95f3e5135ddb6973ddd14d29b9582d4d2b415	ifndef GITEN_GITEN_RESOURCE_H	1	228	pending			
+include/Giten/Resource.h	IDB_BITMAP38	f4fca6088defc108a768d4721178e990e3b160646b67311873ed19f05e0bcf81	ifndef GITEN_GITEN_RESOURCE_H	1	229	pending			
+include/Giten/Resource.h	IDB_BITMAP39	8fe189c376c7218aab9d736700f56cf20783ff3234feac6a72e77687cdd2d52c	ifndef GITEN_GITEN_RESOURCE_H	1	230	pending			
+include/Giten/Resource.h	IDB_BITMAP40	4bb694addabcc3ba807ba54e5e816da0ecd73d7d49e4fee479ad996893838c20	ifndef GITEN_GITEN_RESOURCE_H	1	231	pending			
+include/Giten/Resource.h	IDB_BITMAP41	871b9ea30f0c135f146678841790896d5983323925238132c70d361e82d73623	ifndef GITEN_GITEN_RESOURCE_H	1	234	pending			
+include/Giten/Resource.h	IDB_BITMAP42	33bfd57c05e383dcce4b41f269bce818d7435735b59bcd2bb0b96636099c40c4	ifndef GITEN_GITEN_RESOURCE_H	1	235	pending			
+include/Giten/Resource.h	IDB_BITMAP43	e7c264c4f8bb4751698c78dc20c7352cecbaed6be04e4efd44e8bba17399f0e9	ifndef GITEN_GITEN_RESOURCE_H	1	237	pending			
+include/Giten/Resource.h	IDB_BITMAP44	c48d68fa40fb2af100e1619ebc19939f6b4edc6229809b830f1fe531718e9fbc	ifndef GITEN_GITEN_RESOURCE_H	1	238	pending			
+include/Giten/Resource.h	IDB_BITMAP45	838e18abe2efed239f6a3a00876c7d87970976de26fc9df4a713005cd33149cd	ifndef GITEN_GITEN_RESOURCE_H	1	241	pending			
+include/Giten/Resource.h	IDB_BITMAP46	095de8224ea7b7eeff8e5391004d10256b154cecb2faf13623bee9bd97b271b5	ifndef GITEN_GITEN_RESOURCE_H	1	242	pending			
+include/Giten/Resource.h	IDB_BITMAP47	e060d04754d6b669632350e2ccc527e069459d82ee80d908eb7eb868310df35b	ifndef GITEN_GITEN_RESOURCE_H	1	243	pending			
+include/Giten/Resource.h	IDB_BITMAP48	3f162b7fb98ed4cb47f8031999f93b4a754547ab9ace3d1c89a35a8769600a65	ifndef GITEN_GITEN_RESOURCE_H	1	244	pending			
+include/Giten/Resource.h	IDB_BITMAP49	8c0f92fd7a7eb8ab1c17813ce6674ca0c4c28619b473373849049dc90b10a8dd	ifndef GITEN_GITEN_RESOURCE_H	1	245	pending			
+include/Giten/Resource.h	IDB_MAP_MARKER_PARTY	a75f06b5660e8aba47c64d9306f49406382d82cbb815c930e0d0bdbac12fa73a	ifndef GITEN_GITEN_RESOURCE_H	1	246	pending			
+include/Giten/Resource.h	IDB_MAP_MARKER_COLOR0	98efbd30fd4edb476833a792b92909529ae95f18bd729d035f529fc60893af9a	ifndef GITEN_GITEN_RESOURCE_H	1	247	pending			
+include/Giten/Resource.h	IDB_MAP_MARKER_COLOR2	a97c82f49d02cc0aaeeb8bb06bb20a3fb63d523a73369d08f6a5831c2387c295	ifndef GITEN_GITEN_RESOURCE_H	1	248	pending			
+include/Giten/Resource.h	IDB_MAP_MARKER_COLOR3	5f112bff72a18433bbe46eaef2d91492617f939675319b8c5bb1dcd631d4e7a1	ifndef GITEN_GITEN_RESOURCE_H	1	249	pending			
+include/Giten/Resource.h	IDB_MAP_MARKER_COLOR1	f555b603d124a492316b7b92386ec4f83f3a5c727bfccf482747f9e1519929d5	ifndef GITEN_GITEN_RESOURCE_H	1	250	pending			
+include/Giten/Resource.h	IDB_ANALYZE_NAME_EXPLORING	f1eac358cf34cb79b870bd2a8f06fd2379c231f9e749fdfda397427d8e23980d	ifndef GITEN_GITEN_RESOURCE_H	1	279	pending			
+include/Giten/Resource.h	IDB_BITMAP56	0ba087ff7c7657c8ba64d5781002a47f18c5d56a9d625c896f502ad20149fcae	ifndef GITEN_GITEN_RESOURCE_H	1	280	pending			
+include/Giten/Resource.h	IDB_BITMAP57	11f36588239e956576354522cc65c7f8d4e681d8a7957cfe41b3aa23a87cbee5	ifndef GITEN_GITEN_RESOURCE_H	1	281	pending			
+include/Giten/Resource.h	IDB_BITMAP58	1e267834a7eef0a87722c472b6cb1b67726874eb4d16528bb3ad00eee62b7e75	ifndef GITEN_GITEN_RESOURCE_H	1	282	pending			
+include/Giten/Resource.h	IDB_BITMAP59	9c89256138a72fe42baaf3e4c8601187df3b6b59dc9c9439d22ed93394717c00	ifndef GITEN_GITEN_RESOURCE_H	1	283	pending			
+include/Giten/Resource.h	IDB_BITMAP60	b4fe5739c504f559d46173ed353677bb1fa36ddd76e55a44079bfb89b9923964	ifndef GITEN_GITEN_RESOURCE_H	1	284	pending			
+include/Giten/Resource.h	IDB_BITMAP61	f506da4f9fce0b8ddb2bb24c8e484302cfc67e7a9b717fcfe05b05cae8b9fc2d	ifndef GITEN_GITEN_RESOURCE_H	1	285	pending			
+include/Giten/Resource.h	IDB_BITMAP62	7fbb6e86db674de66e48e8af9b58b1190b4079f0289f3c4fa4991cfd6270127c	ifndef GITEN_GITEN_RESOURCE_H	1	286	pending			
+include/Giten/Resource.h	IDB_BITMAP63	c7518ab3daf8a4a2da193c62b8a868dc87a8a60feb78bc4bc53f9af0309ad47a	ifndef GITEN_GITEN_RESOURCE_H	1	287	pending			
+include/Giten/Resource.h	IDB_BITMAP64	10ce399cfe388671b318938e2482aaac53edc6aae05584d892a2cff53bfcfe8c	ifndef GITEN_GITEN_RESOURCE_H	1	288	pending			
+include/Giten/Resource.h	IDB_BITMAP65	5af2e962325bbff7a59318197143541a097714536e523859d74c250f10f00707	ifndef GITEN_GITEN_RESOURCE_H	1	289	pending			
+include/Giten/Resource.h	IDB_BITMAP66	79d426dc63d11eebceb7dc4765db1f90b9b282e15582fe726d34ffc671030051	ifndef GITEN_GITEN_RESOURCE_H	1	290	pending			
+include/Giten/Resource.h	IDB_BITMAP67	b1691fa8c9edcc0819983918b31a28751d396581509d63fd5fcc24c908000413	ifndef GITEN_GITEN_RESOURCE_H	1	291	pending			
+include/Giten/Resource.h	IDB_BITMAP68	6be181169c0a7c0c48f4b636921d2f5f030ed2dc96ef8ff7f7402ee99b243ca4	ifndef GITEN_GITEN_RESOURCE_H	1	292	pending			
+include/Giten/Resource.h	IDB_BITMAP69	a6521c3d1099cd42551d8d6f486a8a0e1f4c54da74f2a912815f11668a6381f6	ifndef GITEN_GITEN_RESOURCE_H	1	299	pending			
+include/Giten/Resource.h	IDB_BITMAP70	3d923df9e536e2201b152a3c7e62007bce7b1ebbef02a41d3b8ba75191ee98ce	ifndef GITEN_GITEN_RESOURCE_H	1	300	pending			
+include/Giten/Resource.h	IDB_BITMAP71	b47454103f7c5455e9d6c8a0ca5f59aaa08746f9dbc7809bc060b859cb032860	ifndef GITEN_GITEN_RESOURCE_H	1	301	pending			
+include/Giten/Resource.h	IDB_BITMAP72	9d2928dc6740133fb35d0b5822178f67faaf194af54fa79df22e813d5df17fee	ifndef GITEN_GITEN_RESOURCE_H	1	302	pending			
+include/Giten/Resource.h	IDB_BITMAP73	08c260ecf0219cf011d4002bba6e974c6e90fc75a6ba29d65405a31dd5fe51cf	ifndef GITEN_GITEN_RESOURCE_H	1	303	pending			
+include/Giten/Resource.h	IDB_BITMAP74	861d0825ee520bf76d9b6517237fe756479a0942e3f1a6860004b6a9d50f7ab5	ifndef GITEN_GITEN_RESOURCE_H	1	304	pending			
+include/Giten/Resource.h	IDB_BITMAP75	ae3fbde4804d12e14ca5bdfd8dfdc458c7ebbe8473a22d15d0b394ef832e88dc	ifndef GITEN_GITEN_RESOURCE_H	1	305	pending			
+include/Giten/Resource.h	IDB_BITMAP76	d528a9780d8fd195974f1e7827e984c118e58599a1e9d0c8d891fb5c976272b2	ifndef GITEN_GITEN_RESOURCE_H	1	306	pending			
+include/Giten/Resource.h	IDB_BITMAP77	d2a42ae6f3bb9fdff70475bd2e1b2986f8a612097f92f9ed335581c2c9c5b3a3	ifndef GITEN_GITEN_RESOURCE_H	1	307	pending			
+include/Giten/Resource.h	IDB_BITMAP78	62fde0032bef3d356aa748d1054fd5534f14b3c92ed931476b74849fee5eafb7	ifndef GITEN_GITEN_RESOURCE_H	1	308	pending			
+include/Giten/Resource.h	IDB_BITMAP79	3edcde84d53652ce52e3aabc949ed0dd8217d583f6ae7d53863997934812659f	ifndef GITEN_GITEN_RESOURCE_H	1	309	pending			
+include/Giten/Resource.h	IDB_BITMAP80	52b6f59130b45fe94ba1a53eedb9b66bf54392f5551d61ab714c4b07f1742dfc	ifndef GITEN_GITEN_RESOURCE_H	1	310	pending			
+include/Giten/Resource.h	IDB_BITMAP81	bf4df5c3009e6035d3dbd46bf7a9a57b65b0735c173bcbcaad5b35e3a4745491	ifndef GITEN_GITEN_RESOURCE_H	1	311	pending			
+include/Giten/Resource.h	IDB_BITMAP82	716b0ce7b8e4c5291778fef7abd130fe86b2f26e415855b63549fe41ea221aa6	ifndef GITEN_GITEN_RESOURCE_H	1	312	pending			
+include/Giten/Resource.h	IDB_BITMAP83	82e574bb7d049d18dd5b97f1a1fba34555d5d4bd4273dcff4ec95e388953b1e4	ifndef GITEN_GITEN_RESOURCE_H	1	313	pending			
+include/Giten/Resource.h	IDB_BITMAP84	a409fb8225f588dac40285c5f7c64288e95052b06ac352a5e076924ec80d3a33	ifndef GITEN_GITEN_RESOURCE_H	1	314	pending			
+include/Giten/Resource.h	IDB_BITMAP85	397588c1b6b055daf664ff55d70c3bf8e430a2e11e6d1cb32a2d803deb09b2e1	ifndef GITEN_GITEN_RESOURCE_H	1	315	pending			
+include/Giten/Resource.h	IDB_BITMAP86	848e2a708ff8f3d1a9500fee7376905d453e2e3eba03201ae0e24bb7d2320e02	ifndef GITEN_GITEN_RESOURCE_H	1	316	pending			
+include/Giten/Resource.h	IDB_BITMAP87	09b75ea3e62da02fba13529bf19a673cb19f7e55c5c2eee879704cbb9f30bfef	ifndef GITEN_GITEN_RESOURCE_H	1	317	pending			
+include/Giten/Resource.h	IDB_BITMAP88	dd31db67c8a73cb75aa66da18f108eb14acc975595908773618d21ee192abb6a	ifndef GITEN_GITEN_RESOURCE_H	1	318	pending			
+include/Giten/Resource.h	IDB_BITMAP89	942fccafba7b5d3f0e3ad151279532b680521e7e639cdddab0649be91ec18782	ifndef GITEN_GITEN_RESOURCE_H	1	319	pending			
+include/Giten/Resource.h	IDB_BITMAP90	7e24ce9e8d15d3f68cdffc615414a0d64a3cb02d31c17bc6717d9dad80fcba07	ifndef GITEN_GITEN_RESOURCE_H	1	320	pending			
+include/Giten/Resource.h	IDB_BITMAP91	e0c8caf544d78804ca586d35f86571dc527b3e1bf00c43fb35b20ebb31f2342a	ifndef GITEN_GITEN_RESOURCE_H	1	321	pending			
+include/Giten/Resource.h	IDB_BITMAP92	aa6c14bc9b94eeaf89ed3a401d0c8ef4f5f78cb10f4f6cef7b48fd5a4150745e	ifndef GITEN_GITEN_RESOURCE_H	1	322	pending			
+include/Giten/Resource.h	IDB_BITMAP93	296317d8a29afa3db56eed2e2834e1386419a1d886709cf0400235e40da41f19	ifndef GITEN_GITEN_RESOURCE_H	1	323	pending			
+include/Giten/Resource.h	IDB_BITMAP94	c88c68d68269fa541a04c3d76bc01faad7694d3404e46d1f3ca602284be01a17	ifndef GITEN_GITEN_RESOURCE_H	1	324	pending			
+include/Giten/Resource.h	IDB_BITMAP95	3c7931bcac32aaeeedfe08e8c701b0b37fb473c858ebd0396d8d97071de7bca2	ifndef GITEN_GITEN_RESOURCE_H	1	325	pending			
+include/Giten/Resource.h	IDB_BITMAP96	0e0dccd99985a30ec4045a503c65fd87b8520a2c0cfe513c04a1f9e66863a10d	ifndef GITEN_GITEN_RESOURCE_H	1	326	pending			
+include/Giten/Resource.h	IDB_BITMAP97	6379311f6f05544d390fdfcba805c19fd0d78d2333aa5c97f48567e71aad2191	ifndef GITEN_GITEN_RESOURCE_H	1	327	pending			
+include/Giten/Resource.h	IDB_BITMAP98	dc8b2126af71843270b0c5277df866fa839964c5385738d7723d83cfe7033b12	ifndef GITEN_GITEN_RESOURCE_H	1	328	pending			
+include/Giten/Resource.h	IDB_BITMAP99	f9385d8065b1cc5484625269a00e8a3d3abb092729c409dec9a3bfa6a1a92b2d	ifndef GITEN_GITEN_RESOURCE_H	1	329	pending			
+include/Giten/Resource.h	IDB_BITMAP100	83f96f3939b419c3866f44c0bebdd5040629917144a76f977323dcc8db119d8d	ifndef GITEN_GITEN_RESOURCE_H	1	330	pending			
+include/Giten/Resource.h	IDB_BITMAP101	f100637cf97f79ec2572a38a6644c1a67feac25c3bf51ff99a584fc8a159600f	ifndef GITEN_GITEN_RESOURCE_H	1	331	pending			
+include/Giten/Resource.h	IDB_BITMAP102	9b71a08339b86890c485e7f67f0eb070e56211b513b6dcfa25d20258b0427496	ifndef GITEN_GITEN_RESOURCE_H	1	332	pending			
+include/Giten/Resource.h	IDB_BITMAP103	669245895497e1c3f055db12181604c59618914b1db7d79b7afbeff99ec849ce	ifndef GITEN_GITEN_RESOURCE_H	1	333	pending			
+include/Giten/Resource.h	IDB_BITMAP104	4770791685cf470edf89d227e8ef35dfe6763e67789cf9545a467c87ebebac53	ifndef GITEN_GITEN_RESOURCE_H	1	334	pending			
+include/Giten/Resource.h	IDB_BITMAP105	00686c8e49534fa8eeaae0e1f9468d63e3172ab84df18d557db4da082e274147	ifndef GITEN_GITEN_RESOURCE_H	1	335	pending			
+include/Giten/Resource.h	IDB_BITMAP106	4d5b7d05e3125f9f004bcb0b1d8dd9bea3a0cb976eefe61b8812ee6dc40e4d8e	ifndef GITEN_GITEN_RESOURCE_H	1	336	pending			
+include/Giten/Resource.h	IDB_BITMAP107	df8d0609db1a702787c27846dbe026154e57b0b0ab455b5b133b30976bd2698a	ifndef GITEN_GITEN_RESOURCE_H	1	338	pending			
+include/Giten/Resource.h	IDB_BITMAP108	69a5bc5d8a55d3d264b15202da5ad40bd5d62252bff3e658e3b8f85eee69f213	ifndef GITEN_GITEN_RESOURCE_H	1	339	pending			
+include/Giten/Resource.h	IDB_BITMAP109	c969cc8481624d2cb169970d4542722074b556288f8afd51fab39b32edc723e5	ifndef GITEN_GITEN_RESOURCE_H	1	340	pending			
+include/Giten/Resource.h	IDB_BITMAP110	1635514b379703a5e22ad712f91d314565d5ac12795587b8159fa24cd375f77b	ifndef GITEN_GITEN_RESOURCE_H	1	341	pending			
+include/Giten/Resource.h	IDB_BITMAP111	002efc9b4c4ef25b3ac67a6c12edea86b0597f97ff4427bb0c2c010207984212	ifndef GITEN_GITEN_RESOURCE_H	1	342	pending			
+include/Giten/Resource.h	IDB_BITMAP112	eac299b3a9712d36f01b479de4316fb0a5fecab932913c75dfd0c6e315347731	ifndef GITEN_GITEN_RESOURCE_H	1	343	pending			
+include/Giten/Resource.h	IDB_BITMAP113	edb758a7dfc955618e8437f9e7b297fc63f02c4047dfac8065e94acafdc73515	ifndef GITEN_GITEN_RESOURCE_H	1	344	pending			
+include/Giten/Resource.h	IDB_BITMAP114	d59cdeaa59d2b55d7661233a16a6e764685ce64f91a308aa32467202d27c62ce	ifndef GITEN_GITEN_RESOURCE_H	1	345	pending			
+include/Giten/Resource.h	IDB_BITMAP115	f4949d3fc86c9b6ea8a43c183e396bcf377a83cbfddffa1de4390e2a8f12de44	ifndef GITEN_GITEN_RESOURCE_H	1	346	pending			
+include/Giten/Resource.h	IDB_BITMAP116	f87154346bb136fd5c1e94f396ce5dc2076f27f672084343c33e4889e83f5761	ifndef GITEN_GITEN_RESOURCE_H	1	347	pending			
+include/Giten/Resource.h	IDB_BITMAP117	8a7ea4feeed1dccc9afdaa21e7ed8e234268d0106985982c1134796d35ef0ca6	ifndef GITEN_GITEN_RESOURCE_H	1	348	pending			
+include/Giten/Resource.h	IDB_BITMAP118	4168d65498611455a5ab78f75e64c04e24af1a22092bb2278548e80b3d736e92	ifndef GITEN_GITEN_RESOURCE_H	1	349	pending			
+include/Giten/Resource.h	IDB_BITMAP119	f3a6c1303c610b135977b13638e26927829bc0afdd7090ce1de2b1ae38cf118e	ifndef GITEN_GITEN_RESOURCE_H	1	350	pending			
+include/Giten/Resource.h	IDB_BITMAP120	789398d979421482d91c169f5da14010c988dcce6adfe60728516ef29ecd2420	ifndef GITEN_GITEN_RESOURCE_H	1	351	pending			
+include/Giten/Resource.h	IDB_BITMAP121	00981288aa990b21b5efdfe69a8cfaa0d7937ad5ab8113ebd5d4fbbc86684bef	ifndef GITEN_GITEN_RESOURCE_H	1	352	pending			
+include/Giten/Resource.h	IDB_BITMAP122	6f297ec1bc94b9c2cee0c3913c4658a71eccc175fb7bbc0454d3f4bc2f33e4c7	ifndef GITEN_GITEN_RESOURCE_H	1	353	pending			
+include/Giten/Resource.h	IDB_BITMAP123	0ce061b9557c25b0472e6fc0c7ab8417c883b3103275f593c60f50d0f4b152ee	ifndef GITEN_GITEN_RESOURCE_H	1	354	pending			
+include/Giten/Resource.h	IDB_BITMAP124	c0f034a78d77fff52740bb70a27821e97a9d9fa755e1acb2d367d2dc1b2ce800	ifndef GITEN_GITEN_RESOURCE_H	1	355	pending			
+include/Giten/Resource.h	IDB_BITMAP125	bb7eeff9005eb276e7d00f7af0543b844c9edbea3b71820a144de8b2ae26ec94	ifndef GITEN_GITEN_RESOURCE_H	1	356	pending			
+include/Giten/Resource.h	IDB_BITMAP126	b336c9976aaedd56fbc750153ce599be3c62cfc25212eae6a84550c1901490aa	ifndef GITEN_GITEN_RESOURCE_H	1	357	pending			
+include/Giten/Resource.h	IDB_BITMAP127	994ee777c70e74cdff0e9ee431ec7a6bb7c0ecb82717257bbb47d7287bf7da51	ifndef GITEN_GITEN_RESOURCE_H	1	358	pending			
+include/Giten/Resource.h	IDB_BITMAP128	3f8e8c2dd9a6999dbc89254d2fd7c84644a89fa954776ba62b30384fca0c1bc1	ifndef GITEN_GITEN_RESOURCE_H	1	364	pending			
+include/Giten/Resource.h	IDB_BITMAP129	ec1d8b769d215d96e587288959156d7c7fb79f0da9c9304743a3a2b344f5887e	ifndef GITEN_GITEN_RESOURCE_H	1	366	pending			
+include/Giten/Resource.h	IDB_BITMAP130	e4a51ec4e93c3b73eb6ff1c57e9bc5147e383bc21a0829d0e574ab1be854592c	ifndef GITEN_GITEN_RESOURCE_H	1	367	pending			
+include/Giten/Resource.h	IDB_BITMAP131	c54339d91e8a49e2c2fe3196e1ae13d59d3296af607010317f447f348fc03bce	ifndef GITEN_GITEN_RESOURCE_H	1	368	pending			
+include/Giten/Resource.h	IDB_BITMAP132	be017b834f789319daf0e4ea631a7ccc3a217b452c7bbe176ae8b8876ba51fe4	ifndef GITEN_GITEN_RESOURCE_H	1	369	pending			
+include/Giten/Resource.h	IDB_BITMAP133	6626a098438bc33ed0909971da2a309676102f7eeeb346143b00203c3b659a85	ifndef GITEN_GITEN_RESOURCE_H	1	370	pending			
+include/Giten/Resource.h	IDB_BITMAP134	973c6a8a4d476e1d74eb51bb6305220d5d2a5bb1a9f39ee2a373092b6506c151	ifndef GITEN_GITEN_RESOURCE_H	1	371	pending			
+include/Giten/Resource.h	IDB_BITMAP135	560e77e68c82ae980af61b1a3aff56919b2147f822689c0728869a2f826ce178	ifndef GITEN_GITEN_RESOURCE_H	1	372	pending			
+include/Giten/Resource.h	IDB_BITMAP136	d9034d616b7d1a16ac2bc2b2c34f37bbdb99b53a021e4f0add958986fea5bf80	ifndef GITEN_GITEN_RESOURCE_H	1	373	pending			
+include/Giten/Resource.h	IDB_BITMAP137	9f17c5765a10ab03646eb56adacefa399c29d8ce20ad5e68badcaada2a9cf74c	ifndef GITEN_GITEN_RESOURCE_H	1	374	pending			
+include/Giten/Resource.h	IDB_BITMAP138	94a2a020c400ea423f9fe0e1c6437c6f1cb22338e7b71f1a76338b19e04d35b5	ifndef GITEN_GITEN_RESOURCE_H	1	375	pending			
+include/Giten/Resource.h	IDB_BITMAP139	d921e64f20643f9fc455c66318e4393b00714b41a830f46c379a045e7df15aa6	ifndef GITEN_GITEN_RESOURCE_H	1	376	pending			
+include/Giten/Resource.h	IDB_BITMAP140	90cd551448dd9b4a3e452b340696f8abd2077a56aa821cfb0212ab69da63a647	ifndef GITEN_GITEN_RESOURCE_H	1	377	pending			
+include/Giten/Resource.h	IDB_BITMAP141	19fb2631be94f0eb4b61f558c4d57f4d6d8490ab1941555a198d4c11dd28b9fe	ifndef GITEN_GITEN_RESOURCE_H	1	378	pending			
+include/Giten/Resource.h	IDB_BITMAP142	97343081a73b2c0d375c8cb8eda5f1bf68d4c800c8678af7adb3fffd6e6bbd54	ifndef GITEN_GITEN_RESOURCE_H	1	379	pending			
+include/Giten/Resource.h	IDB_BITMAP143	29c8d6f6e22b9e64a7d79bbd64c5b24fd9878799cc0f23e852830cd512c54c75	ifndef GITEN_GITEN_RESOURCE_H	1	380	pending			
+include/Giten/Resource.h	IDB_BITMAP144	fa79c8652c8291e8749c07d030be40a7302a4ef07800ea417d3dbc6fd982e682	ifndef GITEN_GITEN_RESOURCE_H	1	381	pending			
+include/Giten/Resource.h	IDB_BITMAP145	a4474f6068695c0089c129d19673b3f2240e4777d27b2af91457ca2059d980ba	ifndef GITEN_GITEN_RESOURCE_H	1	382	pending			
+include/Giten/Resource.h	IDB_BITMAP146	b31fa116f7a83a322bcfa9a1a0adb002426719b4307572d60aea463d865e014c	ifndef GITEN_GITEN_RESOURCE_H	1	475	pending			
+include/Giten/Resource.h	IDB_BITMAP147	240a05058376760ba0077d2f2aa6547b51ee4df2f8035ca4858415fb9af8dc96	ifndef GITEN_GITEN_RESOURCE_H	1	476	pending			
+include/Giten/Resource.h	IDB_BITMAP148	e47f6ff297f38f001210693d3d6f9088fd511d65be2e31bf9af00f270931faf7	ifndef GITEN_GITEN_RESOURCE_H	1	477	pending			
+include/Giten/Resource.h	IDB_BITMAP149	1136f275fc67dbc9a9ddf12f8b247dd17f7a0f53a4b4da0c3902ad3c07545a21	ifndef GITEN_GITEN_RESOURCE_H	1	478	pending			
+include/Giten/Resource.h	IDB_BITMAP150	9d1e13b1404408f25aca1ca41261b82493e4febb42d96302a6dc634b912aca87	ifndef GITEN_GITEN_RESOURCE_H	1	479	pending			
+include/Giten/Resource.h	IDB_BITMAP151	d5f1caecc0504444c245c539a0ee662ae411fbdb01e69e987693e2a647d5bbcd	ifndef GITEN_GITEN_RESOURCE_H	1	480	pending			
+include/Giten/Resource.h	IDB_BITMAP152	405bd2e085f85948b6e2945ca2b1455a6aaf9d5d5370bed5300f4a9164831a05	ifndef GITEN_GITEN_RESOURCE_H	1	481	pending			
+include/Giten/Resource.h	IDB_BITMAP153	4d35ed0f765c21937184a45b969de1c4099d17c9279566757d7dece6e9c25758	ifndef GITEN_GITEN_RESOURCE_H	1	482	pending			
+include/Giten/Resource.h	IDB_BITMAP154	95420882b1add6a261b047f83861cdf45d0b047a63e6656e200ec7ed126d10ab	ifndef GITEN_GITEN_RESOURCE_H	1	483	pending			
+include/Giten/Resource.h	IDB_BITMAP155	9391475b7bd3f525371198784b72ba3ec57ea6673b90b03c3fd47c713b1cc678	ifndef GITEN_GITEN_RESOURCE_H	1	484	pending			
+include/Giten/Resource.h	IDB_BITMAP156	31f8c43bdc243873997cc75e4f709583139e1ce7bffdf642b375cff9d3f66ea1	ifndef GITEN_GITEN_RESOURCE_H	1	485	pending			
+include/Giten/Resource.h	IDB_BITMAP157	048fd87f9f188e6f8f44446b378d0243c7228c19d196e16eb3fca9a743043a92	ifndef GITEN_GITEN_RESOURCE_H	1	486	pending			
+include/Giten/Resource.h	IDB_BITMAP158	d62ce18fc8352d2cf12f3afa3108a54645158ad34e422b85f2020ed6510db792	ifndef GITEN_GITEN_RESOURCE_H	1	487	pending			
+include/Giten/Resource.h	IDB_BITMAP159	06d39a7b8e8c7f37a6120918bccd114d0fa43f52be687503b8953e590585ff9d	ifndef GITEN_GITEN_RESOURCE_H	1	488	pending			
+include/Giten/Resource.h	IDB_BITMAP160	fff28171a9bf801221dac3ecdc06eb426d8866b977ba7c7cac9753051c9e013a	ifndef GITEN_GITEN_RESOURCE_H	1	489	pending			
+include/Giten/Resource.h	IDB_BITMAP161	8671e304f7d9dca920f68ac58d75cb9e52c3ed968ca4040d3f284337d793f794	ifndef GITEN_GITEN_RESOURCE_H	1	490	pending			
+include/Giten/Resource.h	IDB_BITMAP162	e0f5c0657d297359cb461119ca50eab3bcf82929830c66b231df944cc96a99fc	ifndef GITEN_GITEN_RESOURCE_H	1	491	pending			
+include/Giten/Resource.h	IDB_BITMAP163	89c8f5d9cae02320ed366141cd052d6025b62945dd3a7cffd372d60cf46b6f2c	ifndef GITEN_GITEN_RESOURCE_H	1	492	pending			
+include/Giten/Resource.h	IDB_BITMAP164	449f21d9de11d4f895ee4358908574f2a4d90e040b688ca4e2ac50ba8b641029	ifndef GITEN_GITEN_RESOURCE_H	1	493	pending			
+include/Giten/Resource.h	IDB_BITMAP165	44d0caa03360ee13a40d340734273ea3f39221a27610188933a3bd94d853bdd6	ifndef GITEN_GITEN_RESOURCE_H	1	494	pending			
+include/Giten/Resource.h	IDB_BITMAP166	93d36f1adcad6fe5af632e1ca047b263178ad58129a95a53193e395e3b6f395e	ifndef GITEN_GITEN_RESOURCE_H	1	495	pending			
+include/Giten/Resource.h	IDB_BITMAP167	d6a3dd7136aadd75109212454f40a3a69436f19594187d04d01715e3f5656991	ifndef GITEN_GITEN_RESOURCE_H	1	496	pending			
+include/Giten/Resource.h	IDB_BITMAP168	334ef05ed84fd3d971142f42aa8f0307e5a6d4f0362f5183c9a9171cd25ce023	ifndef GITEN_GITEN_RESOURCE_H	1	497	pending			
+include/Giten/Resource.h	IDB_BITMAP169	5ce9e05cde69cc336a25cdada6004db775617557d3955e5b9ddebadeebed7db1	ifndef GITEN_GITEN_RESOURCE_H	1	498	pending			
+include/Giten/Resource.h	IDB_BITMAP170	e2ff25e6c1841893952840cae055e73b2ce9be0fc938a5ec0f20b0c5c2f203b2	ifndef GITEN_GITEN_RESOURCE_H	1	499	pending			
+include/Giten/Resource.h	IDB_BITMAP171	a1bbba84d8650b0a80bf2e2489c6a34643c5068e627e90321a3cc5445d0e3029	ifndef GITEN_GITEN_RESOURCE_H	1	500	pending			
+include/Giten/Resource.h	IDB_BITMAP172	cd494cc446b8e673da112001993de91629618206f14674a954a17366e3f058a1	ifndef GITEN_GITEN_RESOURCE_H	1	503	pending			
+include/Giten/Resource.h	IDB_BITMAP173	2f45f8fae23e34fb62a02630adc42ac275c7f8f9de550f45b6df056f85be8dff	ifndef GITEN_GITEN_RESOURCE_H	1	504	pending			
+include/Giten/Resource.h	IDB_BITMAP174	1c8ca3b20ff5495802644e0af02af0d78a962bdc22201836c691c7a91eb3406b	ifndef GITEN_GITEN_RESOURCE_H	1	505	pending			
+include/Giten/Resource.h	IDB_BITMAP175	8efd1f265225c929847de1005e4eded17fa84da63538ee566c78065278f209ad	ifndef GITEN_GITEN_RESOURCE_H	1	506	pending			
+include/Giten/Resource.h	IDB_BITMAP176	e2c96aa7a0598452f3197ccc839f48e79f74bbe73af1d023e3334b7f0a101d17	ifndef GITEN_GITEN_RESOURCE_H	1	507	pending			
+include/Giten/Resource.h	IDB_BITMAP177	be76fcb6aa8d3f4ec26dc5413b5a792e267d74aaed20a2c54580a4058bd4bdbb	ifndef GITEN_GITEN_RESOURCE_H	1	508	pending			
+include/Giten/Resource.h	IDB_BITMAP178	953683083e3da11827361240b2a5465ebf5b502f683f0655463c5135afccfe3b	ifndef GITEN_GITEN_RESOURCE_H	1	509	pending			
+include/Giten/Resource.h	IDB_BITMAP179	263b6ca4f48055f2320ac3a5eefcbd70fcfa21089b05a4c354791dd4e29ca85f	ifndef GITEN_GITEN_RESOURCE_H	1	510	pending			
+include/Giten/Resource.h	IDB_BITMAP180	3ac8cd744411cd3729ad6741d425a56afb7deda48b467e0b45a7e07d0f2ec428	ifndef GITEN_GITEN_RESOURCE_H	1	511	pending			
+include/Giten/Resource.h	IDB_BITMAP181	e9fe1b8da63d3596682d0383fd1f63b1b635a1661b0ca47da4fa6162a55bf878	ifndef GITEN_GITEN_RESOURCE_H	1	515	pending			
+include/Giten/Resource.h	IDB_BITMAP182	e28e0114dfa6932118c1f66d6e7aea6f0421587be9a4fa1d201d98d7620a9c35	ifndef GITEN_GITEN_RESOURCE_H	1	516	pending			
+include/Giten/Resource.h	IDB_BITMAP183	d0dbb4607721c027715c77a5225c002d8537ec9b09923164e97836326de2cd7d	ifndef GITEN_GITEN_RESOURCE_H	1	517	pending			
+include/Giten/Resource.h	IDB_BITMAP184	5d527825256b51aed718fea72f67892616d0231d37dbce09dbb60718d602006d	ifndef GITEN_GITEN_RESOURCE_H	1	518	pending			
+include/Giten/Resource.h	IDB_BITMAP185	4fd4817a3a591fd9e94dd2fdda1cb6f302056083151af214c70a7a2b25f308f4	ifndef GITEN_GITEN_RESOURCE_H	1	519	pending			
+include/Giten/Resource.h	IDB_BITMAP186	79f180adda40b0d91597c59b2e8e9ec1c6fa86561965da6daf4a356c4ac768d7	ifndef GITEN_GITEN_RESOURCE_H	1	520	pending			
+include/Giten/Resource.h	IDB_BITMAP187	9e5451b20cbaac45502abedc991310af0351444e622bca40e7eb2d3bb019a766	ifndef GITEN_GITEN_RESOURCE_H	1	521	pending			
+include/Giten/Resource.h	IDB_BITMAP188	09bef1780f4ea7cd41a4864bc9f074d9ff3c6c8b708b22beb2f2c3dbe10fdcc3	ifndef GITEN_GITEN_RESOURCE_H	1	524	pending			
+include/Giten/Resource.h	IDB_BITMAP189	d374f12e5b0a324751e0499faaeaccb65579b39e721342e63a631d361dcbf053	ifndef GITEN_GITEN_RESOURCE_H	1	525	pending			
+include/Giten/Resource.h	IDB_BITMAP190	d2b2909768ce1d7113a48fad17236e3b0bd6f199c0c43720ac221b8f80ed2d95	ifndef GITEN_GITEN_RESOURCE_H	1	526	pending			
+include/Giten/Resource.h	IDB_BITMAP191	0cd28301018ba3806c3fdff12c3da7055c3a1318064715d7bee804e44a02d19b	ifndef GITEN_GITEN_RESOURCE_H	1	527	pending			
+include/Giten/Resource.h	IDB_BITMAP192	255df0b92dcc9fdeeed5bc20dbdbe4c62960a0ca8aca475151e17533925a1ecb	ifndef GITEN_GITEN_RESOURCE_H	1	528	pending			
+include/Giten/Resource.h	IDB_BITMAP193	5fc71aeecbc561d0fd984b89d7f6feb869f69b5fa155c0f8506b243c83399293	ifndef GITEN_GITEN_RESOURCE_H	1	529	pending			
+include/Giten/Resource.h	IDB_BITMAP194	3f06048af83f0f6a2c1b3f52406785d70dfbeef8cc2d019e338dc1fcb631b25f	ifndef GITEN_GITEN_RESOURCE_H	1	530	pending			
+include/Giten/Resource.h	IDB_BITMAP195	5268543e17b0e5c6c413872116b36edd405824afd10fd067fc125caaca798b88	ifndef GITEN_GITEN_RESOURCE_H	1	531	pending			
+include/Giten/Resource.h	IDB_BITMAP196	469cab315728f721c5cb8af31c589f133d5a6a05bea33f7e4c7ac8792890f35e	ifndef GITEN_GITEN_RESOURCE_H	1	532	pending			
+include/Giten/Resource.h	IDB_BITMAP197	a20330959a1a8417348df0db9de769239f0788970555e5e5a8da983cb9521bf9	ifndef GITEN_GITEN_RESOURCE_H	1	533	pending			
+include/Giten/Resource.h	IDB_BITMAP198	88f20b0c18f96cb0fc8a45b2cb16f3d415faf1de9239450326c3d989624d8ee7	ifndef GITEN_GITEN_RESOURCE_H	1	534	pending			
+include/Giten/Resource.h	IDB_BITMAP199	fc6d7d49b45d94921c5e357e6d8ba55465264f798de25de96490f039bd3397b9	ifndef GITEN_GITEN_RESOURCE_H	1	535	pending			
+include/Giten/Resource.h	IDB_BITMAP200	e1b08db74f93c2d6f8de7986d984667885f1ce539b1af24188efbbbe41d33d4f	ifndef GITEN_GITEN_RESOURCE_H	1	536	pending			
+include/Giten/Resource.h	IDB_BITMAP201	35a827d95dbcd2a61fc23d282210519d684fdf492a6f50629cf1806231a817f4	ifndef GITEN_GITEN_RESOURCE_H	1	537	pending			
+include/Giten/Resource.h	IDB_BITMAP202	a89c87dc75c5855c7a8488d4d038dbfc8174fb954290066bec6f01c0be608bb7	ifndef GITEN_GITEN_RESOURCE_H	1	538	pending			
+include/Giten/Resource.h	IDB_BITMAP203	c1f0eea2c5cb04a376af09dbae8e480cf291222d6ca1a297b49f45b7c00743d2	ifndef GITEN_GITEN_RESOURCE_H	1	539	pending			
+include/Giten/Resource.h	IDB_BITMAP204	44b3395e2a8849d4635b7abe2701eabc6ae78448299a7eafd7b0b894de591f33	ifndef GITEN_GITEN_RESOURCE_H	1	540	pending			
+include/Giten/Resource.h	IDB_BITMAP205	ddaf62ffe4e4438823f0e2600a740bc44f5a48b6b35016467437e186e9786923	ifndef GITEN_GITEN_RESOURCE_H	1	541	pending			
+include/Giten/Resource.h	IDB_BITMAP206	46260fb71479913aaa8ea70a7e129923ba944975b1a456b483853396a6200900	ifndef GITEN_GITEN_RESOURCE_H	1	542	pending			
+include/Giten/Resource.h	IDB_BITMAP207	58fbb6d49035f5c19d3c9cca64ac081e68f3a9660b15d25b7739c276243ce239	ifndef GITEN_GITEN_RESOURCE_H	1	543	pending			
+include/Giten/Resource.h	IDB_BITMAP208	b9de0412d0906e89194d2e278b430085a4982ab5222244d1f211cdc9f68c5e69	ifndef GITEN_GITEN_RESOURCE_H	1	544	pending			
+include/Giten/Resource.h	IDB_BITMAP209	8a977b58d659d93c466ea6e5247abd74106c3a1e19ce766b5420154d2975fd63	ifndef GITEN_GITEN_RESOURCE_H	1	545	pending			
+include/Giten/Resource.h	IDB_BITMAP210	b487fd4efbdaf85ea7ca577412ef4e4e5ffb484140cc4b934c228c162ccca797	ifndef GITEN_GITEN_RESOURCE_H	1	546	pending			
+include/Giten/Resource.h	IDB_BITMAP211	4028d8fb4601880b6bbece2fc62fc1ff128e071916c6c2d30f8aa09667b2236b	ifndef GITEN_GITEN_RESOURCE_H	1	547	pending			
+include/Giten/Resource.h	IDB_BITMAP212	e9615e669d346ece22ebfdaeafec5601c1485d8fdd2f3ae6bc4f9015a7cad721	ifndef GITEN_GITEN_RESOURCE_H	1	548	pending			
+include/Giten/Resource.h	IDB_BITMAP213	a138e5a596a78b6ff9ef68c57f054387f51efe13da525a544db849d62208b53a	ifndef GITEN_GITEN_RESOURCE_H	1	549	pending			
+include/Giten/Resource.h	IDB_BITMAP214	a1c35d93727c965a7ffb0f775ae2d44d7254831c4af693953a217cbe46ee9499	ifndef GITEN_GITEN_RESOURCE_H	1	550	pending			
+include/Giten/Resource.h	IDB_BITMAP215	d52b7fba26de32f1c5e525415dfd44130983cb90aae7f2c6e3cd3817c5705587	ifndef GITEN_GITEN_RESOURCE_H	1	551	pending			
+include/Giten/Resource.h	IDB_BITMAP216	a78f22b0fb05c4bd3f8378684e8c9a7d647c17f894411cb1718d6e23162796cc	ifndef GITEN_GITEN_RESOURCE_H	1	552	pending			
+include/Giten/Resource.h	IDB_BITMAP217	c29972ddc3bf9d8b4f7a59ba26c9143eb83fe4c3c1aecfa0929538547b50ba0e	ifndef GITEN_GITEN_RESOURCE_H	1	553	pending			
+include/Giten/Resource.h	IDB_BITMAP218	daa5ab26d3f25d864786ace6175dce0fb142f27d55dc5bade9f60e8d82392a93	ifndef GITEN_GITEN_RESOURCE_H	1	554	pending			
+include/Giten/Resource.h	IDB_BITMAP219	91ce590808577a148758fb7cc909116a85ac353bcc529db19f227a2596f72e78	ifndef GITEN_GITEN_RESOURCE_H	1	555	pending			
+include/Giten/Resource.h	IDB_BITMAP220	2980c5f6da39b54b465e83fd1c0a6523a8ccbb076aba2436852fbbc3da3cd837	ifndef GITEN_GITEN_RESOURCE_H	1	556	pending			
+include/Giten/Resource.h	IDB_BITMAP221	33fb60234bd56ca93f7624178e6b402f82e437cd692f8e7090f69234c995b81a	ifndef GITEN_GITEN_RESOURCE_H	1	557	pending			
+include/Giten/Resource.h	IDB_BITMAP222	07d4f371d67e08aaab049479f0ad0c457eb54e7ebb038d3da9e7d9ff0810c60d	ifndef GITEN_GITEN_RESOURCE_H	1	558	pending			
+include/Giten/Resource.h	IDB_BITMAP223	b6e3703b2c57fe798b716e8a33459e44237f3bc593fd7f64260a535913b77d30	ifndef GITEN_GITEN_RESOURCE_H	1	559	pending			
+include/Giten/Resource.h	IDB_BITMAP224	7a7155b97e25d0c5b7fe12d002f5557c5e6de380fa74bcb9519e1c528bfaf96b	ifndef GITEN_GITEN_RESOURCE_H	1	560	pending			
+include/Giten/Resource.h	IDB_BITMAP225	37ca6beac9cfacf238f0ac6fb95acb4f5a78ca5dd85aaa7eff8ced1b714344ce	ifndef GITEN_GITEN_RESOURCE_H	1	561	pending			
+include/Giten/Resource.h	IDB_BITMAP226	b9216ae1b76fc421d20e81510ebfad29b33b57066cc7311a0d2632df39d696c0	ifndef GITEN_GITEN_RESOURCE_H	1	562	pending			
+include/Giten/Resource.h	IDB_BITMAP227	f9c4d2da3eff5b385269c8262285096a45d88d3c2137baccc1e46cf81b0d69bb	ifndef GITEN_GITEN_RESOURCE_H	1	563	pending			
+include/Giten/Resource.h	IDB_BITMAP228	9c9175f2f9e743b6456f2bda68bd9bf9d71f90829753dd628497f2798ce524f0	ifndef GITEN_GITEN_RESOURCE_H	1	564	pending			
+include/Giten/Resource.h	IDB_BITMAP229	715f79bff72def517cc2c033fbeae2ce81c4bc274cff5b6ce1021a39d19a8d6f	ifndef GITEN_GITEN_RESOURCE_H	1	565	pending			
+include/Giten/Resource.h	IDB_BITMAP230	9784df164107d696a3417f8444c14849fef1c396b25d35d770d5bc8b5b58e88d	ifndef GITEN_GITEN_RESOURCE_H	1	566	pending			
+include/Giten/Resource.h	IDB_BITMAP231	bcbf2a9f87b163b0ded752c3f0f090b453b3fbec8e17601d6a16b859c3d31f30	ifndef GITEN_GITEN_RESOURCE_H	1	567	pending			
+include/Giten/Resource.h	IDB_BITMAP232	e3e7bb3fd222278e858098e5cf12fef29bbdb2c79cae4b20c3f97c2b3773446c	ifndef GITEN_GITEN_RESOURCE_H	1	568	pending			
+include/Giten/Resource.h	IDB_BITMAP233	6d7207bd81aebd31c6bec27b3725b947b8e56536f4c2ddca1327aac9941b832a	ifndef GITEN_GITEN_RESOURCE_H	1	569	pending			
+include/Giten/Resource.h	IDB_BITMAP234	4dd7bbdf1ba4944211108d61f48a6636a950faef8627eeb0815a1a63ebee1368	ifndef GITEN_GITEN_RESOURCE_H	1	570	pending			
+include/Giten/Resource.h	IDB_BITMAP235	33f055714554a8a024e5cb2a6229498f21b7113225e5cf89924c273726b1e3c0	ifndef GITEN_GITEN_RESOURCE_H	1	571	pending			
+include/Giten/Resource.h	IDB_BITMAP236	64b5757fe8227f83f69d97977291c026fde659bb9d66db25a18476c314a12e42	ifndef GITEN_GITEN_RESOURCE_H	1	572	pending			
+include/Giten/Resource.h	IDB_BITMAP237	0155f7d1456f98bdd1b5a49636afd90c03f3fbd8ff93312cdbb864880371c162	ifndef GITEN_GITEN_RESOURCE_H	1	573	pending			
+include/Giten/Resource.h	IDB_BITMAP238	dfdfc3c9c49903d9384fbe26d108376fa0b50c99c27774f31bcc0453a0cb8e07	ifndef GITEN_GITEN_RESOURCE_H	1	574	pending			
+include/Giten/Resource.h	IDB_BITMAP239	adb5f0fba94437dec23dc009176de41f90b42280a834dbfc183a842941da4ab8	ifndef GITEN_GITEN_RESOURCE_H	1	575	pending			
+include/Giten/Resource.h	IDB_BITMAP240	d140a8b8e1073be9e80baef0a9df50bda471ee5797ee248ba468712e9754b80f	ifndef GITEN_GITEN_RESOURCE_H	1	576	pending			
+include/Giten/Resource.h	IDB_BITMAP241	ca9c9bd6ce51226152f2c685262029edf6db23d07ba4ccd1d6db95bcd7d909c9	ifndef GITEN_GITEN_RESOURCE_H	1	577	pending			
+include/Giten/Resource.h	IDB_BITMAP242	b5447526c0541baaa95fa9560db9f144c5504958d0d4705bd020713b2396f6b5	ifndef GITEN_GITEN_RESOURCE_H	1	578	pending			
+include/Giten/Resource.h	IDB_BITMAP243	e8841ae8de74152b65ae01aadb410077c661c40b6c6ae157840b54653d612cb7	ifndef GITEN_GITEN_RESOURCE_H	1	579	pending			
+include/Giten/Resource.h	IDB_BITMAP244	1a9b20581a566f5cd930cc2f0a929901445b9c524f949fa2b71be0cf4be95280	ifndef GITEN_GITEN_RESOURCE_H	1	580	pending			
+include/Giten/Resource.h	IDB_BITMAP245	63d82861d2627f1e13537d46b8a17824292a0313914369b1fdcefa2d6351e02c	ifndef GITEN_GITEN_RESOURCE_H	1	581	pending			
+include/Giten/Resource.h	IDB_BITMAP246	556707ab79ab10b93db80c7ca0cda6efaef579179955fe019596e9e68ff29082	ifndef GITEN_GITEN_RESOURCE_H	1	582	pending			
+include/Giten/Resource.h	IDB_BITMAP247	dbe8cb40074815d13cb2271036aa16059283fe88beefb27cb76ccdea4ac37d51	ifndef GITEN_GITEN_RESOURCE_H	1	583	pending			
+include/Giten/Resource.h	IDB_BITMAP248	e7b1bafbbe31ab283bca36c7ab243c0a093d35506fd1c763301f9bbcd7cff47f	ifndef GITEN_GITEN_RESOURCE_H	1	584	pending			
+include/Giten/Resource.h	IDB_BITMAP249	61d89c12ab280f27cc7a1a98759ff32f09855a8aeb51dbdf1c9b75d2220b2671	ifndef GITEN_GITEN_RESOURCE_H	1	585	pending			
+include/Giten/Resource.h	IDB_BITMAP250	4a9b00733b8c96395b6b6a9da959e8968166b098fe226c7c1dc438b953fba176	ifndef GITEN_GITEN_RESOURCE_H	1	586	pending			
+include/Giten/Resource.h	IDB_BITMAP251	18b136a5d1d5a0b0d328da72a0826d8f1a41fa43832bd0fa96a62c73355f5143	ifndef GITEN_GITEN_RESOURCE_H	1	587	pending			
+include/Giten/Resource.h	IDB_BITMAP252	ee37bb6dbe284da7027f953d09beb4a86f6d6505003f9f7f334e60acb07ef1a0	ifndef GITEN_GITEN_RESOURCE_H	1	588	pending			
+include/Giten/Resource.h	IDB_BITMAP253	48e9fa904df8112fa92994b4d21b3e938d53cfed69e1898bb30a3ca28b1adea2	ifndef GITEN_GITEN_RESOURCE_H	1	589	pending			
+include/Giten/Resource.h	IDB_BITMAP254	60a7dadd477831b8144efe6f6b5c047b6ba289479e056973fef2e3d8456ea329	ifndef GITEN_GITEN_RESOURCE_H	1	590	pending			
+include/Giten/Resource.h	IDB_BITMAP255	be179e6cb6acbb6fa66d8203711a41e385a7fa98bd080f66e9ee8225106720d4	ifndef GITEN_GITEN_RESOURCE_H	1	591	pending			
+include/Giten/Resource.h	IDB_BITMAP256	7208d5670cb20062fb83f168603f2d7d9b98f1057f8ec9171d1d9bd56125f1e0	ifndef GITEN_GITEN_RESOURCE_H	1	592	pending			
+include/Giten/Resource.h	IDB_BITMAP257	a27fda3abcb2fc2bf5f1479ddc6ea1824a6d7c105e083109870d63498eb6f524	ifndef GITEN_GITEN_RESOURCE_H	1	593	pending			
+include/Giten/Resource.h	IDB_BITMAP258	d04516d6301d9e80f30a782d71114cc51fef1cdefd70b690be0091a6c56f57ea	ifndef GITEN_GITEN_RESOURCE_H	1	594	pending			
+include/Giten/Resource.h	IDB_BITMAP259	b4bff9bbdba1c0c156ec0bbe385a28801fbd3223265ed8f5ba868d1afc5af828	ifndef GITEN_GITEN_RESOURCE_H	1	595	pending			
+include/Giten/Resource.h	IDB_BITMAP260	408cb4eba0ad2868a8442ef5cbe98e0cfae333bdaf17242c14a5111ee4cbc593	ifndef GITEN_GITEN_RESOURCE_H	1	596	pending			
+include/Giten/Resource.h	IDB_BITMAP261	c3aaa4ba263f49753c8d15bb8aa31062df75e3d50dabbc424e171a7debe95db7	ifndef GITEN_GITEN_RESOURCE_H	1	597	pending			
+include/Giten/Resource.h	IDB_BITMAP262	3161b9a8295d2a648b6214a3c9c85b15985c377be67d0d27909647dd8d20f441	ifndef GITEN_GITEN_RESOURCE_H	1	598	pending			
+include/Giten/Resource.h	IDB_BITMAP263	4f228252bc3d48268ff456c3d959996928c35597d4007ad870ec34416476bea6	ifndef GITEN_GITEN_RESOURCE_H	1	599	pending			
+include/Giten/Resource.h	IDB_BITMAP264	e0bd5a43e4dc52406790b89db36362f283518053e2380796a35ebb848ca578b0	ifndef GITEN_GITEN_RESOURCE_H	1	600	pending			
+include/Giten/Resource.h	IDB_BITMAP265	c22c3a85c927afc78762e3a2add030d6f4be22a7988dc23fdc530a5e9df83a91	ifndef GITEN_GITEN_RESOURCE_H	1	601	pending			
+include/Giten/Resource.h	IDB_BITMAP266	6ce04f11ce7504373ddfa0a0c545d0464ffe112b236fbd30ad77a47da9a0ec9c	ifndef GITEN_GITEN_RESOURCE_H	1	602	pending			
+include/Giten/Resource.h	IDB_BITMAP267	f9e1f106ff0daa887d7255e7e24fd0855db5a8842860e077a140de8bef33915c	ifndef GITEN_GITEN_RESOURCE_H	1	603	pending			
+include/Giten/Resource.h	IDB_BITMAP268	1350581d1c1593287482e5ba45f596df7a6ab3258a86b8f03f2b20373f757c89	ifndef GITEN_GITEN_RESOURCE_H	1	604	pending			
+include/Giten/Resource.h	IDB_BITMAP269	03756e93bcc0bc7ce712249bf391a0b717463145c00fb55e57b1bd88428b987a	ifndef GITEN_GITEN_RESOURCE_H	1	605	pending			
+include/Giten/Resource.h	IDB_BITMAP270	0831e487b9a6a69239e6f535f70cba6c928856a4a148846876117ebb3c3ccb3c	ifndef GITEN_GITEN_RESOURCE_H	1	606	pending			
+include/Giten/Resource.h	IDB_BITMAP271	2677367baa3026377b9275d51fe00f0303b84d8aa652259d907cf6c8a9b5e219	ifndef GITEN_GITEN_RESOURCE_H	1	607	pending			
+include/Giten/Resource.h	IDB_BITMAP272	fd810a6a4d82ec00d209ae2a8ed86659fa59e4cb6c162525c70e830c5a540ba1	ifndef GITEN_GITEN_RESOURCE_H	1	608	pending			
+include/Giten/Resource.h	IDB_BITMAP273	8225c52ce4948f6c6d72b7414df443cff65f0baba93ad6fe764eabe042d6eb7a	ifndef GITEN_GITEN_RESOURCE_H	1	609	pending			
+include/Giten/Resource.h	IDB_BITMAP274	d900dd00960c23a8b4ba27a082eb979a6762ad1ed4fc74566972378b057e032f	ifndef GITEN_GITEN_RESOURCE_H	1	610	pending			
+include/Giten/Resource.h	IDB_BITMAP275	4f14c850e807b0f155b7706e51e839bcea2e5d317b1b77decc35225eaa9e512b	ifndef GITEN_GITEN_RESOURCE_H	1	611	pending			
+include/Giten/Resource.h	IDB_BITMAP276	3326ebc7895d4402bade42fb34eae43970dc2d289247e36e38c44a038a8e3605	ifndef GITEN_GITEN_RESOURCE_H	1	612	pending			
+include/Giten/Resource.h	IDB_BITMAP277	1a835ca64d7a1d181ce11b97bd008d24ca056c0b2b1bce3feea08cb6bc6d63aa	ifndef GITEN_GITEN_RESOURCE_H	1	613	pending			
+include/Giten/Resource.h	IDB_BITMAP278	62cf1a18a34d94448f9b9781899eb6bdc24536c52540d9fc1dadd0dfa1b904b6	ifndef GITEN_GITEN_RESOURCE_H	1	614	pending			
+include/Giten/Resource.h	IDB_BITMAP279	a0d141e3000ea5b6b88784f1da669a744bbb4827b4d9be040e0b1a17d51dd646	ifndef GITEN_GITEN_RESOURCE_H	1	615	pending			
+include/Giten/Resource.h	IDB_BITMAP280	49cb394f48937003ee80df512662c61fb8db6c3670cb6eea959c33213b3f0dc0	ifndef GITEN_GITEN_RESOURCE_H	1	616	pending			
+include/Giten/Resource.h	IDB_BITMAP281	4ea87eb59ee6480a48fb9c5124a4a9a2213dfd09c55617c795fcda5fb673f055	ifndef GITEN_GITEN_RESOURCE_H	1	617	pending			
+include/Giten/Resource.h	IDB_BITMAP282	bfd68de46a58a4b3050cf35b5732865f8fbe8a2a492115c02dfcc6c5a158ea6b	ifndef GITEN_GITEN_RESOURCE_H	1	618	pending			
+include/Giten/Resource.h	IDB_BITMAP283	1c3ae099fb44c43988d9623fa1c9a0458a81341752e38aea35a1c8566d808bf2	ifndef GITEN_GITEN_RESOURCE_H	1	619	pending			
+include/Giten/Resource.h	IDB_BITMAP284	4c43fc955c6820ffe91cee8718bddc7a4d473f0fd21658ecfe996c585c6fafd1	ifndef GITEN_GITEN_RESOURCE_H	1	620	pending			
+include/Giten/Resource.h	IDB_BITMAP285	d545eefa3542a60d0af16dbbb4bb02a24b8b0af304c4975183eba0b4bcc2672f	ifndef GITEN_GITEN_RESOURCE_H	1	621	pending			
+include/Giten/Resource.h	IDB_BITMAP286	56fe689e25f37ec7a4d959944c176cda9509256c6819613e928ed99fefc219d9	ifndef GITEN_GITEN_RESOURCE_H	1	623	pending			
+include/Giten/Resource.h	IDB_BITMAP287	eb6c8d41ba8450e2138c40205ef98470c608d7da09a40e0958161bbd2f3da107	ifndef GITEN_GITEN_RESOURCE_H	1	624	pending			
+include/Giten/Resource.h	IDB_BITMAP288	c4479d597b4524fadefc62b80e295fa5ae4f966bf9c410e88f34d19e077d392c	ifndef GITEN_GITEN_RESOURCE_H	1	625	pending			
+include/Giten/Resource.h	IDB_BITMAP289	7a86b71cee159fbe68e3710185c6f757f23894f30c288faba004974926eba2ed	ifndef GITEN_GITEN_RESOURCE_H	1	626	pending			
+include/Giten/Resource.h	IDB_BITMAP290	71294d7f5a7c44bb4db46be506307845e2f94b5fd442da03fca752f3b3dd5afb	ifndef GITEN_GITEN_RESOURCE_H	1	627	pending			
+include/Giten/Resource.h	IDB_BITMAP291	3cef822a4e374bcf324e7bd105aecff8b47bf1f76c8f76b3a9f65f6ee61e7fd2	ifndef GITEN_GITEN_RESOURCE_H	1	628	pending			
+include/Giten/Resource.h	IDB_BITMAP292	5115cfa4dfbf7643faa97f3fbe454e0d5fe11968bfe48ca777949858735d5915	ifndef GITEN_GITEN_RESOURCE_H	1	629	pending			
+include/Giten/Resource.h	IDB_BITMAP293	47813771b8784e1f6fabb19c9620968da010575a08b53df6c60c21cc3eb64962	ifndef GITEN_GITEN_RESOURCE_H	1	630	pending			
+include/Giten/Resource.h	IDB_BITMAP294	401bfde6e404b7b650a3c20855e114416cc9a4382ed2a01cbd3b317e943d56f8	ifndef GITEN_GITEN_RESOURCE_H	1	631	pending			
+include/Giten/Resource.h	IDB_BITMAP295	b425aee48283c835a6ad47b04435d1965fc720c342bb196cdeaad8d060877742	ifndef GITEN_GITEN_RESOURCE_H	1	632	pending			
+include/Giten/Resource.h	IDB_BITMAP296	532dae0ca81dbe0c8ad93cff7931d2aa13e5bf06adb59eaa14ae89fca4c66335	ifndef GITEN_GITEN_RESOURCE_H	1	633	pending			
+include/Giten/Resource.h	IDB_BITMAP297	1c3dbc0078b8a325ea4f63c2aef0b989ebca437ae76b9646f2954a2ebd3a6821	ifndef GITEN_GITEN_RESOURCE_H	1	634	pending			
+include/Giten/Resource.h	IDB_BITMAP298	72e3f23f7923f729d89e6ab99276c6e0c40a5e37d34e176fdd65980404e16945	ifndef GITEN_GITEN_RESOURCE_H	1	635	pending			
+include/Giten/Resource.h	IDB_BITMAP299	f3b58a6ba71e0bf6e27ad998c96406ce7ff815e03901c2da472a46b71bf37d98	ifndef GITEN_GITEN_RESOURCE_H	1	636	pending			
+include/Giten/Resource.h	IDB_BITMAP300	2479d36732d4b13b68439cdf67b1305170202c3b9c1aa10468140f54627391d5	ifndef GITEN_GITEN_RESOURCE_H	1	637	pending			
+include/Giten/Resource.h	IDB_BITMAP301	c7a3923059683b60753796cac1fc74e064908488ca4cbc1a0e347506d029b34d	ifndef GITEN_GITEN_RESOURCE_H	1	638	pending			
+include/Giten/Resource.h	IDB_BITMAP302	477080683ab734823fba1ca7fce9f1526e2c9ebb2d0fbd4624f050847d7f95bc	ifndef GITEN_GITEN_RESOURCE_H	1	639	pending			
+include/Giten/Resource.h	IDB_BITMAP303	e62720b172c89118828291c76e808066e225989b5fe74da09bf23dde1533bd78	ifndef GITEN_GITEN_RESOURCE_H	1	640	pending			
+include/Giten/Resource.h	IDB_BITMAP304	efa1e2422a4f6c4afcc335006083875e1096c7dc1ad44f2c759261bc43590e45	ifndef GITEN_GITEN_RESOURCE_H	1	641	pending			
+include/Giten/Resource.h	IDB_BITMAP305	d495d68c18fe9bdbb48bdc72c7a8b7e425bfc8965ab70aa8e11cde50018f3b26	ifndef GITEN_GITEN_RESOURCE_H	1	642	pending			
+include/Giten/Resource.h	IDB_BITMAP306	919101cab11bcf2e1d5f840d7d65d7e3d8baf699d0b73dc0c362f2d596f1fafa	ifndef GITEN_GITEN_RESOURCE_H	1	643	pending			
+include/Giten/Resource.h	IDB_BITMAP307	e7a410269a20e0d14bab6137f368f5c7461607dac8ad60eac99b30509a9be5d1	ifndef GITEN_GITEN_RESOURCE_H	1	644	pending			
+include/Giten/Resource.h	IDB_BITMAP308	270619131ee54ef177f41672d10df0ece94f24255008c842da5ce2f46c8008ae	ifndef GITEN_GITEN_RESOURCE_H	1	645	pending			
+include/Giten/Resource.h	IDB_BITMAP309	89349cd49a5d532ebce2bc216bd1203e7cba6f924dacee05c5e9058a5461bbba	ifndef GITEN_GITEN_RESOURCE_H	1	646	pending			
+include/Giten/Resource.h	IDB_BITMAP310	48f974cd22e428907c6772beae420856688160c7a47ac657ab7f3b3eeff95dd5	ifndef GITEN_GITEN_RESOURCE_H	1	647	pending			
+include/Giten/Resource.h	IDB_BITMAP311	18eab59d84ddf3661b3f5955226c1d53b89a83c548d29e729afc65c64210759f	ifndef GITEN_GITEN_RESOURCE_H	1	648	pending			
+include/Giten/Resource.h	IDB_BITMAP312	7ceaf6770dc4774b45089665105999e4c7009cb60afa0bbbcd04cfec67f732d5	ifndef GITEN_GITEN_RESOURCE_H	1	649	pending			
+include/Giten/Resource.h	IDB_BITMAP313	3c6ccdd63a0c303e83c641046d67c863bea8e846804ddb5c2dfcc7e4182e043b	ifndef GITEN_GITEN_RESOURCE_H	1	650	pending			
+include/Giten/Resource.h	IDB_BITMAP314	114cd0c411672341ac0e10ee43d752573061eb90d67fd6ee6467078afc2530e3	ifndef GITEN_GITEN_RESOURCE_H	1	652	pending			
+include/Giten/Resource.h	IDB_BITMAP315	023a89aaca2792b1a4ec1c3749e05c6c858580f44ceaffa1bd598723015ba908	ifndef GITEN_GITEN_RESOURCE_H	1	653	pending			
+include/Giten/Resource.h	IDB_BITMAP316	b17d2f13391803817a4e296b9b58858f221811047d94299394d1e19526061c7c	ifndef GITEN_GITEN_RESOURCE_H	1	654	pending			
+include/Giten/Resource.h	IDB_BITMAP317	687e0f88b55cecd8de70621cf88b1ad20b6d4c8da7a09779f8a3ceabe907d04f	ifndef GITEN_GITEN_RESOURCE_H	1	655	pending			
+include/Giten/Resource.h	IDB_BITMAP318	15dfcb370c09e5e4e95e97b77f79bfb276f44086db11cd23285c3f28459c2b40	ifndef GITEN_GITEN_RESOURCE_H	1	656	pending			
+include/Giten/Resource.h	IDB_BITMAP319	937e6afacfad05cd6b2703b14fa474adac2e82584c2896d12f971c4b8cf980cf	ifndef GITEN_GITEN_RESOURCE_H	1	657	pending			
+include/Giten/Resource.h	IDB_BITMAP320	7cce028c6c4592a384c854bd26c28c362916e7f55765228f6d220df43778ed9a	ifndef GITEN_GITEN_RESOURCE_H	1	658	pending			
+include/Giten/Resource.h	IDB_BITMAP321	3f30174210eb4a8fab3334c912fa8574b9de16eac953d05096160feb66131266	ifndef GITEN_GITEN_RESOURCE_H	1	659	pending			
+include/Giten/Resource.h	IDB_BITMAP322	c8fcaa233dbe89109f04403c0c743aba4cc699c6f47db0eb6c88b9d2f4eef341	ifndef GITEN_GITEN_RESOURCE_H	1	660	pending			
+include/Giten/Resource.h	IDB_BITMAP323	da5e33d55abb4fb806e3ed68645e88cb14687a1dc8bff9c3d60f0179dabe87c3	ifndef GITEN_GITEN_RESOURCE_H	1	661	pending			
+include/Giten/Resource.h	IDB_BITMAP324	ffbd212520405d20b4c68b3457490f8976f16ae2c59e59cd33e06ed6cb3de098	ifndef GITEN_GITEN_RESOURCE_H	1	662	pending			
+include/Giten/Resource.h	IDB_BITMAP325	7a527f54f09026eaa35c6b08d9b54fbfb28dd3b6a4224ea072822fb21fa2cd01	ifndef GITEN_GITEN_RESOURCE_H	1	663	pending			
+include/Giten/Resource.h	IDB_BITMAP326	4465a14522da377d574bee9b7bec92893f232c7d8a9e6822b71fbe54fe363959	ifndef GITEN_GITEN_RESOURCE_H	1	665	pending			
+include/Giten/Resource.h	IDB_BITMAP327	78f6dd271f4fa88c3db9dde9f0a7af6024ada2734dd6f1c7074dec68017065e8	ifndef GITEN_GITEN_RESOURCE_H	1	666	pending			
+include/Giten/Resource.h	IDB_BITMAP328	3d0b5f054ff7815939b1faf5c5d368daa22403ba5db818116a980621f9c206f3	ifndef GITEN_GITEN_RESOURCE_H	1	667	pending			
+include/Giten/Resource.h	IDB_BITMAP329	a632ed97153ea5cf066a44ceb34e3e9525de1bec576f48614c13996b6a6ccfc1	ifndef GITEN_GITEN_RESOURCE_H	1	668	pending			
+include/Giten/Resource.h	IDB_BITMAP330	a4e3a4b7d1d12898da8110f4fa30d64c997f577b833feefdee3ce042f5549321	ifndef GITEN_GITEN_RESOURCE_H	1	669	pending			
+include/Giten/Resource.h	IDB_BITMAP331	7940d652794cccb58d3ff860b7fa97b0cf891b2dc45323d9a7d83e088489d7c6	ifndef GITEN_GITEN_RESOURCE_H	1	671	pending			
+include/Giten/Resource.h	IDB_CURSOR_IMAGE	50bb3dead53780197e2338c63bafa2e59f602c784af6516fbf727247108c38f0	ifndef GITEN_GITEN_RESOURCE_H	1	693	pending			
+include/Giten/Resource.h	IDB_BUSY_CURSOR_IMAGE	9805e7dad30b79d4511f41b61066cd578fc6812892ed5548090a7e1e92e4a2e0	ifndef GITEN_GITEN_RESOURCE_H	1	694	pending			
+include/Giten/Resource.h	IDB_BITMAP334	d4b771c8b211503c62823275637c86837730fc5f5f127283bcba22b9a4293033	ifndef GITEN_GITEN_RESOURCE_H	1	695	pending			
+include/Giten/Resource.h	IDB_BITMAP335	13671b6c30071d4c735e08f09d41c46c433f1180768027ced9e8fe02ffb83741	ifndef GITEN_GITEN_RESOURCE_H	1	696	pending			
+include/Giten/Resource.h	IDB_BITMAP336	ead6c06209efb194c005997232ea5a06cc7036ccd76a9d189e2f7d22e4bcac5a	ifndef GITEN_GITEN_RESOURCE_H	1	697	pending			
+include/Giten/Resource.h	IDB_BITMAP337	946ca04069733bb5a449684c6f83793677189075ee3dc1a7254be27d275ea57d	ifndef GITEN_GITEN_RESOURCE_H	1	698	pending			
+include/Giten/Resource.h	IDB_BITMAP338	4d078982cd0e74cd53104be14b1675901c18c31a9f97bb72553404635a562fa2	ifndef GITEN_GITEN_RESOURCE_H	1	699	pending			
+include/Giten/Resource.h	IDB_BITMAP339	48d4790960bd99b59cfb0638b0fd8eed7383fea612a90d34837077d3e59529d6	ifndef GITEN_GITEN_RESOURCE_H	1	700	pending			
+include/Giten/Resource.h	IDB_BITMAP340	e15892b847c87d4f3b5e2b1a7a01cfa731983d967e081cd029e81d2f8197b38e	ifndef GITEN_GITEN_RESOURCE_H	1	701	pending			
+include/Giten/Resource.h	IDB_BITMAP341	32a4911eee67a6e77b05184c23e55de1f54c2f8c1499eff960434fd8c387c08c	ifndef GITEN_GITEN_RESOURCE_H	1	702	pending			
+include/Giten/Resource.h	IDB_BITMAP342	00aad69811dbdfe1f5fc9bfa223eba662d15d2ca718a99a2f129201743f5e8b6	ifndef GITEN_GITEN_RESOURCE_H	1	703	pending			
+include/Giten/Resource.h	IDB_BITMAP343	108b452dd470476a7994af6c042e44db64724c9cc1ae4414ad63dd24965911e7	ifndef GITEN_GITEN_RESOURCE_H	1	704	pending			
+include/Giten/Resource.h	IDB_BITMAP344	bf53855657ea57757b94e75bf564ba42d0d2c3714fba4e49906d6f154fa8777e	ifndef GITEN_GITEN_RESOURCE_H	1	705	pending			
+include/Giten/Resource.h	IDB_BITMAP345	aed2bd63fedb25caeb09f1bf51408449fb11460fd1d98a21badae043b328ee04	ifndef GITEN_GITEN_RESOURCE_H	1	706	pending			
+include/Giten/Resource.h	IDB_BITMAP346	b5790cc85e949cb6f23506182ede3b0e2a6872ef026af31d5c94fecb9ad76fb2	ifndef GITEN_GITEN_RESOURCE_H	1	711	pending			
+include/Giten/Resource.h	IDC_CURSOR1	b0577b221fbe7e275fb6c8759776984703bc2ec4cdcf6d4f832fe455b43f74ab	ifndef GITEN_GITEN_RESOURCE_H	1	178	pending			
+include/Giten/Resource.h	IDC_CURSOR2	76704143fa71dd9514084a8f2472e23121c5a912b3a0ae5105370aa80fef0e23	ifndef GITEN_GITEN_RESOURCE_H	1	179	pending			
+include/Giten/Resource.h	IDR_SOUND_1	1cc107e68c95f5829773e37807bc6b994f0f5260ae5b5c70197fe8ce6b480735	ifndef GITEN_GITEN_RESOURCE_H	1	383	pending			
+include/Giten/Resource.h	IDR_SOUND_2	fc7216bf8fe5d3591c0559e4c9b323c213ead78ece5e8a3a3f7f2f98616f70ba	ifndef GITEN_GITEN_RESOURCE_H	1	384	pending			
+include/Giten/Resource.h	IDR_SOUND_3	cfc06c6152895c94c3e96b17192967c7d27d2cdcdf05eb2c70a207b17a1d1b07	ifndef GITEN_GITEN_RESOURCE_H	1	385	pending			
+include/Giten/Resource.h	IDR_SOUND_4	5b9f5ff53e36afcdd4439cd6389d5c90cb6da3ffe625cefc406c2ebb0b140b26	ifndef GITEN_GITEN_RESOURCE_H	1	386	pending			
+include/Giten/Resource.h	IDR_SOUND_5	d11b11a77f18a32658be6222e4aa76caefc36c0d3890cead518ce361e6615d89	ifndef GITEN_GITEN_RESOURCE_H	1	387	pending			
+include/Giten/Resource.h	IDR_SOUND_6	66de4ab10c2d63d8a9defffed9c4de616cd69548d9f1beec5f6783d5f805801c	ifndef GITEN_GITEN_RESOURCE_H	1	388	pending			
+include/Giten/Resource.h	IDR_SOUND_7	7025826b399700cbf8bb076fd947989cb295f3120e7335ea81b81b442311f978	ifndef GITEN_GITEN_RESOURCE_H	1	389	pending			
+include/Giten/Resource.h	IDR_SOUND_8	a40a04e58ee78741a9f8f068f1f96a2db5166db352dbb4ad9f975de45f494797	ifndef GITEN_GITEN_RESOURCE_H	1	390	pending			
+include/Giten/Resource.h	IDR_SOUND_9	e23d5e2186ba915bd530f72b7b1a848fd6010b601d1a7bef3dc2d1b2d33d2765	ifndef GITEN_GITEN_RESOURCE_H	1	392	pending			
+include/Giten/Resource.h	IDR_SOUND_10	be4bd94c9cfabbbd2fb368d6d1f667bbd9c63babcf1c15598b9e8c127c45545f	ifndef GITEN_GITEN_RESOURCE_H	1	393	pending			
+include/Giten/Resource.h	IDR_SOUND_11	e20d93f978dd7894df5a3de417814730571f57ffa1f0323ca23380aa6f73ebb9	ifndef GITEN_GITEN_RESOURCE_H	1	394	pending			
+include/Giten/Resource.h	IDR_SOUND_13	5df6449826611990244d850f8cf48c1aa60c1bae1df36af38a5f75fc9324b1cf	ifndef GITEN_GITEN_RESOURCE_H	1	395	pending			
+include/Giten/Resource.h	IDR_SOUND_14	045feab75f74a3680534afa25074aa489dcaaa15078c3ce46b1f29fc0fecc97d	ifndef GITEN_GITEN_RESOURCE_H	1	396	pending			
+include/Giten/Resource.h	IDR_SOUND_15	add9498dff81aa0ef94fe62e6e6775d294ce92d74e1332a4feee04e08a231a24	ifndef GITEN_GITEN_RESOURCE_H	1	397	pending			
+include/Giten/Resource.h	IDR_SOUND_16	ed9f55fb991f211b1d8b9337ab2efeb794d2971be761727a42e63f8e193519dd	ifndef GITEN_GITEN_RESOURCE_H	1	398	pending			
+include/Giten/Resource.h	IDR_SOUND_17	def14882a5671d74eb03ef0d3a43f5a891c5882be9675044ea5273f80fa26040	ifndef GITEN_GITEN_RESOURCE_H	1	399	pending			
+include/Giten/Resource.h	IDR_SOUND_19	6e38e6c11e9eb7d6474bac95c0e68eddd52294d9a84d492ec4cecd0209b06f91	ifndef GITEN_GITEN_RESOURCE_H	1	400	pending			
+include/Giten/Resource.h	IDR_SOUND_20	a18254ceb28bfc2ae59bd8f36aa683734812e351309bafba1a859f53f65de848	ifndef GITEN_GITEN_RESOURCE_H	1	401	pending			
+include/Giten/Resource.h	IDR_SOUND_22	9e91d68d31927a52caa756286f66c8d65f65e6c920fd58da404c72954bb16d58	ifndef GITEN_GITEN_RESOURCE_H	1	402	pending			
+include/Giten/Resource.h	IDR_SOUND_23	de3311003db4607b1bf3355838726843cef3fedc45d34a8fade62691afea264e	ifndef GITEN_GITEN_RESOURCE_H	1	403	pending			
+include/Giten/Resource.h	IDR_SOUND_25	032b14e45f9d389069da3d8a58222b106332c3ff99d9ace23951ea83983c6f48	ifndef GITEN_GITEN_RESOURCE_H	1	404	pending			
+include/Giten/Resource.h	IDR_SOUND_26	cda25938c557a4fe4a2365a9683585f4bc873ed78aad0ee6b64345b3681af63c	ifndef GITEN_GITEN_RESOURCE_H	1	405	pending			
+include/Giten/Resource.h	IDR_SOUND_28	547feca05a7ba8b6cea1b76d90fa0162720f1dbf2ff30efb65e9a86a14d7a150	ifndef GITEN_GITEN_RESOURCE_H	1	406	pending			
+include/Giten/Resource.h	IDR_SOUND_29	a40124c2fc5166f747601f98820b422896b73fde189b04daab55e49d7f954445	ifndef GITEN_GITEN_RESOURCE_H	1	407	pending			
+include/Giten/Resource.h	IDR_SOUND_30	2561307f829091b15a6095cc8ea38ddb9601caa5d89cda2a3b1d8880734afd53	ifndef GITEN_GITEN_RESOURCE_H	1	408	pending			
+include/Giten/Resource.h	IDR_SOUND_31	13490edbeff282c5afb3dac4f828e6a0f5fa739907a6160bd89b207a34e26d77	ifndef GITEN_GITEN_RESOURCE_H	1	409	pending			
+include/Giten/Resource.h	IDR_SOUND_32	57624ba24e4f7cd496748bef0fe795eaa1bd6787819e4212bc63be32616103ce	ifndef GITEN_GITEN_RESOURCE_H	1	410	pending			
+include/Giten/Resource.h	IDR_SOUND_33	9638ab31ab8c6ca1e32bf6b39e3a658e58b927d04aee14a90c21a189057c771b	ifndef GITEN_GITEN_RESOURCE_H	1	411	pending			
+include/Giten/Resource.h	IDR_SOUND_34	0bdd86c0b03900db2a2f3ef197dadd54799a2eb1deb7b9ca97e2d73ea52158b0	ifndef GITEN_GITEN_RESOURCE_H	1	412	pending			
+include/Giten/Resource.h	IDR_SOUND_35	b213730dcbaa2e8a149de2301ec96cc715a09ce929bc00abba5355d2656d1a31	ifndef GITEN_GITEN_RESOURCE_H	1	413	pending			
+include/Giten/Resource.h	IDR_SOUND_36	43a44ec3af68b36b8c27460125c238da53716d1fdbc50e143aac82c725d523b5	ifndef GITEN_GITEN_RESOURCE_H	1	414	pending			
+include/Giten/Resource.h	IDR_SOUND_38	0831664ad69d10d2b38d9eee941ca6546298938707907b87eb30ab5962c43267	ifndef GITEN_GITEN_RESOURCE_H	1	415	pending			
+include/Giten/Resource.h	IDR_SOUND_39	1c8d6f5dd328d47ee44ff6d6da1224b6f4cf5b6ac4b8c5acea6de9e65dc75ad8	ifndef GITEN_GITEN_RESOURCE_H	1	416	pending			
+include/Giten/Resource.h	IDR_SOUND_40	a52869cf16933cf6b95c3a7091fbff5ff29e83de0d933eb4ebf1fa04f3a76cee	ifndef GITEN_GITEN_RESOURCE_H	1	417	pending			
+include/Giten/Resource.h	IDR_SOUND_41	9162113d2fde5e8936311d12f4e67f8fb5d3d28a4d18fb4bf0628e674ccd79ea	ifndef GITEN_GITEN_RESOURCE_H	1	418	pending			
+include/Giten/Resource.h	IDR_SOUND_42	e643f44c709c0aa1dbdf97b6b4a57324352f09e005d6f6ad2cd17aa336dd3631	ifndef GITEN_GITEN_RESOURCE_H	1	419	pending			
+include/Giten/Resource.h	IDR_SOUND_43	49cb9e64d5004ebbeb8358267c7516ec4a3081373950c67dc23a0361f891b3f5	ifndef GITEN_GITEN_RESOURCE_H	1	420	pending			
+include/Giten/Resource.h	IDR_SOUND_44	e086c1097b73a412e7cf62b92ff8fd7feb7fcc63137609c32c6f8fc5813d3bd7	ifndef GITEN_GITEN_RESOURCE_H	1	421	pending			
+include/Giten/Resource.h	IDR_SOUND_45	5858b1939abc8e038ea0e32e611765f9ce984104e3af8bef33c2cfc061ad93ef	ifndef GITEN_GITEN_RESOURCE_H	1	422	pending			
+include/Giten/Resource.h	IDR_SOUND_46	16261d28fc178fc69f3d99fe59afc874138d7657bd800c6e7db918d4424ace02	ifndef GITEN_GITEN_RESOURCE_H	1	423	pending			
+include/Giten/Resource.h	IDR_SOUND_47	97282e365a2a5c3049be6abf8e366f25689015bef5b991df79ac35263414e45d	ifndef GITEN_GITEN_RESOURCE_H	1	424	pending			
+include/Giten/Resource.h	IDR_SOUND_48	ee37ec3ca7005884862c6f4d3bd9d284333f5b0592fa9eea5d5a1ae500b37c05	ifndef GITEN_GITEN_RESOURCE_H	1	425	pending			
+include/Giten/Resource.h	IDR_SOUND_49	c9080fdbc66f4b472da474d49dd8c86cf3ea804d8fe5c2110eaba3cf1198eb3a	ifndef GITEN_GITEN_RESOURCE_H	1	426	pending			
+include/Giten/Resource.h	IDR_SOUND_50	4672c364ce3149b57baa7e5b4d10545cfa4839d5c0534a02557aa2ea5ad57560	ifndef GITEN_GITEN_RESOURCE_H	1	427	pending			
+include/Giten/Resource.h	IDR_SOUND_51	27adcdb4fd2c3866ab68a1ff7a360cab682af6c240b086bd9c891cdb2c398291	ifndef GITEN_GITEN_RESOURCE_H	1	428	pending			
+include/Giten/Resource.h	IDR_SOUND_52	c42f2671e68e88632ba9d9df8124c2183aa886d3d4f07ded95c1424f0d431aa1	ifndef GITEN_GITEN_RESOURCE_H	1	429	pending			
+include/Giten/Resource.h	IDR_SOUND_53	7df1b132f98c773b6e03e4ded17a36a5ac0f028f8c988f7162ed68ab6b8119d0	ifndef GITEN_GITEN_RESOURCE_H	1	430	pending			
+include/Giten/Resource.h	IDR_SOUND_54	e3108d7078fd99a567123333804caf62be13cec07572f03f17d29c7f02e31b3a	ifndef GITEN_GITEN_RESOURCE_H	1	431	pending			
+include/Giten/Resource.h	IDR_SOUND_55	77d505c69d45e4b7ab2c013c243fa04383727e5bca8da9f8a167f8d778ea797b	ifndef GITEN_GITEN_RESOURCE_H	1	432	pending			
+include/Giten/Resource.h	IDR_SOUND_57	47789ab0eb452fec02d472d49bcc7c1d714581dc272fcba1c89f77eb10c33b2a	ifndef GITEN_GITEN_RESOURCE_H	1	433	pending			
+include/Giten/Resource.h	IDR_SOUND_58	2a22a6539e44ed9deb8ebdb97c9e489676bc065dcc48aa044f8c1cee4e23fd35	ifndef GITEN_GITEN_RESOURCE_H	1	434	pending			
+include/Giten/Resource.h	IDR_SOUND_59	5890680e3742e82857b1878a0d0bb6eef9dd44b5763c84fd24c6aba4d5b3ed1d	ifndef GITEN_GITEN_RESOURCE_H	1	435	pending			
+include/Giten/Resource.h	IDR_SOUND_60	25a6c1ca14eccc44481fa8c3ed76f450f174fc14b62e4008756615d831825c9f	ifndef GITEN_GITEN_RESOURCE_H	1	436	pending			
+include/Giten/Resource.h	IDR_SOUND_61	2673047f0cba6ea99639b850617c110670cc965cafd31f11301b1828ad57db7c	ifndef GITEN_GITEN_RESOURCE_H	1	437	pending			
+include/Giten/Resource.h	IDR_SOUND_62	8a634084bac54ab4a8045794eec3863b8551f72d23a824110fdd4da3b24a7387	ifndef GITEN_GITEN_RESOURCE_H	1	438	pending			
+include/Giten/Resource.h	IDR_SOUND_63	4828d76ff06c4a95e2902da0a0f7e2054c3959ee1373c203be457862840fa629	ifndef GITEN_GITEN_RESOURCE_H	1	439	pending			
+include/Giten/Resource.h	IDR_SOUND_64	b3a46dbb119b58b97cea5a525400ea0c777591733e498ed299e510eb0ad2da5b	ifndef GITEN_GITEN_RESOURCE_H	1	440	pending			
+include/Giten/Resource.h	IDR_SOUND_65	44b1e6c636e86c3ccb9f4bb95d66af738a3c9c49c010cdfee6389652de027e18	ifndef GITEN_GITEN_RESOURCE_H	1	441	pending			
+include/Giten/Resource.h	IDR_SOUND_66	b62ef97ccf996f18d9561b823167d7f8c6d32e01a5144fa34f5839cf47b0ca2f	ifndef GITEN_GITEN_RESOURCE_H	1	442	pending			
+include/Giten/Resource.h	IDR_SOUND_67	fc89f583bd0f3754c3b0db9582916f983ac83cf12a0965fcca64524ad2113997	ifndef GITEN_GITEN_RESOURCE_H	1	443	pending			
+include/Giten/Resource.h	IDR_SOUND_77	f5765d6e62fba57d9c9f21b333a9db9b325a9260ba5109273f8f34f614c30c2e	ifndef GITEN_GITEN_RESOURCE_H	1	444	pending			
+include/Giten/Resource.h	IDR_SOUND_78	9acdaa83994f2033d3ac134b2b69817437ab04e85c073f954c199319f69c3238	ifndef GITEN_GITEN_RESOURCE_H	1	445	pending			
+include/Giten/Resource.h	IDR_SOUND_79	c462a242e25122fd166b3767e5008e0cd989ef8c7466b28540f9fbdc8c46d1fa	ifndef GITEN_GITEN_RESOURCE_H	1	446	pending			
+include/Giten/Resource.h	IDR_SOUND_80	cfbab35783701f22cc15484492db92b1bb356f85da3f42812af75f54803b2f71	ifndef GITEN_GITEN_RESOURCE_H	1	447	pending			
+include/Giten/Resource.h	IDR_SOUND_81	609f61a952dbba8be239b6857e204c3d7a5c6c66369bc8d444dd839be1197c3c	ifndef GITEN_GITEN_RESOURCE_H	1	448	pending			
+include/Giten/Resource.h	IDR_SOUND_82	08877876135d5d9333b1a4d0a097dcc348e6685e41da4a8211effda3a2dd2f99	ifndef GITEN_GITEN_RESOURCE_H	1	449	pending			
+include/Giten/Resource.h	IDR_SOUND_83	f7b1878fa8f47f0395360bbe7bf8c65e70d6cbcb832d048339afcf7da4acf741	ifndef GITEN_GITEN_RESOURCE_H	1	450	pending			
+include/Giten/Resource.h	IDR_SOUND_85	c2c0d937a46f7a377cb880ee9b3a3a02c78fe3956cb0aa41cd9c6f33d3dbd6b0	ifndef GITEN_GITEN_RESOURCE_H	1	451	pending			
+include/Giten/Resource.h	IDR_SOUND_86	7b97a5d594bad07a1420261acc3b8994b1f62826f78925a808160595c5474728	ifndef GITEN_GITEN_RESOURCE_H	1	452	pending			
+include/Giten/Resource.h	IDR_SOUND_87	bac2bdbbed61fbf338059afea67226097ad9b08f1b66725f80c9ff3aad36766e	ifndef GITEN_GITEN_RESOURCE_H	1	453	pending			
+include/Giten/Resource.h	IDR_SOUND_88	ffc974caf08537d8afa2d4bd11497780df97a31e78f21746ad4a99bef2744cac	ifndef GITEN_GITEN_RESOURCE_H	1	454	pending			
+include/Giten/Resource.h	IDR_SOUND_89	f46e7dcd8e0eb729365219db7958fbe80164c1e3324fed4191520aff40334bd6	ifndef GITEN_GITEN_RESOURCE_H	1	455	pending			
+include/Giten/Resource.h	IDR_SOUND_90	566c74f7a20c6271413de07737f2c0b8f615eac0e38be2e3339f04610586057f	ifndef GITEN_GITEN_RESOURCE_H	1	456	pending			
+include/Giten/Resource.h	IDR_SOUND_92	5688a505e5923c80eb97e3dfb6ff8d2d182f8c921e930129b143383a259656ea	ifndef GITEN_GITEN_RESOURCE_H	1	457	pending			
+include/Giten/Resource.h	IDR_SOUND_93	07b01e0cc86367cbc215b560621d3cb8f2f4d5a2c2d414cff0c0baf8f58e0b05	ifndef GITEN_GITEN_RESOURCE_H	1	458	pending			
+include/Giten/Resource.h	IDR_SOUND_94	6a20c377795a7ada69e846111497414ca7fecdeea2bbc4316dbb42fec5ce8a27	ifndef GITEN_GITEN_RESOURCE_H	1	459	pending			
+include/Giten/Resource.h	IDR_SOUND_95	bddabbc735561a8bb962432f490cebf815749e0254870133fd230727b3e04c6b	ifndef GITEN_GITEN_RESOURCE_H	1	460	pending			
+include/Giten/Resource.h	IDR_SOUND_96	8f36240d1157af67e01ad49df4e08db301c3a5b3d1f5ce62a7db83d7201d07fd	ifndef GITEN_GITEN_RESOURCE_H	1	461	pending			
+include/Giten/Resource.h	IDR_SOUND_97	140849a0dc67ee04ed0df041cd2e01d073d5557b759df21b4de8bd52c353a0f2	ifndef GITEN_GITEN_RESOURCE_H	1	462	pending			
+include/Giten/Resource.h	IDR_SOUND_98	4dc4d2783ddab0a669a5345065c885243af6d68b23670738859146ce54b8378f	ifndef GITEN_GITEN_RESOURCE_H	1	463	pending			
+include/Giten/Resource.h	IDR_SOUND_99	8e7b831f5a46fc9503331a1f7b67642e3acd140788ff6ac24c3d6e889d64e40f	ifndef GITEN_GITEN_RESOURCE_H	1	464	pending			
+include/Giten/Resource.h	IDR_SOUND_100	c59eb94db38c7293e34360ade1fe552ce77b52fc205af80d7ceb31b8503367ba	ifndef GITEN_GITEN_RESOURCE_H	1	465	pending			
+include/Giten/Resource.h	IDR_SOUND_101	860380d41b7deffe9df4ef0328cb2ddbd55decdabbb51aab6d433e860aed5ca7	ifndef GITEN_GITEN_RESOURCE_H	1	466	pending			
+include/Giten/Resource.h	IDR_SOUND_102	1909c8c116a0ff47d49845b69089df512cdea92f300ca495ea309d118b0d6729	ifndef GITEN_GITEN_RESOURCE_H	1	467	pending			
+include/Giten/Resource.h	IDR_SOUND_103	78c125e0ace02c7167da7f0c7ba72299a6eebfb048cac1a07b4963d76ba3e72d	ifndef GITEN_GITEN_RESOURCE_H	1	468	pending			
+include/Giten/Resource.h	IDR_SOUND_104	44ed7d65a719d5ac04d5f000da914c22ea471dc8b34b4af4c194d6e3692e1450	ifndef GITEN_GITEN_RESOURCE_H	1	469	pending			
+include/Giten/Resource.h	IDR_SOUND_106	23665a37d801e61ed9b131515a57e0032bd47e55227193fad564f336625a971e	ifndef GITEN_GITEN_RESOURCE_H	1	470	pending			
+include/Giten/Resource.h	IDR_SOUND_107	e14ef422bfb38a7104e6fbed0986ced09d5862ec8ce75bf31303e8f4b55f13b9	ifndef GITEN_GITEN_RESOURCE_H	1	471	pending			
+include/Giten/Resource.h	IDR_SOUND_111	a8be1df6f7a2eb14774ed262f6edf345ef157396104ebb2b156c2c408979c6ec	ifndef GITEN_GITEN_RESOURCE_H	1	472	pending			
+include/Giten/Resource.h	IDR_SOUND_18	669002f1be3aefdb4c87ae5754d84271d72ed060c204fbe0cb79b004b29945aa	ifndef GITEN_GITEN_RESOURCE_H	1	727	pending			
+include/Giten/Resource.h	IDR_SOUND_21	b1565b645f3aa00c4cce4b1d736b77dc2ba5dcda0d859d158815a802a6a0a174	ifndef GITEN_GITEN_RESOURCE_H	1	728	pending			
+include/Giten/Resource.h	IDR_SOUND_24	5fb2746a920e5f70c04ef8d8844a9065d55dd4b0be9a2674aff7bfd18e1cf4ca	ifndef GITEN_GITEN_RESOURCE_H	1	729	pending			
+include/Giten/Resource.h	IDR_SOUND_108	1021288391ca2d0dfee4c84919fb127b1a37a3890d27a8697f6f5ce2c3892217	ifndef GITEN_GITEN_RESOURCE_H	1	730	pending			
+include/Giten/Resource.h	IDR_SOUND_37	bd7582be60d4a00279ab7adfb18d154db93a8f67a6fad2b4e6cdaef721a4a1bc	ifndef GITEN_GITEN_RESOURCE_H	1	732	pending			
+include/Giten/Resource.h	IDI_ICON1	b94b658c77a1c48e9df13733435430327f01704f5cde85085904470ffcfc1f62	ifndef GITEN_GITEN_RESOURCE_H	1	715	pending			
+include/Input/Mouse.h	MOUSE_STATE_MASK	cb98ceee8278e35486259b361b042ac832fb346eee395bd8c19391354b44d242	ifndef GITEN_INPUT_MOUSE_H	1	0x0f	pending			
+include/Input/Mouse.h	MOUSE_RIGHT_SHIFT	d093a2ca93d304947ca3ba77c172a7f167479998c134f4a723e8f21832737b2e	ifndef GITEN_INPUT_MOUSE_H	1	4	pending			
+include/Input/Mouse.h	MOUSE_UP	0b7dfdf45a57382c5485f668bbfed2d9687488ebda72ca6a13447eb0fbaafa5a	ifndef GITEN_INPUT_MOUSE_H	1	0	pending			
+include/Input/Mouse.h	RecordMouseButtonEdges	36b12f91d554d44e7906c7c3fef6de482ac3b8729035303fc39795e0f3164c23	ifndef GITEN_INPUT_MOUSE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Ints.h	true	acfcfb1d590484a8bb546ff88ff9666945e23928f339f1f27eed48e9599e93a1	ifndef GITEN_INTS_H / ifndef __cplusplus	1	1	pending			
+include/Ints.h	false	e4bebecc9d223e4bd94c86a7c59d42ea75a11e0cfb8ec14342c1f37f9a23f7c7	ifndef GITEN_INTS_H / ifndef __cplusplus	1	0	pending			
+include/Math/Vec3.h	FIELD_MIN_X	5867f3658ff2a1c6731cd6c23052e03ebc1c39a37d53ae32775728c87f888a98	ifndef GITEN_MATH_VEC3_H	1	-2475	pending			
+include/Math/Vec3.h	FIELD_MAX_X	af09fc9bcb7e437d0d5dc994c10b8c882db85db3db572b88742b27f2a539830d	ifndef GITEN_MATH_VEC3_H	1	2475	pending			
+include/Math/Vec3.h	FIELD_MIN_Y	48b0bad6ba63a95415b43b75ff7b731b7307d1aa6e5a7fe8b0c0c8260e2d0b4f	ifndef GITEN_MATH_VEC3_H	1	0	pending			
+include/Math/Vec3.h	FIELD_MAX_Y	2867cdd7da7e8aad1cb303dcb88547da60b9d1c19e24df7084df282809c6cae7	ifndef GITEN_MATH_VEC3_H	1	373	pending			
+include/Math/Vec3.h	FIELD_MIN_Z	aa8c29cf30410434d3fe7c7e8139145ab7c9b65ad156d3cee46f5c29751c3c4a	ifndef GITEN_MATH_VEC3_H	1	281	pending			
+include/Math/Vec3.h	FIELD_MAX_Z	6bf6bf1e8102d771fa57766259518e6ed1ff2993f774aceb459cb581aca72984	ifndef GITEN_MATH_VEC3_H	1	2306	pending			
+include/Math/Vec3.h	FIELD_OUT_X	ab4e5691d9b440ae830ffd061e1e98352566f7ceec1c606fd721ff5d8f6bba16	ifndef GITEN_MATH_VEC3_H	1	-1	pending			
+include/Math/Vec3.h	FIELD_OUT_Y	976bd572cb2aa8420df51b9f843bc246d3fb38184b599fc8e789245a40086264	ifndef GITEN_MATH_VEC3_H	1	-2	pending			
+include/Math/Vec3.h	FIELD_OUT_Z	bde604becadc277f097e5ac20db13de941927fa539b0b86e5ea852a2d9565f11	ifndef GITEN_MATH_VEC3_H	1	-3	pending			
+include/Math/Vec3.h	FOCAL_LENGTH	09bf9016de928eef4cb94c6ea02b31235db06887a2300ace662f89d61be458d8	ifndef GITEN_MATH_VEC3_H	1	281	pending			
+include/Mem/Handle.h	HANDLE_COUNT	fbb1e8e6e5de25b2d4c0a8339d1941bf244fa245e6b13ca2de4a5c3cd9b759c0	ifndef GITEN_MEM_HANDLE_H	1	1024	pending			
+include/Mem/Handle.h	HANDLE_NONE	443d9916fcbb17a0b8495dd86772fc8e9c75beff6bd1f82c22cd263ae3c31347	ifndef GITEN_MEM_HANDLE_H	1	0	pending			
+include/Mem/Handle.h	HANDLE_FIRST	37483b3614f2594066382decaa931ec7076e6c45fab932a56364c85ced364c34	ifndef GITEN_MEM_HANDLE_H	1	1	pending			
+include/Platform/Com.h	ReleaseComObject	45225c642d9a433134dc544f94a2e53affba83350fb658faa50637699eab7e40	ifndef GITEN_PLATFORM_COM_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/D3DApp.h	BLEND_MODE_ALPHA	fb26546d419c2158f4f3a839e90baabc6880eb1c54798a1f6b9140fbfc510ce7	ifndef GITEN_PLATFORM_D3DAPP_H	1	2	pending			
+include/Platform/D3DApp.h	PIXEL_BITS_16	64eb825d9c96d8365d2cebcbc98264d2e9f9f085e36beac72c14af0a80c23e03	ifndef GITEN_PLATFORM_D3DAPP_H	1	16	pending			
+include/Platform/D3DApp.h	CHANNEL_MASK_5BIT	ecedbbd35fa0146be546c36ac79aac699d7b1298c8c2066fe101f6005d9a512d	ifndef GITEN_PLATFORM_D3DAPP_H	1	0x1f	pending			
+include/Platform/InputSound.h	ReleaseInputDevice	d2b411dff77fb9cd4f4d286ceb68413b889342fee9ec6d8c8df7449a81555af5	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/InputSound.h	SetInputDeviceAcquired	aaf0f0a34720a2eca570a21c7239de751560f9a66877bb8bbb3a6576f6fb8a41	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/InputSound.h	SOUND_COUNT	cfd914841c962ec66e92d796087e5aefb6ad513ace7650236c2bee1fda4bb6b0	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0x70	pending			
+include/Platform/InputSound.h	SOUND_STOP	fc8ce13fc4a3b975650315e52e07603525e64f3ca0b78b88d518fdd82f6bc521	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0x1b	pending			
+include/Platform/InputSound.h	SOUND_LOOP_FIRST	6a6e5e855eeb676d134e4c4c5286a7257749b257c7b904a067369f45d5a41e1f	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0x52	pending			
+include/Platform/InputSound.h	SOUND_LOOP_SECOND	a0944ad804c0ade5e5ff695644e4bf612311571a6a83a7609f2d2a4172a8b762	ifndef GITEN_PLATFORM_INPUTSOUND_H	1	0x5d	pending			
+include/Platform/Joystick.h	JOY_UP	667ce81265cb98179711e7558c5bf4bf257ca01860690d05fe9a0f2a8cc66092	ifndef GITEN_PLATFORM_JOYSTICK_H	1	0x01	pending			
+include/Platform/Joystick.h	JOY_DOWN	71d8938c7a6a9958f1f2a8ccabc15c8d2c58ba416b7a8e1fca25b0fd1f8c8778	ifndef GITEN_PLATFORM_JOYSTICK_H	1	0x02	pending			
+include/Platform/Joystick.h	JOY_LEFT	c60509bb27a389475db3b3938e1115a0b59ab1cefa52111cf824f9b049836c60	ifndef GITEN_PLATFORM_JOYSTICK_H	1	0x04	pending			
+include/Platform/Joystick.h	JOY_RIGHT	6e71ddd373f6a1121edcfc18cfe1fc57637b1e50bc6e5f11238e3f6286f43a2a	ifndef GITEN_PLATFORM_JOYSTICK_H	1	0x08	pending			
+include/Platform/Joystick.h	JOY_BUTTON_SHIFT	ee7af36c9fa9cc2aff1034f6cd08b89b17c165adf1faec2ee912c926c5e5d613	ifndef GITEN_PLATFORM_JOYSTICK_H	1	4	pending			
+include/Platform/Joystick.h	JOY_SIDESTEP	67ce37e2e63cc74da0d7e4377e5aafd77d1fe5e456a474bc64e987719291361c	ifndef GITEN_PLATFORM_JOYSTICK_H	1	4	pending			
+include/Platform/Joystick.h	SetJoystickAxisRange	6710cf9fb03f62b62b976999f952c720b4dabd0e3398f35cb3c343aadd0a5035	ifndef GITEN_PLATFORM_JOYSTICK_H	1	2	pending			
+include/Platform/Joystick.h	SetJoystickAxisRange	6710cf9fb03f62b62b976999f952c720b4dabd0e3398f35cb3c343aadd0a5035	ifndef GITEN_PLATFORM_JOYSTICK_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/Scene3D.h	MARK_SIZE	cd8a318d133663b21474c8ab19b6fdcb2b1527ff8af4fe4c286c5e2ddbaf0221	ifndef GITEN_PLATFORM_SCENE3D_H	1	96	pending			
+include/Platform/Scene3D.h	MARK_HALF	e8df5f86d95315b64a94a1b97f1564c3ec565777d6f2862ddb4f43752fc223de	ifndef GITEN_PLATFORM_SCENE3D_H	1	48	pending			
+include/Platform/Scene3D.h	MARK_STEPS	43abced04656f698e8f44eefc4d7815c07adb8b417d5439a39c9524566ebfeb3	ifndef GITEN_PLATFORM_SCENE3D_H	1	4	pending			
+include/Platform/Scene3D.h	MARK_RIGHT	feebeb7977e4eb664b903998db0cb7be90ae676eeeaf3f285b0e08a778b09880	ifndef GITEN_PLATFORM_SCENE3D_H	1	592	pending			
+include/Platform/Scene3D.h	MARK_BOTTOM	a862fb169507d6e587981e355b506c2ec0d5a44409d0e19124cf67cac457c8fa	ifndef GITEN_PLATFORM_SCENE3D_H	1	280	pending			
+include/Platform/Scene3D.h	BLIT_LAYERS_ORDERED	45a728904e24b0211c131dd934156ce733c1cebaea4cb9c9a05a3618b54e00ea	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x80000000	pending			
+include/Platform/Scene3D.h	SKIP_TEXT_PLANE	ff9da63ea605f3a5110752b87523554ba0ba02df2664f2528fce736cae8a0454	ifndef GITEN_PLATFORM_SCENE3D_H	1	1u	pending			
+include/Platform/Scene3D.h	TEXT_PLANE_SCENE_HIDDEN	c3f3b297da91300aea464fd6f9c44e28edcc695814526439b060d98eba9ec45d	ifndef GITEN_PLATFORM_SCENE3D_H	1	31	pending			
+include/Platform/Scene3D.h	STATUS_PHASE_NO_LAYERS	7523bed581df61dd482e123f8d2fe5e1b98cf83a25952d5a1f4c444843d7fd16	ifndef GITEN_PLATFORM_SCENE3D_H	1	3	pending			
+include/Platform/Scene3D.h	RENDER_MODE_MASK	c391ffef588b308ed8b188135659fc2d492fba1f67f862bd36d3609038533f06	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x0f	pending			
+include/Platform/Scene3D.h	MAP_SCREEN_COUNT	74be4118726875dd361beee8f6916732ce437540c15637e8a43d0eead623df25	ifndef GITEN_PLATFORM_SCENE3D_H	1	6	pending			
+include/Platform/Scene3D.h	MAP_MARKER_MAX_X	a2fe4a69036de628c1ff44e739366bfaf70256009e143432e1ce851f92a28401	ifndef GITEN_PLATFORM_SCENE3D_H	1	636	pending			
+include/Platform/Scene3D.h	MAP_MARKER_MAX_Y	b2a5ced9e713815bf690ba7f0fa82680274f0ad307b411c923eb15c6b30d34bd	ifndef GITEN_PLATFORM_SCENE3D_H	1	324	pending			
+include/Platform/Scene3D.h	MOVE_STATE_KIND	a18ec844144d0e2687d64b94ee6ab561312116bfbde8cbb0a9d8e17a676c5ee4	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x0f	pending			
+include/Platform/Scene3D.h	ENEMY_PICTURE_COUNT	46ba9347223acefcf29db765632d1ad8274c6d3d539cc74063bda8fb471d046e	ifndef GITEN_PLATFORM_SCENE3D_H	1	6	pending			
+include/Platform/Scene3D.h	ENEMY_PICTURE_BIG	5c62f4f6388aec882fa512893dec2eb047993ef5ca73100b95e13a67ac9f968f	ifndef GITEN_PLATFORM_SCENE3D_H	1	5	pending			
+include/Platform/Scene3D.h	STAIRS_HALF_WIDTH	d56945a31450374475c6c3cd4a3def61362527967b87003e5af46da4e6ffc955	ifndef GITEN_PLATFORM_SCENE3D_H	1	160	pending			
+include/Platform/Scene3D.h	STAIRS_FAR	2fc6f5bf7b53f6c37648f9f3be26627e9cdd16f5f7e48d3c9abcdf374cbb158d	ifndef GITEN_PLATFORM_SCENE3D_H	1	480	pending			
+include/Platform/Scene3D.h	ROOM_RADIUS	8f9e0d9a0076a695bde368eeae6a0369453d0b08770e51b6744198269d916371	ifndef GITEN_PLATFORM_SCENE3D_H	1	5	pending			
+include/Platform/Scene3D.h	ROOM_SPAN	b1211189acf9c90c1d6d3effc5f1c01a8d6467b3b43d8526b6bb1bbd30fbb221	ifndef GITEN_PLATFORM_SCENE3D_H	1	11	pending			
+include/Platform/Scene3D.h	CELL_SIZE	9af153ad8de58f003391ad88d00f12b5a9d720fc31de0ad581f23249512b5d30	ifndef GITEN_PLATFORM_SCENE3D_H	1	320	pending			
+include/Platform/Scene3D.h	WALL_TOP	51b0f6210affcad64f28ad6d80448c90ad79ed589f377ed56da0dd66f18fe74d	ifndef GITEN_PLATFORM_SCENE3D_H	1	324.0f	pending			
+include/Platform/Scene3D.h	AREA_WRAP_X	dcebd5a95b6da5cb46a20a77f6c29687b9fbb4fc6d1f6d5891b07657e22f6a1b	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x36	pending			
+include/Platform/Scene3D.h	AREA_WRAP_XY	c498f0b750c1ed7d5716418ecc07a1cffd950e456966f1a4ad99a0b5e7643505	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x38	pending			
+include/Platform/Scene3D.h	MARKER_BITMAP_FIRST	b9e97b986403c5dc386ff27162fffb1739d913b62f60ccf48d5cdc4c5f242572	ifndef GITEN_PLATFORM_SCENE3D_H	1	0xf7	pending			
+include/Platform/Scene3D.h	MARKER_BITMAP_PARTY	fb2466019ceca3a1e3276eec0040cd25778c2e3aa6606b44975b18d76ba2708a	ifndef GITEN_PLATFORM_SCENE3D_H	1	0xf6	pending			
+include/Platform/Scene3D.h	CURSOR_IMAGE	b5dba564ad1fe07164bfdc431661877e0700b5eddc4a491bdc4a3a9bc042ffbf	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x2b5	pending			
+include/Platform/Scene3D.h	BUSY_CURSOR_IMAGE	4c792d4c4dafc250f4411c760047b58984e1b6882c2148a30da44206d958f58a	ifndef GITEN_PLATFORM_SCENE3D_H	1	0x2b6	pending			
+include/Platform/Scene3D.h	DrawScreenQuad	269e1dd17f55afd264eea43ce379815a2443fc392bec84f220697fef3322c6fd	ifndef GITEN_PLATFORM_SCENE3D_H	1	4	pending			
+include/Platform/Scene3D.h	DrawLitQuad	92d23261f3534dee4d05544b3f3fcde4180ba7a13a1522bdb7ad2269ce099e6c	ifndef GITEN_PLATFORM_SCENE3D_H	1	4	pending			
+include/Platform/Scene3D.h	SetQuadColor	88b482a4392466176dbede7005979a8659d7563eadacb935d3cb2fd8a5b299fc	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	pending			
+include/Platform/Scene3D.h	SetQuadColor	88b482a4392466176dbede7005979a8659d7563eadacb935d3cb2fd8a5b299fc	ifndef GITEN_PLATFORM_SCENE3D_H	2	1	pending			
+include/Platform/Scene3D.h	SetQuadColor	88b482a4392466176dbede7005979a8659d7563eadacb935d3cb2fd8a5b299fc	ifndef GITEN_PLATFORM_SCENE3D_H	3	2	pending			
+include/Platform/Scene3D.h	SetQuadColor	88b482a4392466176dbede7005979a8659d7563eadacb935d3cb2fd8a5b299fc	ifndef GITEN_PLATFORM_SCENE3D_H	4	3	pending			
+include/Platform/Scene3D.h	SetQuadSpecular	9ee136fd75af465f27807bde918a14ab81659e408f9ec4a87e063b29f52576e8	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	pending			
+include/Platform/Scene3D.h	SetQuadSpecular	9ee136fd75af465f27807bde918a14ab81659e408f9ec4a87e063b29f52576e8	ifndef GITEN_PLATFORM_SCENE3D_H	2	1	pending			
+include/Platform/Scene3D.h	SetQuadSpecular	9ee136fd75af465f27807bde918a14ab81659e408f9ec4a87e063b29f52576e8	ifndef GITEN_PLATFORM_SCENE3D_H	3	2	pending			
+include/Platform/Scene3D.h	SetQuadSpecular	9ee136fd75af465f27807bde918a14ab81659e408f9ec4a87e063b29f52576e8	ifndef GITEN_PLATFORM_SCENE3D_H	4	3	pending			
+include/Platform/Scene3D.h	MakeBillboardCameraRelative	12b79ba8b02228959b0d56767283f22ec8e8f3174320315c5c78c981010a4ee1	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	2	1	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	3	2	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	4	3	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	5	0	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	6	1	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	7	2	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	8	3	pending			
+include/Platform/Scene3D.h	TranslateBillboard	8bc046f708a8383f20e68ee9dd11e31e85d4b73a14cae4c0b5b38d1ba50bd8f6	ifndef GITEN_PLATFORM_SCENE3D_H	9	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	2	0	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	3	0	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	4	2	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	5	2	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	6	2	pending			
+include/Platform/Scene3D.h	ProjectBillboardRect	f43b0ed5b80ba77071d8095f728bb36294c25b72e68ba6a4a35de348c8b7dd2b	ifndef GITEN_PLATFORM_SCENE3D_H	7	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/Scene3D.h	GetEffectBitmapOffsetY	fd561d7af902d7d0ecc83e589f9775e358569e8ba9e41ee3c489033580218c13	ifndef GITEN_PLATFORM_SCENE3D_H	1	8	pending			
+include/Platform/Scene3D.h	InitEffectBlitFx	1197ba04391a321d2648c8744a398d18cb63bb9542d82da1b52c52aa413de1c8	ifndef GITEN_PLATFORM_SCENE3D_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Platform/Scene3D.h	SCREEN_WIDTH	53395f856f281e4a9e72536f13e329af7770f6d8c82ff359cf6ba13c34924821	ifndef GITEN_PLATFORM_SCENE3D_H	1	640	pending			
+include/Platform/Scene3D.h	SCREEN_HEIGHT	11b136e67b624c8122080b5e81f8b0f0e69968a3585f4335b4283ee450ab1c5f	ifndef GITEN_PLATFORM_SCENE3D_H	1	480	pending			
+include/Platform/Scene3D.h	VIEW_HEIGHT	e3511f1213b3d3b071992c698deead36ea55855b4ac63ea4a0280e7efa039922	ifndef GITEN_PLATFORM_SCENE3D_H	1	328	pending			
+include/Platform/Scene3D.h	PAD_SIZE	e1f7b636db679fafd4404de1c3bc66958084a5e06e94a507df4ad7388686d98e	ifndef GITEN_PLATFORM_SCENE3D_H	1	96	pending			
+include/Platform/Scene3D.h	PAD_CELL	fc9a2c7896bed76d2f6c611c4d3cfcd4930b1736fde7cd6b670420b4d3fc0607	ifndef GITEN_PLATFORM_SCENE3D_H	1	32	pending			
+include/Platform/Scene3D.h	PANEL_LINES	cfcb6be7aa574054d5bcf4e1c2bab3d8e7a38ec629997ccddf4c7aed0ac7810b	ifndef GITEN_PLATFORM_SCENE3D_H	1	8	pending			
+include/Platform/Scene3D.h	PANEL_LINE_HEIGHT	b9802f4c93d09298c621750aef98f24b5a83e6df330bb38c037bd1b3452e23f9	ifndef GITEN_PLATFORM_SCENE3D_H	1	24	pending			
+include/Platform/Scene3D.h	PANEL_ROW_SPLIT	d332b6b2593c65697b67d78d947dc26fc97bfd53f1ab5ffacd97bb06b68a79f4	ifndef GITEN_PLATFORM_SCENE3D_H	1	408	pending			
+include/Platform/Scene3D.h	PANEL_COLUMN_SPLIT	1bfb088c25725c1da381d24f74b4059fcedd7a624b9d65631d5295b307327e0d	ifndef GITEN_PLATFORM_SCENE3D_H	1	216	pending			
+include/Platform/Scene3D.h	PANEL_COLUMN_SPLIT2	02d9961e8dc9aeb229db4eb94e1921be58f635ead33ddb481e12f544ad2bbb5e	ifndef GITEN_PLATFORM_SCENE3D_H	1	424	pending			
+include/Platform/Scene3D.h	DRAGGED_LAYER_FIRST	c7d5894e81a515ef33301474de07f185f59a85ee1e62b775e6025f19ed67b21e	ifndef GITEN_PLATFORM_SCENE3D_H	1	4	pending			
+include/Platform/Scene3D.h	DRAGGED_LAYER_END	ad4ba54d3f5806dace056d907509f7791776bd05f1fcdb38043d15ab714d8143	ifndef GITEN_PLATFORM_SCENE3D_H	1	8	pending			
+include/Platform/Scene3D.h	MENU_BAR_TOP	55fa57b4568dac264fa875ce676a1c5426129ecc231377656bb2c2157b512c0d	ifndef GITEN_PLATFORM_SCENE3D_H	1	4	pending			
+include/Platform/Scene3D.h	MENU_BAR_BOTTOM	216f1b57e1b8a8a02c860c5aad74b08221ff8ffffc6f0b13c1b2665980f85f9a	ifndef GITEN_PLATFORM_SCENE3D_H	1	28	pending			
+include/Platform/Scene3D.h	MENU_BUTTON_WIDTH	c6c57868706d034922788d22acd92ade96dd2716e7229c4b9e8c5aa625977e01	ifndef GITEN_PLATFORM_SCENE3D_H	1	24	pending			
+include/Platform/Scene3D.h	MENU_BUTTON_COUNT	d1c9d88c8d490ab974342532433545152939d218e95f4ddb81d7abb6ef4f793d	ifndef GITEN_PLATFORM_SCENE3D_H	1	7	pending			
+include/Platform/Scene3D.h	MENU_BUTTON_AUTOMAP	6894775ae9a7979e39b9ddbdcc586f630926c124a3927f1ec5646f104ea65f3e	ifndef GITEN_PLATFORM_SCENE3D_H	1	5	pending			
+include/Platform/Scene3D.h	MENU_BUTTON_FIELD_MENU	75c95bf7c1b2fd9790dd23639736fe2e4310bddf36d0b66639b525110101acf3	ifndef GITEN_PLATFORM_SCENE3D_H	1	6	pending			
+include/Platform/Scene3D.h	MENU_LAYER_OFFSET	d1a61bd643bd9e4730727414eaa8e4438f2c37266aab8ec4d7f23471ef7b2cf0	ifndef GITEN_PLATFORM_SCENE3D_H	1	3	pending			
+include/Platform/Scene3D.h	CELL_PAIR	ec84f2e1cbb8036ba3b1e1c60fa2278db553d0d15326b9c8de03c6f492d4fab6	ifndef GITEN_PLATFORM_SCENE3D_H	1	2	pending			
+include/Platform/Scene3D.h	SPREAD_SLOTS	8eb87e94b8592a4b5be8467290cb1b1009545f57ce730fdc47732d764d2ca496	ifndef GITEN_PLATFORM_SCENE3D_H	1	3	pending			
+include/Platform/Scene3D.h	SPREAD_SLOT_LEFT	14e239bca338a90bd1f1f20919e434bb438b23da09eefcfe707a6ed58376b7fc	ifndef GITEN_PLATFORM_SCENE3D_H	1	2	pending			
+include/Platform/ScreenFade.h	IsScreenFadeIn	a76f82eb2f4cb82a2d70dc8e84c2595573dfb73751ff0a290c45ab2134c1546b	ifndef GITEN_PLATFORM_SCREENFADE_H	1	1	pending			
+include/Script/EventFlags.h	EVENT_FLAG_BANK_COUNT	44cd140135ca25e8beec1ea4090558748ec683de386e249fc0bc76e701a29cb0	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	16	pending			
+include/Script/EventFlags.h	EVENT_FLAG_BANK_WORDS	fa906748f06ba5f833adbf7cecc15977b3d664b91678b1b4eda211eb8beb823c	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	8	pending			
+include/Script/EventFlags.h	LEVEL_FLAG_NO_ENEMIES	857c9c1fb34c9036537c28c9c0227dc4ba64ce43dc962edb9fd288a1e20f7812	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	0	pending			
+include/Script/EventFlags.h	FLAG_BANK_MASK	d818d01cd9606b91c43530fd0415d45a10654ef1e4e1ef2440037903b05a626c	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	0x7f	pending			
+include/Script/EventFlags.h	FLAG_NEGATE	aa8901b3529339d9579c43576e3bc92a4c3d9a7857496fab7a66b4ec43b41bd2	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	0x80	pending			
+include/Script/EventFlags.h	FLAG_INDEX_MASK	72062f8614fe1988b0251d8a3c0f1c7852c560ac0aed8d84769651dd7a2a9b6f	ifndef GITEN_SCRIPT_EVENTFLAGS_H	1	0xff00	pending			
+include/Script/ScriptBlock.h	SCRIPT_BLOCK_OBJECT	8525a00ede82c403d41df9d5415be14106f1bb80f4bc268b3ac2b653560d24c4	ifndef GITEN_SCRIPT_SCRIPTBLOCK_H	1	0xff	pending			
+include/Script/ScriptBlock.h	SCRIPT_ENTRY_COUNT	b89fbfea90082041edf34d34fd0fc9302e85fe0a59fb487a5907f8e2c5660345	ifndef GITEN_SCRIPT_SCRIPTBLOCK_H	1	256	pending			
+include/Script/ScriptPanel.h	SCRIPT_PANEL_NO_JUMP	7459b932aac47e63ed2f205b4ec237c592c21e8036798da3d3336516e3afaaaa	ifndef GITEN_SCRIPT_SCRIPTPANEL_H	1	0xffff	pending			
+include/Script/ScriptVars.h	SCRIPT_LONG_VAR_COUNT	77589b4aebd51155b98e8c580cf8eb6059b00245a2bd1f2fb7a27eb2aee35a79	ifndef GITEN_SCRIPT_SCRIPTVARS_H	1	26	pending			
+include/Script/ScriptVars.h	SCRIPT_SYSTEM_VAR_FIRST	1d47bf516bbc83ec46916f9a47ba53c80d2170b7bfea45e02b40298a03158e84	ifndef GITEN_SCRIPT_SCRIPTVARS_H	1	18	pending			
+include/Script/ScriptVars.h	SCRIPT_SYSTEM_VAR_COUNT	31afb3fb8463affb8d2ddecdfbda8cb90bcfd930023db4190ffa8c8ab04ecfd8	ifndef GITEN_SCRIPT_SCRIPTVARS_H	1	8	pending			
+include/Sound/MidiStream.h	MDS_F_NOSTREAMID	944154d1c723815d049a7b549064f4f42563dc19a8ab6bad2a79910c2ab4e727	ifndef GITEN_SOUND_MIDISTREAM_H	1	0x00000001	pending			
+include/Sound/MidiStream.h	PackMidiVolumeMessage	eeb465f1bef0885a623254b728296c4911becb02a8b926566d2b7558150a11cf	ifndef GITEN_SOUND_MIDISTREAM_H	1	16	pending			
+include/Sound/MidiStream.h	PackMidiVolumeMessage	eeb465f1bef0885a623254b728296c4911becb02a8b926566d2b7558150a11cf	ifndef GITEN_SOUND_MIDISTREAM_H	2	0xb0	pending			
+include/Sound/MidiStream.h	PackMidiVolumeMessage	eeb465f1bef0885a623254b728296c4911becb02a8b926566d2b7558150a11cf	ifndef GITEN_SOUND_MIDISTREAM_H	3	7	pending			
+include/Sound/MidiStream.h	PackMidiVolumeMessage	eeb465f1bef0885a623254b728296c4911becb02a8b926566d2b7558150a11cf	ifndef GITEN_SOUND_MIDISTREAM_H	4	8	pending			
+include/Text/Font.h	AREA_PANEL_LIMIT	0ce32ef0e6f95f6830f8c75fff7ad814fea710b00dcc68d3d4659546a02cac52	ifndef GITEN_TEXT_FONT_H	1	0x1e	pending			
+include/Text/Font.h	AREA_MODE_FIRST	72fdaf9230902f33106eea1efb290727223d8ea89883e59dd7797091ef4795c7	ifndef GITEN_TEXT_FONT_H	1	0x36	pending			
+include/Text/Font.h	AREA_KEYPAD_FIRST	2d80d81ef22acb397de6271c91756ab911f9c0f1de49e1e5c78a6cd17425222a	ifndef GITEN_TEXT_FONT_H	1	0x3f	pending			
+include/Text/Font.h	AREA_KEYPAD_LAST	1b51776297327c830ceefc9cff25e541589b73b1703954cb5a1acb1422064783	ifndef GITEN_TEXT_FONT_H	1	0x4b	pending			
+include/Text/Font.h	ANALYZE_NAME_EXPLORING_IMAGE	c4983503722715e4b57984c1f1ee3926b43c9b2aa6dc171692e326d46a81022b	ifndef GITEN_TEXT_FONT_H	1	0x117	pending			
+include/Text/Font.h	SJIS_WIDE_BYTES	dc44e9d4afda0dd80a3c6927eb3cb7e191fb5f74be8af927d10abe6ebffac534	ifndef GITEN_TEXT_FONT_H	1	2	pending			
+include/Text/Font.h	SJIS_LOW_LINE	c2be0aff44b0074e1673535c2d02ad7feb1e3e699487cf0c8d8af1b92c61c5ed	ifndef GITEN_TEXT_FONT_H	1	0x8151	pending			
+include/Text/TextAttr.h	SetTextAttrFlag	d0971200833646c45663a2fd880a9d23897de9b5709c1655f98fe5e428b52d01	ifndef GITEN_TEXT_TEXTATTR_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Text/TextAttr.h	TEXT_ATTR	bfc2fd12f3876d53259be246265382aac4d358917887ca9637d00e752d134a60	ifndef GITEN_TEXT_TEXTATTR_H	1	8	pending			
+include/Text/TextAttr.h	TEXT_ATTR	bfc2fd12f3876d53259be246265382aac4d358917887ca9637d00e752d134a60	ifndef GITEN_TEXT_TEXTATTR_H	2	4	pending			
+include/Text/TextAttr.h	TEXT_ATTR_BG	db0dcf4f211e88b8b9a88aed3b7ea0be96cf2acff0beb2149f8cee80124af339	ifndef GITEN_TEXT_TEXTATTR_H	1	0x000f	pending			
+include/Text/TextAttr.h	TEXT_ATTR_DIM	eb4b60185cf0bae990e464e8e2ee95518291e258013136374531480100d725ae	ifndef GITEN_TEXT_TEXTATTR_H	1	0x00f0	pending			
+include/Text/TextAttr.h	TEXT_ATTR_FG	b5ddee471944871dc03b80b09a5557efb820ee30203c6a5e745d141a2c87fcdf	ifndef GITEN_TEXT_TEXTATTR_H	1	0x0f00	pending			
+include/Text/TextAttr.h	TEXT_ATTR_OPAQUE	a3ed8a1c0ca5a323cf5a53e21a1dc2d5626a96081186d340def06e7685374c7e	ifndef GITEN_TEXT_TEXTATTR_H	1	0x1000	pending			
+include/Text/TextAttr.h	TEXT_ATTR_FLAG1	4cf209b087a8996c2387d30571edade49904850dae72b6cd10501365e3aeb41a	ifndef GITEN_TEXT_TEXTATTR_H	1	0x2000	pending			
+include/Text/TextAttr.h	TEXT_ATTR_FLAG2	4a2b99ec9e2fbf46a4685ec4b25714f50834f2825a4e29a648514884983a937c	ifndef GITEN_TEXT_TEXTATTR_H	1	0x4000	pending			
+include/Text/TextAttr.h	TEXT_ATTR_HALF_WIDTH	b6f2a84495881a128ef1147e479a50b100c9ffb1b2eb57746255ac0d6542e8b0	ifndef GITEN_TEXT_TEXTATTR_H	1	0x8000	pending			
+include/Text/TextAttr.h	GetTextGlyphWidth	7534f36463e71a64d1b1933b4848cec48f1207135dd1b884e295d3b95362dba6	ifndef GITEN_TEXT_TEXTATTR_H	1	8	pending			
+include/Text/TextAttr.h	GetTextGlyphWidth	7534f36463e71a64d1b1933b4848cec48f1207135dd1b884e295d3b95362dba6	ifndef GITEN_TEXT_TEXTATTR_H	2	16	pending			
+include/Text/TextPlane.h	TEXT_PLANE_COUNT	abb2b05319d1e38b03de35b37d80f98ae9edbd745205bd178ef03bac194eaaf0	ifndef GITEN_TEXT_TEXTPLANE_H	1	37	pending			
+include/Text/TextPlane.h	TEXT_PLANE_NONE	c93ae1399bcb936258a02f6c552095025313fa6c9590be24459c764f376e36ab	ifndef GITEN_TEXT_TEXTPLANE_H	1	-1	pending			
+include/Text/TextPlane.h	TEXT_PLANE_MAX_ROWS	af6c8ee76906e909c2674fc859de9fabd409bd63e2f1633be4129303da6702b8	ifndef GITEN_TEXT_TEXTPLANE_H	1	20	pending			
+include/Text/TextPlane.h	TEXT_PLANE_MAX_COLS	01d3157e0074a50a9a4443fcccbc6c08d5a4ac1fbca4c7d7ea5a8145e3ef1b06	ifndef GITEN_TEXT_TEXTPLANE_H	1	80	pending			
+include/Text/TextPlane.h	TEXT_PLANE_KIND_ANALYZE_NAME	d3b39bbc3aede3b86e62ba30c387244aeb95fb69ce819350ce6a11df512c3119	ifndef GITEN_TEXT_TEXTPLANE_H	1	0x0f	pending			
+include/Text/TextPlane.h	TEXT_PLANE_KIND_TWO_COLUMN_MENU	6614e3ed6ed66656646eea1b9af08e7f0e1755a624faa63c6c0d18589da3d1ec	ifndef GITEN_TEXT_TEXTPLANE_H	1	0x13	pending			
+include/Text/TextPlane.h	TEXT_PLANE_KIND_KEYPAD	6f57f6447d8ab85bc0446b7b9e2caeb624ffc9425facb235a73cf92eb9f2c771	ifndef GITEN_TEXT_TEXTPLANE_H	1	0x23	pending			
+include/Text/TextPlane.h	TEXT_PLANE_FREE	ab9f4b00684f284b218d65756911d87c1bfa990b2e7c3eea43f344a5603de2fc	ifndef GITEN_TEXT_TEXTPLANE_H	1	0xffff	pending			
+include/Text/TextPlane.h	TEXT_HIGHLIGHT_MIDDLE	a127aec69dbe4268dfa25db2f9b4fbd55ba673303243ea72d5d0e6eb2f2e72f3	ifndef GITEN_TEXT_TEXTPLANE_H	1	0	pending			
+include/Text/TextPlane.h	TEXT_HIGHLIGHT_OUTER	1be597f9b15a690ac115130e5b33bb7849a0916d632c34b98921551fb0dfa267	ifndef GITEN_TEXT_TEXTPLANE_H	1	1	pending			
+include/Text/TextPlane.h	TEXT_MENU_HIGHLIGHT_NONE	0f2fcf660986a24158b1d2dca888ab97d131955fd7454ab8906b34d59022a4b4	ifndef GITEN_TEXT_TEXTPLANE_H	1	-1	pending			
+include/Text/TextPlane.h	SaveCurrentTextAttr	792db3fecc9dac6c9d881e23899d73772ccabf9dc772866efdaa4dbc653e9aa0	ifndef GITEN_TEXT_TEXTPLANE_H	1	1	pending			
+include/Text/TextPlane.h	SaveCurrentTextAttr	792db3fecc9dac6c9d881e23899d73772ccabf9dc772866efdaa4dbc653e9aa0	ifndef GITEN_TEXT_TEXTPLANE_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Text/TextPlane.h	IsTwoByteTextChar	60f96d3d2b23e94ff48793aabaa77fb67d21685fa8c672504089ad6afd6b07a2	ifndef GITEN_TEXT_TEXTPLANE_H	1	0x100	pending			
+include/Text/TextPlane.h	DrawNextTextCell	33bcf97a97880fc6c853b64677a1d59b3802211b9f7c031ceff344e28aa7d522	ifndef GITEN_TEXT_TEXTPLANE_H	1	0	pending			
+include/Text/TextPlane.h	DrawNextTextCell	33bcf97a97880fc6c853b64677a1d59b3802211b9f7c031ceff344e28aa7d522	ifndef GITEN_TEXT_TEXTPLANE_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Ui/Hotspot.h	HOTSPOT_NONE	9bc01d94341c4f40da5a9b8296d402105b275b1c3ae803f597968ace0eaa5f97	ifndef GITEN_UI_HOTSPOT_H	1	-1	pending			
+include/Ui/MenuBox.h	MENU_BOX_KEEP	dbd82f0febce392c446024d24e2e8f7f4f48e3de2e675f370eb3b4da39094b5e	ifndef GITEN_UI_MENUBOX_H	1	-1	pending			
+include/Ui/Message.h	MESSAGE_HOLD_QUERY	e54353d8c797496e07e0e7c243d98a9509b1bd4ce774584940ddb6d37c091f8f	ifndef GITEN_UI_MESSAGE_H	1	-1	pending			
+include/Ui/Panel.h	PANEL_POSITION_DEFAULT	30e1d5fda318251dc8ba4e740e9d03637df92729bfc5de78164824ee8d467e20	ifndef GITEN_UI_PANEL_H	1	-1	pending			
+include/Ui/Panel.h	HOTSPOT_AREA_NONE	fbdcb2e6102ccdb4185e8b33d1bfc1fcd7f034d21d9d73eae889efcd81169476	ifndef GITEN_UI_PANEL_H	1	-1	pending			
+include/Ui/PartySlotSelection.h	FilterPartySlotSelection	421b7442a6530e06ee183a6e6902c205c953e2b305462f979b20a68ada73c1cd	ifndef GITEN_UI_PARTYSLOTSELECTION_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Util/PixelMask.h	GetPixelMask	5b112655ad3da25123b305bc70a7a46305308dd3b8bca62e175e9189c8123c0f	ifndef GITEN_UTIL_PIXELMASK_H	1	7	pending			
+include/Util/WordList.h	InitEmptyWordList	de6d2d1eee46e93fbd0f597cc15ec3cb380d6ea4eece5e1ddec64f9687d65ef8	ifndef GITEN_UTIL_WORDLIST_H	1	0	pending			
+include/Util/WordList.h	InitEmptyWordList	de6d2d1eee46e93fbd0f597cc15ec3cb380d6ea4eece5e1ddec64f9687d65ef8	ifndef GITEN_UTIL_WORDLIST_H	2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+include/Util/WordList.h	WORD_NONE	ad47aeeb07405472127687e44cf22c57f5e9540f6dcf5bdd1e3857ba33d22a71	ifndef GITEN_UTIL_WORDLIST_H	1	-1	pending			
+include/Util/WordList.h	WORD_LAST	243a5e0c407101b1166ed4d953ab38a36e71bc240d38bf238aa7028a848b7756	ifndef GITEN_UTIL_WORDLIST_H	1	-1	pending			
+include/Util/WordList.h	ContainsWord	846b3666f9f2e3fb8aad43e84496311c5f8b547c783a4e76cbd06c4c937019b0	ifndef GITEN_UTIL_WORDLIST_H	1	0	pending			
+src/File/datafile.c	DATA_FILE_NO_FALLBACK	04958a62a890114ffa200b987e8533337933fcb3d8d29307d5be72a898a79683		1	-1	pending			
+src/Game/character.c	AccumulateCollapseOrPetrification	552e7a7b66e0ffc810a4caa01ea87d5c46a6a7feb52920fdfb3805a97af27686		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/character.c	PayPoolCost	e988515739df449347b28520b54582061dc38c49676959f1ac5d7b9bba1da47c		1	0	pending			
+src/Game/character.c	PayPoolCost	e988515739df449347b28520b54582061dc38c49676959f1ac5d7b9bba1da47c		2	0	pending			
+src/Game/character.c	PayPoolCost	e988515739df449347b28520b54582061dc38c49676959f1ac5d7b9bba1da47c		3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/clock.c	ReturnWarpCodeAt	b5603ff08c26b61a4e830b52a3a0e9edc901e52ea249e1f3f13cdb221a81b538		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/fieldobj.c	ENCOUNTER_ROW_SLOTS	fefec276c088e57c76444b2fbe05774172600fbee6d851da4fe7f3ee83e10e34		1	9	pending			
+src/Game/fieldobj.c	SIGHT_RADIUS	08d32383178a90cf79d29119047d62ef14dc661b3edd96201a6aee5aab2ff151		1	3	pending			
+src/Game/fieldobj.c	SIGHT_WIDTH	96bb1d096ebe896f8e581be5a35429d1b8afc10d6cbc81dc83440d9d7cd6d97d		1	2	pending			
+src/Game/fieldobj.c	SIGHT_WIDTH	96bb1d096ebe896f8e581be5a35429d1b8afc10d6cbc81dc83440d9d7cd6d97d		2	1	pending			
+src/Game/fieldobj.c	MarkSightCell	ff425c72f1a4c3e0d966838c2c2137f1b5b482b6bd8080c16e88ebd6baff7398		1	0	pending			
+src/Game/fieldobj.c	MarkSightCell	ff425c72f1a4c3e0d966838c2c2137f1b5b482b6bd8080c16e88ebd6baff7398		2	0	pending			
+src/Game/fieldobj.c	MarkSightCell	ff425c72f1a4c3e0d966838c2c2137f1b5b482b6bd8080c16e88ebd6baff7398		3	1	pending			
+src/Game/fieldobj.c	MarkSightCell	ff425c72f1a4c3e0d966838c2c2137f1b5b482b6bd8080c16e88ebd6baff7398		4	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/fieldscreen.c	ResolveWorldMapBlockSlot	732f86f661e0d8c06a40606afb3bbaf1f232a3a5d4f5f8c034d900966eb22550		1	0	pending			
+src/Game/fieldscreen.c	ResolveWorldMapBlockSlot	732f86f661e0d8c06a40606afb3bbaf1f232a3a5d4f5f8c034d900966eb22550		2	6	pending			
+src/Game/fieldscreen.c	ResolveWorldMapBlockSlot	732f86f661e0d8c06a40606afb3bbaf1f232a3a5d4f5f8c034d900966eb22550		3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/fieldview.c	IsPointInWorldView	93a1ea8dde88e9de9e54fb9ff0f5d2d4e9781f97ad9896ae639c1c7cf59f1cb3		1	0	pending			
+src/Game/fieldview.c	IsPointInWorldView	93a1ea8dde88e9de9e54fb9ff0f5d2d4e9781f97ad9896ae639c1c7cf59f1cb3		2	0x280	pending			
+src/Game/fieldview.c	IsPointInWorldView	93a1ea8dde88e9de9e54fb9ff0f5d2d4e9781f97ad9896ae639c1c7cf59f1cb3		3	0	pending			
+src/Game/fieldview.c	IsPointInWorldView	93a1ea8dde88e9de9e54fb9ff0f5d2d4e9781f97ad9896ae639c1c7cf59f1cb3		4	0x148	pending			
+src/Game/fusion.c	StageTripleFusionCharacter	59dea4be40e0e1605158cc864c332012bfbeabdf07c29010e1c5abfb541e213a		1	0	pending			
+src/Game/fusion.c	StageTripleFusionCharacter	59dea4be40e0e1605158cc864c332012bfbeabdf07c29010e1c5abfb541e213a		2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		1	4	pending			
+src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		2	5	pending			
+src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		3	6	pending			
+src/Game/partyaction.c	GUN_BURST_MAX_TARGETS	847f582213b17389e8422941dfae62e9c824c585935ec1af9a8535c3357eb22d		1	15	pending			
+src/Game/partyaction.c	GUN_BURST_SLOT_COUNT	257c2fcc59231b7675f7b566c590815dcd216fbe8045bbe90f33a59af2f3b622		1	1	pending			
+src/Game/partyaction.c	GUN_BURST_LIMIT_SHIFT	300e1b21c7b478c4f0384f041849dbb79a98879ce51e32b16dc498b9c43ed6cf		1	4	pending			
+src/Game/partyaction.c	GUN_BURST_LIMIT_MASK	4876c0f723b078a16ae9549b69dedb546503cb66a2f126e4fa2801f189fd337d		1	0x0f	pending			
+src/Game/skilluse.c	KNOCKOUT_NONE	c94181e9fbf2e5350c6f3eb3ca8cfbda5a0c077ca9dad415da04de17e4438419		1	0x7fff	pending			
+src/Game/skilluse.c	CanAffectCombatant	86da0ba4684b12ecf967dcc9a1b0ba18ad4d310ebc38d88491129b932c534549		1	0	pending			
+src/Game/skilluse.c	ApplyShieldedDamage	93110957b7d36535c9ba812fbac720a48825e79eb41e50ebb4ea15edc080ddce		1	0	pending			
+src/Game/skilluse.c	ApplyShieldedDamage	93110957b7d36535c9ba812fbac720a48825e79eb41e50ebb4ea15edc080ddce		2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/skilluse.c	ReturnCombatTargetsOrDefault	2f7cfde42b571982859389453a025a855267cec05cc8ba9b2ea8e530920fae44		1	0	pending			
+src/Game/skilluse.c	ReturnCombatTargetsOrDefault	2f7cfde42b571982859389453a025a855267cec05cc8ba9b2ea8e530920fae44		2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/treasurebox.c	SetMarkedWorldMapEvent	40097af45604e363f8bd6e3ff1a1f9e9792e3d8a13a1bdc6b2b485cf45f64c6a		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/treasurebox.c	InitItemMenuContext	474af677b173c80701f222c273d54e548709bd689120db6964aa9e2776757dda		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/treasurebox.c	RaiseTrainedLevel	69d61fe417f48010605fda4522941536517950ec29f5f0f318a9b9827c9dee07		1	1	pending			
+src/Game/treasurebox.c	RaiseTrainedLevel	69d61fe417f48010605fda4522941536517950ec29f5f0f318a9b9827c9dee07		2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/treasurebox.c	CreateAutomapAreaTable	0ce88cae4d31f632401f336dfcfb5b929802dd03d79dc61c0ff0c07b1d09f631		1	1	pending			
+src/Game/treasurebox.c	CreateAutomapAreaTable	0ce88cae4d31f632401f336dfcfb5b929802dd03d79dc61c0ff0c07b1d09f631		2	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Game/worldtravel.c	WORLD_TRAVEL_RADIUS	0c2e120d3db7c6af35a5225129c9d9077e9b0f8af69beea9529b6e807939e0ef		1	2	pending			
+src/Game/worldtravel.c	WORLD_TRAVEL_SPAN	033b79a69770fb5011dfc0b12d8ef1d1dbeeb795796da2ad792b1d699bc0cfef		1	2	pending			
+src/Game/worldtravel.c	WORLD_TRAVEL_SPAN	033b79a69770fb5011dfc0b12d8ef1d1dbeeb795796da2ad792b1d699bc0cfef		2	1	pending			
+src/Gfx/bitmapio.cpp	TEXTURE_MAX_WIDTH	b2a650a3a791e599668be9b7de9d61dd825d4cd56a44f2b262ec79b7eec75cae		1	512	pending			
+src/Gfx/bitmapio.cpp	TEXTURE_MAX_HEIGHT	2359f544c21ecbb09b942f0ad4fc4d5c35b1825f2f415b7f6fb216435c5b53c1		1	256	pending			
+src/Gfx/bitmapio.cpp	CacheEffectFrame	105fa4facc5932d4ff0c6ff23d09886a7cd09d196b7e7b90932fce7a1d979ad1		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Gfx/bitmapio.cpp	SetEffectSurfaceColorKey	94397492b700f6aa430ee2677032904986afb07916da0b3a4a610b8480a86c6b		1	0	pending			
+src/Gfx/bitmapio.cpp	ClampHotspotTexel	56ad18420728337a45630031dd4a9a06ab949d476acb2f2f7324751dd201343f		1	0	pending			
+src/Gfx/bitmapio.cpp	ClampHotspotTexel	56ad18420728337a45630031dd4a9a06ab949d476acb2f2f7324751dd201343f		2	0	pending			
+src/Gfx/bitmapio.cpp	ClampHotspotTexel	56ad18420728337a45630031dd4a9a06ab949d476acb2f2f7324751dd201343f		3	1	pending			
+src/Gfx/bitmapio.cpp	ClampHotspotTexel	56ad18420728337a45630031dd4a9a06ab949d476acb2f2f7324751dd201343f		4	1	pending			
+src/Gfx/bitmapio.cpp	ClampHotspotTexel	56ad18420728337a45630031dd4a9a06ab949d476acb2f2f7324751dd201343f		5	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Gfx/vram.c	ReadImageBytes	87358fb106b8ea18b8f3c8c779e4f68152997562d03a9ea65e142a0abc997859		1	1	pending			
+src/Gfx/vram.c	ReadImageBytes	87358fb106b8ea18b8f3c8c779e4f68152997562d03a9ea65e142a0abc997859		2	1	pending			
+src/Gfx/vram.c	ReadImageBytes	87358fb106b8ea18b8f3c8c779e4f68152997562d03a9ea65e142a0abc997859		3	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Platform/d3dapp.cpp	DEGREES_TO_RADIANS	6ac78e8e3eed8661997fdb3d82d0b487075da760b0550d50928842f72c1ec644		1	0.017453292519944444	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		1	640.0	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		2	1.0f	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		3	0x00064a88	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		4	320.0	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		5	0x00064a80	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		6	1.0	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		7	6.0	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		8	0x00064a90	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		9	323.2	pending			
+src/Platform/winmain.cpp	SetDistanceLight	f024216aaf2e9fb7dcc4128a0a3f2baab74ddfd4c64df118cee09e1c62067c8e		10	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Platform/winmain.cpp	SetScreenFadeAlpha	266cdeab0beb5f847cce0586a6c13d2e4b485d0d0ea84594a02476ee04901471		1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Platform/winmain.cpp	STEP_SLIDE	c9bd263e23dd2d281d524b27c5d0323beaf698d4416ce51fd5eca08b06de67d2		1	0x00064a38	pending			
+src/Platform/winmain.cpp	STEP_SLIDE	c9bd263e23dd2d281d524b27c5d0323beaf698d4416ce51fd5eca08b06de67d2		2	40.0f	pending			
+src/Platform/winmain.cpp	CELL_UNITS	7e242550994d318e3ea7b3a7c409fa22004d4348efa4ea2c9c8d684991ae4ac7		1	320.0f	pending			
+src/Platform/winmain.cpp	TURN_STEPS	882adedea7a8ee55e1a1c2bb578951d5607cca0f7927ffdd5743d139428ee8e7		1	30	pending			
+src/Platform/winmain.cpp	TURN_SPEED	ae8ac0c44327a867ed01d9eea991a42ad9704c5bc87f84122de9611d741eb19e		1	3.0f	pending			
+src/Platform/winmain.cpp	TURN_END	dc412a5dd2a02e7634b60068e16e82cd313339aa429c944d449a8298bd2d4605		1	30.0f	pending			
+src/Platform/winmain.cpp	CAMERA_DISTANCE	421c8ed84358bc139aeb54c34d20e4d4147b5a0635a27097536b3b7c446262bd		1	160.0f	pending			
+src/Platform/winmain.cpp	SHADE_NEAR	686b52d8c75062bffb2d183f9d734a843ace233f1679e38539dd28e9aac3d397		1	1120.0	pending			
+src/Platform/winmain.cpp	FRAME_INTERVAL	d7f2237479e60d30dcf97f3d3d30e48c462acb9923e1de0b82915080edcbcabc		1	50	pending			
+src/Platform/winmain.cpp	REFRESH_RATE	bb3bb174ef9fc90560f974a96ac6537094a98468de244a06d86ae2f0fa2aafbe	ifdef GITEN_COMPAT	1	60	pending			
+src/Platform/winmain.cpp	FRAME_PERIOD	2ee251573b6c18acbd47c073b89181e50f41b7d9844c9edae782424713d0dbe1	ifdef GITEN_COMPAT	1	1000	pending			
+src/Platform/winmain.cpp	FRAME_PERIOD	2ee251573b6c18acbd47c073b89181e50f41b7d9844c9edae782424713d0dbe1	ifdef GITEN_COMPAT	2	1	pending			
+src/Platform/winmain.cpp	FRAME_MAX_LAG	41d934ba6555f9b8326685401a6e8a0839944b6f342c2fce89f74442b0386d39	ifdef GITEN_COMPAT	1	100	pending			
+src/Platform/winmain.cpp	INPUT_DELAY_FRAMES	69415a9bb541719ca4d84137fbbb86e54cc49395c36dac3dfea156beb1e9f621		1	60	pending			
+src/Platform/winmain.cpp	MENU_BAR_HIDE_Y	d4b67784b50e4701e55e7cbdc2cffffc9c24e5643849a97c8bfecae4b8fbdf16		1	32	pending			
+src/Script/scriptactor.c	SCRIPT_CHOICE_NONE	75058a1a283d9e2a8b6c5d2f4298c75e1ff556d053eb49e22172fbbd88a8969f		1	-1	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		1	1	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		2	1	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		3	2	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		4	5	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		5	3	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		6	8	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		7	1	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		8	0	pending			
+src/Script/scriptactor.c	AdjustActorSpoilAmount	0d388c6883193c91c05cd93003273cde0bc51e92782684b26dd883c5d41e1754		9	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		1	5	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		2	15	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		3	0	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		4	12	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		5	22	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		6	0	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		7	20	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		8	40	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		9	0	pending			
+src/Script/scriptactor.c	RollFixedContestValue	72329e513b3fbbf84bc88be34b370b5f401c784dae69ba6bedfcca417bcdf864		10	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		1	-20	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		2	20	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		3	0	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		4	30	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		5	10	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		6	40	pending			
+src/Script/scriptactor.c	RollRelativeContestValue	4958c4ab171a356bc3956dfed22b6eaba81f1af60341bef3c0f04ba8e9980a38		7	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
+src/Script/scriptvars.c	SCRIPT_MESSAGE_HOOK_NONE	2856c4af7a2098e586d13abadfefd0766b102aac2de62f4cddfe227319876e0f		1	-1	pending			
+src/Script/scriptvars.c	SCRIPT_MESSAGE_HOOK_DISABLE_BYTE	9e07083c70216a42417b30f3c2292d72e7298cf2cc5b312c9eeb8b91f84ef46d		1	0xff	pending			
+src/Text/font.cpp	TITLE_MENU_NEW_GAME_AREA	46ddd15201dba8afcf761f1e67ebf16bd534144162de8e54d25b6d2650c4c708		1	0x1e	pending			
+src/Text/font.cpp	TITLE_MENU_CONTINUE_AREA	17f74dc4796f198f75eb03dcb710d72a10940587bc70233f8029d53dc0c8839d		1	0x1f	pending			
+src/Text/font.cpp	MAP_CELL	b18025ec379048afe1d10565bcced1e4142ebf9b2fac410d7e1c4e4a2cb4746c		1	16	pending			
+src/Text/font.cpp	GAUGE_LEFT	7787fbfbfdeb2320d5c08241956cf04a587bff502cfe17c28e81113210b2aafb		1	56	pending			
+src/Text/font.cpp	GAUGE_WIDTH	91af07e7a8cb482303f5258fc0d9184b5c800d37a620ff270e9b28a19bbc2916		1	80	pending			
+src/Text/font.cpp	PARTY_PANEL_WIDTH	09123a9774de0de055733395295fd05412480eccf10c7231be395ef5ad39ecca		1	192	pending			
+src/Text/font.cpp	PARTY_PANEL_HEIGHT	eee6bb98dd0ab518e93da74c2775e639a6862bc23880c85ed0dfc3eae1669873		1	64	pending			
