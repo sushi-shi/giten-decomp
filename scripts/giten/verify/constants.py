@@ -42,6 +42,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from giten.core.paths import BUILD, REPO
+from giten.core.tsv import write_text
 from giten.verify.srcscan import blank_comments
 
 
@@ -79,6 +80,10 @@ class Site:
     reason: str
     context_key: str = ""
     context_label: str = ""
+    macro_definition: str = ""
+    macro_condition: str = ""
+    macro_occurrence: int = 0
+    view: str = "retail"
 
     @property
     def proven(self) -> bool:
@@ -160,7 +165,20 @@ def macro_body_literals(*, repo: Path = REPO) -> list[Site]:
             offsets.append(offset)
             offset += len(line)
         i = 0
+        conditions = []
         while i < len(lines):
+            directive = re.match(rb"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)", lines[i])
+            if directive:
+                command, expression = (part.decode("latin1").strip() for part in directive.groups())
+                while expression.endswith("\\") and i + 1 < len(lines):
+                    i += 1
+                    expression = expression[:-1] + " " + lines[i].decode("latin1").strip()
+                if command in ("if", "ifdef", "ifndef"):
+                    conditions.append([f"{command} {expression}".rstrip()])
+                elif command in ("elif", "else") and conditions:
+                    conditions[-1].append(f"{command} {expression}".rstrip())
+                elif command == "endif" and conditions:
+                    conditions.pop()
             match = _MACRO_DEFINE.match(lines[i])
             if match is None:
                 i += 1
@@ -172,6 +190,11 @@ def macro_body_literals(*, repo: Path = REPO) -> list[Site]:
                     raise RuntimeError(f"{path}: unterminated macro continuation")
             body = b"".join(lines[i:end + 1])
             name = match.group(1).decode("ascii")
+            from giten.verify.macro_reviews import definition_digest
+            written = raw[offsets[i]:offsets[end] + len(lines[end])].decode("latin1")
+            condition = " / ".join(" | ".join(branches) for branches in conditions)
+            definition = definition_digest(written, condition)
+            occurrence = 0
             kind = "object-like"
             pos = match.end()
             if pos < len(body) and body[pos] == ord("("):
@@ -216,11 +239,14 @@ def macro_body_literals(*, repo: Path = REPO) -> list[Site]:
                 absolute = offsets[i] + start
                 line = i + body[:start].count(b"\n") + 1
                 column = start - body.rfind(b"\n", 0, start)
+                occurrence += 1
                 sites.append(Site(
                     str(path.relative_to(repo)), line, column, absolute,
                     name, "macro-body", spelling, value, "review", "", kind,
                     "macro-body", name,
-                    "written literal in macro replacement list"))
+                    "written literal in macro replacement list",
+                    macro_definition=definition, macro_condition=condition,
+                    macro_occurrence=occurrence, view="written"))
                 pos = number.end()
             i = end + 1
     current_paths = set()
@@ -243,13 +269,15 @@ def macro_body_literals(*, repo: Path = REPO) -> list[Site]:
 
 def write_macro_report(path: Path, sites: list[Site]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    lines = ["file\tline\tcolumn\toffset\tmacro\tkind\tspelling\tvalue"]
+    lines = ["file\tline\tcolumn\toffset\tmacro\tkind\tspelling\tvalue\tdefinition\tcondition\toccurrence"]
     for site in sites:
         lines.append("\t".join((site.file, str(site.line), str(site.column),
                                 str(site.offset), site.function, site.context_type,
                                 site.spelling,
-                                "" if site.value is None else str(site.value))))
-    path.write_text("\n".join(lines) + "\n")
+                                "" if site.value is None else str(site.value),
+                                site.macro_definition, site.macro_condition,
+                                str(site.macro_occurrence))))
+    write_text(path, "\n".join(lines) + "\n")
 
 
 def macro_summary(sites: list[Site]) -> str:
@@ -790,20 +818,22 @@ def _review_group(cidx, literal, stack, scope, value, classification):
 
 
 def _scan_entry(payload):
-    entry, repo_text = payload
+    entry, repo_text, view = payload
     repo = Path(repo_text)
     import clang.cindex as cidx
     from giten.verify.constant_context import semantic_context
 
     path = _source_path(entry, repo)
     if not path.is_file():
-        return [], (f"{path}: missing source in compile database; "
+        return [], {}, (f"{path}: missing source in compile database; "
                     "regenerate it with `python3 -m giten.graph.compdb`")
     args = _flags(entry)
+    if view == "fixed":
+        args.append("/DGITEN_BUGFIX")
     try:
         _require_cl_mode(args)
     except RuntimeError as exc:
-        return [], f"{path}: {exc}"
+        return [], {}, f"{path}: {exc}"
     tu = None
     strict = False
     # The strict-enum view types domain-annotated storage, parameters and
@@ -815,14 +845,14 @@ def _scan_entry(payload):
                 str(path), args=args + extra,
                 options=cidx.TranslationUnit.PARSE_DETAILED_PROCESSING_RECORD)
         except cidx.TranslationUnitLoadError as exc:
-            return [], f"{path}: libclang could not load TU: {exc}"
+            return [], {}, f"{path}: libclang could not load TU: {exc}"
         errors = [d for d in candidate.diagnostics if d.severity >= cidx.Diagnostic.Error]
         if not errors:
             tu = candidate
             strict = bool(extra)
             break
     if tu is None:
-        return [], f"{path}: parse error: {errors[0]}"
+        return [], {}, f"{path}: parse error: {errors[0]}"
 
     enum_values = _enum_values(cidx, tu.cursor)
     null_available = any(
@@ -830,8 +860,20 @@ def _scan_entry(payload):
         for node in tu.cursor.get_children())
     cache: dict[Path, bytes] = {}
     sites: list[Site] = []
+    covered_files = {str(path.relative_to(repo))}
+    location_files = {}
 
     def walk(node, stack=()):
+        if node.location.file:
+            name = node.location.file.name
+            if name not in location_files:
+                try:
+                    located = Path(name).resolve().relative_to(repo)
+                    location_files[name] = str(located) if located.parts[0] in ("src", "include") else ""
+                except ValueError:
+                    location_files[name] = ""
+            if location_files[name]:
+                covered_files.add(location_files[name])
         if (node.kind in (cidx.CursorKind.INTEGER_LITERAL,
                           cidx.CursorKind.FLOATING_LITERAL)
                 and node.location.file):
@@ -867,31 +909,35 @@ def _scan_entry(payload):
                         str(rel), node.location.line, node.location.column,
                         node.location.offset, function, scope, spelling, value,
                         cls, repl, context, review_group, review_context, reason,
-                        context_key, context_label))
+                        context_key, context_label, view=view))
         for child in node.get_children():
             walk(child, stack + (node,))
 
     walk(tu.cursor)
-    return sites, None if strict or path.suffix == ".cpp" else f"RETAIL-VIEW {path}"
+    coverage = {"unit": str(path.relative_to(repo)), "view": view,
+                "strict": strict, "files": sorted(covered_files)}
+    return sites, coverage, None if strict or path.suffix == ".cpp" else f"RETAIL-VIEW {path} [{view}]"
 
 
-def scan_entries(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
-    payloads = [(entry, str(repo.resolve())) for entry in entries]
+def scan_entries(entries: list[dict], *, repo: Path = REPO, jobs: int = 1, view: str = "retail"):
+    payloads = [(entry, str(repo.resolve()), view) for entry in entries]
     rows: dict[tuple[str, int], Site] = {}
     errors: list[str] = []
+    coverage = []
     if jobs <= 1:
         results = map(_scan_entry, payloads)
     else:
         pool = ProcessPoolExecutor(max_workers=jobs)
         results = pool.map(_scan_entry, payloads)
     try:
-        for sites, error in results:
+        for sites, covered, error in results:
             if error and error.startswith("RETAIL-VIEW "):
                 RETAIL_VIEW_UNITS.append(error[len("RETAIL-VIEW "):])
                 error = None
             if error:
                 errors.append(error)
                 continue
+            coverage.append(covered)
             for site in sites:
                 key = (site.file, site.offset)
                 old = rows.get(key)
@@ -903,10 +949,11 @@ def scan_entries(entries: list[dict], *, repo: Path = REPO, jobs: int = 1):
     finally:
         if jobs > 1:
             pool.shutdown()
+    scan.last_coverage = coverage
     return sorted(rows.values(), key=lambda x: (x.file, x.offset)), errors
 
 
-def scan(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1):
+def scan(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1, view: str = "retail"):
     if not cdb.is_file():
         raise FileNotFoundError(
             f"{cdb}: no compile database; run `python3 -m giten.graph.compdb`")
@@ -933,7 +980,18 @@ def scan(*, cdb: Path = CDB, repo: Path = REPO, jobs: int = 1):
                            f"source unit(s) and lists {len(stale)} stale unit(s): "
                            f"{detail}; regenerate it with "
                            "`python3 -m giten.graph.compdb`")
-    return scan_entries(entries, repo=repo, jobs=jobs)
+    source_digests = {str(path.relative_to(repo)): hashlib.sha256(path.read_bytes()).hexdigest()
+                      for root in (repo / "src", repo / "include") for path in root.rglob("*")
+                      if path.is_file() and path.suffix in _SOURCE_EXTENSIONS | {".rc"}}
+    sites, errors = scan_entries(entries, repo=repo, jobs=jobs, view=view)
+    if any(not (repo / file).is_file()
+           or hashlib.sha256((repo / file).read_bytes()).hexdigest() != digest
+           for file, digest in source_digests.items()):
+        errors.append("source changed during constants scan")
+    scan.last_inputs = {"view": view, "sources": source_digests,
+                        "compile_database": hashlib.sha256(cdb.read_bytes()).hexdigest(),
+                        "coverage": getattr(scan, "last_coverage", [])}
+    return sites, errors
 
 
 def write_report(path: Path, sites: list[Site]) -> None:
@@ -948,7 +1006,7 @@ def write_report(path: Path, sites: list[Site]) -> None:
         row = asdict(site)
         lines.append("\t".join("" if row[name] is None else str(row[name])
                                for name in fields))
-    path.write_text("\n".join(lines) + "\n")
+    write_text(path, "\n".join(lines) + "\n")
 
 
 def write_context_report(path: Path, sites: list[Site]) -> None:
@@ -964,7 +1022,7 @@ def write_context_report(path: Path, sites: list[Site]) -> None:
         locations = ";".join(f"{site.file}:{site.line}:{site.column}" for site in members)
         lines.append("\t".join((key, members[0].context_label, str(len(members)),
                                 values, locations)))
-    path.write_text("\n".join(lines) + "\n")
+    write_text(path, "\n".join(lines) + "\n")
 
 
 def findings(sites: list[Site]) -> list[str]:
@@ -1124,7 +1182,7 @@ def write_kept_report(path: Path, retained: list[tuple[Site, Keep]]) -> None:
                                 site.review_context, str(keep.line),
                                 "yes" if "@identity-TODO" in keep.reason else "no",
                                 keep.reason)))
-    path.write_text("\n".join(lines) + "\n")
+    write_text(path, "\n".join(lines) + "\n")
 
 
 def kept_summary(retained: list[tuple[Site, Keep]]) -> str:
@@ -1149,7 +1207,7 @@ def write_open_report(path: Path, sites: list[Site]) -> None:
         lines.append("\t".join((site.file, str(site.line), site.function,
                                 site.spelling, site.review_group,
                                 site.review_context, site.replacement)))
-    path.write_text("\n".join(lines) + "\n")
+    write_text(path, "\n".join(lines) + "\n")
 
 
 def write_floor(path: Path, floor: int) -> None:
@@ -1157,7 +1215,7 @@ def write_floor(path: Path, floor: int) -> None:
     lines = [line for line in text.splitlines() if not line.startswith("#floor")]
     head = [line for line in lines if line.startswith("#")]
     body = [line for line in lines if not line.startswith("#")]
-    path.write_text("\n".join(head + [f"#floor\t{floor}"] + body) + "\n")
+    write_text(path, "\n".join(head + [f"#floor\t{floor}"] + body) + "\n")
 
 
 def open_summary(sites: list[Site]) -> str:
@@ -1192,12 +1250,38 @@ def summary(sites: list[Site]) -> str:
             f"enum {classes['enum']})")
 
 
+def macro_review_actions(args, sites: list[Site]) -> int:
+    from giten.verify import macro_reviews
+    try:
+        if args.init_macro_ledger or args.extend_macro_ledger:
+            added = macro_reviews.extend(sites, initialize=args.init_macro_ledger)
+            print(f"[constants] appended {added} pending macro literal review(s)")
+        if not args.macro_gate and not macro_reviews.LEDGER.exists():
+            return 0
+        findings, decisions = macro_reviews.audit(sites, report=not args.no_report)
+    except (OSError, ValueError) as error:
+        print(f"[constants] FATAL: {error}")
+        return 2
+    counts = Counter(row["decision"] for row in decisions.values())
+    print("[constants] macro reviews: " + ", ".join(f"{name}={count}" for name, count in sorted(counts.items())))
+    if args.macro_gate:
+        for finding in findings[:20]:
+            print(f"   {finding}")
+        if findings:
+            print(f"[constants] FAIL: {len(findings)} macro review finding(s)")
+            return 1
+        print("[constants] macro reviews OK")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="giten verify constants",
                                      description=__doc__)
     parser.add_argument("--gate", action="store_true",
                         help="fail on open-floor increases, untracked proven "
                              "sites, stale rows, or legacy boolean spellings")
+    parser.add_argument("--view", choices=("retail", "fixed"), default="retail",
+                        help="compilation view (fixed reports stay separate from the retail floor)")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="print every compiler-proven replacement")
     parser.add_argument("--fix", action="store_true",
@@ -1213,13 +1297,25 @@ def main(argv=None) -> int:
     parser.add_argument("--macro-list", metavar="FILTER", nargs="?", const="",
                         help="list numbers in macro replacement lists "
                              "without parsing translation units")
+    parser.add_argument("--macro-gate", action="store_true",
+                        help="check every written macro literal against its semantic review")
+    macro_actions = parser.add_mutually_exclusive_group()
+    macro_actions.add_argument("--init-macro-ledger", action="store_true",
+                              help="initialize missing macro reviews with pending sites")
+    macro_actions.add_argument("--extend-macro-ledger", action="store_true",
+                              help="append newly written macro sites as pending")
     parser.add_argument("--update-floor", action="store_true",
                         help="lower the committed floor to the current open count")
     parser.add_argument("--jobs", type=int,
                         default=min(4, multiprocessing.cpu_count()),
                         help="parallel libclang workers (default: up to 4)")
     args = parser.parse_args(argv)
-    if args.macro_list is not None:
+    suffix = "_fixed" if args.view == "fixed" else ""
+    report_path = lambda path: path.with_name(path.stem + suffix + path.suffix)
+    if args.macro_list is not None and args.gate:
+        parser.error("--macro-list is a source-only query; omit --gate or use --macro-gate")
+    macro_only = (args.macro_gate or args.init_macro_ledger or args.extend_macro_ledger) and not args.gate
+    if args.macro_list is not None or macro_only:
         try:
             macro_sites = macro_body_literals()
         except RuntimeError as exc:
@@ -1227,16 +1323,16 @@ def main(argv=None) -> int:
             return 2
         if not args.no_report:
             write_macro_report(MACRO_REPORT, macro_sites)
-        for site in macro_sites:
+        for site in macro_sites if args.macro_list is not None else ():
             if not args.macro_list or args.macro_list in site.file \
                     or args.macro_list in site.function:
                 print(f"{site.file}:{site.line}:{site.column}\t{site.function}\t"
                       f"{site.spelling}\t{site.context_type}")
         print(f"[constants] {macro_summary(macro_sites)}; "
               "separate from the AST constants floor")
-        return 0
+        return macro_review_actions(args, macro_sites)
     try:
-        sites, errors = scan(jobs=max(1, args.jobs))
+        sites, errors = scan(jobs=max(1, args.jobs), view=args.view)
     except (FileNotFoundError, RuntimeError) as exc:
         print(f"[constants] FATAL: {exc}")
         return 2
@@ -1258,6 +1354,10 @@ def main(argv=None) -> int:
         print(f"[constants] applied {applied} compiler-proven replacement(s)")
         return 0
     keeps, floor, worklist_errors = load_worklist()
+    if args.view == "fixed":
+        # Fixed-only source is reviewed without changing the established
+        # retail floor. Its explicit gate requires every site accounted for.
+        floor = 0
     remaining, stale, retained = classify_sites(sites, keeps)
     try:
         macro_sites = macro_body_literals()
@@ -1265,11 +1365,14 @@ def main(argv=None) -> int:
         print(f"[constants] FATAL: {exc}")
         return 2
     if not args.no_report:
-        write_report(REPORT, sites)
-        write_open_report(OPEN_REPORT, remaining)
-        write_kept_report(KEPT_REPORT, retained)
+        write_report(report_path(REPORT), sites)
+        write_open_report(report_path(OPEN_REPORT), remaining)
+        write_kept_report(report_path(KEPT_REPORT), retained)
         write_macro_report(MACRO_REPORT, macro_sites)
-        write_context_report(BUILD / "gen/constant_contexts.tsv", sites)
+        write_context_report(report_path(BUILD / "gen/constant_contexts.tsv"), sites)
+        write_text(report_path(BUILD / "gen/constants_coverage.json"),
+                   json.dumps(scan.last_inputs, indent=2) + "\n")
+    macro_status = macro_review_actions(args, macro_sites)
     if args.list is not None:
         for site in remaining:
             if args.list in site.file or args.list in site.function:
@@ -1298,7 +1401,7 @@ def main(argv=None) -> int:
     print(f"[constants] {macro_summary(macro_sites)} "
           "(separate source-spelling worklist)")
     if not args.no_report:
-        print(f"[constants] report: {REPORT.relative_to(REPO)}")
+        print(f"[constants] report: {report_path(REPORT).relative_to(REPO)}")
     for unit in RETAIL_VIEW_UNITS:
         print(f"   {unit}: read in the retail view; the strict-enum view does not parse")
     print(f"[constants] {open_summary(remaining)}; floor "
@@ -1306,14 +1409,17 @@ def main(argv=None) -> int:
           f"({WORKLIST.relative_to(REPO)}: {len(keeps)} kept row(s))")
     print(f"[constants] {kept_summary(retained)}; open floor excludes these sites")
     if not args.no_report:
-        print(f"[constants] open list: {OPEN_REPORT.relative_to(REPO)}")
-        print(f"[constants] kept list: {KEPT_REPORT.relative_to(REPO)}")
+        print(f"[constants] open list: {report_path(OPEN_REPORT).relative_to(REPO)}")
+        print(f"[constants] kept list: {report_path(KEPT_REPORT).relative_to(REPO)}")
         print(f"[constants] macro list: {MACRO_REPORT.relative_to(REPO)}")
     for error in worklist_errors:
         print(f"   {error}")
     for keep in stale:
         print(f"   {WORKLIST.name}:{keep.line}: keeps no constant (stale row)")
     if args.update_floor:
+        if args.view != "retail":
+            print("[constants] FATAL: --update-floor applies only to the retail view")
+            return 2
         if floor is None or len(remaining) < floor:
             write_floor(WORKLIST, len(remaining))
             print(f"[constants] floor -> {len(remaining)}")
@@ -1330,6 +1436,8 @@ def main(argv=None) -> int:
     if args.gate and failed:
         print(f"[constants] FAIL: {'; '.join(failed)}")
         return 1
+    if macro_status:
+        return macro_status
     return 0
 
 

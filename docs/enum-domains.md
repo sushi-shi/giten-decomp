@@ -68,3 +68,18 @@ sites by that identity. Arithmetic, bounds, and bitwise operations remain in
 the key so a mask used to form an argument is distinct from a direct argument
 value. Shared destinations are review leads: an integer transport or generic
 buffer API can legitimately carry several unrelated domains.
+
+## Review coverage in both source views
+
+`giten verify constants --view fixed` writes separate `_fixed` reports and
+never changes the retail floor. An explicit fixed-view gate requires all
+fixed sites to be accounted for. Both views write source/compile-database
+coverage manifests.
+
+`giten verify constant-reviews` checks the per-file checklist in
+`config/reviews/constants.tsv` against those current manifests, AST sites,
+and macro dispositions. `--init-ledger` seeds missing coverage as pending;
+`--extend-ledger` appends new files. Completed reviews bind the file and its
+local header closure to the checked views. Deferred identities require
+`reviewed-deferred`, a bounded evidence note, and the next witness. A clean
+literal floor does not mark a file reviewed automatically.

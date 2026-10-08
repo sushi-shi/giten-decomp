@@ -22,11 +22,26 @@ The scanner includes unexpanded
 and conditionally inactive definitions, excludes comments and quoted text,
 and fails if a source file changes during the scan.
 
-The macro report is a worklist, not a semantic keep ledger. It includes
+`config/reviews/macro-literals.tsv` records a decision for each written site.
+Its key includes the file, macro, token/conditional definition digest, and
+literal occurrence. Comments and formatting are neutral; changed replacement
+tokens or conditional contexts invalidate the review. Decisions are pending,
+named definition, structural keep, formula keep, or deferred. A deferral needs
+its next evidence. An object-like macro's own defining value can remain numeric
+with a named-definition decision; a proposed substitution remains open until
+it is applied and the obsolete literal row is removed.
+
+`giten verify constants --init-macro-ledger` initializes missing reviews, and
+`--extend-macro-ledger` appends new sites as pending without overwriting prior
+decisions. `--macro-gate` checks this source-only inventory without parsing
+translation units; combine it with `--gate` to also check the AST ledger.
+`build/gen/macro_literal_reviews.tsv` joins current written sites with their
+review reasons.
+
+The macro report remains separate from the AST keep ledger. It includes
 structural numbers such as `do { ... } while (0)` and named object-like
-definitions whose values may already be justified. Most have not been
-individually reviewed, so macro sites do not count toward
-`config/constants.tsv`'s zero-open floor and `--gate` does not reject them.
+definitions whose values may already be justified. Macro sites do not count toward `config/constants.tsv`'s retail open floor;
+the explicit macro gate rejects pending, stale, or unaccounted sites.
 The scanner does not infer the expanded expression's type or claim that a
 matching value in another macro has the same meaning.
 
@@ -75,6 +90,6 @@ and caller evidence before a stronger name. `PackMidiVolumeMessage` in
 and consumers before replacing these with named constants.
 
 Review the remaining macros at their use sites and restore proven domain
-names or keep documented structural literals. Then add a committed macro
-decision ledger and a gate for newly open macro sites. Preserve separate
+names or keep documented structural literals. Record each disposition in the committed macro
+review ledger and use the macro gate to reject newly open sites. Preserve separate
 identities for unrelated macros that happen to spell the same value.
