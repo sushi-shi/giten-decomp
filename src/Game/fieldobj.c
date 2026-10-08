@@ -727,7 +727,8 @@ GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeState(FieldObject* object) {
     if (FindLayerOfKind(object->actor.core.id) < 0) {
         return OBJECT_LIFE_ABSENT;
     }
-    return (GetFatalCondition(GetFieldObjectConditions(object)) != CONDITION_LIST_NO_MATCH) + OBJECT_LIFE_ACTIVE;
+    return (GetFatalCondition(GetFieldObjectConditions(object)) != CONDITION_LIST_NO_MATCH)
+           + OBJECT_LIFE_ACTIVE;
 }
 
 RVA(0x0000df30, 0x11)
@@ -2506,9 +2507,11 @@ i16 RollWorldMapEncounter(i16 x, i16 y) {
     variant = 0;
     cell = LoadWorldEncounterBlock(x, y);
     cells = HandleReadPtr(s_encounterBlock);
-    if (!CheckFlagWord(&GetWorldEncounterVariant(&cells[cell], variant)->condition)) {
+    if (!IsEncounterFlagWordAllowed(&GetWorldEncounterVariant(&cells[cell], variant)->condition)) {
         variant = 1;
-        if (!CheckFlagWord(&GetWorldEncounterVariant(&cells[cell], variant)->condition)) {
+        if (!IsEncounterFlagWordAllowed(
+                &GetWorldEncounterVariant(&cells[cell], variant)->condition
+            )) {
             return 0;
         }
     }

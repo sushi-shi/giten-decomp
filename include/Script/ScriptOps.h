@@ -291,13 +291,13 @@ RVA_DECL(0x00034740)
 void OpJumpUnlessCompare(ComparisonOperator op, i32 withRhs);
 
 RVA_DECL(0x00034780)
-b32 OpApplyEventFlag(ScriptFlagAction action, i32 expect);
+b32 OpApplyAndCompareEventFlag(ScriptFlagAction action, b32 expectedSet);
 
 RVA_DECL(0x00034850)
-void OpJumpUnlessEventFlag(ScriptFlagAction action, i32 expect);
+void OpJumpUnlessFlagResultEquals(ScriptFlagAction action, b32 expectedSet);
 
 RVA_DECL(0x00034880)
-void OpJumpUnlessFlagSet(void);
+void OpJumpIfFlagConditionTrue(void);
 
 // The four contest levels selected by the normal and swapped script opcodes.
 // Their numeric order has stat-specific effects, so the opcode level is the

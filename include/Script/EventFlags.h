@@ -4,29 +4,30 @@
 #include <rva.h>
 
 #include <EnumDomain.h>
+#include <Game/ConditionId.h>
 #include <Ints.h>
 #include <Util/BitChangeMode.h>
 
 #include <stdio.h>
 
-// One 256-bit bank of the saved event flags. Bank 15 doubles as a settings
-// record.
-// @identity-TODO: the owners of bank 15's packed word and five-byte tag are
-// unrecovered.
+#define EVENT_FLAG_BANK_COUNT 16
+#define EVENT_FLAG_BANK_WORDS 8
+#define EVENT_FLAG_BANK_BYTES 32
+
+// The system bank's first word shares variable-set marks and auxiliary flags.
+// Its next bytes alias a copied condition bitmap.
 typedef union FlagBank {
-    u8 bits[32];
-    u32 words[8];
+    u8 bits[EVENT_FLAG_BANK_BYTES];
+    u32 words[EVENT_FLAG_BANK_WORDS];
     struct {
-        u32 packed;
-        u8 tag[5];
+        u32 flags;
+        u8 conditionBits[CONDITION_BITMAP_BYTES];
     } sys;
 } FlagBank;
 
 // The event-flag banks, saved and loaded as one 512-byte block. Bank
 // EVENT_FLAG_BANK_ACTOR is the script actor's own flags while there is one;
-// EVENT_FLAG_BANK_SYSTEM holds the flag settings and tag.
-#define EVENT_FLAG_BANK_COUNT 16
-#define EVENT_FLAG_BANK_WORDS 8
+// EVENT_FLAG_BANK_SYSTEM shares variable-set flags and copied condition bits.
 // The scenario flags (ScenarioFlag, ScenarioFlag2), the maps and programs the
 // player holds (OwnedFlag), and the opened treasure boxes.
 // A new level resets EVENT_FLAG_BANK_LEVEL (unless its flags are preserved) and
@@ -69,6 +70,9 @@ GZ_ENUM_END_SPLIT(ItemEffectFlag)
 #define FLAG_BANK_MASK 0x7f
 #define FLAG_NEGATE 0x80
 #define FLAG_INDEX_MASK 0xff00
+#define FLAG_INDEX_SHIFT 8
+
+#define SYSTEM_VAR_FLAGS_KEEP_MASK 0x3fc0ffff
 
 // Signed result of ReadFlagOperand's encoded negate bit.
 GZ_ENUM_BEGIN_SPLIT(FlagOperandNegation, i16)
@@ -76,8 +80,8 @@ GZ_ENUM_BEGIN_SPLIT(FlagOperandNegation, i16)
     FLAG_OPERAND_NORMAL = 0
 GZ_ENUM_END_SPLIT(FlagOperandNegation)
 
-i16 CheckFlagWord(u16* condition);
-b16 MatchFlagWord(u16* condition);
+i16 IsEncounterFlagWordAllowed(u16* condition);
+b16 IsFlagWordConditionFalse(u16* condition);
 
 void SetFlagBank(i16 bank);
 void ClearFlagBank(i16 bank);
@@ -88,9 +92,9 @@ b32 ToggleEventFlag(u16 bank, u16 index);
 b32 IsEventFlagSet(u16 bank, u16 index);
 b32 ModifyEventFlag(u16 bank, u16 index, GZ_ENUM_PARAM(BitChangeMode, i16) op);
 b32 TestEventFlag(u16 bank, u16 index);
-u32 GetFlagSettings(void);
-void SetFlagSettings(u32 packed);
-void SetFlagTag(u8* tag);
+u32 GetSystemFlagWord(void);
+void RestoreSystemVariableFlags(u32 packed);
+void CopySystemConditionBits(u8* bits);
 
 void OpModifyEventFlagByValue(void);
 
@@ -114,10 +118,10 @@ i16 WriteEventFlags(FILE* fp);
 i16 ReadScriptVars(FILE* fp);
 i16 WriteScriptVars(FILE* fp);
 
-// Whether event flag bank/index matches (a script block entry's condition).
-b16 MatchEventFlag(u16 bank, u16 index);
-b16 ReadAndMatchEventFlag(void);
-i16 ReadFlagOperand(u16* bank, u16* index);
+// Retail tests the complement of the flag state XOR its encoded negation.
+b16 IsEventFlagConditionFalse(u16 bank, u16 index);
+b16 ReadEventFlagConditionFalse(void);
+GZ_ENUM_RETURN(FlagOperandNegation, i16) ReadFlagOperand(u16* bank, u16* index);
 
 void ResetEventFlags(void);
 

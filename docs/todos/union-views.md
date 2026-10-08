@@ -31,7 +31,7 @@ unused member can still determine the size of a copied or stack object.
 | `MotionFile` (`include/Gfx/Motion.h`) | `table.offsets` and `bytes` in `src/Gfx/motion.c`. | Keep file header and byte-offset views. |
 | `ScriptScratchValue` (`include/Script/ScriptVars.h`) | `value`, `word`, `byte` in `src/Script/scriptvars.c`. | Keep VM operand-width views. |
 | `ScriptPanelJump` (`include/Script/ScriptPanel.h`) | `value` and `parts.file`/`parts.entry` in `src/Script/scripttext.c`. | Keep packed jump and decoded parts. |
-| `FlagBank` (`include/Script/EventFlags.h`) | `bits`, `words`, `sys.packed`, `sys.tag` in `src/Script/eventflags.c`. | Keep bank-wide and system views. |
+| `FlagBank` (`include/Script/EventFlags.h`) | `bits`, `words`, `sys.flags`, `sys.conditionBits` in `src/Script/eventflags.c`. | Keep the bank-wide views and the system word/condition-bitmap aliases. |
 
 ## Remaining case: `MapCell`
 

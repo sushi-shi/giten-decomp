@@ -92,61 +92,58 @@ b32 ToggleEventFlag(u16 bank, u16 index) {
 }
 
 RVA(0x00039390, 0x6)
-u32 GetFlagSettings(void) {
-    return g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.packed;
+u32 GetSystemFlagWord(void) {
+    return g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.flags;
 }
 
 RVA(0x000393a0, 0x1d)
-void SetFlagSettings(u32 packed) {
-    g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.packed =
-        (g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.packed & 0x3fc0ffff) | (packed & ~0x3fc0ffff);
+void RestoreSystemVariableFlags(u32 packed) {
+    g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.flags =
+        (g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.flags & SYSTEM_VAR_FLAGS_KEEP_MASK)
+        | (packed & ~SYSTEM_VAR_FLAGS_KEEP_MASK);
 }
 
 RVA(0x000393c0, 0x1a)
-void SetFlagTag(u8* tag) {
+void CopySystemConditionBits(u8* bits) {
     i16 i;
-    for (i = 0; i < 5; i++) {
-        g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.tag[i] = *tag++;
+    for (i = 0; i < CONDITION_BITMAP_BYTES; i++) {
+        g_eventFlags[EVENT_FLAG_BANK_SYSTEM].sys.conditionBits[i] = *bits++;
     }
 }
 
 // Reads a flag operand (bank byte with a negate bit, then the index); returns
 // -1 when negated.
 RVA(0x000393e0, 0x33)
-i16 ReadFlagOperand(u16* bank, u16* index) {
+GZ_ENUM_RETURN(FlagOperandNegation, i16) ReadFlagOperand(u16* bank, u16* index) {
     u16 first = ReadScriptByte();
     *index = ReadScriptByte();
     *bank = first & FLAG_BANK_MASK;
     return (first & FLAG_NEGATE) ? FLAG_OPERAND_NEGATED : FLAG_OPERAND_NORMAL;
 }
 
-// @identity-TODO: flag-condition words (bank 0..0x7e in bits 0-6, a negate
-// bit 7, the index in the high byte; bank 0x7f with index 0xff is always set).
-// The two evaluations differ only in what they return for a set, un-negated
-// flag; which callers want which is unrecovered.
 RVA(0x00039420, 0x52)
-i16 CheckFlagWord(u16* cond) {
+i16 IsEncounterFlagWordAllowed(u16* cond) {
     i16 set;
     if ((*cond & FLAG_BANK_MASK) == FLAG_BANK_MASK
         && (*cond & FLAG_INDEX_MASK) == FLAG_INDEX_MASK) {
         set = true;
     } else {
-        set = TestEventFlag(*cond & FLAG_BANK_MASK, *cond >> 8);
+        set = TestEventFlag(*cond & FLAG_BANK_MASK, *cond >> FLAG_INDEX_SHIFT);
     }
     if ((set == false && !(*cond & FLAG_NEGATE)) || (set != false && (*cond & FLAG_NEGATE))) {
-        return 1;
+        return true;
     }
     return set;
 }
 
 RVA(0x00039480, 0x5d)
-b16 MatchFlagWord(u16* cond) {
+b16 IsFlagWordConditionFalse(u16* cond) {
     i16 set;
     if ((*cond & FLAG_BANK_MASK) == FLAG_BANK_MASK
         && (*cond & FLAG_INDEX_MASK) == FLAG_INDEX_MASK) {
         set = true;
     } else {
-        set = TestEventFlag(*cond & FLAG_BANK_MASK, *cond >> 8);
+        set = TestEventFlag(*cond & FLAG_BANK_MASK, *cond >> FLAG_INDEX_SHIFT);
     }
     if (set == false && !(*cond & FLAG_NEGATE)) {
         return true;
@@ -157,9 +154,8 @@ b16 MatchFlagWord(u16* cond) {
     return false;
 }
 
-// Whether flag `index` of `bank` (bits 0-6) is set, inverted by bit 7.
 RVA(0x000394e0, 0x3f)
-b16 MatchEventFlag(u16 bank, u16 index) {
+b16 IsEventFlagConditionFalse(u16 bank, u16 index) {
     i16 negate = bank & FLAG_NEGATE;
     if (!TestEventFlag(bank & FLAG_BANK_MASK, index)) {
         if (negate) {
@@ -172,13 +168,13 @@ b16 MatchEventFlag(u16 bank, u16 index) {
 }
 
 RVA(0x00039520, 0x3a)
-b16 ReadAndMatchEventFlag(void) {
+b16 ReadEventFlagConditionFalse(void) {
     u16 bank;
     u16 index;
     if (ReadFlagOperand(&bank, &index)) {
         bank |= FLAG_NEGATE;
     }
-    return MatchEventFlag(bank, index);
+    return IsEventFlagConditionFalse(bank, index);
 }
 
 // Script value operands pack a flag as bank | index << 8.
@@ -187,7 +183,7 @@ void OpModifyEventFlagByValue(void) {
     i32 flag = ReadScriptValue();
     GZ_ENUM_LOCAL(BitChangeMode, i16) op = ReadScriptValue();
     i8 bank = flag;
-    flag >>= 8;
+    flag >>= FLAG_INDEX_SHIFT;
     ChangeEventFlag(bank & 0xff, flag & 0xff, op);
 }
 
@@ -196,7 +192,7 @@ void OpTestEventFlagByValue(void) {
     i32 flag = ReadScriptValue();
     i16 dest = ReadLongVarIndex();
     i8 bank = flag;
-    flag >>= 8;
+    flag >>= FLAG_INDEX_SHIFT;
     SetScriptLongVar(dest, TestEventFlag(bank & 0xff, flag & 0xff));
 }
 

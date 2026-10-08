@@ -1298,7 +1298,7 @@ i16 IsFusionDemonRestricted(i16 demon) {
     FusionFlagRestriction* entry = HandleReadPtr(s_fusionFlagRestrictions);
     while (entry->demon >= 0) {
         if (entry->demon == demon) {
-            restricted |= MatchFlagWord(&entry->condition);
+            restricted |= IsFlagWordConditionFalse(&entry->condition);
         }
         entry++;
     }

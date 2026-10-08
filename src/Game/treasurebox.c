@@ -1436,7 +1436,7 @@ i16 TakeLearnableSkill(CharacterCore* character, i16* skills) {
                     break;
                 }
             }
-            if (found != -1 && !MatchFlagWord(&requirements[found].condition)) {
+            if (found != -1 && !IsFlagWordConditionFalse(&requirements[found].condition)) {
                 continue;
             }
         }

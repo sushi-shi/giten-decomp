@@ -13,7 +13,7 @@
 
 // Status conditions are bits 0..34, followed by their individual ages.
 typedef struct ConditionSet {
-    u8 bits[5];
+    u8 bits[CONDITION_BITMAP_BYTES];
     u8 ages[CONDITION_COUNT];
 } ConditionSet;
 
@@ -28,7 +28,7 @@ ClearCondition(ConditionSet* conditions, GZ_ENUM_PARAM(ConditionId, i16) conditi
 #define AccumulateConditionBits(conditions, found)                                                 \
     do {                                                                                           \
         i16 conditionByte;                                                                         \
-        for (conditionByte = 0; conditionByte < 5; conditionByte++) {                              \
+        for (conditionByte = 0; conditionByte < CONDITION_BITMAP_BYTES; conditionByte++) {         \
             (found) |= GetConditionBits(conditions)[conditionByte];                                \
         }                                                                                          \
     } while (0)

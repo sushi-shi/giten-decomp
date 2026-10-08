@@ -88,15 +88,15 @@ void OpIfFlags(b16 all) {
     i16 target = ReadBranchTarget();
     i16 every = -1;
     i16 any = 0;
-    i16 invert;
+    GZ_ENUM_LOCAL(FlagOperandNegation, i16) negation;
     i16 matched;
     b32 skip;
     for (;;) {
-        invert = ReadFlagOperand(&bank, &index);
-        if (invert == FLAG_OPERAND_NEGATED && bank == FLAG_BANK_MASK) {
+        negation = ReadFlagOperand(&bank, &index);
+        if (negation == FLAG_OPERAND_NEGATED && bank == FLAG_BANK_MASK) {
             break;
         }
-        matched = (TestEventFlag(bank, index) != false) ^ (invert & 1);
+        matched = (TestEventFlag(bank, index) != false) ^ (negation & 1);
         any |= matched;
         every &= matched;
     }

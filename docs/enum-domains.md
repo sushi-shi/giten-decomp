@@ -47,6 +47,39 @@ actual bit and has no such ambiguity. Keep the result sentinel and condition
 identity distinct in source even though their values are equal; replacing the
 sentinel with ash or changing it to -1 would misstate or alter the contract.
 
+## Packed flag conditions
+
+`FLAG_BANK_MASK`, `FLAG_NEGATE`, `FLAG_INDEX_MASK`, and `FLAG_INDEX_SHIFT`
+describe the bank, encoded negation, and high-byte index of a flag word.
+`ReadFlagOperand` returns a native signed word in `FlagOperandNegation`;
+its decoded -1 is distinct from the encoded `FLAG_NEGATE` bit and from a
+bit-change operation. `IsEventFlagConditionFalse` and
+`IsFlagWordConditionFalse` return the complement of the flag state XOR its
+negation. The encounter selector intentionally has a different truth table:
+
+| Flag set | Negated | Condition false | Encounter word allowed |
+| --- | --- | --- | --- |
+| No | No | Yes | Yes |
+| No | Yes | No | No |
+| Yes | No | No | Yes |
+| Yes | Yes | Yes | Yes |
+
+Both word predicates substitute a set flag for the special bank/index pair
+0x7f/0xff before applying their own truth table. The separate bank/index
+predicate has no such substitution. Keep the fusion, learning, encounter,
+script-entry and branch callers' respective use of these results; they do
+not establish one shared gameplay permission policy.
+
+System-bank aliases also have separate roles. `CONDITION_BITMAP_BYTES` names
+the complete bitmap copied by `CopySystemConditionBits`, including its unused
+tail bits. `GetSystemFlagWord` captures the entire first word, including
+variable set marks and auxiliary flags. `RestoreSystemVariableFlags` restores
+only the marks for `SCRIPT_SYSTEM_VAR_FIRST` through the eight system-variable
+slots. MSB-first bits within little-endian bytes put indices 18..25 at word
+mask 0xc03f0000; `SYSTEM_VAR_FLAGS_KEEP_MASK` preserves its complement,
+0x3fc0ffff. The saved frame retains the whole word, while restoration retains
+all current flags outside those eight marks.
+
 ## Codegen constraint
 
 cl 5.0's output depends on the declarations a unit reads. An added

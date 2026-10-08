@@ -86,13 +86,13 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 CallScript(op + 0x7eff, entry);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_TEST_RESULT_CLEAR:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_TEST, false);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_TEST, false);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_ADVANCE_WINDOW_LINE:
                 AdvanceWindowLine(window);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_TEST_RESULT_SET:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_TEST, true);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_TEST, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_GOTO_SCRIPT:
                 OpJumpScript(SCRIPT_BRANCH_JUMP);
@@ -134,10 +134,10 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 OpJump();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_SET_EVENT_FLAG:
-                OpApplyEventFlag(SCRIPT_FLAG_SET, true);
+                OpApplyAndCompareEventFlag(SCRIPT_FLAG_SET, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_CLEAR_EVENT_FLAG:
-                OpApplyEventFlag(SCRIPT_FLAG_CLEAR, false);
+                OpApplyAndCompareEventFlag(SCRIPT_FLAG_CLEAR, false);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_BEGIN_TEXT_CAPTURE:
                 SetTextCapture(true);
@@ -383,7 +383,7 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 OpPercentLongVar(LONG_OPERAND_IN_PLACE);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_TOGGLE_EVENT_FLAG:
-                OpApplyEventFlag(SCRIPT_FLAG_TOGGLE, true);
+                OpApplyAndCompareEventFlag(SCRIPT_FLAG_TOGGLE, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_PUSH_RETURN_TARGET:
                 OpPushReturnTarget();
@@ -468,22 +468,22 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 OpFadeOut();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_SET_RESULT_CLEAR:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_SET, false);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_SET, false);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_SET_RESULT_SET:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_SET, true);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_SET, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_CLEAR_RESULT_CLEAR:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_CLEAR, false);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_CLEAR, false);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_CLEAR_RESULT_SET:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_CLEAR, true);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_CLEAR, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_TOGGLE_RESULT_CLEAR:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_TOGGLE, false);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_TOGGLE, false);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_FLAG_TOGGLE_RESULT_SET:
-                OpJumpUnlessEventFlag(SCRIPT_FLAG_TOGGLE, true);
+                OpJumpUnlessFlagResultEquals(SCRIPT_FLAG_TOGGLE, true);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_JUMP_UNLESS_NOT_EQUAL_ZERO:
                 OpJumpUnlessCompare(COMPARE_NOT_EQUAL, SCRIPT_COMPARE_WITH_ZERO);
@@ -1233,8 +1233,8 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
             case SCRIPT_OP_END_PARTY_SLOT_SELECT:
                 OpEndPartySlotSelect();
                 return SCRIPT_CONTINUE;
-            case SCRIPT_OP_JUMP_UNLESS_FLAG_SET:
-                OpJumpUnlessFlagSet();
+            case SCRIPT_OP_JUMP_IF_FLAG_CONDITION_TRUE:
+                OpJumpIfFlagConditionTrue();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_LOAD_DATA_FILE:
                 OpLoadDataFile();

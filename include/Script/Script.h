@@ -36,7 +36,7 @@ typedef struct ScriptFrame {
     u32 codeBase;
     i16 pc;
     u32 sysVars[8];
-    u32 settings;
+    u32 systemFlagWord;
     i16 argA;
     i16 argB;
 } ScriptFrame;

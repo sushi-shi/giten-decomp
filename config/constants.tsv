@@ -748,11 +748,9 @@ src/Script/eventflags.c	SetFlagBank	0xffffffff	*	*	every flag of the word set
 src/Script/eventflags.c	ClearFlagBank	0	*	*	every flag of the word clear
 src/Script/eventflags.c	ResetEventFlags	*	call-argument	*	flag 0 of bank 0 is the flag that always reads clear (TestEventFlag), not the table's first scenario flag
 src/Script/eventflags.c	TestEventFlag	0	*	*	flag 0 of bank 0 always reads clear
-src/Script/eventflags.c	SetFlagSettings	0x3fc0ffff	*	*	@identity-TODO: the setting bits the system word keeps (the rest come from `packed`)
-src/Script/eventflags.c	SetFlagTag	5	*	*	the five tag bytes of the system bank
-src/Script/eventflags.c	*FlagWord	*	*	*	a flag word's index in its high byte; a set, un-negated flag reads 1
-src/Script/eventflags.c	Op*EventFlagByValue	*	*	*	a script value packs a flag as bank | index << 8 (a byte each)
-src/Script/eventflags.c	*ScriptVars	0x100	*	*	the 256-byte script variable block
+src/Script/eventflags.c	OpModifyEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
+src/Script/eventflags.c	OpTestEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
+src/Script/eventflags.c	*ScriptVars	0x100	*	*	The 256-element i32 script-variable array; fread/fwrite count elements and the i16 result reports missing elements, not missing bytes.
 src/Gfx/motion.c	ResetSceneInput	0	*	*	@identity-TODO: the scene input words and scene flags cleared
 src/Gfx/motion.c	*Motion*	0	*	*	a motion restarts at step 0 with no delay
 src/Gfx/motion.c	MotionPoint	*	*	*	motion points: depth 731 and 14-bit fixed-point (16384) fractions
@@ -1070,7 +1068,6 @@ src/Script/scriptactor.c	OpRemoveFromRoster	*	*	*	@identity-TODO: roster changes
 src/Script/scriptactor.c	Op*ActiveParty	*	*	*	@identity-TODO: party changes: AddScriptCharacterToRoster's mode 3, the character analyzed (1), 0 or -1 results
 src/Script/scriptactor.c	Op*	1	call-argument	DrawMoneyCounters(*	redraw the money counters
 src/Script/scriptactor.c	OpAdjustItemCount	*	*	*	nothing moved yet; the quiet bag; StoreBagItem's -1
-src/Script/scriptactor.c	OpApplyEventFlag	0	*	*	no result yet
 src/Script/scriptactor.c	OpBoostPool	*	*	*	@identity-TODO: pool selector 0 writes HP while any other value writes MP; the floor 0 and signed cap 0x7fff are numeric bounds; boost modes are named
 src/Script/scriptactor.c	OpClearBagEntry	0	*	*	no attachment
 src/Script/scriptactor.c	OpCloseItemListWindow	0x115	*	*	@identity-TODO: panel image 0x115, the item list window

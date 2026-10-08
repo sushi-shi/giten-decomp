@@ -7,7 +7,7 @@ The compile driver normally discards successful compiler output, so these
 diagnostics are not shown by an ordinary build.
 
 The source-supported fixes include `OpSaveObjectConditions` passing the five
-condition-bit bytes that `SetFlagTag` reads. The debug-menu's two const tables
+condition-bit bytes that `CopySystemConditionBits` reads. The debug-menu's two const tables
 now pass through a const `SetMenuItems` parameter and a const `MenuEntry` view.
 Its handlers only read their rows; the integrated 82-unit compile/compare keeps
 the score unchanged.

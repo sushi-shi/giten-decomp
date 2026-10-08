@@ -6,6 +6,7 @@ rva	unit	function	lost_max	cur
 0x00f290	fieldobj	_StepObjectTowardParty	83.5707	81.7016
 0x059180	hotspotclick	_ClickHotspotAt	95.2963	92.8148
 0x01a400	itemuse	_RunItemUse	97.4486	97.3596
+0x03ab10	scriptvars	_ReadScriptEntry	100.0000	99.8551
 0x03abc0	scriptvars	_ResizeScriptEntry	100.0000	98.0000
 0x02b6a0	skilluse	_RunBattleAction	100.0000	99.9817
 0x001aa0	textchar	_ReadTextChar	100.0000	99.5918

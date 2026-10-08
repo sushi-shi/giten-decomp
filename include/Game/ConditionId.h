@@ -3,6 +3,8 @@
 
 #include <Enums.h>
 
+#define CONDITION_BITMAP_BYTES 5
+
 // The status conditions, named after the game's condition-name strings
 // (s_conditionNames); condition lists end with CONDITION_LIST_END.
 // clang-format off

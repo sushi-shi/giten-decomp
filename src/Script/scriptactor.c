@@ -1437,43 +1437,43 @@ void OpJumpUnlessCompare(ComparisonOperator op, i32 withRhs) {
 }
 
 RVA(0x00034780, 0xc8)
-b32 OpApplyEventFlag(ScriptFlagAction action, i32 expect) {
+b32 OpApplyAndCompareEventFlag(ScriptFlagAction action, b32 expectedSet) {
     u16 bank;
     u16 index;
-    i32 result;
+    b32 flagState;
     ReadFlagOperand(&bank, &index);
-    result = 0;
+    flagState = false;
     switch (action) {
         case SCRIPT_FLAG_TEST:
-            result = TestEventFlag(bank, index);
+            flagState = TestEventFlag(bank, index);
             break;
         case SCRIPT_FLAG_SET:
-            result = SetEventFlag(bank, index);
+            flagState = SetEventFlag(bank, index);
             break;
         case SCRIPT_FLAG_CLEAR:
-            result = ClearEventFlag(bank, index);
+            flagState = ClearEventFlag(bank, index);
             break;
         case SCRIPT_FLAG_TOGGLE:
-            result = ToggleEventFlag(bank, index);
+            flagState = ToggleEventFlag(bank, index);
             break;
     }
-    return result == expect;
+    return flagState == expectedSet;
 }
 
 RVA(0x00034850, 0x26)
-void OpJumpUnlessEventFlag(ScriptFlagAction action, i32 expect) {
+void OpJumpUnlessFlagResultEquals(ScriptFlagAction action, b32 expectedSet) {
     i16 target = ReadBranchTarget();
-    ScriptJumpUnless(target, OpApplyEventFlag(action, expect));
+    ScriptJumpUnless(target, OpApplyAndCompareEventFlag(action, expectedSet));
 }
 
 RVA(0x00034880, 0x27)
-void OpJumpUnlessFlagSet(void) {
+void OpJumpIfFlagConditionTrue(void) {
     i16 target = ReadBranchTarget();
-    b32 matches = false;
-    if (ReadAndMatchEventFlag()) {
-        matches = true;
+    b32 conditionFalse = false;
+    if (ReadEventFlagConditionFalse()) {
+        conditionFalse = true;
     }
-    ScriptJumpUnless(target, matches);
+    ScriptJumpUnless(target, conditionFalse);
 }
 
 #define RollFixedContestValue(value, level)                                                        \
@@ -3763,7 +3763,7 @@ RVA(0x00037e80, 0x18)
 void OpSaveObjectConditions(void) {
     CharacterCore* object = ReadScriptObject();
     if (object) {
-        SetFlagTag(GetConditionBits(GetCharacterConditions(object)));
+        CopySystemConditionBits(GetConditionBits(GetCharacterConditions(object)));
     }
 }
 

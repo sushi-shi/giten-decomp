@@ -1016,7 +1016,7 @@ u16 ReadScriptEntry(ScriptBlock* block, FILE* fp) {
         index = ReadCryptByte(fp);
         length = ReadCryptWord(fp);
         header = 7;
-        if (!MatchEventFlag(bank, index)) {
+        if (!IsEventFlagConditionFalse(bank, index)) {
             SkipBytes(fp, length);
             return length + 7;
         }
@@ -1834,25 +1834,25 @@ void ClearScriptLongVar(i16 index) {
     }
 }
 
-// Copies out the system variables and the system bank's settings word.
+// The snapshot holds the full bank word; restoration selects system-var marks.
 RVA(0x0003bf00, 0x2c)
-void SaveSystemVars(u32* vars, u32* settings) {
+void SaveSystemVars(u32* vars, u32* systemFlagWord) {
     i16 i;
     i16 var;
     for (i = 0; i < SCRIPT_SYSTEM_VAR_COUNT; i++) {
         var = i + SCRIPT_SYSTEM_VAR_FIRST;
         vars[i] = g_scriptLongVars[var];
     }
-    *settings = GetFlagSettings();
+    *systemFlagWord = GetSystemFlagWord();
 }
 
 RVA(0x0003bf30, 0x2d)
-void RestoreSystemVars(u32* vars, u32* settings) {
+void RestoreSystemVars(u32* vars, u32* systemFlagWord) {
     i16 i;
     for (i = 0; i < SCRIPT_SYSTEM_VAR_COUNT; i++) {
         g_scriptLongVars[SCRIPT_SYSTEM_VAR_FIRST + i] = vars[i];
     }
-    SetFlagSettings(*settings);
+    RestoreSystemVariableFlags(*systemFlagWord);
 }
 
 // Sets a variable and marks it set (in the system bank); returns `value`.
@@ -1988,7 +1988,7 @@ i32 PushCallFrame(ScriptContext* script, i16 keepVars) {
     data->pc = script->pc;
     data->argA = g_scriptArgA;
     data->argB = g_scriptArgB;
-    SaveSystemVars(data->sysVars, &data->settings);
+    SaveSystemVars(data->sysVars, &data->systemFlagWord);
     if (!keepVars) {
         ClearSystemVars();
     }
@@ -2011,7 +2011,7 @@ void PopCallFrame(ScriptContext* script, i16 discard) {
     }
     data = HandleReadPtr(frame);
     if (discard == 0) {
-        RestoreSystemVars(data->sysVars, &data->settings);
+        RestoreSystemVars(data->sysVars, &data->systemFlagWord);
         script->codeBase = data->codeBase;
         script->pc = data->pc;
         g_scriptArgA = data->argA;
@@ -2050,10 +2050,10 @@ void TransferFrameVars(i32 frame, i16 load) {
     ScriptFrame* data;
     if (!load) {
         data = HandleWritePtr(frame);
-        SaveSystemVars(data->sysVars, &data->settings);
+        SaveSystemVars(data->sysVars, &data->systemFlagWord);
     } else {
         data = HandleReadPtr(frame);
-        RestoreSystemVars(data->sysVars, &data->settings);
+        RestoreSystemVars(data->sysVars, &data->systemFlagWord);
     }
 }
 
