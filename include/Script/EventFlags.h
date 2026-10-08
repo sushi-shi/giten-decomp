@@ -104,7 +104,7 @@ void OpTestEventFlagByValue(void);
 RVA_DECL(0x000395d0)
 void OpStoreScriptVar(void);
 
-// Load script variable N into a script register.
+// Load script variable N into a long variable, marking the destination set.
 RVA_DECL(0x000395f0)
 void OpLoadScriptVar(void);
 

@@ -11,6 +11,7 @@
 #include <Script/ObjectRef.h>
 #include <Script/ScriptBlock.h>
 #include <Script/ScriptStatus.h>
+#include <Script/ScriptVars.h>
 
 // @identity-TODO: a running script's context; the word at +0x0e is the script
 // position that jumps and calls rewrite, relative to the code block (a memory
@@ -35,7 +36,7 @@ typedef struct ScriptFrame {
     i32 prev;
     u32 codeBase;
     i16 pc;
-    u32 sysVars[8];
+    u32 sysVars[SCRIPT_SYSTEM_VAR_COUNT];
     u32 systemFlagWord;
     i16 argA;
     i16 argB;

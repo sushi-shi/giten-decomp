@@ -256,10 +256,10 @@ i16 ReadEventFlags(FILE* fp) {
 
 RVA(0x00039750, 0x24)
 i16 WriteScriptVars(FILE* fp) {
-    return 0x100 - fwrite(g_scriptVars, sizeof(g_scriptVars[0]), 0x100, fp);
+    return SCRIPT_VAR_COUNT - fwrite(g_scriptVars, sizeof(g_scriptVars[0]), SCRIPT_VAR_COUNT, fp);
 }
 
 RVA(0x00039780, 0x24)
 i16 ReadScriptVars(FILE* fp) {
-    return 0x100 - fread(g_scriptVars, sizeof(g_scriptVars[0]), 0x100, fp);
+    return SCRIPT_VAR_COUNT - fread(g_scriptVars, sizeof(g_scriptVars[0]), SCRIPT_VAR_COUNT, fp);
 }

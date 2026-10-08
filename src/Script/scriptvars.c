@@ -83,7 +83,7 @@ char g_formattedNumber[64] = {0};
 
 // The script's 32-bit variables (script operands address them 0..25).
 DATA(0x000815e0)
-u32 g_scriptLongVars[26] = {0};
+u32 g_scriptLongVars[SCRIPT_LONG_VAR_COUNT] = {0};
 
 DATA(0x00081648)
 static ScriptScratchValue s_scratchValue = {0};
@@ -1858,7 +1858,7 @@ void RestoreSystemVars(u32* vars, u32* systemFlagWord) {
 // Sets a variable and marks it set (in the system bank); returns `value`.
 RVA(0x0003bf60, 0x39)
 u32 SetScriptLongVar(i16 index, u32 value) {
-    if (index == -1 || index < 0 || index >= SCRIPT_LONG_VAR_COUNT) {
+    if (index == SCRIPT_LONG_VAR_NONE || index < 0 || index >= SCRIPT_LONG_VAR_COUNT) {
         return value;
     }
     g_scriptLongVars[index] = value;

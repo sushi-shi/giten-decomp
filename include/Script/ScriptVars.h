@@ -27,6 +27,7 @@ typedef union ScriptScratchValue {
 
 // The script long variables.
 #define SCRIPT_LONG_VAR_COUNT 26
+#define SCRIPT_LONG_VAR_NONE (-1)
 // The system variables (the last eight): saved and restored as a block, and
 // where the game reports results to scripts.
 #define SCRIPT_SYSTEM_VAR_FIRST 18
@@ -69,7 +70,8 @@ void TransferFrameVars(i32 frame, i16 load);
 extern b16 g_inChoices;
 
 // The script engine's numbered variables (saved and loaded as one block).
-extern i32 g_scriptVars[256];
+#define SCRIPT_VAR_COUNT 256
+extern i32 g_scriptVars[SCRIPT_VAR_COUNT];
 
 void SetWindowOption(GZ_ENUM_PARAM(MouseCancelMode, i16) option);
 b16 SetHold(b16 on);

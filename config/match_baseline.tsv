@@ -37,7 +37,7 @@ abortflag	16	16
 bitmapio	50	45
 bitset	5	5
 blit	18	17
-character	171	166
+character	171	164
 clock	74	72
 d3dapp	41	37
 datafile	19	19
@@ -47,7 +47,7 @@ displayconfig	2	2
 equipeffect	2	2
 eventflags	28	28
 fieldmain	59	55
-fieldobj	141	137
+fieldobj	141	138
 fieldscreen	103	102
 fieldview	69	66
 font	150	145
@@ -69,7 +69,7 @@ nibble	4	3
 partyaction	117	112
 playtime	4	4
 pool	6	6
-recordcache	43	42
+recordcache	43	40
 savegame	10	10
 screensave	9	9
 scriptactor	202	202
@@ -188,7 +188,7 @@ blit	_SkipLegacyScriptBlit	100.0000	100.0000	1	ast4:a600eb0f3418	0x1850	100.0000
 blit	_SkipOffsetSceneSprite	100.0000	100.0000	1	ast4:a600eb0f3418	0x16d0	100.0000	
 blit	_SkipViewportSceneSprite	100.0000	100.0000	1	ast4:a600eb0f3418	0x16e0	100.0000	
 blit	_TestSceneSpritePixel	100.0000	100.0000	4	ast4:699e52c9e01f	0x17c0	100.0000	
-character	_AddCondition	99.9273	99.9273	7	ast4:53c7512ed001	0x3e6d0	99.9419	
+character	_AddCondition	99.9419	99.9419	7	ast4:53c7512ed001	0x3e6d0	99.9419	
 character	_AddHundredths	100.0000	100.0000	2	ast4:af917aa30abc	0x41130	100.0000	
 character	_AddMacca	100.0000	100.0000	2	ast4:281e0fa299d7	0x408f0	100.0000	
 character	_AddMagnetite	100.0000	100.0000	2	ast4:f12a3d63cde0	0x40920	100.0000	
@@ -206,16 +206,16 @@ character	_AttachEquipItem	100.0000	100.0000	2	ast4:323d15267af5	0x40590	100.000
 character	_BuildStatusSlots	100.0000	100.0000	3	ast4:d5ef212a60ff	0x40f40	100.0000	
 character	_CalcGunAccuracyStat	100.0000	100.0000	3	ast4:d1f986db0e56	0x3d2c0	100.0000	
 character	_CalcGunEvasionStat	100.0000	100.0000	3	ast4:52177ff8f0e7	0x3d340	100.0000	
-character	_CalcMagicAccuracyStat	100.0000	99.8182	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
-character	_CalcMagicDefenseStat	100.0000	100.0000	4	ast4:090fb8d5e01c	0x3d530	100.0000	
-character	_CalcMagicEvasionStat	100.0000	100.0000	3	ast4:44073d208ebc	0x3d510	100.0000	
+character	_CalcMagicAccuracyStat	100.0000	100.0000	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
+character	_CalcMagicDefenseStat	100.0000	99.8461	4	ast4:090fb8d5e01c	0x3d530	100.0000	
+character	_CalcMagicEvasionStat	100.0000	99.8182	3	ast4:44073d208ebc	0x3d510	100.0000	
 character	_CalcMagicPowerStat	100.0000	100.0000	3	ast4:f7a2cf1ab61a	0x3d4f0	100.0000	
-character	_CalcMaxHp	100.0000	100.0000	3	ast4:6956e0955c43	0x3cec0	100.0000	
-character	_CalcMaxMp	100.0000	100.0000	6	ast4:3d497b4e0976	0x3cf70	100.0000	
+character	_CalcMaxHp	100.0000	89.7083	3	ast4:6956e0955c43	0x3cec0	100.0000	
+character	_CalcMaxMp	100.0000	99.9487	6	ast4:3d497b4e0976	0x3cf70	100.0000	
 character	_CalcPhysicalDefenseStat	100.0000	100.0000	3	ast4:ed814705bdc7	0x3d240	100.0000	
 character	_CalcWeaponAccuracyStat	100.0000	100.0000	3	ast4:e3ccd4c65b31	0x3d390	100.0000	
 character	_CalcWeaponEvasionStat	100.0000	100.0000	3	ast4:be26a699e6c0	0x3d470	100.0000	
-character	_CalcWeaponPowerStat	100.0000	93.0000	3	ast4:fef729562124	0x3d3f0	100.0000	
+character	_CalcWeaponPowerStat	100.0000	100.0000	3	ast4:fef729562124	0x3d3f0	100.0000	
 character	_CanEquipItem	100.0000	100.0000	8	ast4:698fc1b28f68	0x40620	100.0000	
 character	_CanGroupEquip	100.0000	100.0000	2	ast4:6670bbd9fbe0	0x40250	100.0000	
 character	_ChangePool	100.0000	100.0000	2	ast4:f26bc8b2eb2c	0x3d130	100.0000	
@@ -664,7 +664,7 @@ fieldobj	_GetObjectSlot	100.0000	100.0000	1	ast4:c154aa479619	0xe570	100.0000
 fieldobj	_GetObjectsFrozen	100.0000	100.0000	1	ast4:8c7e056e61a4	0xe520	100.0000	
 fieldobj	_GetPartyEncounterSizeBonus	100.0000	100.0000	6	ast4:38a0f4450433	0x11330	100.0000	
 fieldobj	_GetPartySide	100.0000	100.0000	2	ast4:e5eec00aed76	0xf240	100.0000	
-fieldobj	_GetRaceClass	100.0000	98.5714	3	ast4:5daf6e27da49	0x10080	100.0000	
+fieldobj	_GetRaceClass	100.0000	100.0000	3	ast4:5daf6e27da49	0x10080	100.0000	
 fieldobj	_GetSightCell	100.0000	100.0000	1	ast4:1f0b93c8b919	0xf0c0	100.0000	
 fieldobj	_GetWorldEncounterMaximum	100.0000	100.0000	2	ast4:b70dbced2120	0x11300	100.0000	
 fieldobj	_HasAnalyzeData	100.0000	100.0000	2	ast4:5ee82306a2a8	0x10e90	100.0000	
@@ -1617,8 +1617,8 @@ recordcache	_RestoreScriptState	100.0000	100.0000	1	ast4:6dba75e0782e	0x2ea30	10
 recordcache	_RollSkillLearning	100.0000	100.0000	6	ast4:c58506f11073	0x2dfb0	100.0000	
 recordcache	_SaveScriptState	100.0000	100.0000	1	ast4:75285708a685	0x2e9d0	100.0000	
 recordcache	_StripZeroWords	100.0000	100.0000	3	ast4:c1064b14effe	0x2dea0	100.0000	
-recordcache	_WearCachedSkill	100.0000	100.0000	5	ast4:539614eeadaa	0x2e8a0	100.0000	
-recordcache	_WearSkillValue	100.0000	100.0000	4	ast4:0a22fd878a91	0x2e960	100.0000	
+recordcache	_WearCachedSkill	100.0000	89.0600	5	ast4:539614eeadaa	0x2e8a0	100.0000	
+recordcache	_WearSkillValue	100.0000	78.5161	4	ast4:0a22fd878a91	0x2e960	100.0000	
 savegame	_LoadGame	100.0000	100.0000	4	ast4:5eba73ee4fde	0x3c30	100.0000	
 savegame	_ReadSaveHeader	100.0000	100.0000	1	ast4:b0e4d8a2d512	0x3da0	100.0000	
 savegame	_ReadSaveSummary	100.0000	100.0000	2	ast4:695fca07c557	0x4230	100.0000	

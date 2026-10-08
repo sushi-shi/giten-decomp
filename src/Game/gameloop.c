@@ -39,7 +39,7 @@
 // @identity-TODO: the owner of the script variables is unproven; the game
 // start-up path here is the first code in link order that touches them.
 DATA(0x00091580)
-i32 g_scriptVars[256];
+i32 g_scriptVars[SCRIPT_VAR_COUNT];
 
 // The cell event's latch (declared in <Game/AreaMap.h>). Its .bss run lies
 // between blit's and gameloop's statics, apart from the area map's object.

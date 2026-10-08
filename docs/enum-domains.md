@@ -125,3 +125,33 @@ and macro dispositions. `--init-ledger` seeds missing coverage as pending;
 local header closure to the checked views. Deferred identities require
 `reviewed-deferred`, a bounded evidence note, and the next witness. A clean
 literal floor does not mark a file reviewed automatically.
+
+## Script variable contracts
+
+The long-variable array has `SCRIPT_LONG_VAR_COUNT` (26) `u32` elements.
+Its arithmetic accumulator and operands are native `i32`; transport through
+the getter/setter preserves those bits. `ReadLongVarIndex` ignores a kind byte
+and sign-extends the following byte, so `0xff` becomes
+`SCRIPT_LONG_VAR_NONE` and bytes `0x80..0xfe` also produce invalid negative
+indices. Invalid getters return zero; invalid setters return the supplied
+value without writing. Set marks are independent of values: writing zero
+sets the mark, while clearing a variable clears its value and mark.
+
+`LongOperandMode` selects operand placement. Exactly zero consumes an explicit
+script value; every nonzero native mode obtains the selected variable. The VM
+uses the named representatives zero and one. Division substitutes one for a
+zero divisor; remainder does not. Percentage calculation multiplies the
+signed accumulator by 100 before division. Preserve these retail contracts,
+including native arithmetic and conversion behavior.
+
+Indices `SCRIPT_SYSTEM_VAR_FIRST` (18) through 25 form the
+`SCRIPT_SYSTEM_VAR_COUNT` (eight) element call-frame snapshot. Saving captures
+the full first system flag word; restoring changes only those eight variables
+and their set marks. Store/load/exchange frame-local operations preserve that
+subset even when other marks change between transfers.
+
+The independent `g_scriptVars` array has `SCRIPT_VAR_COUNT` (256) `i32`
+elements. Its serialization counts elements and returns missing elements;
+flag-bank serialization instead returns missing bytes. These two variable
+families do not share storage or set-mark semantics. Original TU ownership
+remains deferred where the source marks it unproved.

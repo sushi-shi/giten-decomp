@@ -750,7 +750,6 @@ src/Script/eventflags.c	ResetEventFlags	*	call-argument	*	flag 0 of bank 0 is th
 src/Script/eventflags.c	TestEventFlag	0	*	*	flag 0 of bank 0 always reads clear
 src/Script/eventflags.c	OpModifyEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
 src/Script/eventflags.c	OpTestEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
-src/Script/eventflags.c	*ScriptVars	0x100	*	*	The 256-element i32 script-variable array; fread/fwrite count elements and the i16 result reports missing elements, not missing bytes.
 src/Gfx/motion.c	ResetSceneInput	0	*	*	@identity-TODO: the scene input words and scene flags cleared
 src/Gfx/motion.c	*Motion*	0	*	*	a motion restarts at step 0 with no delay
 src/Gfx/motion.c	MotionPoint	*	*	*	motion points: depth 731 and 14-bit fixed-point (16384) fractions
@@ -875,7 +874,6 @@ src/Script/scriptvars.c	OpShowBackground	*	*	*	@identity-TODO: background image 
 src/Script/scriptvars.c	OpShow*Picture	*	*	*	@identity-TODO: event pictures 0x5000 + n: the ranges that wait, the 10-frame pause, and 0x505c/0x506e's special cases
 src/Script/scriptvars.c	OpSaveRestoreScreen	*	*	*	the saved screen's 80-byte rows, empty draw-state token and handle initialization; the operation flags are named
 src/Script/scriptvars.c	ClearSystemVars	0	*	*	a cleared variable reads 0
-src/Script/scriptvars.c	SetScriptLongVar	-1	*	*	no variable (ReadLongVarIndex's -1)
 src/Script/scriptvars.c	Call*Name	*	call-argument	GetTextToken(*	the second member is slot 1's ref (SCRIPT_REF_SLOT_BASE - 1)
 src/Game/fieldmain.c	AdvancePartyMove	*	*	*	@identity-TODO: turn commands less 3 give quarter turns (3 = one left); door kinds and the named solid stop block a step that is not forward; a step takes 3..6 minutes; movement results are named
 src/Game/fieldmain.c	CommitPartyStep	3	*	*	a step takes 3 minutes
