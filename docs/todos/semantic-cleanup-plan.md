@@ -452,7 +452,7 @@ Review each destination or operation as a family. The order is:
 
 Examples that must stay distinct include `ROSTER_SIZE` versus
 `HUMAN_ID_LIMIT`, hardware palette size versus BMP palette size,
-`MOUSE_UP` versus `MOUSE_BUTTONS_NONE`, and text-column stride versus pixel
+`MOUSE_BUTTON_STATE_UP` versus `MOUSE_BUTTONS_NONE`, and text-column stride versus pixel
 width. `OppositeDirection`'s arithmetic constants are not the direction
 members that happen to have the same numbers.
 

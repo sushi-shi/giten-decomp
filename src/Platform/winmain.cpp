@@ -635,7 +635,6 @@ static GZ_ENUM_STORAGE(ScreenLayerSlot, i32) s_pressedLayer = SCREEN_LAYER_NONE;
 DATA(0x0006be98)
 static GZ_ENUM_STORAGE(ScreenLayerSlot, i32) s_rightPressedLayer = SCREEN_LAYER_NONE;
 
-
 DATA(0x00084800)
 Texture g_roomTexture;
 
@@ -713,12 +712,6 @@ RVA_DYNINIT(0x00049600, 0xa, g_ime)
 DATA(0x00084358)
 CIme g_ime;
 
-
-
-
-
-
-
 // The direction the party faces (0..3).
 DATA(0x000847ac)
 GZ_ENUM_STORAGE(ViewDirection, i32) g_viewDirection;
@@ -744,12 +737,6 @@ CMidiStream* g_midiStream;
 
 DATA(0x0008fc60)
 static b32 s_immediateInput;
-
-
-
-
-
-
 
 // The pad button held down (PAD_FORWARD..PAD_RIGHT; PAD_RELEASED once let go).
 // @identity-TODO: set by the layer TU's mouse handling (0x4554e5).
@@ -1399,8 +1386,6 @@ static b32 NoMoveCommand(i16 nextPhase) {
     return true;
 }
 
-
-
 // Hides layer 1's panel and runs move command `command` (0..7).
 RVA(0x00049f50, 0x45)
 BOOL RunMoveCommand(i16 command, i16 nextPhase) {
@@ -1737,10 +1722,6 @@ static b32 SlideRight(D3DVALUE* progress) {
     return done;
 }
 
-
-
-
-
 // A quarter turn is 30 steps of 3 degrees; the camera circles its target at
 // this distance.
 #define TURN_STEPS 30
@@ -1906,10 +1887,6 @@ void PressPadButton(GZ_ENUM_PARAM(NavPadButton, i32) button, BOOL pressed) {
     DrawPadButton(g_screenLayers[SCREEN_LAYER_NAVIGATION]->surface, button, pressed);
 }
 
-
-
-
-
 // Runs one frame of the move under way (a new move starts from progress 0),
 // then re-aims the camera; at the move's end the pad button comes up and the
 // view is redrawn at the party's new cell. Returns whether a move ran.
@@ -1943,12 +1920,6 @@ b32 AnimateMove(void) {
     s_lastMoveState = g_moveState;
     return moving;
 }
-
-
-
-
-
-
 
 // The depth past which vertices darken, and the shading curve's constants.
 #define SHADE_NEAR 1120.0
@@ -2221,8 +2192,6 @@ void DrawScreenFade(void) {
 
 // The atexit callback of DrawScreenFade's vertex table (nothing to destroy).
 RVA_DYNINIT(0x0004bdc0, 0x1, DrawScreenFade)
-
-
 
 // Draws the treasure boxes within three cells of the party as billboards and
 // makes the box in front of the party a hotspot.
@@ -2545,11 +2514,6 @@ void RenderNPC(BOOL ownCellOnly) {
 
 // The atexit callback of RenderNPC's vertex table (nothing to destroy).
 RVA_DYNINIT(0x0004cb20, 0x1, RenderNPC)
-
-
-
-
-
 
 // Draws the field objects (enemies) within three cells of the party as
 // billboards, spreading up to three sharing a cell, and makes each one in
@@ -2884,8 +2848,6 @@ RVA_DYNINIT(0x0004d620, 0x1, RenderEnemy)
 // @identity-TODO: loaded by LoadGraphics (0x450ac0).
 DATA(0x00084ce8)
 Picture g_targetPicture;
-
-
 
 DATA(0x0008f208)
 static u32 s_markX;
@@ -3303,8 +3265,6 @@ void DrawSceneSprites(void) {
     }
 }
 
-
-
 RVA(0x0004e1d0, 0xfd)
 void BlitScreenLayers(i32 first, i32 last, u32 flags) {
     i32 i;
@@ -3695,10 +3655,6 @@ void RenderPictureMode(BOOL draw) {
 // Render mode handlers (the table 0x46bc58, indexed by the render mode); each
 // takes whether the frame is drawn.
 
-
-
-
-
 DATA(0x0008f570)
 MarkerColor g_markerColors[4];
 
@@ -3850,8 +3806,6 @@ void RenderLayersMode(BOOL draw) {
 RVA(0x0004f130, 0x1)
 void RenderNothing(BOOL draw) {}
 
-
-
 // When the last frame was drawn (timeGetTime).
 DATA(0x0008f2e8)
 static DWORD s_lastDrawTime;
@@ -3991,16 +3945,6 @@ void FreeMesh(Mesh* mesh) {
     mesh->vertexCount = 0;
 }
 
-
-
-
-
-
-
-
-
-
-
 // Builds a cols x rows grid of 320-unit floor cells and, 320 units up, the
 // matching ceiling cells.
 RVA(0x0004f3f0, 0x270)
@@ -4071,10 +4015,6 @@ void AllocWallMesh(Mesh* mesh) {
     mesh->indices = new u16[2904];
 }
 
-
-
-
-
 // Faces the camera the party's way: its offset, the billboard axis, the view
 // transform and the compass.
 RVA(0x0004f6e0, 0x91)
@@ -4101,10 +4041,6 @@ Mesh g_wallMesh;
 
 DATA(0x0008fca0)
 Mesh g_doorMesh;
-
-
-
-
 
 // Rebuilds g_wallMesh from the wall words of the cells within ROOM_RADIUS of
 // the party (wrapping around the map edge in the areas that wrap): each
@@ -4312,32 +4248,6 @@ void RepeatPadMove(BOOL turn) {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // A click at (x, y) on the menu bar: draws the button pressed, then toggles
 // the layer of buttons 0..4 (in the panel mode, button 4 only hides its
@@ -4751,10 +4661,6 @@ b32 RunJoystickMove(void) {
 // once it is below this.
 #define MENU_BAR_HIDE_Y 32
 
-
-
-
-
 // Set while a navigation pad button is held down.
 DATA(0x0008f608)
 static b32 s_padHeld;
@@ -4905,14 +4811,14 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
     }
 #endif
     busy = false;
-    switch (buttons & MOUSE_STATE_MASK) {
-        case MOUSE_UP:
+    switch (buttons & MOUSE_BUTTON_STATE_MASK) {
+        case MOUSE_BUTTON_STATE_UP:
             if (s_layerDragging) {
                 s_pressedLayer = SCREEN_LAYER_NONE;
                 s_layerDragging = false;
             }
             break;
-        case MOUSE_HELD:
+        case MOUSE_BUTTON_STATE_HELD:
             if (s_layerDragging) {
                 if (s_pressedLayer < SCREEN_LAYER_COUNT) {
                     if (g_dragRect.left != g_cursorPos.x - g_dragOffset.x
@@ -4932,7 +4838,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
                 }
             }
             return;
-        case MOUSE_CLICK:
+        case MOUSE_BUTTON_STATE_PRESSED:
             if (GetFrameCount() >= INPUT_DELAY_FRAMES) {
                 ReleaseGraphics();
                 RestoreCursorClip(&g_savedClipRect);
@@ -5009,7 +4915,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
                     ClickHotspotAt(g_cursorPos.x, g_cursorPos.y);
                     return;
             }
-        case MOUSE_LET_GO:
+        case MOUSE_BUTTON_STATE_RELEASED:
             if (s_pressedLayer == SCREEN_LAYER_MENU_BAR) {
                 if (s_clickedButton > 0) {
                     BlitImage(
@@ -5037,7 +4943,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
             return;
     }
     switch (buttons >> MOUSE_RIGHT_SHIFT) {
-        case MOUSE_UP:
+        case MOUSE_BUTTON_STATE_UP:
             s_pendingNonNavigationRightClick = false;
             if (!g_screenLayers[SCREEN_LAYER_PANEL]->visible) {
                 if (g_screenLayers[SCREEN_LAYER_MENU_BAR]->visible) {
@@ -5049,7 +4955,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
                 }
             }
             break;
-        case MOUSE_HELD:
+        case MOUSE_BUTTON_STATE_HELD:
             if (GetFrameCount() >= INPUT_DELAY_FRAMES) {
                 ReleaseGraphics();
                 RestoreCursorClip(&g_savedClipRect);
@@ -5063,7 +4969,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
                 }
             }
             break;
-        case MOUSE_CLICK:
+        case MOUSE_BUTTON_STATE_PRESSED:
             s_rightPressedLayer = LayerAtPoint(g_cursorPos.x, g_cursorPos.y);
             if (s_rightPressedLayer == SCREEN_LAYER_NAVIGATION) {
                 RepeatPadMove(false);
@@ -5074,7 +4980,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
                 s_pendingNonNavigationRightClick = true;
             }
             break;
-        case MOUSE_LET_GO:
+        case MOUSE_BUTTON_STATE_RELEASED:
             if (g_screenLayers[SCREEN_LAYER_PANEL]->visible) {
                 g_screenLayers[SCREEN_LAYER_PANEL]->visible = false;
                 ClearPanelLayerSurface();

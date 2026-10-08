@@ -54,19 +54,17 @@ void ClearMouseClicks(void) {
     g_mouseRightClick = MOUSE_CLICK_NONE;
 }
 
-// A pending right-click cancels: consume the clicks, optionally drop the
-// hovered and selected objects, and play the cancel sound.
 RVA(0x00002a70, 0x40)
-GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancel(GZ_ENUM_PARAM(MouseCancelMode, i16) clearSelection) {
+GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancel(GZ_ENUM_PARAM(MouseCancelMode, i16) mode) {
     if (g_mouseRightClick == MOUSE_CLICK_NONE) {
         return MOUSE_CLICK_NONE;
     }
     ClearMouseClicks();
-    if (clearSelection == MOUSE_CANCEL_IGNORE) {
+    if (mode == MOUSE_CANCEL_DISCARD) {
         return MOUSE_CLICK_NONE;
     }
     ClearMouseSelection();
-    PlaySoundEffect(2);
+    PlaySoundEffect(SOUND_CANCEL);
     return MOUSE_CLICK_PRESENT;
 }
 
@@ -76,7 +74,7 @@ GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancelSound(void) {
         return MOUSE_CLICK_NONE;
     }
     ClearMouseClicks();
-    PlaySoundEffect(2);
+    PlaySoundEffect(SOUND_CANCEL);
     return MOUSE_CLICK_PRESENT;
 }
 

@@ -156,7 +156,7 @@ DATA(0x0008167c)
 static i16 s_choiceDisabled = 0;
 
 DATA(0x00081680)
-GZ_ENUM_STORAGE(MouseCancelMode, i16) g_windowOption = MOUSE_CANCEL_IGNORE;
+GZ_ENUM_STORAGE(MouseCancelMode, i16) g_windowOption = MOUSE_CANCEL_DISCARD;
 
 // Whether the field objects were frozen when a script thawed them.
 DATA(0x00081684)

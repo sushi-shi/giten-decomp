@@ -7,6 +7,8 @@
 
 // Sound effects and music.
 
+#define SOUND_CANCEL 2
+
 RVA_DECL(0x00048b80)
 i16 MapEffectSoundId(i16 id);
 

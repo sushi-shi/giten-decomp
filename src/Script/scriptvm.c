@@ -983,7 +983,7 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 SetWindowOption(MOUSE_CANCEL_ACCEPT);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_DISABLE_CHOICE_CANCEL:
-                SetWindowOption(MOUSE_CANCEL_IGNORE);
+                SetWindowOption(MOUSE_CANCEL_DISCARD);
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_CALL_SUB_SCENE:
                 return OpCallSubScene();

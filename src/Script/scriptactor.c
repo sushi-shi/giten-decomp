@@ -125,7 +125,7 @@ DATA(0x00081334)
 static i16 s_keepChoices = 0;
 
 DATA(0x00081338)
-static GZ_ENUM_STORAGE(MouseCancelMode, i16) s_choiceCancelMode = MOUSE_CANCEL_IGNORE;
+static GZ_ENUM_STORAGE(MouseCancelMode, i16) s_choiceCancelMode = MOUSE_CANCEL_DISCARD;
 
 DATA(0x0008133c)
 static ScriptChoice* s_highlightedChoice = NULL;
@@ -4139,7 +4139,7 @@ i16 PollScriptChoiceMenu(void) {
         if (!s_keepChoices) {
             s_choiceMenu = FreeScriptChoices(s_choiceMenu);
         }
-        PlaySoundEffect(2);
+        PlaySoundEffect(SOUND_CANCEL);
         return SCRIPT_CHOICE_CANCELLED;
     }
     hovered = FindScriptChoiceAtMouse();

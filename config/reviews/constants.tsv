@@ -175,9 +175,9 @@ include/Gfx/Vram.h	pending	05cb784921befac7ac0fd77537fc6faf5d4ab83fc52254e786b44
 include/Gfx/VramAccess.h	pending	d021e360aaee9a19736631acda1a6161a161040c2a2c7adccf1a02a9047618d0	fixed;retail		
 include/Gfx/VramCell.h	pending	0c2ab9d6e2dfb32f5d3957c800acbb07cb30d9a2c68ae0798657aa8602552433	fixed;retail		
 include/Giten/Resource.h	pending	94c1a53ffa21437653f10b6e95fbd17592a924cdf8127a8ede40786bf7f7e79c	fixed;retail		
-include/Input/Mouse.h	pending	2e5aadfd9901df9d030ede3db04c08e4fd927bcca2ca3fc2acebc764ed174a47	fixed;retail		
-include/Input/MouseCancelMode.h	pending	01a4c8a5f6134a7209daf56eff31933d5feeffcfdf4d458a8ac8c7bdabed50b0	fixed;retail		
-include/Input/MouseClickState.h	pending	2e5aadfd9901df9d030ede3db04c08e4fd927bcca2ca3fc2acebc764ed174a47	fixed;retail		
+include/Input/Mouse.h	reviewed-deferred	5a769f1310690be0a39f8e85ae002bf7986e0ba2c8a1327262ef6828f9466ccd	fixed;retail	Four current/previous/edge bits per button, explicit nibble mask and shift, latch presence, and the -1 absent selection sentinel are traced through PollMouseButtons, HandleInput, mouse.c, and script choice consumers. Macro wrapper zero is structural.	Resolve the two selection payload globals across world hotspot and menu writers before choosing a shared payload type or original identity.
+include/Input/MouseCancelMode.h	reviewed	d57f193a68ea4d4dc764e2a0abd82b6847281a9fbd1bf179d26be1a0d98ac6f2	fixed;retail	TakeMouseCancel tests policy only after consuming both latches: DISCARD=0 reports no cancellation, ACCEPT=1 clears selection and plays feedback. Script option and choice consumers transport this exact policy.	
+include/Input/MouseClickState.h	reviewed	5a769f1310690be0a39f8e85ae002bf7986e0ba2c8a1327262ef6828f9466ccd	fixed;retail	LatchMouseClicks stores PRESENT=-1 for an unconsumed press; all consumers test NONE=0 and ClearMouseClicks resets both latches. The numeric sentinel is independent of cancellation policy and nibble transition states.	
 include/Ints.h	pending	1f788ff8f8cb708ac04bbe673a329229c160ef6f950d925de92ecf7b62d5b2e3	fixed;retail		
 include/Math/Coord.h	pending	01a4c8a5f6134a7209daf56eff31933d5feeffcfdf4d458a8ac8c7bdabed50b0	fixed;retail		
 include/Math/FieldSubcell.h	pending	6c1a540c3f42ca544104d6a55998780e667dfeff1df9eed25cc959178fce13f4	fixed;retail		
@@ -240,9 +240,9 @@ include/Sound/WaveResource.h	pending	850584b14458466c3a7b42007e1bd1ada7902874dec
 include/Text/Font.h	pending	3a583c1f8cf9bc69b316ac4a76755b935a9798eebdc85db0ec4f4918f64ec3b8	fixed;retail		
 include/Text/FontApi.h	pending	56180b91aaffa219dc7a54bcbf7a53c20dc891b0f40bbc32d28b850e3d447f44	fixed;retail		
 include/Text/MenuLineFlags.h	pending	ac202bb5c5e8dfaf3a859d6a5990ab34716a2570eb93852644b5bdb495b88d25	fixed;retail		
-include/Text/TextAttr.h	reviewed-deferred	eb8b2b499901674d02622a70fee5935868e9a85a2899271efad9a8ee762f4c2c	fixed;retail	Four 4-bit fields form the 16-bit attribute. Retail text transforms and the glyph blitter prove color masks, packing shifts, opaque background, and half-width geometry. Every written macro site is named, structural, or explicitly deferred; the only unresolved identities are flags 1 and 2.	Find legacy glyph rendering or script/resource producers identifying the styles assigned to attribute bits 13 and 14; Windows stores them without a blitter consumer.
+include/Text/TextAttr.h	reviewed-deferred	0e210d880a106f30aebdd05f87268dbfe0f9313fa1df2090000e03a8c85b49ec	fixed;retail	Four 4-bit fields form the 16-bit attribute. Retail text transforms and the glyph blitter prove color masks, packing shifts, opaque background, and half-width geometry. Every written macro site is named, structural, or explicitly deferred; the only unresolved identities are flags 1 and 2.	Find legacy glyph rendering or script/resource producers identifying the styles assigned to attribute bits 13 and 14; Windows stores them without a blitter consumer.
 include/Text/TextBand.h	pending	3a583c1f8cf9bc69b316ac4a76755b935a9798eebdc85db0ec4f4918f64ec3b8	fixed;retail		
-include/Text/TextColorPart.h	reviewed	e1f09e3fcfa61420eee80a99c54d81ad9b4d0572231224a0da3eb64f161a1a46	fixed;retail	The complete 0/1/2 selector domain is forwarded by scriptvm and OpSetWindowColor to SetTextPlaneColor, selecting foreground/dim/background nibble stores. Palette indices are a separate quantity; both compilation views and all declarations agree.	
+include/Text/TextColorPart.h	reviewed	2b10ad0a7c94e979aeb684943442ba7d0e2b7bb1185fe16892520256aeb0f2ab	fixed;retail	The complete 0/1/2 selector domain is forwarded by scriptvm and OpSetWindowColor to SetTextPlaneColor, selecting foreground/dim/background nibble stores. Palette indices are a separate quantity; both compilation views and all declarations agree.	
 include/Text/TextEvent.h	pending	6c6c48f50dcb4d3679959efc10ca6f25df03144fee8fbbd58a8f5baf83f4b054	fixed;retail		
 include/Text/TextPlane.h	pending	ac202bb5c5e8dfaf3a859d6a5990ab34716a2570eb93852644b5bdb495b88d25	fixed;retail		
 include/Text/TextPlaneAttr.h	pending	f30fd158a0b6e8df7263a273d4f3f3a04330e358c090fb1f1aed5388380a3f2d	fixed;retail		
@@ -306,7 +306,7 @@ src/Gfx/vram.c	pending	7d36793f5f31b4725d83e28af0defb84a6119580449bffa59b74c0b02
 src/Gfx/vramaccess.c	pending	2c8d6602a6895dcbd324e58cb45d254af781a5f28500f5295917c18b11bab8f1	fixed;retail		
 src/Gfx/vramcell.c	pending	54defcb983576d6199e6f5b16d2f75cb3063a81a1c8144489e5f35105b36d285	fixed;retail		
 src/Giten/Giten.rc	pending	b341c0192b02a5078b7ec9b58762c587134a1941bf0982d4a4b9545406cd933d	fixed;retail		
-src/Input/mouse.c	pending	c91de7315480a177a652447d4ae99db9ebcf02b7a165983b7b609a42598cf236	fixed;retail		
+src/Input/mouse.c	reviewed	52579b256d141e4a3cce9d6375d076413909a057d5054223301148d710da0a3e	fixed;retail	All numeric state operations use button bits, MouseClickState, MouseCancelMode, or SOUND_CANCEL. Retail assembly confirms widths, latch ordering, saved click positions, and cancellation effects; no remaining bare numeric body sites.	
 src/Math/vec3.c	pending	e95cc69158ec0e6bede1673833c03f451c43be9b8b3cb248e008d0b248560b22	fixed;retail		
 src/Mem/handle.c	pending	4dfcef1d71a25ec82198cafd6cc006c8651f23a99bb9e448e0b248f930f5fc28	fixed;retail		
 src/Mem/pool.c	pending	414906212c83cee008a8df39c97b81fee98269d628eaeeddb4b09ce999c6d85f	fixed;retail		

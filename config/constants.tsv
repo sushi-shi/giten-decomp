@@ -668,7 +668,6 @@ include/Game/CombatantId.h	*	-1	*	*	party combatant ids count down from -1 (posi
 include/Game/BattleEffect.h	GetConditionDamageThreshold	2	*	*	half the target's level
 include/Game/AutomapData.h	GetAutomapLevelTableSize	4	*	*	four bytes per automap level entry after a 4-byte header
 src/Platform/devicesettings.cpp	LoadDeviceSettings	0	call-argument	RegOpenKeyExA(*	RegOpenKeyEx's reserved options (0)
-src/Input/mouse.c	TakeMouseCancel	0	*	*	@identity-TODO: clearSelection == 0 keeps the selection
 include/Sound/Mmio.h	*	0	*	*	MMIOINFO's first info word
 include/Game/SkillUse.h	ClearAllBattleTallies	0	*	*	battle tallies start at 0
 include/Game/FieldView.h	ApplyFacingOffset	3	*	*	the four directions (a 2-bit value)

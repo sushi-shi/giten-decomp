@@ -666,9 +666,9 @@ include/Giten/Resource.h	IDR_SOUND_24	5fb2746a920e5f70c04ef8d8844a9065d55dd4b0be
 include/Giten/Resource.h	IDR_SOUND_108	1021288391ca2d0dfee4c84919fb127b1a37a3890d27a8697f6f5ce2c3892217	ifndef GITEN_GITEN_RESOURCE_H	1	730	pending			
 include/Giten/Resource.h	IDR_SOUND_37	bd7582be60d4a00279ab7adfb18d154db93a8f67a6fad2b4e6cdaef721a4a1bc	ifndef GITEN_GITEN_RESOURCE_H	1	732	pending			
 include/Giten/Resource.h	IDI_ICON1	b94b658c77a1c48e9df13733435430327f01704f5cde85085904470ffcfc1f62	ifndef GITEN_GITEN_RESOURCE_H	1	715	pending			
-include/Input/Mouse.h	MOUSE_STATE_MASK	cb98ceee8278e35486259b361b042ac832fb346eee395bd8c19391354b44d242	ifndef GITEN_INPUT_MOUSE_H	1	0x0f	pending			
-include/Input/Mouse.h	MOUSE_RIGHT_SHIFT	d093a2ca93d304947ca3ba77c172a7f167479998c134f4a723e8f21832737b2e	ifndef GITEN_INPUT_MOUSE_H	1	4	pending			
-include/Input/Mouse.h	MOUSE_UP	0b7dfdf45a57382c5485f668bbfed2d9687488ebda72ca6a13447eb0fbaafa5a	ifndef GITEN_INPUT_MOUSE_H	1	0	pending			
+include/Input/Mouse.h	MOUSE_BUTTON_STATE_MASK	517d8cc064eccfb0eca3e79242ba6a09e9f0a84d1b8121f014be37704cf74649	ifndef GITEN_INPUT_MOUSE_H	1	0x0f	name	MOUSE_BUTTON_STATE_MASK	Select the four polled transition bits for one button; HandleInput masks the left nibble and shifts the right nibble before dispatch.	
+include/Input/Mouse.h	MOUSE_RIGHT_SHIFT	d093a2ca93d304947ca3ba77c172a7f167479998c134f4a723e8f21832737b2e	ifndef GITEN_INPUT_MOUSE_H	1	4	name	MOUSE_RIGHT_SHIFT	PollMouseButtons stores the right button transition bits four positions above the left button; HandleInput shifts them back to the same dispatch encoding.	
+include/Input/Mouse.h	MOUSE_BUTTON_STATE_UP	1266b680311c123c355db3c3c004e1abe9a3f6d08ba34de8191901a15cc88ffe	ifndef GITEN_INPUT_MOUSE_H	1	0	name	MOUSE_BUTTON_STATE_UP	Neither current nor previous button down and no transition bits; HandleInput dispatches this zero nibble as the up state.	
 include/Input/Mouse.h	RecordMouseButtonEdges	36b12f91d554d44e7906c7c3fef6de482ac3b8729035303fc39795e0f3164c23	ifndef GITEN_INPUT_MOUSE_H	1	0	keep-structural		The do/while(0) statement wrapper executes once and permits a trailing semicolon; this zero is control structure, not a value-domain member.	
 include/Ints.h	true	acfcfb1d590484a8bb546ff88ff9666945e23928f339f1f27eed48e9599e93a1	ifndef GITEN_INTS_H / ifndef __cplusplus	1	1	pending			
 include/Ints.h	false	e4bebecc9d223e4bd94c86a7c59d42ea75a11e0cfb8ec14342c1f37f9a23f7c7	ifndef GITEN_INTS_H / ifndef __cplusplus	1	0	pending			
@@ -967,3 +967,4 @@ src/Text/font.cpp	GAUGE_LEFT	7787fbfbfdeb2320d5c08241956cf04a587bff502cfe17c28e8
 src/Text/font.cpp	GAUGE_WIDTH	91af07e7a8cb482303f5258fc0d9184b5c800d37a620ff270e9b28a19bbc2916		1	80	pending			
 src/Text/font.cpp	PARTY_PANEL_WIDTH	09123a9774de0de055733395295fd05412480eccf10c7231be395ef5ad39ecca		1	192	pending			
 src/Text/font.cpp	PARTY_PANEL_HEIGHT	eee6bb98dd0ab518e93da74c2775e639a6862bc23880c85ed0dfc3eae1669873		1	64	pending			
+include/Sound/Sound.h	SOUND_CANCEL	95031ec4db4b202a60e1de2735b8ddfaf368aac04d7207c9aa27094cb12c2671	ifndef GITEN_SOUND_SOUND_H	1	2	name	SOUND_CANCEL	TakeMouseCancel, TakeMouseCancelSound, and PollScriptChoiceMenu call PlaySoundEffect with selector 2 only after accepting cancellation. This behavioral feedback label names the selector, not its waveform or resource-table index.	

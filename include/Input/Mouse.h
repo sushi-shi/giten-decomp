@@ -21,12 +21,12 @@ GZ_ENUM_FLAGS_END(MouseButtonBits)
 
 // One button's state in its nibble of those bits (the right button's shifted
 // down by MOUSE_RIGHT_SHIFT): up, held, just pressed, just let go.
-#define MOUSE_STATE_MASK 0x0f
+#define MOUSE_BUTTON_STATE_MASK 0x0f
 #define MOUSE_RIGHT_SHIFT 4
-#define MOUSE_UP 0
-#define MOUSE_HELD (MOUSE_LEFT_DOWN | MOUSE_LEFT_WAS_DOWN)
-#define MOUSE_CLICK (MOUSE_LEFT_DOWN | MOUSE_LEFT_PRESSED)
-#define MOUSE_LET_GO (MOUSE_LEFT_WAS_DOWN | MOUSE_LEFT_RELEASED)
+#define MOUSE_BUTTON_STATE_UP 0
+#define MOUSE_BUTTON_STATE_HELD (MOUSE_LEFT_DOWN | MOUSE_LEFT_WAS_DOWN)
+#define MOUSE_BUTTON_STATE_PRESSED (MOUSE_LEFT_DOWN | MOUSE_LEFT_PRESSED)
+#define MOUSE_BUTTON_STATE_RELEASED (MOUSE_LEFT_WAS_DOWN | MOUSE_LEFT_RELEASED)
 
 #define RecordMouseButtonEdges(buttons, current, previous, shift)                                  \
     do {                                                                                           \
@@ -73,7 +73,7 @@ static __inline void ClearMouseSelection(void) {
 
 void LatchMouseClicks(void);
 void ClearMouseClicks(void);
-GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancel(GZ_ENUM_PARAM(MouseCancelMode, i16) clearSelection);
+GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancel(GZ_ENUM_PARAM(MouseCancelMode, i16) mode);
 GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseCancelSound(void);
 GZ_ENUM_RETURN(MouseClickState, i16) TakeMouseLeftClick(void);
 void SetMouseState(GZ_ENUM_PARAM(MouseButtonBits, i16) buttons, i16 x, i16 y);
