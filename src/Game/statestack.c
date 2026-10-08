@@ -1889,7 +1889,7 @@ b16 RunLevelUp(void) {
                 case LEVEL_UP_HUMAN_OPEN_POINT_PICKER:
                     NextGameStep();
                     ResetTextPlaneMenu(s_statWindow, 0, 0);
-                    SetTextPlaneHighlightMode(s_statWindow, TEXT_HIGHLIGHT_OUTER);
+                    SetTextPlaneHighlightMode(s_statWindow, TEXT_HIGHLIGHT_FOREGROUND_BACKGROUND);
                     s_remaining = CountPendingLevels(s_levelUpSlot);
                     memset(s_statPicks, 0, sizeof(s_statPicks));
                     if (!CountRaisableStats(member)) {

@@ -72,9 +72,9 @@ GZ_ENUM_END(TextColorIndex)
 
 #define GetTextGlyphWidth(attr) (((attr) & TEXT_ATTR_HALF_WIDTH) ? 8 : 16)
 
-void SpreadLowNibble(TextAttr* attr);
-u16 SwapOuterNibbles(u16 value);
-u16 SwapMiddleNibbles(u16 value);
-u16 SwapLowNibbles(u16 value);
+void SetTextAttrColorsToBackground(TextAttr* attr);
+u16 SwapTextForegroundBackground(u16 value);
+u16 SwapTextForegroundDim(u16 value);
+u16 SwapTextDimBackground(u16 value);
 
 #endif // GITEN_TEXT_TEXTATTR_H

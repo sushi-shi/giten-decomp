@@ -732,7 +732,7 @@ i16 RunAnalyzeWindow(void) {
             s_menu = CreateMenuBox(s_menu, 16, 2);
             SetMenuItems(s_menu, 5, s_yesNo, 2, AnalyzeMenuHandler);
             SetTextPlaneFirstSelectableRow(s_menu->plane, 0, false);
-            SetTextPlaneHighlightMode(s_menu->plane, TEXT_HIGHLIGHT_OUTER);
+            SetTextPlaneHighlightMode(s_menu->plane, TEXT_HIGHLIGHT_FOREGROUND_BACKGROUND);
             s_step++;
             return SUBSTATE_RUNNING;
 

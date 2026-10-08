@@ -6,13 +6,13 @@
 #include <Text/TextAttr.h>
 
 RVA(0x000451d0, 0x2d)
-void SpreadLowNibble(TextAttr* attr) {
+void SetTextAttrColorsToBackground(TextAttr* attr) {
     attr->fg = attr->bg;
     attr->dim = attr->bg;
 }
 
 RVA(0x00045200, 0x30)
-u16 SwapOuterNibbles(u16 value) {
+u16 SwapTextForegroundBackground(u16 value) {
     TextAttr attr;
     TextAttr swapped;
     u16 fg;
@@ -26,7 +26,7 @@ u16 SwapOuterNibbles(u16 value) {
 }
 
 RVA(0x00045230, 0x24)
-u16 SwapMiddleNibbles(u16 value) {
+u16 SwapTextForegroundDim(u16 value) {
     TextAttr attr;
     TextAttr swapped;
 
@@ -38,7 +38,7 @@ u16 SwapMiddleNibbles(u16 value) {
 }
 
 RVA(0x00045260, 0x1e)
-u16 SwapLowNibbles(u16 value) {
+u16 SwapTextDimBackground(u16 value) {
     TextAttr attr;
     TextAttr swapped;
 

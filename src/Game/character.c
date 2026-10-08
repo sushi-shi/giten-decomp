@@ -1212,7 +1212,7 @@ GZ_ENUM_RETURN(PartySlotPollResult, i16) PollTextPartySlotSelection(GZ_ENUM_PARA
     i16 row;
     i16 wordColumn;
     i16 slot;
-    SetTextPlaneHighlightMode(0, TEXT_HIGHLIGHT_OUTER);
+    SetTextPlaneHighlightMode(0, TEXT_HIGHLIGHT_FOREGROUND_BACKGROUND);
     if (g_mouseLeftClick) {
         CommitPartySlotSelection();
         ClearMouseClicks();

@@ -35,8 +35,8 @@ void ForgetTextPlaneAttr(i16 plane);
 #define TEXT_PLANE_FREE 0xffff
 
 // TextPlaneFlags.highlight: the transform ToggleTextRunHighlight applies.
-#define TEXT_HIGHLIGHT_MIDDLE 0
-#define TEXT_HIGHLIGHT_OUTER 1
+#define TEXT_HIGHLIGHT_FOREGROUND_DIM 0
+#define TEXT_HIGHLIGHT_FOREGROUND_BACKGROUND 1
 // No menu text run is highlighted at this row or column.
 #define TEXT_MENU_HIGHLIGHT_NONE (-1)
 

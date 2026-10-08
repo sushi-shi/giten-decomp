@@ -919,7 +919,7 @@ font	?UpdateLayers@@YAXXZ	100.0000	100.0000	1	ast4:cb5593b81539	0x556a0	100.0000
 font	_AddMenuLine	100.0000	100.0000	3	ast4:b42dc8e4fba9	0x53430	100.0000	
 font	_AdvanceWindowLine	100.0000	100.0000	4	ast4:890bf0a81e07	0x53bf0	100.0000	
 font	_ApplyTextPlaneIndent	100.0000	100.0000	1	ast4:aed4620e1c96	0x52d30	100.0000	
-font	_BlankTextRun	100.0000	100.0000	3	ast4:b4fc3aefe7f1	0x52060	100.0000	
+font	_BlankTextRun	100.0000	100.0000	4	ast4:d136cc462a60	0x52060	100.0000	
 font	_BlitGlyph	100.0000	100.0000	2	ast4:439e182b960f	0x51350	100.0000	
 font	_ClearLayerSurface	100.0000	100.0000	3	ast4:a3715e532b65	0x543d0	100.0000	
 font	_ClearStatusPicture	100.0000	100.0000	4	ast4:249b80cff13b	0x54400	100.0000	
@@ -1011,7 +1011,7 @@ font	_RestoreTextPlaneAttr	100.0000	100.0000	2	ast4:39ad38132d6c	0x52660	100.000
 font	_RestoreTextPlaneIndentMode	100.0000	100.0000	3	ast4:663641ea0603	0x52c70	100.0000	
 font	_ReturnZero	100.0000	100.0000	2	ast4:ffce1ca39447	0x51b10	100.0000	
 font	_ReverseTextPlaneAttr	100.0000	100.0000	2	ast4:d3eb9b00510c	0x52800	100.0000	
-font	_ReverseTextRun	100.0000	100.0000	3	ast4:9249b6a0b61c	0x52000	100.0000	
+font	_ReverseTextRun	100.0000	100.0000	4	ast4:277a7bbbef91	0x52000	100.0000	
 font	_SaveAndResetTextPlaneAttrs	100.0000	100.0000	4	ast4:edaf74889ee2	0x52610	100.0000	
 font	_SaveScreenLayers	100.0000	100.0000	2	ast4:6b8bc4727ca9	0x54bb0	100.0000	
 font	_SaveTextPlaneAttr	100.0000	100.0000	3	ast4:2b09e17f43d8	0x525e0	100.0000	
@@ -1051,7 +1051,7 @@ font	_TakeWindowDeferredChar	100.0000	100.0000	2	ast4:2555329f5ccc	0x53bc0	100.0
 font	_TextPlaneCellAt	100.0000	99.8809	4	ast4:06a2109bd543	0x53830	100.0000	
 font	_TextPlaneRowToLine	100.0000	100.0000	3	ast4:cd22859ba0d0	0x52b40	100.0000	
 font	_ToggleCurrentTextHighlight	100.0000	100.0000	2	ast4:1f81b8dedf63	0x52f30	100.0000	
-font	_ToggleTextRunHighlight	100.0000	100.0000	7	ast4:b9cee76b2cdc	0x51ef0	100.0000	
+font	_ToggleTextRunHighlight	100.0000	100.0000	8	ast4:39971efb748d	0x51ef0	100.0000	
 fusion	_AcquireFusionSelectionMode	100.0000	100.0000	2	ast4:823f8f950abe	0x28840	100.0000	
 fusion	_ApplyFusionRankChange	100.0000	100.0000	2	ast4:939498de6a9f	0x26910	100.0000	
 fusion	_BuildPairFusionCandidates	100.0000	100.0000	3	ast4:eb3739e4e877	0x296f0	100.0000	
@@ -1445,10 +1445,10 @@ mouse	_SetMouseState	100.0000	100.0000	3	ast4:1cfb15039842	0x2b00	100.0000
 mouse	_TakeMouseCancel	100.0000	100.0000	3	ast4:c5d79dca9fd3	0x2a70	100.0000	
 mouse	_TakeMouseCancelSound	100.0000	100.0000	2	ast4:c5b1cf88e223	0x2ab0	100.0000	
 mouse	_TakeMouseLeftClick	100.0000	100.0000	2	ast4:0f148ebd23a4	0x2ae0	100.0000	
-nibble	_SpreadLowNibble	100.0000	100.0000	1	ast4:e66dca005e4c	0x451d0	100.0000	
-nibble	_SwapLowNibbles	100.0000	44.4545	2	ast4:34be4dd89923	0x45260	100.0000	
-nibble	_SwapMiddleNibbles	100.0000	100.0000	4	ast4:c64865ab2650	0x45230	100.0000	
-nibble	_SwapOuterNibbles	100.0000	100.0000	2	ast4:673258eec243	0x45200	100.0000	
+nibble	_SetTextAttrColorsToBackground	100.0000	100.0000	1	ast4:e66dca005e4c	0x451d0	100.0000	
+nibble	_SwapTextDimBackground	100.0000	44.4545	2	ast4:34be4dd89923	0x45260	100.0000	
+nibble	_SwapTextForegroundBackground	100.0000	100.0000	2	ast4:673258eec243	0x45200	100.0000	
+nibble	_SwapTextForegroundDim	100.0000	100.0000	4	ast4:c64865ab2650	0x45230	100.0000	
 partyaction	_ActorCommandMenuHandler	100.0000	100.0000	4	ast4:e5bdc2efc097	0x6390	100.0000	
 partyaction	_AdjustActorAction	100.0000	100.0000	2	ast4:f4a54ead4242	0x6180	100.0000	
 partyaction	_ApplyResistanceOutcome	100.0000	100.0000	5	ast4:1840a2dc2ec7	0x6f20	100.0000	

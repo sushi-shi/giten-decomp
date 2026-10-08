@@ -240,9 +240,9 @@ include/Sound/WaveResource.h	pending	850584b14458466c3a7b42007e1bd1ada7902874dec
 include/Text/Font.h	pending	3a583c1f8cf9bc69b316ac4a76755b935a9798eebdc85db0ec4f4918f64ec3b8	fixed;retail		
 include/Text/FontApi.h	pending	56180b91aaffa219dc7a54bcbf7a53c20dc891b0f40bbc32d28b850e3d447f44	fixed;retail		
 include/Text/MenuLineFlags.h	pending	ac202bb5c5e8dfaf3a859d6a5990ab34716a2570eb93852644b5bdb495b88d25	fixed;retail		
-include/Text/TextAttr.h	pending	ac202bb5c5e8dfaf3a859d6a5990ab34716a2570eb93852644b5bdb495b88d25	fixed;retail		
+include/Text/TextAttr.h	reviewed-deferred	eb8b2b499901674d02622a70fee5935868e9a85a2899271efad9a8ee762f4c2c	fixed;retail	Four 4-bit fields form the 16-bit attribute. Retail text transforms and the glyph blitter prove color masks, packing shifts, opaque background, and half-width geometry. Every written macro site is named, structural, or explicitly deferred; the only unresolved identities are flags 1 and 2.	Find legacy glyph rendering or script/resource producers identifying the styles assigned to attribute bits 13 and 14; Windows stores them without a blitter consumer.
 include/Text/TextBand.h	pending	3a583c1f8cf9bc69b316ac4a76755b935a9798eebdc85db0ec4f4918f64ec3b8	fixed;retail		
-include/Text/TextColorPart.h	pending	d8c198a4ae6cc6e8e36dcadef5663d60a5ea129565bbae812a6fb2c635f781c0	fixed;retail		
+include/Text/TextColorPart.h	reviewed	e1f09e3fcfa61420eee80a99c54d81ad9b4d0572231224a0da3eb64f161a1a46	fixed;retail	The complete 0/1/2 selector domain is forwarded by scriptvm and OpSetWindowColor to SetTextPlaneColor, selecting foreground/dim/background nibble stores. Palette indices are a separate quantity; both compilation views and all declarations agree.	
 include/Text/TextEvent.h	pending	6c6c48f50dcb4d3679959efc10ca6f25df03144fee8fbbd58a8f5baf83f4b054	fixed;retail		
 include/Text/TextPlane.h	pending	ac202bb5c5e8dfaf3a859d6a5990ab34716a2570eb93852644b5bdb495b88d25	fixed;retail		
 include/Text/TextPlaneAttr.h	pending	f30fd158a0b6e8df7263a273d4f3f3a04330e358c090fb1f1aed5388380a3f2d	fixed;retail		

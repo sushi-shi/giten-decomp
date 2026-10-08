@@ -3703,12 +3703,12 @@ i16 ToggleTextRunHighlight(i16 plane, i16 x, i16 y) {
         }
         row = TextPlaneAttrRow(p, y);
         attr = row[i].value;
-        if (p->flags.highlight == TEXT_HIGHLIGHT_MIDDLE) {
-            attr = SwapMiddleNibbles(attr);
-        } else if (p->flags.highlight == TEXT_HIGHLIGHT_OUTER) {
-            attr = SwapOuterNibbles(attr);
+        if (p->flags.highlight == TEXT_HIGHLIGHT_FOREGROUND_DIM) {
+            attr = SwapTextForegroundDim(attr);
+        } else if (p->flags.highlight == TEXT_HIGHLIGHT_FOREGROUND_BACKGROUND) {
+            attr = SwapTextForegroundBackground(attr);
         } else {
-            attr = SwapLowNibbles(attr);
+            attr = SwapTextDimBackground(attr);
         }
         row[i].value = attr;
     }
@@ -3744,7 +3744,7 @@ void ReverseTextRun(i16 plane, i16 x, i16 y, i16 count) {
     }
     row = TextPlaneAttrRow(GetTextPlane(plane), y);
     for (i = 0; i < count; i++) {
-        row[x + i].value = SwapOuterNibbles(row[x + i].value);
+        row[x + i].value = SwapTextForegroundBackground(row[x + i].value);
     }
 }
 
@@ -3759,7 +3759,7 @@ void BlankTextRun(i16 plane, i16 x, i16 y, i16 count) {
     }
     row = TextPlaneAttrRow(GetTextPlane(plane), y);
     for (i = 0; i < count; i++) {
-        SpreadLowNibble(&row[x + i]);
+        SetTextAttrColorsToBackground(&row[x + i]);
     }
 }
 
@@ -3871,7 +3871,7 @@ i16 CreateTextPlane(u16 kind, i16 arg) {
     } else {
         p->flags.twoColumns = false;
     }
-    p->flags.highlight = TEXT_HIGHLIGHT_MIDDLE;
+    p->flags.highlight = TEXT_HIGHLIGHT_FOREGROUND_DIM;
     p->flags.flag8 = 0;
     p->visible = kind != 0;
     p->left = s_planeLayouts[kind].left;
