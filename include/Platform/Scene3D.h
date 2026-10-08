@@ -10,6 +10,7 @@
 #include <Game/ViewDirection.h>
 #include <Game/WallKind.h>
 #include <Gfx/DDError.h>
+#include <Gfx/ScreenDimensions.h>
 #include <Gfx/ScreenLayer.h>
 #include <Gfx/Sprite.h>
 #include <Input/Mouse.h>
@@ -370,12 +371,9 @@ b32 ClickPanelCommand(u32 y);
 void ReleasePartyPanel(GZ_ENUM_PARAM(ScreenLayerSlot, i32) slot, b32 dragged);
 void PlaceDraggedLayer(GZ_ENUM_PARAM(ScreenLayerSlot, i32) slot);
 
-// The screen, the 3D view's height, the navigation pad (96x96 in 32x32
-// cells), the character panel's eight 24-pixel lines, and the drop areas of
+// The navigation pad (96x96 in 32x32 cells), the character panel's eight
+// 24-pixel lines, and the drop areas of
 // the party panels (two rows of three) and the layers dragged in the view.
-#define SCREEN_WIDTH 640
-#define SCREEN_HEIGHT 480
-#define VIEW_HEIGHT 328
 #define PAD_SIZE 96
 #define PAD_CELL 32
 #define PANEL_LINES 8

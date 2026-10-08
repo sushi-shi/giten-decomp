@@ -4415,8 +4415,8 @@ void ResetDisplayGlobals(void) {
     g_viewClearRect.x1 = 0;
     g_viewClearRect.y1 = 0;
     s_appActive = true;
-    g_viewClearRect.x2 = g_windowRect.right = 640;
-    g_viewClearRect.y2 = g_windowRect.bottom = 480;
+    g_viewClearRect.x2 = g_windowRect.right = SCREEN_WIDTH;
+    g_viewClearRect.y2 = g_windowRect.bottom = SCREEN_HEIGHT;
     srand(timeGetTime());
     ZeroMemory(&g_clearBltFx, sizeof(g_clearBltFx));
     g_clearBltFx.dwSize = sizeof(g_clearBltFx);
@@ -5070,7 +5070,7 @@ b32 LoadGraphics(void) {
     BuildRoomMesh(&g_roomMesh, ROOM_SPAN, ROOM_SPAN);
     AllocWallMesh(&g_wallMesh);
     BuildQuadMesh(&g_doorMesh);
-    CreatePicture(&g_viewCachePicture, 640, 328, 640, 328, true);
+    CreatePicture(&g_viewCachePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, true);
     CreatePicture(&g_targetPicture, MARK_SIZE, MARK_SIZE, MARK_SIZE, MARK_SIZE, false);
     LoadPictureFile(&g_targetPicture, "w\\target.bmp");
     CreatePicture(&g_fightBannerPicture, 224, 48, 224, 48, false);
@@ -5084,8 +5084,15 @@ b32 LoadGraphics(void) {
     CreatePicture(&g_rightFieldMessagePicture, 176, 16, 176, 16, false);
     CreatePicture(&g_iconStagingPicture, 24, 16, 24, 16, false);
     CreatePicture(&g_backdropPicture, 640, 480, 640, 480, true);
-    CreatePicture(&g_effectFramePicture, 640, 328, 640, 328, false);
-    CreatePicture(&g_whitePicture, 640, 328, 640, 328, false);
+    CreatePicture(
+        &g_effectFramePicture,
+        SCREEN_WIDTH,
+        VIEW_HEIGHT,
+        SCREEN_WIDTH,
+        VIEW_HEIGHT,
+        false
+    );
+    CreatePicture(&g_whitePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, false);
     LoadPictureFile(&g_whitePicture, "w\\white.bmp");
     CreatePicture(&g_mapMarkerPicture, 6, 6, 6, 6, false);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST);

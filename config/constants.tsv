@@ -805,7 +805,6 @@ src/Game/clock.c	TestFlagBits	0	*	*	no bit of the mask set
 src/Game/fieldscreen.c	PrepareFieldRedraw	*	*	*	@identity-TODO: the mask reset (1) and the view reset flag cleared
 src/Game/fieldscreen.c	UpdateFieldScreen	*	call-argument	*	@identity-TODO: the info-bar layout 0, the status refresh 1 and the full redraw (1, 0)
 src/Game/fieldscreen.c	*Cursor*	-1	*	*	no cursor cell
-src/Game/fieldscreen.c	TrackWorldMapCursor	*	*	*	the 640x328 view
 src/Game/fieldscreen.c	RunFieldPanelRow	1	call-argument	*	@identity-TODO: RunPanelRow's third argument 1
 src/Game/fieldscreen.c	RevealAutomap*	*	*	*	automap reveal: one cell ahead; a hidden cell is 0
 src/Game/fieldscreen.c	CanRevealAutomap*	0	*	*	a hidden automap cell is 0

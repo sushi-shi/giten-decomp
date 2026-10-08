@@ -30,6 +30,7 @@
 #include <Game/WorldMap.h>
 #include <Gfx/Blit.h>
 #include <Gfx/Scene.h>
+#include <Gfx/ScreenDimensions.h>
 #include <Gfx/ScreenLayer.h>
 #include <Gfx/ScreenMode.h>
 #include <Gfx/ScreenSave.h>
@@ -290,8 +291,8 @@ void TrackWorldMapCursor(i16 layer) {
         return;
     }
     g_mouseRightClick = MOUSE_CLICK_NONE;
-    if (g_mousePosition.x >= 0 && g_mousePosition.x < 0x280 && g_mousePosition.y >= 0
-        && g_mousePosition.y < 0x148) {
+    if (g_mousePosition.x >= 0 && g_mousePosition.x < SCREEN_WIDTH && g_mousePosition.y >= 0
+        && g_mousePosition.y < VIEW_HEIGHT) {
         DrawWorldMapCursor(g_mousePosition.x, g_mousePosition.y, layer);
         s_cursorCellX = cell.x;
         s_cursorCellY = cell.y;
@@ -371,10 +372,12 @@ i16 SkillRowHandler(PanelRow* row, i16 value, i16 op) {
 RVA(0x00014ac0, 0x8a)
 i16 ItemRowHandler(PanelRow* row, i16 value, i16 op) {
     DATA(0x00068880)
-    static char cannotAct[] = "[ITEM] "
-                "\216g\227p\202\305\202\253\202\351\220l\202\252\213\217\202\334\202\271\202\361";
+    static char cannotAct[] =
+        "[ITEM] "
+        "\216g\227p\202\305\202\253\202\351\220l\202\252\213\217\202\334\202\271\202\361";
     DATA(0x000688a0)
-    static char noItems[] = "[ITEM] \203A\203C\203e\203\200\202\252\227L\202\350\202\334\202\271\202\361";
+    static char noItems[] =
+        "[ITEM] \203A\203C\203e\203\200\202\252\227L\202\350\202\334\202\271\202\361";
 
     if (ApplyRowCheck(row, value, op)) {
         if (CanHumanMemberAct()) {
@@ -384,18 +387,12 @@ i16 ItemRowHandler(PanelRow* row, i16 value, i16 op) {
             } else {
                 ClearPanelRowCheck(row);
                 // "[ITEM] アイテムが有りません"
-                ShowMessage(
-                    noItems,
-                    -1
-                );
+                ShowMessage(noItems, -1);
             }
         } else {
             ClearPanelRowCheck(row);
             // "[ITEM] 使用できる人が居ません"
-            ShowMessage(
-                cannotAct,
-                -1
-            );
+            ShowMessage(cannotAct, -1);
         }
     }
     return value;

@@ -1163,8 +1163,8 @@ b32 InitDirect3D(void) {
         memset(&desc, sizeof(desc), 0);
         desc.dwSize = sizeof(desc);
         desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_ZBUFFERBITDEPTH;
-        desc.dwWidth = 640;
-        desc.dwHeight = 480;
+        desc.dwWidth = SCREEN_WIDTH;
+        desc.dwHeight = SCREEN_HEIGHT;
         desc.ddsCaps.dwCaps = DDSCAPS_ZBUFFER | DDSCAPS_VIDEOMEMORY;
         desc.dwZBufferBitDepth = 16;
         if (g_ddraw->CreateSurface(&desc, &g_zBuffer, NULL) != DD_OK
@@ -1248,8 +1248,8 @@ b32 InitDirect3D(void) {
     }
     ZeroMemory(&viewport, sizeof(viewport));
     viewport.dwSize = sizeof(viewport);
-    viewport.dwWidth = 640;
-    viewport.dwHeight = 328;
+    viewport.dwWidth = SCREEN_WIDTH;
+    viewport.dwHeight = VIEW_HEIGHT;
     viewport.dvClipX = DATA_COMPGEN(0x000649f8, -1.0f);
     viewport.dvClipWidth = 2.0f;
     viewport.dvClipY = DATA_COMPGEN(0x000649fc, 0.5125f);

@@ -24,7 +24,7 @@ Several strict C enum warnings are expected for bit sets: `PanelFlags`,
 with integer bit operations. `CellCode` also has the three unnamed table codes
 above. These warnings do not by themselves identify an enum reuse.
 
-The zero in `MOUSE_UP` is a per-button nibble state used by `HandleInput`'s
+The zero in `MOUSE_BUTTON_STATE_UP` is a per-button nibble state used by `HandleInput`'s
 state switch; `MOUSE_BUTTONS_NONE` is the zero value of the complete
 `MouseButtonBits` mask passed to `SetMouseState`. Their equal value is a
 representation coincidence, not enum reuse. The `ContestStat` and

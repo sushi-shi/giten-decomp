@@ -11,6 +11,7 @@
 #include <Game/TreasureBox.h>
 #include <Game/ViewCellAxis.h>
 #include <Game/WorldMap.h>
+#include <Gfx/ScreenDimensions.h>
 #include <Input/Mouse.h>
 #include <Platform/PlatformApi.h>
 #include <Util/List.h>
@@ -960,7 +961,7 @@ i16 GetWorldBlockY(i16 y) {
     return y % WORLD_BLOCK_HEIGHT;
 }
 
-#define IsPointInWorldView(x, y) ((x) >= 0 && (x) < 0x280 && (y) >= 0 && (y) < 0x148)
+#define IsPointInWorldView(x, y) ((x) >= 0 && (x) < SCREEN_WIDTH && (y) >= 0 && (y) < VIEW_HEIGHT)
 
 // The world cell under view point x/y (-1/-1 outside the 640x328 view).
 // @dead-code
