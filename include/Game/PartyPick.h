@@ -9,8 +9,8 @@
 // exchanges the summoned demon into that position.
 extern i16 g_commandPosition;
 
-// @identity-TODO: party picking during field play. A pick mode (0/1 while a
-// member is being picked), a done flag the menus set, and one temporary party
+// @identity-TODO: party picking during field play. A command phase,
+// a done flag the menus set, and one temporary party
 // swap (a position and the slot it held) that is undone afterwards.
 void CloseFieldWindows(void);
 i16 CheckPickTarget(i16 index);

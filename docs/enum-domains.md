@@ -742,6 +742,42 @@ monotonic increase or decrease. The reset skill separately recalculates derived
 stats, copies all twenty-four base words to shown stats and clears fifteen
 tally bytes, without a hit query or condition application.
 
+## Held battle input
+
+The fixed input helpers compare `GetPickMode` with
+`PARTY_COMMAND_WAIT_MEMBER`: this is the command machine's idle phase, not a
+Boolean pick flag. A held joystick mask's comparison with zero separately
+tests whether any bits are saved. Preserve that structural mask test and
+its distinction from the phase value.
+
+`IsClockAtTickBoundary` observes equality between the remaining frame count
+and its reload value. It does not consume a tick or report a stored historical
+event. `StepGame` ticks the clock before dispatching the game state; command
+entry can then clear the elapsed-tick flag without undoing the counter reload.
+Keep these two gates separate, including their behavior on raw clock state.
+
+`CanHoldBattleInput` requires an active battle, idle command phase, view mode
+and a hidden command panel, in that short-circuit order. `CanPressPartyPanel`
+separately rejects a visible command panel or any visible text plane; it does
+not validate a layer slot, mouse state or battle mode.
+
+`ApplyHeldPanelRelease` drops a saved slot if either eligibility predicate
+fails, retains it away from the clock boundary, and clears it before calling
+the ordinary release with dragging false at the boundary. That delegate can
+still reject the click; there is no retry. `ReleaseOrHoldPartyPanel` delegates
+dragged, nonbattle and nonview releases immediately. For an in-place battle
+release in view mode, it saves the supplied slot only when both the original
+press and the current command phase permit it, then tries the held release.
+The saved slot can be overwritten; the wrapper neither validates it nor
+guarantees that a command panel opens.
+
+The joystick path holds the entire rejected mask, including modifiers, when
+a direction is present. On an eligible later pass it substitutes that mask
+only if the current stick has no direction, then clears the saved mask before
+trying movement. Dragging, lost eligibility or a refused boundary pass also
+clears it. Preserve these existing fixed behaviors and input ordering; the
+helpers have no original retail identity.
+
 ## Compatibility frame timing and message pumping
 
 `CompatFrameTiming` names quantities in the existing compatibility clock:

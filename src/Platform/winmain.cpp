@@ -4684,9 +4684,7 @@ static b32 s_pressedOutsidePick;
 // The joystick bits of a battle pass the move gate turned away (0 for none).
 static u32 s_heldJoystickBits;
 
-// Whether this pass's TickGameClock (StepGame, before HandleInput) passed a
-// tick: it reloads the frame countdown on one.
-static b32 ClockTickedThisPass(void) {
+static b32 IsClockAtTickBoundary(void) {
     return g_clock.frames == g_clock.framesPerTick;
 }
 
@@ -4694,8 +4692,8 @@ static b32 ClockTickedThisPass(void) {
 // in the 3D view, no command is being entered and the command panel is not
 // shown.
 static b32 CanHoldBattleInput(void) {
-    return GetFieldBattleActive() && GetPickMode() == 0 && g_renderMode == RENDER_MODE_VIEW
-           && !g_screenLayers[SCREEN_LAYER_PANEL]->visible;
+    return GetFieldBattleActive() && GetPickMode() == PARTY_COMMAND_WAIT_MEMBER
+           && g_renderMode == RENDER_MODE_VIEW && !g_screenLayers[SCREEN_LAYER_PANEL]->visible;
 }
 
 // Whether a left press on a party panel would start its drag now: HandleInput
@@ -4727,7 +4725,7 @@ static void ApplyHeldPanelRelease(void) {
         s_heldPanelRelease = SCREEN_LAYER_NONE;
         return;
     }
-    if (!ClockTickedThisPass()) {
+    if (!IsClockAtTickBoundary()) {
         return;
     }
     s_heldPanelRelease = SCREEN_LAYER_NONE;
@@ -4747,12 +4745,12 @@ static void ApplyHeldPanelRelease(void) {
 // A release in place in the battle view is kept only when neither its press
 // nor its release came while a command was being entered, and then waits for
 // the next pass on which a tick passes and goes through the retail gate there.
-static void ReleasePartyPanelOnTick(GZ_ENUM_PARAM(ScreenLayerSlot, i32) slot, b32 dragged) {
+static void ReleaseOrHoldPartyPanel(GZ_ENUM_PARAM(ScreenLayerSlot, i32) slot, b32 dragged) {
     if (dragged || !GetFieldBattleActive() || g_renderMode != RENDER_MODE_VIEW) {
         ReleasePartyPanel(slot, dragged);
         return;
     }
-    if (s_pressedOutsidePick && GetPickMode() == 0) {
+    if (s_pressedOutsidePick && GetPickMode() == PARTY_COMMAND_WAIT_MEMBER) {
         s_heldPanelRelease = slot;
         ApplyHeldPanelRelease();
     }
@@ -4795,7 +4793,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
             if (RunJoystickMove()) {
                 return;
             }
-        } else if (ClockTickedThisPass()) {
+        } else if (IsClockAtTickBoundary()) {
             s_heldJoystickBits = 0;
         } else if (CanHoldBattleInput() && (s_joystickBits & JOY_DIRECTIONS)) {
             s_heldJoystickBits = s_joystickBits;
@@ -4848,7 +4846,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
             }
 #ifdef GITEN_BUGFIX
             s_heldPanelRelease = SCREEN_LAYER_NONE;
-            s_pressedOutsidePick = GetPickMode() == 0;
+            s_pressedOutsidePick = GetPickMode() == PARTY_COMMAND_WAIT_MEMBER;
 #endif
             s_dragMoved = false;
             s_layerDragging = false;
@@ -4929,7 +4927,7 @@ void HandleInput(GZ_ENUM_PARAM(MouseButtonBits, u8) buttons) {
             } else if (s_layerDragging && s_pressedLayer < SCREEN_LAYER_COUNT) {
                 if (s_pressedLayer > SCREEN_LAYER_NONPARTY_LAST) {
 #ifdef GITEN_BUGFIX
-                    ReleasePartyPanelOnTick(s_pressedLayer, s_dragMoved);
+                    ReleaseOrHoldPartyPanel(s_pressedLayer, s_dragMoved);
 #else
                     ReleasePartyPanel(s_pressedLayer, s_dragMoved);
 #endif
