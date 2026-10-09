@@ -841,3 +841,33 @@ result applies its quarter factor after facing and before proximity. Other
 nonzero result words remain open inputs. Retained zeros distinguish the early
 amount return, floating radicand comparison/store, grid-distance equality and
 final damage test; none is justified as generic handle validity.
+
+## Physical resolver result protocols
+
+`EXCEPTIONAL_ATTACK_NONE` is the zero return that requests an ordinary hit
+roll. It is separate from the zero-valued stored missed action code and the
+later Boolean hit-false test. Exceptional rollers can store missed and still
+return the fallback. The resolvers compare their raw signed result against
+`BATTLE_ACTION_LETHAL`, then handle that exact lethal code separately; they do
+not convert the local result word into a finite enum or overall success flag.
+
+Lethal damage assigns the fixed dword `PHYSICAL_LETHAL_DAMAGE_AMOUNT` of
+32,767, bypassing the floating damage helper. It neither reads target HP nor
+clamps a previously computed amount. Both resolvers request one training point
+for a nonzero exceptional result and another on the lethal branch. The
+training helper's cap can prevent either request from increasing its stored
+total. Ordinary hit training remains conditional on the hit helper's result.
+
+Native mode zero permits the exceptional lethal comparison; any nonzero mode
+skips it while retaining critical rolling. Weapon condition rolling also uses
+nonzero mode to enable its field-restricted condition gate. Gun condition
+rolling instead consults global target sign and field mode independently.
+Callers supply raw zero for party targets and `IsFieldModeAtLeast(false)` for
+nonnegative field targets. Preserve the word ABI and these distinct consumers.
+
+Ordinary damage consumes the actor's stored result separately from the local
+hit/exceptional result and its one-bit flag. Resistance followup can replace
+target/self changes and action results after either damage branch. Both
+resolvers finally return the condition-roll outcome. Combat dispatch ignores
+that return and spends gun rounds afterward; delegated skill resolution
+forwards it. The return does not promise a successful complete attack.

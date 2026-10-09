@@ -114,8 +114,8 @@ b16 RollGunCondition(CharacterCore* attacker, CharacterCore* target, i16 resista
 
 // The field battle's attack rolls; each sets the attacker's `lastChange` and
 // `result` and the action globals of Game/BattleEffect.h.
-// @identity-TODO: what `mode` (IsFieldModeAtLeast(0) for an object target, else
-// 0) changes is unrecovered.
+// Native mode word: nonzero suppresses lethal rolls; the weapon condition
+// roll also uses it to apply field restrictions.
 
 // An attack with the weapon (equipment slot 5).
 b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode);

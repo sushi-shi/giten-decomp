@@ -129,6 +129,18 @@ GZ_ENUM_CONST_BEGIN(PhysicalCriticalDamageFormula)
     PHYSICAL_CRITICAL_LEVEL_OFFSET = 5
 GZ_ENUM_CONST_END(PhysicalCriticalDamageFormula)
 
+GZ_ENUM_CONST_BEGIN(ExceptionalAttackFallback)
+    EXCEPTIONAL_ATTACK_NONE = 0
+GZ_ENUM_CONST_END(ExceptionalAttackFallback)
+
+GZ_ENUM_CONST_BEGIN(PhysicalAttackTrainingAward)
+    PHYSICAL_ATTACK_TRAINING_POINTS = 1
+GZ_ENUM_CONST_END(PhysicalAttackTrainingAward)
+
+GZ_ENUM_CONST_BEGIN(PhysicalLethalDamageAmount)
+    PHYSICAL_LETHAL_DAMAGE_AMOUNT = 32767
+GZ_ENUM_CONST_END(PhysicalLethalDamageAmount)
+
 GZ_ENUM_CONST_BEGIN(SkillElementGuardDamageFormula)
     SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR = 2
 GZ_ENUM_CONST_END(SkillElementGuardDamageFormula)
@@ -2027,7 +2039,7 @@ i16 RollExceptionalAttack(
         }
         SetActionResult(attacker, BATTLE_ACTION_MISSED);
     }
-    return 0;
+    return EXCEPTIONAL_ATTACK_NONE;
 }
 
 RVA(0x00008910, 0x207)
@@ -2206,15 +2218,15 @@ b16 ResolveGunAttack(CharacterCore* attacker, CharacterCore* target, i16 mode) {
     g_attackResistance = GetActionResistance(target, g_attackAttribute, ATTACK_GUN, true, false);
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalAttack(attacker, target, mode, g_attackResistance);
-    if (result != 0) {
-        AddTrainingPoints(attacker, BATTLE_GROUP_GUN, 1);
+    if (result != EXCEPTIONAL_ATTACK_NONE) {
+        AddTrainingPoints(attacker, BATTLE_GROUP_GUN, PHYSICAL_ATTACK_TRAINING_POINTS);
     }
-    if (result < 5) {
-        if (result == 0) {
+    if (result < BATTLE_ACTION_LETHAL) {
+        if (result == EXCEPTIONAL_ATTACK_NONE) {
             result = RollGunHit(attacker, target, g_attackResistance);
             attacker->resultFlag = result;
             if (result != 0) {
-                AddTrainingPoints(attacker, BATTLE_GROUP_GUN, 1);
+                AddTrainingPoints(attacker, BATTLE_GROUP_GUN, PHYSICAL_ATTACK_TRAINING_POINTS);
             }
         } else {
             SetCharacterResult(attacker, result, true);
@@ -2222,10 +2234,10 @@ b16 ResolveGunAttack(CharacterCore* attacker, CharacterCore* target, i16 mode) {
         amount = ComputeGunDamage(attacker, target, attacker->result);
         SetCharacterChanges(attacker, amount, 0);
     } else if (result == BATTLE_ACTION_LETHAL) {
-        amount = 0x7fff;
+        amount = PHYSICAL_LETHAL_DAMAGE_AMOUNT;
         SetCharacterChanges(attacker, amount, 0);
         SetFlaggedActionResult(attacker, BATTLE_ACTION_LETHAL);
-        AddTrainingPoints(attacker, BATTLE_GROUP_GUN, 1);
+        AddTrainingPoints(attacker, BATTLE_GROUP_GUN, PHYSICAL_ATTACK_TRAINING_POINTS);
     }
     ApplyResistanceOutcome(attacker, g_attackResistance, amount);
     return RollGunCondition(attacker, target, g_attackResistance, g_attackCondition);
@@ -3153,7 +3165,7 @@ i16 RollExceptionalWeaponAttack(
         }
         SetActionResult(attacker, BATTLE_ACTION_MISSED);
     }
-    return 0;
+    return EXCEPTIONAL_ATTACK_NONE;
 }
 
 RVA(0x0000a8a0, 0x179)
@@ -3166,15 +3178,15 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
     g_attackResistance = GetActionResistance(target, g_attackAttribute, ATTACK_WEAPON, true, false);
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalWeaponAttack(attacker, target, mode, g_attackResistance);
-    if (result != 0) {
-        AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, 1);
+    if (result != EXCEPTIONAL_ATTACK_NONE) {
+        AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, PHYSICAL_ATTACK_TRAINING_POINTS);
     }
-    if (result < 5) {
-        if (result == 0) {
+    if (result < BATTLE_ACTION_LETHAL) {
+        if (result == EXCEPTIONAL_ATTACK_NONE) {
             result = RollWeaponHit(attacker, target, g_attackResistance);
             attacker->resultFlag = result;
             if (result != 0) {
-                AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, 1);
+                AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, PHYSICAL_ATTACK_TRAINING_POINTS);
             }
         } else {
             SetCharacterResult(attacker, result, true);
@@ -3182,10 +3194,10 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
         amount = ComputeWeaponDamage(attacker, target, attacker->result);
         SetCharacterChanges(attacker, amount, 0);
     } else if (result == BATTLE_ACTION_LETHAL) {
-        amount = 0x7fff;
+        amount = PHYSICAL_LETHAL_DAMAGE_AMOUNT;
         SetCharacterChanges(attacker, amount, 0);
         SetFlaggedActionResult(attacker, BATTLE_ACTION_LETHAL);
-        AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, 1);
+        AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, PHYSICAL_ATTACK_TRAINING_POINTS);
     }
     ApplyResistanceOutcome(attacker, g_attackResistance, amount);
     return RollWeaponCondition(attacker, target, g_attackResistance, g_attackCondition, mode);
