@@ -621,14 +621,14 @@ RVA(0x00057bf0, 0x4b)
 void ClearSceneSurfaces(void) {
     ClearDisplaySurface(g_scenePicture.surface, NULL);
     ClearDisplaySurface(g_viewCachePicture.surface, NULL);
-    GetTextPlane(0)->visible = false;
+    GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = false;
     g_scenePicture.visible = false;
 }
 
 RVA(0x00057c40, 0x30)
 void ClearScenePicture(void) {
     ClearDisplaySurface(g_scenePicture.surface, NULL);
-    GetTextPlane(0)->visible = false;
+    GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = false;
     g_scenePicture.visible = false;
 }
 
@@ -1467,7 +1467,7 @@ void CopySurfaceSquare(IDirectDrawSurface* dest, IDirectDrawSurface* source, i32
 
 RVA(0x00059180, 0x24f)
 b32 ClickHotspotAt(const i32 x, const i32 y) {
-    if (GetTextPlane(0)->visible) {
+    if (GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible) {
         return false;
     }
     if (y > VIEW_HEIGHT - 1) {

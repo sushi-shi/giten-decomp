@@ -1333,7 +1333,7 @@ RVA(0x00049f00, 0x30)
 void WaitFrames(i16 count) {
     i16 frame;
 
-    GetTextPlane(0)->visible = false;
+    GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = false;
     ResetRenderMode();
     for (frame = 0; frame <= count - 1; frame++) {
         PollInput();

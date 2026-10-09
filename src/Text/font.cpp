@@ -3588,8 +3588,8 @@ void RepaintTextPlane(i16 plane, i16 mode) {
         return;
     }
     px = 0;
-    if (plane == 0) {
-        GetTextPlane(0)->visible = true;
+    if (plane == TEXT_PLANE_RETAINED_SLOT) {
+        GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = true;
     }
     p = GetTextPlane(plane);
     p->glyphSurface->GetDC(&dc);
@@ -3635,7 +3635,7 @@ i16 DrawTextCell(i16 plane, u16 code, u16 attr, i16 px, i16 y) {
     if (plane == TEXT_PLANE_NONE) {
         return 0;
     }
-    if (plane == 0) {
+    if (plane == TEXT_PLANE_RETAINED_SLOT) {
         GetTextPlane(plane)->visible = true;
     }
     GetTextPlane(plane)->glyphSurface->GetDC(&dc);
@@ -3803,8 +3803,8 @@ i16 CreateTextPlane(u16 kind, i16 arg) {
     if (plane == TEXT_PLANE_COUNT) {
         return TEXT_PLANE_NONE;
     }
-    if (kind == 0 && GetTextPlane(0)->surface != NULL) {
-        return 0;
+    if (kind == 0 && GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->surface != NULL) {
+        return TEXT_PLANE_RETAINED_SLOT;
     }
     p = GetTextPlane(plane);
     primary.dwSize = sizeof(primary);
@@ -3925,8 +3925,8 @@ i16 CloseTextWindow(i16 window) {
     if (window == TEXT_PLANE_NONE) {
         return window;
     }
-    if (window == 0) {
-        GetTextPlane(0)->visible = false;
+    if (window == TEXT_PLANE_RETAINED_SLOT) {
+        GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = false;
         return window;
     }
     return FreeTextPlane(window);
@@ -5364,7 +5364,7 @@ RVA(0x00054360, 0x26)
 void ShowScreenLayer(GZ_ENUM_PARAM(ScreenLayerSlot, i16) layer) {
     g_screenLayers[layer]->visible = true;
     if (layer > SCREEN_LAYER_NONPARTY_LAST) {
-        GetTextPlane(0)->visible = false;
+        GetTextPlane(TEXT_PLANE_RETAINED_SLOT)->visible = false;
     }
 }
 

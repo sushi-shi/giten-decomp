@@ -16,6 +16,10 @@
 // No text plane: CreateTextPlane's failure result and a closed plane handle.
 #define TEXT_PLANE_NONE (-1)
 
+GZ_ENUM_CONST_BEGIN(TextPlaneRetainedSlot)
+    TEXT_PLANE_RETAINED_SLOT = 0
+GZ_ENUM_CONST_END(TextPlaneRetainedSlot)
+
 void SaveAndResetTextPlaneAttrs(i16 plane);
 void ForgetTextPlaneAttr(i16 plane);
 

@@ -742,6 +742,31 @@ monotonic increase or decrease. The reset skill separately recalculates derived
 stats, copies all twenty-four base words to shown stats and clears fifteen
 tally bytes, without a hit query or condition application.
 
+## Retained text-plane slot
+
+`TEXT_PLANE_RETAINED_SLOT` names allocation slot zero. Ordinary
+`CloseTextWindow` hides this slot and returns its index without freeing it;
+the no-window sentinel returns unchanged, while other raw indices go to
+`FreeTextPlane`. Direct freeing has no equivalent retained-slot exemption.
+The constant therefore describes the close lifecycle, not permanent ownership
+or a guarantee that the slot always contains a live surface.
+
+Repainting and drawing a cell make this slot visible. Frame waits, scene
+clears and showing a layer above the nonparty range hide it; hotspot input
+checks its visibility. These operations share the allocation index, not the
+equal-valued text-plane kind selector. The creator's kind-zero reuse branch
+returns this slot only when its surface already exists, after checking for a
+free slot. Its separate surface-descriptor failure still returns numeric zero.
+Neither path justifies changing the kind domain or the failure convention.
+
+Initialization resets the plane records before requesting kind zero and
+stores the returned index in `g_infoPlane`. The ordinary successful allocation
+then uses the first slot, but the unchecked failure path does not establish
+that this global always equals zero. Resetting records clears kind, visibility
+and surface pointers without releasing existing allocations. Preserve these
+boundaries and unchecked inputs; broader creation, hotspot routing and plane
+ownership reviews remain separate work.
+
 ## Camera translation steps
 
 `SlideForwardStep`, `SlideBackStep`, `SlideLeftStep` and `SlideRightStep` are
