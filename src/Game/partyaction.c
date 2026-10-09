@@ -1498,8 +1498,8 @@ b16 RunFieldState(void) {
                     ClearSceneSurfaces();
                     NextGameStep();
                     s_fieldLeftEarly = false;
-                    SetFieldStatusBit0(false);
-                    SetFieldStatusBit11(false);
+                    ExchangeCommandRowChecked(false);
+                    ExchangeCommandRowHitTestSkip(false);
                     SetFieldMenuMode(FIELD_MENU_NO_SKILL_ITEM_FIGHT_MAPPING);
                     g_fieldBattleActive = true;
                     ResetFieldScene();
@@ -1574,7 +1574,7 @@ b16 RunFieldState(void) {
             ClearEncounterPending();
             return UpdateFieldScreen(false);
         case FIELD_ENCOUNTER_PHASE_BACK_OUT:
-            SetFieldStatusBit0(false);
+            ExchangeCommandRowChecked(false);
             CloseMessageWindow();
             RestoreDrawState(SaveDrawState());
             PrevGamePhase();
@@ -1623,7 +1623,7 @@ b16 RunFieldState(void) {
             ResetFieldLayer(FIELD_LAYER_FIRST);
             RequestFieldRefresh();
             ReturnFromGameState();
-            SetFieldStatusBit11(true);
+            ExchangeCommandRowHitTestSkip(true);
             ResetRosterBattleState();
             SetFieldMenuMode(FIELD_MENU_NO_FIGHT_TALK_MAPPING);
             ReleaseFieldImage();

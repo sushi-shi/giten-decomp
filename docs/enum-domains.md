@@ -245,6 +245,27 @@ reset index, unchecked oversized chunk counts and orphan decoder storage.
 Naming the protocol does not establish an original API signature or justify
 repairing the unused implementation without an independent witness.
 
+## Command panel flag exchanges
+
+The two-row command panel has an input-disabled row zero with no handler
+and a row one whose handler is `CommandRowHandler`. Its physical row index
+is distinct from a panel flag mask or row ID, even though row one's ID also
+happens to be one.
+
+`ExchangeCommandRowHitTestSkip` and `ExchangeCommandRowChecked` read row one's
+named flag, set it for any nonzero native word input or clear it for zero,
+then return the previous normalized Boolean state. They preserve other
+flags and do not toggle the flag or return the newly requested state.
+Field encounter and world-map callers discard their results. The hit-test
+skip mask causes `FindPanelRowAt` to omit that row; the checked mask remains
+the panel row's check state, without inventing a separate gameplay status.
+
+The shared `TestFlagBits`/`TestPanelRowFlags` queries return whether any
+masked bit is set, not the mask itself or whether all bits are set. A zero
+mask returns false. `SetPanelRowFlags` updates every bit in the supplied
+mask and preserves the rest. These helpers retain unchecked pointers and
+native signed row indices; the exchanges do not add bounds checks.
+
 ## Field object movement and refresh results
 
 `ChoosePartySideMove` returns `MOVE_LEFT` or `MOVE_RIGHT` from the party's

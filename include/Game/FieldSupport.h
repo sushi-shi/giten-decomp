@@ -34,11 +34,9 @@ void ClearEncounterPending(void);
 
 i16 GetEncounterPending(void);
 
-// Sets field command panel row 1's hit-test skip flag; returns its old state.
-b16 SetFieldStatusBit11(b16 on);
+b16 ExchangeCommandRowHitTestSkip(b16 skipped);
 
-// Sets field command panel row 1's checked flag; returns its old state.
-b16 SetFieldStatusBit0(b16 on);
+b16 ExchangeCommandRowChecked(b16 checked);
 
 RVA_DECL(0x00049cb0)
 void SetFieldRenderMode(void);

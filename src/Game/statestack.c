@@ -2290,7 +2290,7 @@ b16 RunWorldMap(void) {
             PlayMusic(0, true);
             ClearMaskView();
             ResetMask(true);
-            SetFieldStatusBit11(true);
+            ExchangeCommandRowHitTestSkip(true);
             ClearTextPlane(g_infoPlane);
             SetInfoBarLayout(0);
             RedrawScreen(0, 1);

@@ -753,6 +753,8 @@ fieldscreen	_DrawPanel	100.0000	99.8947	5	ast4:bca9378a0ab8	0x15940	100.0000
 fieldscreen	_DrawPanelRow	100.0000	100.0000	4	ast4:f3695090acbf	0x159a0	100.0000	
 fieldscreen	_DrawWorldMapBlock	100.0000	100.0000	1	ast4:a2faa92a1a36	0x16460	100.0000	
 fieldscreen	_DropLayerImage	100.0000	100.0000	1	ast4:99e83718a6f9	0x16910	100.0000	
+fieldscreen	_ExchangeCommandRowChecked	100.0000	100.0000	5	ast4:fd784f39ced5	0x158b0	100.0000	
+fieldscreen	_ExchangeCommandRowHitTestSkip	100.0000	100.0000	4	ast4:4539cde96e5a	0x15870	100.0000	
 fieldscreen	_ExchangeObjectsHidden	100.0000	100.0000	1	ast4:48063e5bb6b0	0x15a90	100.0000	
 fieldscreen	_ExchangeViewHold	100.0000	100.0000	1	ast4:ef69c5de658f	0x14730	100.0000	
 fieldscreen	_FieldScreenNop	100.0000	100.0000	2	ast4:e8b258689a6a	0x15830	100.0000	
@@ -818,8 +820,6 @@ fieldscreen	_SetEncounterPending	100.0000	100.0000	2	ast4:f2fea03d0818	0x15490	1
 fieldscreen	_SetFieldMenuMode	100.0000	100.0000	2	ast4:b6f0c274c915	0x14f20	100.0000	
 fieldscreen	_SetFieldPanelImage	100.0000	100.0000	2	ast4:f32dbf9a1d48	0x14e60	100.0000	
 fieldscreen	_SetFieldPanelRowChecked	100.0000	100.0000	3	ast4:6d2d33509cea	0x14ed0	100.0000	
-fieldscreen	_SetFieldStatusBit0	100.0000	100.0000	4	ast4:7a1fefc4a79b	0x158b0	100.0000	
-fieldscreen	_SetFieldStatusBit11	100.0000	100.0000	3	ast4:ad0f435801ce	0x15870	100.0000	
 fieldscreen	_SkillCommand	100.0000	100.0000	3	ast4:3c9b39838770	0x15230	100.0000	
 fieldscreen	_SkillRowHandler	100.0000	100.0000	1	ast4:6379ebbade65	0x14a80	100.0000	
 fieldscreen	_StatusCommand	100.0000	100.0000	1	ast4:ce8af1cd0fa5	0x15470	100.0000	
@@ -1546,7 +1546,7 @@ partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	1
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
 partyaction	_RunFieldEncounter	100.0000	100.0000	14	ast4:5dc3afd8af89	0x7390	100.0000	
-partyaction	_RunFieldState	100.0000	100.0000	13	ast4:b087c061bee5	0x7aa0	100.0000	
+partyaction	_RunFieldState	100.0000	100.0000	14	ast4:b85bdb738fe0	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	4	ast4:5d94b5820adb	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
 partyaction	_RunPartyCommandInput	100.0000	100.0000	25	ast4:02a00c3d726b	0x9620	100.0000	
@@ -2235,7 +2235,7 @@ statestack	_RunPartyPicker	100.0000	100.0000	2	ast4:5f287a57a3f5	0x19ea0	100.000
 statestack	_RunPickerMenu	100.0000	100.0000	1	ast4:d817a5ee15aa	0x19e60	100.0000	
 statestack	_RunPictureTransition	100.0000	100.0000	6	ast4:4cab8a66c4ae	0x184a0	100.0000	
 statestack	_RunStatusScreen	100.0000	100.0000	4	ast4:07bc99a5c38f	0x16e70	100.0000	
-statestack	_RunWorldMap	100.0000	100.0000	12	ast4:7e9abf651af2	0x197f0	100.0000	
+statestack	_RunWorldMap	100.0000	100.0000	13	ast4:18727ff46eb5	0x197f0	100.0000	
 statestack	_SaveFieldPosition	100.0000	100.0000	3	ast4:bec7c8e6d897	0x1a0d0	100.0000	
 statestack	_SaveGameState	100.0000	100.0000	1	ast4:7377457583ac	0x169f0	100.0000	
 statestack	_ScaleByMoonValue	100.0000	100.0000	3	ast4:6052803f9cf1	0x17a40	100.0000	

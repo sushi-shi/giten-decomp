@@ -197,8 +197,6 @@ static struct {
     },
 };
 
-// The field command panel: row 0 (flag PANEL_INPUT_DISABLED, id 2) has no handler; row 1
-// (id 1) carries the field status bits 0 and 11.
 DATA(0x00068858)
 static struct {
     Panel panel;
@@ -952,17 +950,17 @@ void FreeCommandMenuImage(void) {
 }
 
 RVA(0x00015870, 0x35)
-b16 SetFieldStatusBit11(b16 on) {
-    b16 old = TestPanelRowFlags(&s_commandPanel.panel, 1, PANEL_SKIP_HIT_TEST);
-    SetPanelRowFlags(&s_commandPanel.panel, 1, PANEL_SKIP_HIT_TEST, on);
-    return old;
+b16 ExchangeCommandRowHitTestSkip(b16 skipped) {
+    b16 wasSkipped = TestPanelRowFlags(&s_commandPanel.panel, 1, PANEL_SKIP_HIT_TEST);
+    SetPanelRowFlags(&s_commandPanel.panel, 1, PANEL_SKIP_HIT_TEST, skipped);
+    return wasSkipped;
 }
 
 RVA(0x000158b0, 0x2f)
-b16 SetFieldStatusBit0(b16 on) {
-    b16 old = TestPanelRowFlags(&s_commandPanel.panel, 1, PANEL_ROW_CHECKED);
-    SetPanelRowFlags(&s_commandPanel.panel, 1, PANEL_ROW_CHECKED, on);
-    return old;
+b16 ExchangeCommandRowChecked(b16 checked) {
+    b16 wasChecked = TestPanelRowFlags(&s_commandPanel.panel, 1, PANEL_ROW_CHECKED);
+    SetPanelRowFlags(&s_commandPanel.panel, 1, PANEL_ROW_CHECKED, checked);
+    return wasChecked;
 }
 
 // The command panel's row handler.

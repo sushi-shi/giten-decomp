@@ -1,3 +1,5 @@
+src/Game/fieldscreen.c	ExchangeCommandRowHitTestSkip	1	call-argument	*PanelRowFlags*argument 2	Physical row index one in the two-row command panel: row zero has no handler, row one has CommandRowHandler. Both test and update target this same row; the hit-test-skip mask is separately named.
+src/Game/fieldscreen.c	ExchangeCommandRowChecked	1	call-argument	*PanelRowFlags*argument 2	Physical row index one in the two-row command panel: row zero has no handler, row one has CommandRowHandler. Both test and update target this same row; the checked mask is separately named.
 src/Game/fieldobj.c	StepObjectTowardParty	1	trivial-function-literal	1 store word21d	@identity-TODO: Preserve the native sixteen-bit store of one after an accepted wrapped cell step. SpawnFieldObject stores zero, but the complete source member search finds no reader. An original offset-reader/copy census and independent schema or PC-98 witness must establish the field purpose and value domain before giving this literal a Boolean or movement-latch name.
 src/Game/fieldobj.c	ChoosePartySideMove	1	call-argument	RandomUpTo*argument 1	Inclusive upper bound of the random bit used only when the party lateral offset is zero; preserve the random call and map its zero/one result to right/left commands.
 src/Game/fieldobj.c	ChoosePartySideMove	1	trivial-function-literal	1 arithmetic	Offset the doubled random bit to the odd movement commands MOVE_RIGHT (1) and MOVE_LEFT (3); retain this formula rather than treating equal numeric one as an unrelated index increment.
@@ -844,7 +846,6 @@ src/Game/fieldscreen.c	RunFieldPanelRow	1	call-argument	*	@identity-TODO: RunPan
 src/Game/fieldscreen.c	RevealAutomap*	*	*	*	automap reveal: one cell ahead; a hidden cell is 0
 src/Game/fieldscreen.c	CanRevealAutomap*	0	*	*	a hidden automap cell is 0
 src/Game/fieldscreen.c	LoadCommandMenuImage	0x11	*	*	@identity-TODO: menu image 0x11
-src/Game/fieldscreen.c	SetFieldStatusBit*	*	*	*	field command panel row 1; the checked and hit-test flags are named
 src/Game/fieldscreen.c	LoadMenuImage	0	*	*	no menu image
 src/Game/fieldscreen.c	*PanelRow	*	call-argument	*Hotspot(*	panel rows are hotspots of the first plane, unhighlighted (0), hit tests with the flag 1
 src/Game/fieldscreen.c	Update*Palette	*	call-argument	*	@identity-TODO: the palette modes 0 and 1 the view and area switch between; the cell one step ahead (0, -1)
