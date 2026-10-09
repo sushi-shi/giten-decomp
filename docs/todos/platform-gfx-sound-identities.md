@@ -1,11 +1,12 @@
 # Platform and graphics identities
 
-These are live function-level `@identity-TODO` boundaries in the Windows and
+These are live `@identity-TODO` boundaries in the Windows and
 legacy graphics units. A call or an equal numeric value narrows a role; it does
 not prove the original API name, an unused operation, or a record layout.
 
 | Site | Current evidence | Evidence needed to close it |
 | --- | --- | --- |
+| `DisplayConfig.autoSelect` | The `AutoSelect` registry value is loaded as one byte and defaults to one. The DirectDraw initializer uses the separate GUID field; this executable has no reader for `autoSelect`. | Recover the settings writer, another platform reader or an original declaration before treating the byte as a Boolean or claiming automatic driver-selection behavior. |
 | `InvalidateSelectedHotspot` in `winmain.cpp` | Retail calls this copy from `StepObjectTowardParty` and `StepScriptActor`; it calls the separate `ClearSelectedHotspot` copy from `RunFieldEncounter`, `StepObjectTowardParty` and `RunWorldMap`. The bodies have the same effect but different addresses. | Recover the declaration or linkage boundary that produced two copies; the shared caller alone does not prove that one copy can be removed. |
 | `TickFrameCount` in `winmain.cpp` | `RenderEventMode` increments the count up to 60 for selected scene pictures; the message handler tests it against `INPUT_DELAY_FRAMES`, and `AllowImmediateInput` bypasses the delay. | Recover the original timer/input API naming or another owner witness. The behavior alone does not identify the authored names. |
 | `EndSaveRenderMode` in `winmain.cpp` | It changes mode 15 to scene mode; `OpSaveDataCommand` calls it before reading a save summary. | Find a second producer or renderer for mode 15, or a source/resource witness that identifies it as the save screen. |
