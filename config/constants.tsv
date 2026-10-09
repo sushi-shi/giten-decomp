@@ -767,15 +767,13 @@ src/Script/eventflags.c	OpModifyEventFlagByValue	0xff	call-argument	*argument [1
 src/Script/eventflags.c	OpTestEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
 src/Gfx/motion.c	ResetSceneInput	0	*	*	@identity-TODO: the scene input words and scene flags cleared
 src/Gfx/motion.c	*Motion*	0	*	*	a motion restarts at step 0 with no delay
-src/Gfx/motion.c	MotionPoint	*	*	*	motion points: depth 731 and 14-bit fixed-point (16384) fractions
-src/Gfx/motion.c	ClampEffectCount	32	*	*	at most 32 effect repeats
 src/Gfx/motion.c	*EffectScript	*	*	*	effect scripts: no delay at the start; a delay under one tick runs the next command; the effect layer to clear (0 scene, 1 screen)
 src/Gfx/motion.c	*EffectImageSet	*	*	*	image sets: file ids 0x6000 + 16 * set, the loaded image's variant 0 and flags 2; slot 0 is reused when none is free
 src/Gfx/motion.c	AcquireEffectRecord	0	*	*	slot 0 is reused when none is free
 src/Gfx/motion.c	InitEffectImageSets	0	*	*	no image loaded
 src/Gfx/motion.c	ProjectEffectFrame	*	*	*	the depth frame from the shot depth (z - 56) / 450, doubled and clamped to frames 2..6
 src/Gfx/motion.c	GetEffectImageBase	4	*	*	16 pictures per image set
-src/Gfx/motion.c	CloseEffect	0	call-argument	StartMotion(*	the motion stops at the origin
+src/Gfx/motion.c	CloseEffect	0	call-argument	StartMotion(*	Select unchecked path zero, set delay/countdown zero and multiply every path offset by zero; stepping can still advance, and shot position is not reset.
 src/Script/recordcache.c	AllocWordArray	1	*	*	at least one word
 src/Script/recordcache.c	StripZeroWords	0	call-argument	*	word 0 (no skill)
 src/Script/recordcache.c	KeepFirstSixWords	*	*	*	six skills kept; -1 when the list is missing or already short

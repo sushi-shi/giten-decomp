@@ -1394,7 +1394,6 @@ modeflags	_TestFeatureMask	100.0000	70.0000	1	ast4:bd7cf8536c23	0x4370	100.0000
 modeflags	_TestModeFlags	100.0000	70.0000	1	ast4:d5165cb56966	0x4380	100.0000	
 motion	_AcquireEffectImageSet	100.0000	100.0000	1	ast4:a53c79acf100	0x4fb0	100.0000	
 motion	_AcquireEffectRecord	100.0000	100.0000	1	ast4:806dd0ddbf97	0x5240	100.0000	
-motion	_ClampEffectCount	100.0000	100.0000	1	ast4:636ac4d4c050	0x4bb0	100.0000	
 motion	_CloseEffect	100.0000	100.0000	1	ast4:1ef8dab8bc24	0x5350	100.0000	
 motion	_ExchangeEffectSkipping	100.0000	100.0000	1	ast4:9712fdb35fa7	0x4ea0	100.0000	
 motion	_ExecuteEffectCommand	100.0000	100.0000	1	ast4:25c02dd418d0	0x4cd0	100.0000	
@@ -1410,6 +1409,7 @@ motion	_GetLegacyImageSetStateValue	100.0000	100.0000	2	ast4:60811ee8c8df	0x4e50
 motion	_GetSceneFlags	100.0000	100.0000	1	ast4:19675e2d9989	0x49a0	100.0000	
 motion	_InitEffectImageSets	100.0000	100.0000	1	ast4:99efb23d3ab8	0x4e60	100.0000	
 motion	_InitEffectSlots	100.0000	100.0000	1	ast4:d6f4a9752773	0x5170	100.0000	
+motion	_LimitEffectFrameSpriteCount	100.0000	100.0000	1	ast4:636ac4d4c050	0x4bb0	100.0000	
 motion	_LoadEffectImageSet	100.0000	100.0000	2	ast4:c9a01ae51cd1	0x4ef0	100.0000	
 motion	_LoadEffectPalettes	100.0000	100.0000	3	ast4:46649da5c5fe	0x5390	100.0000	
 motion	_LoadEffectRecord	100.0000	100.0000	2	ast4:2781a4da33c5	0x51c0	100.0000	
@@ -1430,9 +1430,9 @@ motion	_SkipLegacySceneInputHook	100.0000	100.0000	1	ast4:a600eb0f3418	0x4980	10
 motion	_StartEffect	100.0000	100.0000	1	ast4:8f820fded056	0x52d0	100.0000	
 motion	_StartEffectScript	100.0000	100.0000	2	ast4:676a8ba81cd5	0x4bd0	100.0000	
 motion	_StartMotion	100.0000	100.0000	1	ast4:0614c5adf97b	0x4a70	100.0000	
-motion	_StepEffectScript	100.0000	100.0000	3	ast4:05431be55ac2	0x4c00	100.0000	
-motion	_StepMotion	100.0000	100.0000	3	ast4:773d8ff368b9	0x4ab0	100.0000	
-motion	_StepScreenEffectScript	100.0000	100.0000	4	ast4:309d035feeed	0x4d70	100.0000	
+motion	_StepEffectScript	100.0000	100.0000	4	ast4:1d3d45ed14ff	0x4c00	100.0000	
+motion	_StepMotion	100.0000	100.0000	4	ast4:000813b3f781	0x4ab0	100.0000	
+motion	_StepScreenEffectScript	100.0000	100.0000	5	ast4:2ce59c539e29	0x4d70	100.0000	
 motion	_StopEffectScript	100.0000	100.0000	1	ast4:35de05509e26	0x4d50	100.0000	
 motion	_WaitPaletteRefresh	100.0000	100.0000	3	ast4:a600eb0f3418	0x49c0	100.0000	
 mouse	_ClearMouseClicks	100.0000	100.0000	2	ast4:f4b94f9d3f7c	0x2a60	100.0000	

@@ -24,6 +24,10 @@
 
 #include <stddef.h>
 
+#define MOTION_UNPROJECT_DEPTH 731
+#define MOTION_STEP_SCALE_DIVISOR 16384
+#define EFFECT_FRAME_SPRITE_LIMIT 32
+
 // @identity-TODO: this build only clears these three scene-input words.
 DATA(0x00078060)
 static i16 s_sceneInputFirst = 0;
@@ -50,8 +54,6 @@ MotionFile g_motionFile = {0};
 DATA(0x00078088)
 static i32 s_legacyEffectStateValue = 0;
 
-// The playing motion: its path, step delay (0: advance only on request),
-// countdown to the next step, current step, and the fixed-point scale.
 DATA(0x00078090)
 static EffectSlot s_effectSlots[EFFECT_SLOTS] = {0};
 
@@ -205,8 +207,8 @@ static __inline void AdvanceMotionStep(void) {
 
 // Returns 1 when the motion advanced a step.
 RVA(0x00004ab0, 0x7d)
-b16 StepMotion(i16 immediate) {
-    if (s_motionDelay == 0 && immediate == 0) {
+b16 StepMotion(i16 frameCountdown) {
+    if (s_motionDelay == 0 && frameCountdown == 0) {
         AdvanceMotionStep();
         return true;
     }
@@ -218,19 +220,20 @@ b16 StepMotion(i16 immediate) {
     return false;
 }
 
-// The shot-relative point at motion depth 731, offset by the current motion
-// step scaled by the 2.14 fixed-point scale.
+// ABI constraint: signed products divide toward zero before word addition.
 RVA(0x00004b30, 0x7e)
 void MotionPoint(i16 x, i16 y, Vec3* out) {
-    ShotRelativePoint(x, y, 731, out);
-    out->x += GetMotionPathStep(s_motionPath, s_motionStep)->x * s_motionScale / 16384;
-    out->y += GetMotionPathStep(s_motionPath, s_motionStep)->y * s_motionScale / 16384;
+    ShotRelativePoint(x, y, MOTION_UNPROJECT_DEPTH, out);
+    out->x += GetMotionPathStep(s_motionPath, s_motionStep)->x * s_motionScale
+              / MOTION_STEP_SCALE_DIVISOR;
+    out->y += GetMotionPathStep(s_motionPath, s_motionStep)->y * s_motionScale
+              / MOTION_STEP_SCALE_DIVISOR;
 }
 
 RVA(0x00004bb0, 0x15)
-i32 ClampEffectCount(i16 count) {
-    if (count > 32) {
-        return 32;
+i32 LimitEffectFrameSpriteCount(i16 count) {
+    if (count > EFFECT_FRAME_SPRITE_LIMIT) {
+        return EFFECT_FRAME_SPRITE_LIMIT;
     }
     return count;
 }
@@ -265,7 +268,7 @@ EffectCommand* StepEffectScript(void) {
         }
     }
     s_effectDelay = s_effectScript->frame.delay;
-    count = ClampEffectCount(s_effectScript->frame.count);
+    count = LimitEffectFrameSpriteCount(s_effectScript->frame.count);
     ClearEffectLayer(0);
     for (i = 0; i < count; i++) {
         DrawProjectedEffectSprite(
@@ -331,7 +334,7 @@ EffectCommand* StepScreenEffectScript(void) {
         }
     }
     s_effectDelay = s_effectScript->frame.delay;
-    count = ClampEffectCount(s_effectScript->frame.count);
+    count = LimitEffectFrameSpriteCount(s_effectScript->frame.count);
     ClearEffectLayer(1);
     image = GetScreenEffectImage();
     if (image) {
@@ -556,7 +559,6 @@ u16 StartEffect(i16 id, i16 strength) {
     return record->closingScript;
 }
 
-// Runs the current effect's closing script with the motion and shot stopped.
 RVA(0x00005350, 0x32)
 void CloseEffect(void) {
     EffectRecord* record = s_effectSlots[s_currentEffect].record;

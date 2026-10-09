@@ -59,7 +59,8 @@ typedef union EffectCommand {
     EffectParameterCommand parameter;
 } EffectCommand;
 
-// A motion: `count` steps of (x, y) offsets in 2.14 fixed point.
+// @identity-TODO: the signed step and scale product has fourteen fractional
+// bits; the serialized step's own units are unproven.
 typedef struct MotionStep {
     i16 x;
     i16 y;
@@ -153,9 +154,9 @@ typedef struct EffectPalette {
 void SetSceneFlags(i32 bits);
 i16 GetSceneFlags(void);
 void StartMotion(i16 index, i16 delay, i16 scale);
-b16 StepMotion(i16 immediate);
+b16 StepMotion(i16 frameCountdown);
 void MotionPoint(i16 x, i16 y, Vec3* out);
-i32 ClampEffectCount(i16 count);
+i32 LimitEffectFrameSpriteCount(i16 count);
 void StartEffectScript(u8* base, u16 offset);
 void StopEffectScript(void);
 EffectCommand* GetEffectScript(void);
