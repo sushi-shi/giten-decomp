@@ -1,3 +1,10 @@
+src/Gfx/shot.c	SetShotPath	0	*	*	Avoid zero start/target depth by replacing it with one; a zero narrowed depth difference sets lateral slope zero. No reset/absent/status domain is implied.
+src/Gfx/shot.c	SetShotPath	1	*	*	Replace a zero endpoint depth with one to preserve the native nonzero-depth condition; the start depth increment itself remains the original operator.
+src/Gfx/shot.c	StepShot	0	*	*	Compare the promoted signed endpoint depth difference with zero to select the forward or backward arrival condition; output floor uses FIELD_MIN_Y and native result values have the distinct ShotStepResult domain.
+src/Gfx/shot.c	GetShotScaledPosition	0	*	*	Test the narrowed scaled depth for zero before replacing it with one. The orphan getter has no original coordinate-unit consumer.
+src/Gfx/shot.c	GetShotScaledPosition	1	*	*	Replace exactly zero narrowed scaled depth with one; preserve negative results and output order instead of clamping a near plane.
+src/Gfx/shot.c	RunShotState	0	*	*	Phase zero performs the orphan false exchange then increments phase; the remaining zero comparison tests a negative ShotStepResult. Finished is the named result zero and does not establish phase/result domain identity.
+src/Gfx/shot.c	LoadEffectTables	0	call-argument	*	Open the sequential effect-table resource with variant zero; preserve unchecked stream and motion/shot/palette read order.
 src/Gfx/motion.c	*EffectImageSet*	0	*	*	Zero loop/start indices, initialize managed frame byte sizes, test positive/missing slot indices and choose eviction slot zero. Keep zero variant separately as the native image lookup default; none of these zeros proves another domain.
 src/Gfx/motion.c	*EffectImageSet*	1	*	*	Move a found cache slot one position forward or begin the reverse free loop at managed frame count minus one. These are structural index/count adjustments, not record/image ID values.
 src/Gfx/motion.c	LoadEffectImageSet	2	*	*	@identity-TODO: write native i32 request flags value two; LoadImageDataWithSize does not read request flags or extra. Preserve the store and uninitialized extra instead of claiming compression, ownership or draw policy.
@@ -637,10 +644,6 @@ src/Script/textstate.c	TickTextDelay	*	*	*	the per-character delay countdown: co
 src/Script/textstate.c	InitTextState	0	*	*charDelay	no per-character delay
 src/Script/textstate.c	InitTextState	30	store	*waitFrames	a timed wait lasts 30 frames by default
 src/Script/textstate.c	*TextPeriod	*	*	*	the text period countdown: 0 while running, -1 once it has elapsed
-src/Gfx/shot.c	SetShotPath	*	*	*	shot geometry: from and to the centre subcell 4 of their cells, lifted 1 and 2 units, depth never 0; no slope without depth
-src/Gfx/shot.c	StepShot	[01]	trivial-function-literal	[01] return	0 once the shot arrives, 1 while it flies
-src/Gfx/shot.c	GetShotScaledPosition	*	*	*	dead: the shot position scaled from the 320-unit field to 450x373, depth never 0
-src/Gfx/shot.c	RunShotState	0	*	*	phase 0 starts the shot; StepShot's 0 means it arrived
 src/Gfx/shot.c	RunClosingEffectState	0	call-argument	*	the effect's image set and record slot 0
 src/Text/windowtext.c	PrintWindowText	0	*	*inputWait	printed text waits for no input
 src/Text/windowtext.c	PutTextChar	*	*	*	a character's cell width (1 or 2, 8 pixels per cell), the slack its punctuation may use at the line end (0, -2 or -4), and -2 when the character is deferred to the next line

@@ -178,7 +178,7 @@ i16 FindEffectSlot(i16 id);
 void LoadEffectRecord(i16 slot, i16 id);
 void FreeEffectRecord(i16 slot);
 i16 AcquireEffectRecord(i16 id);
-u16 StartEffect(i16 id, i16 strength);
+u16 StartEffect(i16 id, i16 depthDistance);
 void CloseEffect(void);
 void LoadEffectPalettes(FILE* fp);
 void ReleaseEffectPalette(void);

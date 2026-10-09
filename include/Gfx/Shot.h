@@ -8,8 +8,17 @@
 
 #include <stdio.h>
 
+// clang-format off
+GZ_ENUM_BEGIN_SPLIT(ShotStepResult, i16)
+    SHOT_STEP_LEFT_FIELD_X = -1,
+    SHOT_STEP_FINISHED = 0,
+    SHOT_STEP_MOVING = 1
+GZ_ENUM_END_SPLIT(ShotStepResult)
+// clang-format on
+
 // The shot file block: kind count, byte offsets from the block start, then
-// arrays of Body records by strength. The load buffer has 256-byte capacity.
+// arrays of Body records selected by absolute rotated row distance.
+// @identity-TODO: this existing 256-byte storage has no checked block bound.
 typedef union ShotFile {
     struct {
         i16 count;
@@ -18,7 +27,7 @@ typedef union ShotFile {
     u8 bytes[256];
 } ShotFile;
 
-// The shot kinds: for each, an array of starting motions by strength. The
+// The shot kinds: for each, an array of starting motions by distance. The
 // pointers follow the count on a 2-byte boundary.
 typedef struct ShotTable {
     u16 count;
@@ -33,15 +42,15 @@ static __inline Body* GetShotKindMotion(ShotTable* table, i16 kind) {
 // start and a target point; which battle effects use it is not recovered.
 void LoadShotTable(FILE* fp);
 i16 SetShotPath(i16 fromX, i16 fromY, i16 toX, i16 toY);
-i16 StartShot(i16 kind, i16 strength, i16 height);
-i16 StepShot(void);
+i16 StartShot(i16 kind, i16 depthDistance, i16 height);
+GZ_ENUM_RETURN(ShotStepResult, i16) StepShot(void);
 Vec3* ShotRelativePoint(i16 x, i16 y, i16 depth, Vec3* out);
 void StopShot(void);
 void GetShotScaledPosition(i16* x, i16* y, i16* z);
 void GetShotPosition(i16* x, i16* y, i16* z);
 void SetShotPosition(i16 x, i16 y, i16 z);
-void SetShotPower(i16 power);
-i16 GetShotPower(void);
+void SetShotDistanceIndex(i16 depthDistance);
+i16 GetShotDistanceIndex(void);
 
 // Flies effect `effect` from one map cell to another in its own game state.
 // @identity-TODO: `mode` and `rise` are unused; their names follow the caller.

@@ -1345,7 +1345,7 @@ void DrawProjectedEffectSprite(EffectImageCode code, i16 x, i16 y) {
         dest.left = left;
         dest.right = right;
     }
-    dest.top = top + s_effectHeightOffsets[GetShotPower()];
+    dest.top = top + s_effectHeightOffsets[GetShotDistanceIndex()];
     dest.bottom = dest.top + bottom - top;
     source.left = source.top = 0;
     source.right = bmp->info.biWidth;

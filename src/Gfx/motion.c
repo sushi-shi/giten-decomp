@@ -559,14 +559,12 @@ i16 AcquireEffectRecord(i16 id) {
     return slot;
 }
 
-// Starts effect `id`: its image set, palette, shot (of `strength`), motion
-// and script; returns the offset of its closing script.
 RVA(0x000052d0, 0x77)
-u16 StartEffect(i16 id, i16 strength) {
+u16 StartEffect(i16 id, i16 depthDistance) {
     EffectRecord* record = s_effectSlots[AcquireEffectRecord(id)].record;
     AcquireEffectImageSet(record->imageSet);
     SetEffectPalette(record->palette);
-    StartShot(record->shotKind, strength, record->shotHeight);
+    StartShot(record->shotKind, depthDistance, record->shotHeight);
     StartMotion(record->motion, record->motionDelay, record->motionScale);
     StartEffectScript((u8*)record, record->script);
     return record->closingScript;
