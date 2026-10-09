@@ -25,8 +25,6 @@ extern i16 g_tickElapsed;
 // handling clears it.
 extern i16 g_pendingTalk;
 
-i16 GetFieldBusy(void);
-
 // Drops the cached field image (ResetCachedImageHandle on it).
 void ReleaseFieldImage(void);
 

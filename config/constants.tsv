@@ -327,7 +327,6 @@ src/Game/fieldobj.c	UseObjectSkill	*	*	operator >> max	three quarters of the max
 src/Game/fieldobj.c	UseObjectSkill	3	arithmetic	*	three quarters of the maximum HP
 src/Game/fieldobj.c	RunObjectStep	0	trivial-function-literal	0 equality g_tickElapsed	no ticks have elapsed
 src/Game/fieldobj.c	RunObjectStep	1	call-argument	AgeConditions*	conditions age one turn
-src/Game/fieldobj.c	RunObjectStep	1	call-argument	SetFieldBusy*	one actor is busy (the value counts animating objects)
 src/Game/fieldobj.c	RunObjectStep	0xff	call-argument	StartScriptInCode*	@identity-TODO: the object script's call argument
 src/Game/fieldobj.c	RunObjectStep	0	call-argument	StartScriptInCode*	entry 0 of the object script
 src/Game/fieldobj.c	RunObjectStep	1	call-argument	NewScriptContext*	@identity-TODO: script context mode 1 runs for an actor

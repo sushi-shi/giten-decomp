@@ -11,9 +11,8 @@
 
 // The field screen: its redraw requests and menu mode.
 
-// @identity-TODO: word 0x47b7a0 as a busy flag is inferred (set 1 in command input/enemy
-// action, AdvanceObjectAnims count in 0x12d20, 0 gates 0x135b0); name its reader 0x12860.
-i16 SetFieldBusy(i16 busy);
+i16 ExchangeFieldActivity(i16 activity);
+i16 GetFieldActivity(void);
 
 b16 CanCharacterOpenAutomap(CharacterCore* character);
 i16 PickAnalyzeTarget(void);

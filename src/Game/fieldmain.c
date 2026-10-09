@@ -132,9 +132,8 @@ static b16 s_keepEvents = false;
 DATA(0x0007b79c)
 static i16 s_fieldImageMode = 0;
 
-// @identity-TODO: whether an actor is vanishing this frame (commands wait).
 DATA(0x0007b7a0)
-static i16 s_actorVanishing = 0;
+static i16 s_fieldActivity = 0;
 
 // The queue of automatic moves (a byte per move in a memory handle): its
 // capacity, read and write positions.
@@ -451,15 +450,15 @@ i16 SetPendingSound(i16 sound) {
 }
 
 RVA(0x00012840, 0x12)
-i16 SetFieldBusy(i16 busy) {
-    i16 old = s_actorVanishing;
-    s_actorVanishing = busy;
+i16 ExchangeFieldActivity(i16 activity) {
+    i16 old = s_fieldActivity;
+    s_fieldActivity = activity;
     return old;
 }
 
 RVA(0x00012860, 0x7)
-i16 GetFieldBusy(void) {
-    return s_actorVanishing;
+i16 GetFieldActivity(void) {
+    return s_fieldActivity;
 }
 
 RVA(0x00012870, 0xc)
@@ -790,7 +789,7 @@ b16 RunFieldExploration(void) {
                 s_eventRunning = false;
                 return false;
             }
-            s_actorVanishing = 0;
+            s_fieldActivity = 0;
             if (ProcessPartyCasualties()) {
                 RequestFieldRefresh();
             }
@@ -872,13 +871,13 @@ b16 RunFieldExploration(void) {
                 }
             }
             s_eventRunning = false;
-            s_actorVanishing = AdvanceObjectAnims();
+            s_fieldActivity = AdvanceObjectAnims();
             if (g_tickElapsed != 0) {
                 if ((s_enemyTick = (s_enemyTick + 1) & 3) == 0) {
                     RunFieldIdle();
                 }
             }
-            if (GetGameState() == GAME_STATE_FIELD_EXPLORATION && s_actorVanishing == 0) {
+            if (GetGameState() == GAME_STATE_FIELD_EXPLORATION && s_fieldActivity == 0) {
                 PollFieldCommand();
             }
             TickEnemySpawnTimer();

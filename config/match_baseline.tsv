@@ -37,7 +37,7 @@ abortflag	16	16
 bitmapio	50	45
 bitset	5	5
 blit	18	17
-character	171	163
+character	171	162
 clock	74	73
 d3dapp	41	37
 datafile	19	19
@@ -50,7 +50,7 @@ fieldmain	59	56
 fieldobj	141	139
 fieldscreen	103	101
 fieldview	69	69
-font	150	144
+font	150	143
 fusion	114	110
 gameloop	7	7
 gamestate	7	7
@@ -83,7 +83,7 @@ scriptvm	2	2
 shot	15	14
 skilluse	53	50
 statestack	127	125
-statuspanel	59	56
+statuspanel	59	57
 textapi	5	5
 textchar	1	0
 textstate	21	20
@@ -96,7 +96,7 @@ vramcell	14	14
 waitstate	7	7
 windowcolor	13	13
 windowtext	2	2
-winmain	128	119
+winmain	128	120
 worldtravel	24	24
 # [functions]	unit	function	best_pct	cur_pct	tries	src_hash	rva	hist_pct	state
 abortflag	_AddSceneHotspot	100.0000	100.0000	2	ast4:b2b717a6f4ee	0x455b0	100.0000	
@@ -122,7 +122,7 @@ bitmapio	_ClearScenePicture	100.0000	100.0000	4	ast4:e21d846682c9	0x57c40	100.00
 bitmapio	_ClearSceneSurfaces	100.0000	100.0000	5	ast4:5986e59d6797	0x57bf0	100.0000	
 bitmapio	_ClearSelectedHotspot	100.0000	100.0000	2	ast4:137e93cf09e1	0x58580	100.0000	
 bitmapio	_ClickHotspotAt	92.8148	92.8148	14	ast4:9b8365f9adcf	0x59180	95.2963	
-bitmapio	_CopyResourceBitmap16	100.0000	99.6558	6	ast4:ac6074baf898	0x56f30	100.0000	
+bitmapio	_CopyResourceBitmap16	100.0000	99.5325	6	ast4:ac6074baf898	0x56f30	100.0000	
 bitmapio	_CopyResourceBitmap8	100.0000	100.0000	7	ast4:8282ba4ca5e1	0x57120	100.0000	
 bitmapio	_CopySurfaceSquare	100.0000	100.0000	2	ast4:c845849c3372	0x590a0	100.0000	
 bitmapio	_CountFieldObjects	100.0000	100.0000	3	ast4:ce33962104b2	0x58640	100.0000	
@@ -141,7 +141,7 @@ bitmapio	_HitTestWorldMap	100.0000	100.0000	4	ast4:38b404546cc7	0x581b0	100.0000
 bitmapio	_IsPartyMapMarkerNearEdge	100.0000	100.0000	3	ast4:4e4f1681ff08	0x582c0	100.0000	
 bitmapio	_IsSpriteFrameLoaded	100.0000	100.0000	5	ast4:fe345ccb9ead	0x58870	100.0000	
 bitmapio	_IsSpritePlaced	100.0000	100.0000	4	ast4:b9d2fbd214d4	0x58800	100.0000	
-bitmapio	_LoadBitmapToSurface16	100.0000	98.3642	11	ast4:bf8ea529123d	0x56bd0	100.0000	
+bitmapio	_LoadBitmapToSurface16	100.0000	90.3699	11	ast4:bf8ea529123d	0x56bd0	100.0000	
 bitmapio	_LoadBitmapToSurface8	100.0000	100.0000	9	ast4:bc383ff02996	0x56de0	100.0000	
 bitmapio	_LoadEnemyLayerFallbackPictures	100.0000	100.0000	3	ast4:07e61a8b1956	0x58040	100.0000	
 bitmapio	_LoadEnemyLayerTextures	100.0000	100.0000	5	ast4:4592e43e7e5b	0x57f20	100.0000	
@@ -206,7 +206,7 @@ character	_AttachEquipItem	100.0000	100.0000	2	ast4:323d15267af5	0x40590	100.000
 character	_BuildStatusSlots	100.0000	100.0000	3	ast4:d5ef212a60ff	0x40f40	100.0000	
 character	_CalcGunAccuracyStat	100.0000	100.0000	3	ast4:d1f986db0e56	0x3d2c0	100.0000	
 character	_CalcGunEvasionStat	100.0000	100.0000	3	ast4:52177ff8f0e7	0x3d340	100.0000	
-character	_CalcMagicAccuracyStat	100.0000	99.8182	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
+character	_CalcMagicAccuracyStat	100.0000	100.0000	4	ast4:9cff42d2efd6	0x3d4d0	100.0000	
 character	_CalcMagicDefenseStat	100.0000	99.8461	4	ast4:090fb8d5e01c	0x3d530	100.0000	
 character	_CalcMagicEvasionStat	100.0000	99.8182	3	ast4:44073d208ebc	0x3d510	100.0000	
 character	_CalcMagicPowerStat	100.0000	100.0000	3	ast4:f7a2cf1ab61a	0x3d4f0	100.0000	
@@ -318,7 +318,7 @@ character	_NormalizeItemSlot	100.0000	100.0000	4	ast4:395448c587cd	0x408b0	100.0
 character	_PartyAlignmentClass	100.0000	100.0000	3	ast4:12ce0a2411e9	0x3e100	100.0000	
 character	_PayStepUpkeep	100.0000	100.0000	7	ast4:bfd2a411ab94	0x40fa0	100.0000	
 character	_PollPartySlotSelection	100.0000	100.0000	4	ast4:09a8b29e7b87	0x3e590	100.0000	
-character	_PollTextPartySlotSelection	100.0000	100.0000	5	ast4:9cb7224434ef	0x3e3c0	100.0000	
+character	_PollTextPartySlotSelection	100.0000	96.7347	5	ast4:9cb7224434ef	0x3e3c0	100.0000	
 character	_PoolState	100.0000	100.0000	1	ast4:1af164f989da	0x3d030	100.0000	
 character	_ProcessPartyCasualties	100.0000	100.0000	4	ast4:b79a66fb17b0	0x3fce0	100.0000	
 character	_RecalcCharacterStats	100.0000	100.0000	9	ast4:070cd5805fef	0x3c8b0	100.0000	
@@ -335,7 +335,7 @@ character	_ResetRosterBattleState	100.0000	100.0000	6	ast4:2dd917e691c8	0x3fb30	
 character	_ResetRosterStatModifiers	100.0000	100.0000	7	ast4:4f793d4ddf50	0x3ce20	100.0000	
 character	_RosterSlotOfId	100.0000	100.0000	1	ast4:f1464c926f34	0x40020	100.0000	
 character	_RunStatusListPicker	100.0000	100.0000	1	ast4:db9a63108e05	0x409a0	100.0000	
-character	_ScalePercent999	100.0000	100.0000	1	ast4:1159e1592ecd	0x3dbe0	100.0000	
+character	_ScalePercent999	100.0000	99.8461	1	ast4:1159e1592ecd	0x3dbe0	100.0000	
 character	_SetEquipSlot	100.0000	100.0000	7	ast4:6ec0933379a1	0x403e0	100.0000	
 character	_SetPartySlot	100.0000	100.0000	5	ast4:7aa5e37748dd	0x3ff60	100.0000	
 character	_SetRosterEntry	100.0000	100.0000	2	ast4:08eca45bf323	0x3fed0	100.0000	
@@ -534,10 +534,11 @@ fieldmain	_AdvancePartyMove	100.0000	100.0000	5	ast4:3e617c039d5d	0x12280	100.00
 fieldmain	_BuildViewOcclusion	97.8235	97.8235	8	ast4:93ecdc875857	0x13f10	97.8235	
 fieldmain	_CancelFieldMap	100.0000	100.0000	2	ast4:5244d52f1a24	0x13600	100.0000	
 fieldmain	_CommitPartyStep	100.0000	100.0000	3	ast4:6a08daabe493	0x12510	100.0000	
+fieldmain	_ExchangeFieldActivity	100.0000	100.0000	2	ast4:eda20269c4e6	0x12840	100.0000	
 fieldmain	_FindExitDirection	100.0000	100.0000	1	ast4:497350ba125a	0x12a20	100.0000	
 fieldmain	_FreeAutoMoves	100.0000	100.0000	1	ast4:b32a92bc90d9	0x126e0	100.0000	
 fieldmain	_FreeFieldImageCache	100.0000	100.0000	2	ast4:d1c8e2d850db	0x14410	100.0000	
-fieldmain	_GetFieldBusy	100.0000	100.0000	1	ast4:01200f1e67d1	0x12860	100.0000	
+fieldmain	_GetFieldActivity	100.0000	100.0000	2	ast4:efb44ea8a271	0x12860	100.0000	
 fieldmain	_GetFieldExplorationActive	100.0000	100.0000	2	ast4:7a452ead0286	0x12b20	100.0000	
 fieldmain	_GetReturnPoint	100.0000	100.0000	2	ast4:5e45d07fde70	0x12930	100.0000	
 fieldmain	_GetViewVisibility	100.0000	100.0000	3	ast4:5ade3e946954	0x14340	100.0000	
@@ -568,14 +569,13 @@ fieldmain	_ResetFieldMemory	100.0000	100.0000	1	ast4:158dc70796b1	0x13ac0	100.00
 fieldmain	_ResetLevelEvents	100.0000	100.0000	1	ast4:d57599297dbb	0x13b00	100.0000	
 fieldmain	_RestoreSavedPoint	100.0000	100.0000	2	ast4:b28a2986363a	0x125d0	100.0000	
 fieldmain	_RunCellEvent	100.0000	100.0000	8	ast4:8cb2078bca18	0x13640	100.0000	
-fieldmain	_RunFieldExploration	100.0000	100.0000	18	ast4:435a74abd256	0x12d20	100.0000	
+fieldmain	_RunFieldExploration	100.0000	100.0000	19	ast4:7b18b2c85202	0x12d20	100.0000	
 fieldmain	_RunPendingTalk	100.0000	100.0000	2	ast4:962f741b00e3	0x12be0	100.0000	
 fieldmain	_SampleViewWalls	100.0000	100.0000	3	ast4:0430e400fb1b	0x140d0	100.0000	
 fieldmain	_SaveExitAdjacentPoint	100.0000	100.0000	2	ast4:fff4dfb1ea8a	0x129c0	100.0000	
 fieldmain	_SaveFieldMemory	100.0000	100.0000	1	ast4:196914c5aaf6	0x13c40	100.0000	
 fieldmain	_SaveReturnPoint	100.0000	100.0000	2	ast4:f4582586ad1e	0x12260	100.0000	
 fieldmain	_SelectFieldImageCache	100.0000	100.0000	1	ast4:25fde5e77bf1	0x14460	100.0000	
-fieldmain	_SetFieldBusy	100.0000	100.0000	1	ast4:2794303f327e	0x12840	100.0000	
 fieldmain	_SetPartyDirection	100.0000	100.0000	2	ast4:a34c4b45881f	0x124f0	100.0000	
 fieldmain	_SetPendingSound	100.0000	100.0000	1	ast4:4fd4833616b1	0x12820	100.0000	
 fieldmain	_SetReturnPoint	100.0000	100.0000	2	ast4:64a96e6efa1d	0x12880	100.0000	
@@ -709,7 +709,7 @@ fieldobj	_RollCharacterMagnetite	100.0000	100.0000	4	ast4:d41504586918	0x10d50	1
 fieldobj	_RollEncounterSlot	100.0000	100.0000	2	ast4:081aba232f4f	0xf1e0	100.0000	
 fieldobj	_RollWorldMapEncounter	100.0000	100.0000	8	ast4:1a87a7555cad	0x11030	100.0000	
 fieldobj	_RunFieldIdle	100.0000	100.0000	3	ast4:c199606c9393	0xe250	100.0000	
-fieldobj	_RunObjectStep	100.0000	100.0000	15	ast4:53feacbfd712	0xf890	100.0000	
+fieldobj	_RunObjectStep	100.0000	100.0000	16	ast4:e9056bd643c8	0xf890	100.0000	
 fieldobj	_SaveAnalyzed	100.0000	100.0000	1	ast4:48cf41b5c229	0x10f10	100.0000	
 fieldobj	_SaveFamiliarityCounts	100.0000	100.0000	1	ast4:36244021f409	0x10eb0	100.0000	
 fieldobj	_SaveFieldLayer	100.0000	100.0000	1	ast4:8de56bf2d466	0xe760	100.0000	
@@ -1021,7 +1021,7 @@ font	_ScrollPlaneMapLeft	100.0000	100.0000	3	ast4:f4c554f84df4	0x54dd0	100.0000
 font	_ScrollPlaneMapRight	100.0000	100.0000	3	ast4:830c82b2ae13	0x54f30	100.0000	
 font	_ScrollPlaneMapUp	100.0000	100.0000	3	ast4:b3a76b3a3cb3	0x54e80	100.0000	
 font	_ScrollTextPlaneSurface	100.0000	100.0000	5	ast4:91a67c6d0d28	0x532b0	100.0000	
-font	_ScrollTextPlaneText	100.0000	100.0000	4	ast4:ad819ffa3742	0x53190	100.0000	
+font	_ScrollTextPlaneText	100.0000	97.6111	4	ast4:ad819ffa3742	0x53190	100.0000	
 font	_ScrollTextWindowLine	100.0000	100.0000	1	ast4:9e3676402126	0x53370	100.0000	
 font	_SetMenuLineAttr	100.0000	100.0000	2	ast4:35950b0ec058	0x53550	100.0000	
 font	_SetMenuLineText	100.0000	100.0000	2	ast4:29963dd170c9	0x535a0	100.0000	
@@ -1545,11 +1545,11 @@ partyaction	_RollSkillHit	100.0000	100.0000	12	ast4:412ab7e73695	0xaa20	100.0000
 partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	100.0000	
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
-partyaction	_RunFieldEncounter	100.0000	100.0000	12	ast4:9d9a97ab753d	0x7390	100.0000	
-partyaction	_RunFieldState	100.0000	100.0000	11	ast4:33e2a0c14617	0x7aa0	100.0000	
+partyaction	_RunFieldEncounter	100.0000	100.0000	13	ast4:a6ea1e0e4f44	0x7390	100.0000	
+partyaction	_RunFieldState	100.0000	100.0000	12	ast4:1f8178ee88ef	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	4	ast4:5d94b5820adb	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
-partyaction	_RunPartyCommandInput	100.0000	100.0000	24	ast4:46cb059a18cf	0x9620	100.0000	
+partyaction	_RunPartyCommandInput	100.0000	100.0000	25	ast4:02a00c3d726b	0x9620	100.0000	
 partyaction	_RunPartyTurn	100.0000	100.0000	10	ast4:c3ff99887e48	0x8330	100.0000	
 partyaction	_RunPickTargetWindow	100.0000	100.0000	9	ast4:97dc2ab18702	0x9e30	100.0000	
 partyaction	_ScaleActionValue	100.0000	100.0000	1	ast4:9dbda73b5e56	0x6a40	100.0000	
@@ -2283,7 +2283,7 @@ statuspanel	_DrawStatBar	100.0000	100.0000	3	ast4:bb646d1ff7ca	0x42520	100.0000
 statuspanel	_DrawStatBarSegment	100.0000	100.0000	4	ast4:cea2da87aa3e	0x425c0	100.0000	
 statuspanel	_DrawStatColumn	100.0000	100.0000	1	ast4:c898612a2e45	0x43930	100.0000	
 statuspanel	_DrawStatCompare	100.0000	100.0000	3	ast4:b7bb6fc0b135	0x43a20	100.0000	
-statuspanel	_DrawStatLine	100.0000	99.9420	7	ast4:9288eb18d9ea	0x42830	100.0000	
+statuspanel	_DrawStatLine	100.0000	100.0000	7	ast4:9288eb18d9ea	0x42830	100.0000	
 statuspanel	_DrawStatList	100.0000	100.0000	8	ast4:7e3c581e896c	0x42450	100.0000	
 statuspanel	_DrawStatTotals	100.0000	100.0000	3	ast4:a300b3f936ea	0x42780	100.0000	
 statuspanel	_DrawStatusCapacity	100.0000	100.0000	6	ast4:63d723b801bc	0x41ee0	100.0000	
@@ -2684,7 +2684,7 @@ winmain	?TurnLeftStep@@YAHPAM@Z	100.0000	100.0000	4	ast4:e84795e26501	0x4a970	10
 winmain	?TurnRightCommand@@YAHF@Z	100.0000	100.0000	2	ast4:7359e5947730	0x50400	100.0000	
 winmain	?TurnRightStep@@YAHPAM@Z	100.0000	100.0000	4	ast4:f38433e0120b	0x4aaa0	100.0000	
 winmain	?WaitMilliseconds@@YAXK@Z	100.0000	100.0000	1	ast4:ae7636073db1	0x497a0	100.0000	
-winmain	_AllocCleared	100.0000	99.9200	1	ast4:e76a2c7be95f	0x49640	100.0000	
+winmain	_AllocCleared	100.0000	100.0000	1	ast4:e76a2c7be95f	0x49640	100.0000	
 winmain	_AllocClearedLong	100.0000	92.7826	1	ast4:353a5b795032	0x49680	100.0000	
 winmain	_AllowImmediateInput	100.0000	100.0000	2	ast4:62c8a85be6f8	0x49b80	100.0000	
 winmain	_CancelLayerDrag	100.0000	100.0000	2	ast4:1e623f29ec84	0x49780	100.0000	

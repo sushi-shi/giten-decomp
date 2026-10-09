@@ -1698,7 +1698,7 @@ b16 RunObjectStep(FieldObject* object, i16 index) {
     if (GetPickBlockingCondition(GetFieldObjectConditions(object))) {
         return false;
     }
-    SetFieldBusy(1);
+    ExchangeFieldActivity(true);
     actor = &object->actor;
     if (!DistanceToParty(actor)) {
         AlertActor(GetFieldActorCore(actor), ATTITUDE_VERY_HOSTILE);

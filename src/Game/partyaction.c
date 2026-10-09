@@ -1376,7 +1376,7 @@ b16 RunFieldEncounter(void) {
                 SetGamePhase(FIELD_ENCOUNTER_PHASE_ANALYZE);
                 break;
             }
-            SetFieldBusy(false);
+            ExchangeFieldActivity(false);
             if (RunPartyTurn(g_tickElapsed)) {
                 break;
             }
@@ -1547,12 +1547,12 @@ b16 RunFieldState(void) {
                     return FlushFieldScreen();
                 }
             }
-            SetFieldBusy(false);
+            ExchangeFieldActivity(false);
             if (!RunPartyTurn(g_tickElapsed)) {
                 RunFieldIdle();
             }
             UpdateFieldObjects();
-            if (GetFieldBusy()) {
+            if (GetFieldActivity()) {
                 break;
             }
             if (!GetEncounterPending()) {
@@ -2477,14 +2477,14 @@ i16 RunPartyCommandInput(void) {
             if (s_pickedIndex < 0) {
                 break;
             }
-            SetFieldBusy(true);
+            ExchangeFieldActivity(true);
             s_pickMode++;
             g_tickElapsed = 0;
             HideScreenLayer(SCREEN_LAYER_PANEL);
             return g_tickElapsed;
         case PARTY_COMMAND_PREPARE_MEMBER:
             GetCharacterCore(GetCharacterById(s_pickedIndex))->conditionActionTicks = 0;
-            SetFieldBusy(true);
+            ExchangeFieldActivity(true);
             s_pickMode++;
             g_tickElapsed = 0;
             s_pickMode += PrepareMemberPickTarget(s_pickedIndex);
@@ -2494,7 +2494,7 @@ i16 RunPartyCommandInput(void) {
             break;
         case PARTY_COMMAND_PICK_ACTION:
             GetCharacterCore(GetCharacterById(s_pickedIndex))->conditionActionTicks = 0;
-            SetFieldBusy(true);
+            ExchangeFieldActivity(true);
             g_tickElapsed = 0;
             result = RunMemberPickMenu(s_pickedIndex);
             if (result == LIST_MENU_CANCELLED) {
