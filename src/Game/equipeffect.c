@@ -44,7 +44,7 @@ void ApplyItemCurse(
                 SetStatTotal(
                     character,
                     STAT_VITALITY,
-                    ClampTo100(GetStatTotal(character, STAT_VITALITY) / 2)
+                    ClampCharacterStatValue(GetStatTotal(character, STAT_VITALITY) / 2)
                 );
             }
             return;
@@ -53,7 +53,7 @@ void ApplyItemCurse(
                 SetStatTotal(
                     character,
                     STAT_PROTECTION,
-                    ClampTo100(GetStatTotal(character, STAT_PROTECTION) / 2)
+                    ClampCharacterStatValue(GetStatTotal(character, STAT_PROTECTION) / 2)
                 );
             }
             return;
@@ -62,7 +62,7 @@ void ApplyItemCurse(
                 SetStatTotal(
                     character,
                     STAT_AGILITY,
-                    ClampTo100(GetStatTotal(character, STAT_AGILITY) / 2)
+                    ClampCharacterStatValue(GetStatTotal(character, STAT_AGILITY) / 2)
                 );
             }
             return;
@@ -71,7 +71,7 @@ void ApplyItemCurse(
                 SetStatTotal(
                     character,
                     STAT_CHARM,
-                    ClampTo100(GetStatTotal(character, STAT_CHARM) / 2)
+                    ClampCharacterStatValue(GetStatTotal(character, STAT_CHARM) / 2)
                 );
             }
             return;
@@ -80,7 +80,7 @@ void ApplyItemCurse(
                 SetStatTotal(
                     character,
                     STAT_FORTUNE,
-                    ClampTo100(GetStatTotal(character, STAT_FORTUNE) / 2)
+                    ClampCharacterStatValue(GetStatTotal(character, STAT_FORTUNE) / 2)
                 );
             }
             return;

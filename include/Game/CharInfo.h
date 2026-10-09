@@ -42,6 +42,4 @@ i16 FindMemberByPoolState(i16 start, i16 mode, GZ_ENUM_PARAM(PoolStateKind, i16)
 // The pool state: 2 full, 1 partly spent, 0 empty.
 GZ_ENUM_RETURN(PoolStateKind, i16) PoolState(CurMax* pool);
 
-i32 ScalePercent999(i16 value, i16 percent);
-
 #endif // GITEN_GAME_CHARINFO_H

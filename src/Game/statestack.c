@@ -1707,7 +1707,11 @@ b16 ApplyLevelStatGrowth(CharacterCore* character) {
     } else if (character->level % 3) {
         return false;
     }
-    SetBaseStat(character, STAT_FORTUNE, ClampTo100(GetBaseStat(character, STAT_FORTUNE) + 1));
+    SetBaseStat(
+        character,
+        STAT_FORTUNE,
+        ClampCharacterStatValue(GetBaseStat(character, STAT_FORTUNE) + 1)
+    );
     return true;
 }
 
@@ -1715,7 +1719,7 @@ b16 ApplyLevelStatGrowth(CharacterCore* character) {
 RVA(0x000189d0, 0x24)
 i16 IsStatCapped(const CharacterCore* character, GZ_ENUM_PARAM(CharacterStat, i16) stat) {
     i16 raised = GetBaseStat(character, stat) + 1;
-    return raised - ClampTo100(raised);
+    return raised - ClampCharacterStatValue(raised);
 }
 
 // How many of the ten stats can still take a point.

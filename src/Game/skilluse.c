@@ -1748,7 +1748,7 @@ void UseBattleStatSkill(CharacterCore* user, CharacterCore* target) {
 
 RVA(0x0002d340, 0x50)
 i16 ChangeBattleStat(i16* value, i16 amount, i16 base) {
-    i16 limit = ClampTo999(base * 4);
+    i16 limit = ClampBattleStatValue(base * 4);
     i16 next = *value + amount;
     i16 change;
     if (next > limit) {
@@ -1757,7 +1757,7 @@ i16 ChangeBattleStat(i16* value, i16 amount, i16 base) {
     if (next > *value * 2) {
         next = *value * 2;
     }
-    next = ClampTo999(next);
+    next = ClampBattleStatValue(next);
     change = next - *value;
     *value = next;
     return change;

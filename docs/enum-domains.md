@@ -244,3 +244,27 @@ unproved. Preserve those bounded identity TODOs, the accepted one-past-end
 reset index, unchecked oversized chunk counts and orphan decoder storage.
 Naming the protocol does not establish an original API signature or justify
 repairing the unused implementation without an independent witness.
+
+## Stat value bounds and scaling
+
+[Stats.h](../include/Game/Stats.h) keeps character-stat value bounds (1–100)
+separate from battle-stat value bounds (1–999) and percentage scaling factors.
+These are scalar `GZ_ENUM_CONST_*` groups. They do not change the native
+parameter types or turn stat values into stat-index enums. Battle bounds
+apply to calculated accuracy, power, evasion and defense values; they do not
+establish the limits of a training level.
+
+Both value clamps consume `i16` and return `i32`. Their callers' word
+conversions occur before clamping. `ClampCharacterStatSum` retains its
+three-term addition and that final word boundary. `ScaleBattleStatPercent`
+multiplies promoted signed words, divides by the percentage base with signed
+truncation, then converts the quotient to the battle clamp's word input.
+Widening the clamp would change large-quotient behavior: scaling 32767 by
+150 produces 49150 before the word conversion, which the native clamp sees
+as a negative value and floors to one.
+
+`ApplyStatFlags` applies half and boost factors in independent ordered
+branches, with each read, conversion, clamp and store preserved. When both
+flags are set, a shown value of three becomes one after halving and remains
+one after the boost. Combining the factors into a single 75-percent scale
+would produce two and change the original behavior.

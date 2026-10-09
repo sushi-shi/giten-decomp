@@ -8,9 +8,26 @@
 #include <Ints.h>
 #include <Util/CurMax.h>
 
-i32 ClampTo999(i16 value);
-i32 ClampTo100(i16 value);
-i32 ClampSum100(i16 a, i16 b, i16 c);
+GZ_ENUM_CONST_BEGIN(CharacterStatBounds)
+    CHARACTER_STAT_MIN = 1,
+    CHARACTER_STAT_MAX = 100
+GZ_ENUM_CONST_END(CharacterStatBounds)
+
+GZ_ENUM_CONST_BEGIN(BattleStatBounds)
+    BATTLE_STAT_MIN = 1,
+    BATTLE_STAT_MAX = 999
+GZ_ENUM_CONST_END(BattleStatBounds)
+
+GZ_ENUM_CONST_BEGIN(BattleStatScale)
+    BATTLE_STAT_SCALE_PERCENT_BASE = 100,
+    BATTLE_STAT_SCALE_HALF = 50,
+    BATTLE_STAT_SCALE_BOOST = 150
+GZ_ENUM_CONST_END(BattleStatScale)
+
+i32 ClampBattleStatValue(i16 value);
+i32 ClampCharacterStatValue(i16 value);
+i32 ClampCharacterStatSum(i16 a, i16 b, i16 c);
+i32 ScaleBattleStatPercent(i16 value, i16 percent);
 
 void DrainPool(CurMax* pool, i32 amount);
 

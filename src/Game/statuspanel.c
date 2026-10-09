@@ -610,7 +610,7 @@ static i16 DrawStatBar(
     i16 equipment,
     GZ_ENUM_PARAM(StatBarRows, i16) band
 ) {
-    i32 total = ClampSum100(base, bonus, equipment);
+    i32 total = ClampCharacterStatSum(base, bonus, equipment);
     i16 offset;
 
     if (base < 50) {

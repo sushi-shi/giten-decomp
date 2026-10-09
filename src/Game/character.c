@@ -543,7 +543,7 @@ i32 CalcMaxMp(CharacterCore* character) {
 }
 
 // Codegen constraint: the operand order of CalcWeaponPowerStat, CalcMagicAccuracyStat,
-// CalcMagicEvasionStat and ScalePercent999 shifts with the number of declarations
+// CalcMagicEvasionStat and ScaleBattleStatPercent shifts with the number of declarations
 // this unit sees; memset comes from <memory.h> (<string.h> breaks
 // CalcWeaponPowerStat), and a declaration added to an included header needs a
 // recheck of all four.
@@ -613,8 +613,8 @@ void ChangePool(CurMax* pool, i32 amount) {
 }
 
 RVA(0x0003d160, 0x30)
-i32 ClampTo999(i16 value) {
-    return max(min(value, 999), 1);
+i32 ClampBattleStatValue(i16 value) {
+    return max(min(value, BATTLE_STAT_MAX), BATTLE_STAT_MIN);
 }
 
 // Derived values built step by step from the eleven stats, rounded and
@@ -625,7 +625,7 @@ i32 StatBlend80(i16* stats, i16 level) {
     double value = stats[STAT_DEXTERITY] * 0.5;
     value -= stats[STAT_INTUITION] * -0.25;
     value *= sqrt(level);
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d1f0, 0x4f)
@@ -633,7 +633,7 @@ i32 StatBlend57(i16* stats, i16 level) {
     double value = stats[STAT_STRENGTH] * 0.25;
     value *= sqrt(level);
     value += stats[STAT_AGILITY];
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d240, 0x75)
@@ -642,7 +642,7 @@ i32 CalcPhysicalDefenseStat(i16* stats, i16 bonus) {
     value -= stats[STAT_STRENGTH] * -0.25;
     value -= stats[STAT_MENTAL_STRENGTH] * -0.1;
     value += bonus;
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d2c0, 0x7b)
@@ -653,14 +653,14 @@ i32 CalcGunAccuracyStat(i16* stats, i16 bonus, i16 extra) {
     if (extra > 0) {
         value += extra * 2 + 10;
     }
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d340, 0x41)
 i32 CalcGunEvasionStat(i16* stats) {
     double value = stats[STAT_PROTECTION] + stats[STAT_INTUITION];
     value *= 0.4;
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d390, 0x5b)
@@ -669,7 +669,7 @@ i32 CalcWeaponAccuracyStat(i16* stats, i16 bonus) {
     value *= 0.5;
     value += bonus;
     value += stats[STAT_STRENGTH];
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d3f0, 0x80)
@@ -681,7 +681,7 @@ i32 CalcWeaponPowerStat(i16* stats, i16 bonus, i16 level, i16 penalty) {
     if (level >= 0x20) {
         value -= penalty * -0.15;
     }
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 RVA(0x0003d470, 0x5a)
@@ -690,7 +690,7 @@ i32 CalcWeaponEvasionStat(i16* stats, i16 bonus) {
     value *= 0.4;
     value += stats[STAT_AGILITY];
     value += bonus;
-    return ClampTo999(RoundToShort(value));
+    return ClampBattleStatValue(RoundToShort(value));
 }
 
 // Derived values from pairs of an eleven-stat array, clamped to 1..999. CalcMagicAccuracyStat
@@ -700,25 +700,25 @@ i32 CalcWeaponEvasionStat(i16* stats, i16 bonus) {
 RVA(0x0003d4d0, 0x1e)
 i32 CalcMagicAccuracyStat(i16* stats, i16 bonus) {
     i16 sum = stats[STAT_INTELLIGENCE] + stats[STAT_MAGIC];
-    return ClampTo999(sum / 2);
+    return ClampBattleStatValue(sum / 2);
 }
 
 RVA(0x0003d4f0, 0x17)
 i32 CalcMagicPowerStat(i16* stats, i16 amount) {
-    return ClampTo999(stats[STAT_MAGIC] + amount);
+    return ClampBattleStatValue(stats[STAT_MAGIC] + amount);
 }
 
 RVA(0x0003d510, 0x1e)
 i32 CalcMagicEvasionStat(i16* stats, i16 bonus) {
     i16 sum = stats[STAT_PROTECTION] + stats[STAT_INTELLIGENCE];
-    return ClampTo999(sum / 2);
+    return ClampBattleStatValue(sum / 2);
 }
 
 RVA(0x0003d530, 0x24)
 i32 CalcMagicDefenseStat(i16* stats, i32 amount) {
     i16 sum = stats[STAT_MENTAL_STRENGTH] + stats[STAT_PROTECTION];
     i32 average = sum / 2;
-    return ClampTo999(average + amount);
+    return ClampBattleStatValue(average + amount);
 }
 
 // Recomputes a character's 24 battle stats from its total stats and the
@@ -777,7 +777,8 @@ void RecalcDerivedStats(CharacterCore* character) {
         bonuses[BATTLE_STAT_GUN_ACCURACY],
         GetBattleStatBase(character, BATTLE_STAT_GUN_LEVEL)
     );
-    character->battleStats[BATTLE_STAT_GUN_POWER] = ClampTo999(bonuses[BATTLE_STAT_GUN_POWER]);
+    character->battleStats[BATTLE_STAT_GUN_POWER] =
+        ClampBattleStatValue(bonuses[BATTLE_STAT_GUN_POWER]);
     character->battleStats[BATTLE_STAT_GUN_EVASION] = CalcGunEvasionStat(stats);
     character->battleStats[BATTLE_STAT_GUN_DEFENSE] =
         GetBattleStatBase(character, BATTLE_STAT_WEAPON_DEFENSE);
@@ -834,73 +835,103 @@ void ApplyStatFlags(CharacterCore* character) {
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_ACCURACY,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_ACCURACY), 50)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_ACCURACY),
+                BATTLE_STAT_SCALE_HALF
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_EVASION,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_EVASION), 50)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_EVASION),
+                BATTLE_STAT_SCALE_HALF
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_GUN_ACCURACY,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_GUN_ACCURACY), 50)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_GUN_ACCURACY),
+                BATTLE_STAT_SCALE_HALF
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_GUN_EVASION,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_GUN_EVASION), 50)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_GUN_EVASION),
+                BATTLE_STAT_SCALE_HALF
+            )
         );
     }
     if (TestCharacterFlag(character, ACTOR_FLAG_MOON_ACCURACY_EVASION_UP) == true) {
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_ACCURACY,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_ACCURACY), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_ACCURACY),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_EVASION,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_EVASION), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_EVASION),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_GUN_ACCURACY,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_GUN_ACCURACY), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_GUN_ACCURACY),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_GUN_EVASION,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_GUN_EVASION), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_GUN_EVASION),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
     }
     if (TestCharacterFlag(character, ACTOR_FLAG_MAX_HP_DOUBLE_WEAPON_BOOST) == true) {
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_POWER,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_POWER), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_POWER),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
         SetBattleStatShown(
             character,
             BATTLE_STAT_WEAPON_DEFENSE,
-            ScalePercent999(GetBattleStatShown(character, BATTLE_STAT_WEAPON_DEFENSE), 150)
+            ScaleBattleStatPercent(
+                GetBattleStatShown(character, BATTLE_STAT_WEAPON_DEFENSE),
+                BATTLE_STAT_SCALE_BOOST
+            )
         );
     }
 }
 
 RVA(0x0003dbe0, 0x28)
-i32 ScalePercent999(i16 value, i16 percent) {
-    return ClampTo999(value * percent / 100);
+i32 ScaleBattleStatPercent(i16 value, i16 percent) {
+    return ClampBattleStatValue(value * percent / BATTLE_STAT_SCALE_PERCENT_BASE);
 }
 
 RVA(0x0003dc10, 0x2e)
-i32 ClampTo100(i16 value) {
-    return max(min(value, 100), 1);
+i32 ClampCharacterStatValue(i16 value) {
+    return max(min(value, CHARACTER_STAT_MAX), CHARACTER_STAT_MIN);
 }
 
 RVA(0x0003dc40, 0x1a)
-i32 ClampSum100(i16 a, i16 b, i16 c) {
-    return ClampTo100(c + b + a);
+i32 ClampCharacterStatSum(i16 a, i16 b, i16 c) {
+    return ClampCharacterStatValue(c + b + a);
 }
 
 // Recomputes each stat's total (base, equipment and bonus, modifiers; 1..100);
@@ -911,8 +942,11 @@ i16 RecalcStatTotals(StatBlock* stats) {
     i16 i;
     i16 total;
     for (i = 0; i < STAT_COUNT; i++) {
-        total =
-            ClampSum100(stats->base[i], stats->equipment[i] + stats->bonus[i], stats->modifiers[i]);
+        total = ClampCharacterStatSum(
+            stats->base[i],
+            stats->equipment[i] + stats->bonus[i],
+            stats->modifiers[i]
+        );
         if (total != stats->total[i]) {
             changed++;
         }
@@ -984,7 +1018,7 @@ void UpdateStatTotals(StatBlock* stats) {
     i16 sum;
     for (i = 0; i < STAT_COUNT; i++) {
         sum = stats->base[i] + stats->bonus[i] + stats->modifiers[i] + stats->equipment[i];
-        stats->total[i] = ClampTo100(sum / 2);
+        stats->total[i] = ClampCharacterStatValue(sum / 2);
     }
 }
 

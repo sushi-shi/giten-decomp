@@ -982,11 +982,10 @@ src/Game/character.c	EmptyPoolMask	*	*	*	pools: half of the maximum, pool states
 src/Game/character.c	DrainPool	*	*	*	pools: half of the maximum, pool states 0..2, no floor, no cap (0xffff), nothing drained or filled
 src/Game/character.c	FillPool	*	*	*	pools: half of the maximum, pool states 0..2, no floor, no cap (0xffff), nothing drained or filled
 src/Game/character.c	StatBlend*	*	*	*	derived-stat blend weights
-src/Game/character.c	ScalePercent999	100	*	*	percent scaling
 src/Game/character.c	*StatModifiers	0	*	*	a cleared stat modifier
 src/Game/character.c	ApplyItemStatBonuses	0	*	*	bonuses cleared before they are summed
 src/Game/character.c	GemItemId	-1	*	*	no gem attached
-src/Game/character.c	UpdateStatTotals	2	*	*	@identity-TODO: ClampTo100's argument 2
+src/Game/character.c	UpdateStatTotals	2	*	*	One half of the signed native word aggregate of base, bonus, modifiers and equipment, followed by the separate one-through-one-hundred character-stat clamp. Preserve narrowing of the four-term sum before division, signed truncation and caller conversion; two is not a clamp argument.
 src/Game/character.c	*Alignment*	*	*	*	alignment: levels within -127..127 and classes split at -42 and 42 (-1, 0, 1); the affinity's sides and sums
 src/Game/character.c	*PartySlotSelection	*	*	*	@identity-TODO: party-slot polls: 1 picked, -1 cancelled, 0 still open; the text plane's highlight mode 0, columns 0 and 39, three columns per slot
 src/Game/character.c	RedrawPartyStatus	*	*	*	@identity-TODO: no swap (-1) or a swap (-2) pending; no selected slot
@@ -1143,7 +1142,7 @@ src/Game/fusion.c	CommitPairFusion	0	*	*	@identity-TODO: the first slot and flag
 src/Game/fusion.c	RunTripleFusion	*	*	*	@identity-TODO: the scratch slot 13; no third slot
 src/Game/fusion.c	RunPairFusion	*	*	*	@identity-TODO: no third slot; flag 0
 src/Game/fusion.c	SortFusionSlots	0	*	*	the first slot
-src/Game/fusion.c	InheritFusionStat	4	*	*	One quarter of the nonnegative native word difference between source and result base stats, added to the result before ClampTo100. Preserve word narrowing, the negative-difference guard and integer truncation; this is not one quarter of the whole parent stat.
+src/Game/fusion.c	InheritFusionStat	4	*	*	One quarter of the nonnegative native word difference between source and result base stats, added to the result before ClampCharacterStatValue. Preserve word narrowing, the negative-difference guard and integer truncation; this is not one quarter of the whole parent stat.
 src/Game/fusion.c	AcquireFusionSelectionMode	1	*	*	@identity-TODO: SavePaletteState's mode 1
 src/Game/fusion.c	ApplyFusionRankChange	*	*	*	@identity-TODO: rank-change kinds 3 and 4; FindNextOfRace's wrap flag 1
 src/Game/fusion.c	CloseFusionPreview	1	*	*	a nested status screen
