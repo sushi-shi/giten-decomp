@@ -1523,3 +1523,24 @@ value uses the composed check, while zero checks only mode permission through
 the shared skill view. It counts matching list entries rather than unique
 skills, performs no payment, and does not include the separate condition or
 character-lock checks. The party picker requests the composed check.
+
+## Shared skill view and field accessors
+
+`GetSkillView` overwrites one shared twenty-six-byte view on every call and
+returns a borrowed pointer to it. Its name and description point into separate
+shared buffers, each sized by `SKILL_VIEW_TEXT_CAPACITY`. These are the retained
+256-byte storage extents, not enforced string-length limits: both copies use
+unbounded `strcpy`. A later call overwrites the view and both strings.
+
+The native initial copy spans all twenty-six bytes, including the pointer
+slots that are then overwritten. Preserve that copy even when its effective
+source is the twenty-byte cached header. Parameters come from the effective
+cached-or-table header; text is independently selected from the table tail.
+The operation neither creates an owned view nor changes which skill is cached.
+
+The separate accessors also read the effective header. `GetSkillKind` returns
+the low six bits as a native dword, `GetSkillMode` returns the high two bits as
+a word, and family/level getters zero-extend their stored bytes to words.
+Known enum names do not add validation: unknown stored values remain
+unchanged. These getters do not populate the cache, mutate records, or require
+the shared menu view.

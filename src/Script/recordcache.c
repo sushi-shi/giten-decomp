@@ -24,6 +24,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(SkillViewTextCapacity)
+    SKILL_VIEW_TEXT_CAPACITY = 256
+GZ_ENUM_CONST_END(SkillViewTextCapacity)
+
 GZ_ENUM_CONST_BEGIN(AreaSkillPermissionMask)
     AREA_SKILL_TRAVEL_ALLOWED = 1
 GZ_ENUM_CONST_END(AreaSkillPermissionMask)
@@ -54,7 +58,7 @@ DATA(0x00069108)
 i16 g_cachedRecordId = SKILL_ID_NONE;
 
 DATA(0x00080d38)
-static char s_skillViewName[0x100] = {0};
+static char s_skillViewNameBuffer[SKILL_VIEW_TEXT_CAPACITY] = {0};
 
 DATA(0x00080e38)
 static SkillHeader s_cachedSkill = {0};
@@ -66,7 +70,7 @@ DATA(0x00080ed0)
 static SkillView s_skillView = {0};
 
 DATA(0x00080ef0)
-static char s_skillViewDescription[0x100] = {0};
+static char s_skillViewDescriptionBuffer[SKILL_VIEW_TEXT_CAPACITY] = {0};
 
 // The stacked script states, newest first.
 DATA(0x00080ff0)
@@ -549,13 +553,13 @@ CheckSkillAvailability(i16 id, CharacterCore* character) {
     return CheckSkillArea(id);
 }
 
-// The skill `id` as a view whose name and description are copies.
+// Borrowed shared view; the next call overwrites its parameters and text.
 RVA(0x0002e690, 0x8f)
 SkillView* GetSkillView(i16 id) {
     // The copy spans the text-pointer slots; both are overwritten below.
     memcpy(&s_skillView, GetSkillHeader(id), sizeof(s_skillView));
-    s_skillView.name = strcpy(s_skillViewName, GetSkillName(id));
-    s_skillView.description = strcpy(s_skillViewDescription, GetSkillDescription(id));
+    s_skillView.name = strcpy(s_skillViewNameBuffer, GetSkillName(id));
+    s_skillView.description = strcpy(s_skillViewDescriptionBuffer, GetSkillDescription(id));
     return &s_skillView;
 }
 

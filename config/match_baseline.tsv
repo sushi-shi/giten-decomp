@@ -1603,7 +1603,7 @@ recordcache	_GetSkillMessage	100.0000	100.0000	3	ast4:efff4e8e49f4	0x2e4e0	100.0
 recordcache	_GetSkillMode	100.0000	100.0000	3	ast4:7f4485d26705	0x2e740	100.0000	
 recordcache	_GetSkillName	100.0000	100.0000	3	ast4:f60f0d28da3c	0x2e410	100.0000	
 recordcache	_GetSkillTableHeader	100.0000	100.0000	3	ast4:1141255a1821	0x2e430	100.0000	
-recordcache	_GetSkillView	100.0000	100.0000	3	ast4:683cd6faf33b	0x2e690	100.0000	
+recordcache	_GetSkillView	100.0000	100.0000	4	ast4:f658bb9c4c49	0x2e690	100.0000	
 recordcache	_HighestAffiliatedSkillLevel	100.0000	100.0000	6	ast4:f4bfbf364348	0x2e1e0	100.0000	
 recordcache	_InitWordList	100.0000	100.0000	2	ast4:e42544478d7c	0x2dbf0	100.0000	
 recordcache	_LearnLevelSkill	100.0000	100.0000	11	ast4:526d2bc78b00	0x2e000	100.0000	
