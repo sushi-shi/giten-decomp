@@ -659,6 +659,16 @@ changes reach the endpoint and a sixteenth expiry completes the fade.
 Preserve the signed word countdown and unchecked zero/negative interval
 behavior. The script direction commands alone enforce their minimum interval.
 
+The game helpers push asynchronous states and return immediately.
+`StartScreenFadeAndPushWait` calls the platform starter before pushing its
+fade wait; `PushWaitAndStartScreenFade` reverses those operations.
+`QueueScreenFadeAndWait` pushes the wait, then a screen-fade request state
+whose phase and step hold the raw mode and interval. `RunScreenFadeState`
+copies those words, pops the request and attempts the start. Preserve these
+orders and the distinct immediate/queued paths, including ignored start
+requests. The wait's zero mask/count payloads are unused by its fade branch,
+and the native Windows wait pusher never reads its fourth argument.
+
 The alpha endpoints and increment belong to `ScreenFadeAlphaFormula`; the
 RGB components and signed mode threshold belong to `ScreenFadeColorSelection`.
 Equal alpha and RGB values do not establish one domain. The direction macro's

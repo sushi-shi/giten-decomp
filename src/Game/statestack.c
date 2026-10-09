@@ -1343,7 +1343,7 @@ b16 RunCellScene(void) {
             ClearTextPlane(g_infoPlane);
             LockStatusRedraw(true);
             RedrawScreen(1, 0);
-            StartScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_FROM_BLACK, 1);
             return true;
         case CELL_SCENE_RUN_SCRIPT:
             NextGamePhase();
@@ -1355,7 +1355,7 @@ b16 RunCellScene(void) {
             break;
         case CELL_SCENE_FADE_OUT:
             NextGamePhase();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             break;
         case CELL_SCENE_RETURN_FIELD:
             s_sceneDirty = false;
@@ -1486,7 +1486,7 @@ b16 RunFrozenFieldScene(void) {
             if (g_worldMapRequest < WORLD_MAP_REQUEST_NONE
                 || g_worldMapRequest > WORLD_MAP_REQUEST_NONE) {
                 SetGameState(GAME_STATE_FIELD_EXPLORATION);
-                StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+                StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             }
             s_sceneHold = 0;
             RestoreScreenState(s_sceneScreenState);
@@ -1515,7 +1515,7 @@ b16 RunPictureTransition(void) {
         case PICTURE_TRANSITION_FADE_OUT:
             NextGamePhase();
             LockStatusRedraw(true);
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             break;
         case PICTURE_TRANSITION_SHOW_PICTURE:
             NextGamePhase();
@@ -1533,7 +1533,7 @@ b16 RunPictureTransition(void) {
             LockStatusRedraw(false);
             s_scenePaletteState = RestorePaletteState(s_scenePaletteState, true);
             SetGameState(GAME_STATE_FIELD_EXPLORATION);
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             s_sceneHold = 0;
             break;
     }
@@ -1557,7 +1557,7 @@ b16 RunBackgroundScene(void) {
             ClearTextPlane(g_infoPlane);
             SetInfoBarLayout(0);
             RedrawScreen(0, 1);
-            StartScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_FROM_BLACK, 1);
             return true;
         case BACKGROUND_SCENE_RUN_SCRIPT:
             NextGamePhase();
@@ -1569,7 +1569,7 @@ b16 RunBackgroundScene(void) {
             break;
         case BACKGROUND_SCENE_FADE_OUT:
             NextGamePhase();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             break;
         case BACKGROUND_SCENE_RESTORE:
             s_sceneDirty = false;
@@ -1831,7 +1831,7 @@ b16 RunLevelUp(void) {
                 case LEVEL_UP_CLOSE_FADE:
                     NextGameStep();
                     s_pointPrompt = CloseTextWindow(s_pointPrompt);
-                    PushScreenFade(SCREEN_FADE_TO_BLACK, 1);
+                    QueueScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
                     PushWaitState(WAIT_INPUT, WAIT_ON_ANY_INPUT, 0xffff, 0);
                     s_statWindow = CloseTextWindow(s_statWindow);
                     DrawStatusVitals(s_levelUpSlot);
@@ -1862,7 +1862,7 @@ b16 RunLevelUp(void) {
             if (!IsHumanCharacter(member)) {
                 NextGamePhase();
             }
-            FadeScreenAndWait(SCREEN_FADE_FROM_BLACK, 1);
+            PushWaitAndStartScreenFade(SCREEN_FADE_FROM_BLACK, 1);
             return false;
         case LEVEL_UP_PHASE_SKIP:
             NextGamePhase();
@@ -2304,7 +2304,7 @@ b16 RunWorldMap(void) {
             SetInfoBarLayout(0);
             RedrawScreen(0, 1);
             FlushStatusRedraw(true);
-            StartScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_FROM_BLACK, 1);
             return true;
         case WORLD_MAP_PHASE_LOAD_BLOCKS:
             NextGamePhase();
@@ -2392,7 +2392,7 @@ b16 RunWorldMap(void) {
                 SetGamePhase(WORLD_MAP_PHASE_LEAVE_FOR_STATE);
                 s_traveling = false;
                 SetGameStep(GAME_STATE_BACKGROUND_SCENE);
-                StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+                StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
                 return false;
             }
             if (RollWorldMapEncounter(g_worldMapX, g_worldMapY) > 0) {
@@ -2402,13 +2402,13 @@ b16 RunWorldMap(void) {
                 g_party.field.pos.direction = VIEW_NORTH;
                 SetGamePhase(WORLD_MAP_PHASE_LEAVE_FOR_STATE);
                 SetGameStep(GAME_STATE_FIELD);
-                StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+                StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
                 return false;
             }
             break;
         case WORLD_MAP_PHASE_FADE_OUT:
             NextGamePhase();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             return false;
         case WORLD_MAP_PHASE_CLOSE:
             SetWorldMapActive(0);

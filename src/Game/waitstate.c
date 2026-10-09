@@ -71,25 +71,25 @@ void PushWaitState(
 
 RVA(0x0001a960, 0x25)
 b16 RunScreenFadeState(void) {
-    GZ_ENUM_LOCAL(ScreenFadeMode, i16) kind = GetGamePhase();
-    i16 speed = GetGameStep();
+    GZ_ENUM_LOCAL(ScreenFadeMode, i16) mode = GetGamePhase();
+    i16 framesPerAlphaStep = GetGameStep();
     ReturnFromGameState();
-    StartScreenFade(kind, speed);
+    StartScreenFade(mode, framesPerAlphaStep);
     return false;
 }
 
 RVA(0x0001a990, 0x30)
-void PushScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) kind, i16 speed) {
+void QueueScreenFadeAndWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep) {
     PushWaitState(WAIT_FADE, 0, 0, -1);
     PushGameState(GAME_STATE_SCREEN_FADE);
-    SetGamePhase(kind);
-    SetGameStep(speed);
+    SetGamePhase(mode);
+    SetGameStep(framesPerAlphaStep);
 }
 
 RVA(0x0001a9c0, 0x23)
-void FadeScreenAndWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) kind, i16 speed) {
+void PushWaitAndStartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep) {
     PushWaitState(WAIT_FADE, 0, 0, -1);
-    StartScreenFade(kind, speed);
+    StartScreenFade(mode, framesPerAlphaStep);
 }
 
 RVA(0x0001a9f0, 0x41)

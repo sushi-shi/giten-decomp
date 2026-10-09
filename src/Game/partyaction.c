@@ -1496,9 +1496,9 @@ b16 RunFieldEncounter(void) {
         case FIELD_ENCOUNTER_PHASE_LEVEL_UPS:
             if (GrantBattleRewards()) {
                 CloseMessageWindow();
-                PushScreenFade(SCREEN_FADE_FROM_BLACK, 1);
+                QueueScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
                 PushGameState(GAME_STATE_LEVEL_UP);
-                PushScreenFade(SCREEN_FADE_TO_BLACK, 1);
+                QueueScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
                 PushWaitState(WAIT_INPUT_OR_FRAMES, WAIT_ON_ANY_INPUT, 0x50, -1);
                 ShowPendingLevelUpMessage(g_scratchBuffer);
                 return false;
@@ -1598,7 +1598,7 @@ b16 RunFieldState(void) {
                     return FlushFieldScreen();
                 case FIELD_ENCOUNTER_STEP_START:
                     NextGamePhase();
-                    StartScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
+                    StartScreenFadeAndPushWait(SCREEN_FADE_FROM_BLACK, 1);
                     break;
             }
             break;
@@ -1683,9 +1683,9 @@ b16 RunFieldState(void) {
         case FIELD_ENCOUNTER_PHASE_LEVEL_UPS:
             if (GrantBattleRewards()) {
                 CloseMessageWindow();
-                PushScreenFade(SCREEN_FADE_FROM_BLACK, 1);
+                QueueScreenFadeAndWait(SCREEN_FADE_FROM_BLACK, 1);
                 PushGameState(GAME_STATE_LEVEL_UP);
-                PushScreenFade(SCREEN_FADE_TO_BLACK, 1);
+                QueueScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
                 PushWaitState(WAIT_INPUT_OR_FRAMES, -1, 0x50, -1);
                 ShowPendingLevelUpMessage(g_scratchBuffer);
                 return false;
@@ -1713,7 +1713,7 @@ b16 RunFieldState(void) {
             SetFieldMenuMode(FIELD_MENU_NO_FIGHT_TALK_MAPPING);
             ReleaseFieldImage();
             s_fieldPaletteState = RestorePaletteState(s_fieldPaletteState, true);
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             break;
     }
     return FlushFieldScreen();

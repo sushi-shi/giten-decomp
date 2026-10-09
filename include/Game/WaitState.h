@@ -31,14 +31,15 @@ void PushWaitState(
     i16 unused
 );
 
-static __inline void StartScreenFadeAndWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) kind, i16 speed) {
-    StartScreenFade(kind, speed);
+static __inline void
+StartScreenFadeAndPushWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep) {
+    StartScreenFade(mode, framesPerAlphaStep);
     PushWaitState(WAIT_FADE, 0, 0, -1);
 }
 
-void PushScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) kind, i16 speed);
+void QueueScreenFadeAndWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep);
 
-void FadeScreenAndWait(GZ_ENUM_PARAM(ScreenFadeMode, i16) kind, i16 speed);
+void PushWaitAndStartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep);
 
 // Opens a text plane and pushes the state that waits for input, then closes it.
 i16 PushMessageBox(i16 window, const char* text);

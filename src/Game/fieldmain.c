@@ -769,7 +769,7 @@ b16 RunFieldExploration(void) {
                 PlaySoundEffect(s_pendingSound);
                 s_pendingSound = 0;
             }
-            FadeScreenAndWait(SCREEN_FADE_FROM_BLACK, 1);
+            PushWaitAndStartScreenFade(SCREEN_FADE_FROM_BLACK, 1);
             if (g_party.field.pos.area == MAP_AREA_CHIYODA_LINE && g_party.field.pos.level == 3
                 && g_party.field.pos.x == 5 && g_party.field.pos.y == 0) {
                 SaveFieldPosition();
@@ -788,7 +788,7 @@ b16 RunFieldExploration(void) {
             if (GrantBattleRewards()) {
                 SetGamePhase(FIELD_PHASE_ENTER_CELL);
                 PushGameState(GAME_STATE_LEVEL_UP);
-                PushScreenFade(SCREEN_FADE_TO_BLACK, 1);
+                QueueScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
                 PushWaitState(WAIT_INPUT_OR_FRAMES, WAIT_ON_ANY_INPUT, 0x50, -1);
                 ShowPendingLevelUpMessage(g_scratchBuffer);
                 s_eventRunning = false;
@@ -918,7 +918,7 @@ b16 RunFieldExploration(void) {
         case FIELD_PHASE_FADE_TO_RETURN_POINT:
             s_eventRunning = false;
             NextGamePhase();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             g_party.savedDirection = -1;
             g_worldMapRequest = WORLD_MAP_REQUEST_NONE;
             return FlushFieldScreen();
@@ -961,7 +961,7 @@ b16 RunFieldExploration(void) {
         case FIELD_PHASE_FADE_TO_WORLD_MAP:
             s_eventRunning = false;
             NextGamePhase();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             return FlushFieldScreen();
         case FIELD_PHASE_CLOSE:
             ClearLayerSurface(SCREEN_LAYER_AUTOMAP);
@@ -1035,7 +1035,7 @@ void RunCellEvent(void) {
             PushGameState(GAME_STATE_CELL_SCENE);
             RevealAutomapRoom(g_party.field.pos.x, g_party.field.pos.y);
             CancelFieldMap();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             ExchangeObjectsHidden(true);
             break;
         case CELL_EVENT_WORLD_EXIT:
@@ -1150,7 +1150,7 @@ void RunCellEvent(void) {
             SetSceneScriptFromCell(SCENE_CELL_FADE_SCRIPT_OFFSET, SCENE_CELL_FADE_ENTRY_OFFSET);
             PushGameState(GAME_STATE_CELL_SCENE);
             CancelFieldMap();
-            StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);
+            StartScreenFadeAndPushWait(SCREEN_FADE_TO_BLACK, 1);
             ExchangeObjectsHidden(true);
             MarkSceneDirty();
             break;
