@@ -482,7 +482,7 @@ void SetReturnPoint(
     s_returnDirection = direction;
     s_leaveToReturnPoint = true;
     ResetFieldObjects();
-    SetSelectedHotspot(-1);
+    SetSelectedHotspot(HOTSPOT_NONE);
 }
 
 RVA(0x000128e0, 0xc)
@@ -1156,7 +1156,7 @@ void RunCellEvent(void) {
 // Sets the return point to the party's cell and preserves area and level
 // event flags when that point is re-entered.
 RVA(0x00013a80, 0x3e)
-void ReturnToCurrentCell(void) {
+void RequestReturnToCurrentCell(void) {
     SetReturnPoint(
         g_party.field.pos.area,
         g_party.field.pos.level,
@@ -1164,7 +1164,7 @@ void ReturnToCurrentCell(void) {
         g_party.field.pos.y,
         g_party.field.pos.direction
     );
-    SetAreaFlagPreservation(1, 1);
+    SetAreaFlagPreservation(true, true);
 }
 
 // Allocates the object event states (one byte per event) once and clears

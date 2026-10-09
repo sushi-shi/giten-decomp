@@ -202,7 +202,7 @@ i16 LoadGame(i16 slot, b16 keepField) {
         }
     }
     g_loadedBefore = false;
-    ReturnToCurrentCell();
+    RequestReturnToCurrentCell();
     return errors;
 }
 

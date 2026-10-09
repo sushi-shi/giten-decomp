@@ -102,7 +102,7 @@ DATA(0x0007d640)
 static u8 s_areaRecord[0x2800] = {0};
 
 // One-shot preservation of event flags across the next area or level load.
-// SetAreaFlagPreservation accepts -1 to keep either mode unchanged.
+// SetAreaFlagPreservation accepts FLAG_PRESERVATION_KEEP for either mode.
 DATA(0x0007fe40)
 static i16 s_preserveAreaFlags = 0;
 
@@ -329,12 +329,12 @@ i16 LoadClock(FILE* fp) {
 }
 
 RVA(0x00020fc0, 0x23)
-void SetAreaFlagPreservation(i16 area, i16 level) {
-    if (area != -1) {
-        s_preserveAreaFlags = area;
+void SetAreaFlagPreservation(i16 preserveAreaFlags, i16 preserveLevelFlags) {
+    if (preserveAreaFlags != FLAG_PRESERVATION_KEEP) {
+        s_preserveAreaFlags = preserveAreaFlags;
     }
-    if (level != -1) {
-        s_preserveLevelFlags = level;
+    if (preserveLevelFlags != FLAG_PRESERVATION_KEEP) {
+        s_preserveLevelFlags = preserveLevelFlags;
     }
 }
 
@@ -471,11 +471,7 @@ void RespawnAreaActors(void) {
     SetRebuildRoom(0);
 }
 
-// Selects level `level` of the area map (0 when out of range): when it
-// changes (or with `force`), resets the field memory, the flag banks (unless
-// their preservation is requested), the field and wall textures and respawns the actors;
-// then wraps the party into the map, plays the level music and switches the
-// automap level.
+// Native selection checks only the upper level bound; negative inputs persist.
 RVA(0x000212a0, 0x100)
 void SelectAreaLevel(i16 level, i16 force) {
     if (level >= g_areaMap->levelCount) {
@@ -491,8 +487,8 @@ void SelectAreaLevel(i16 level, i16 force) {
         s_preserveLevelFlags = 0;
         ResetFieldObjects();
         ResetFieldScene();
-        if (g_areaLevel->wallSet != 0xff) {
-            LoadWallTextures(g_areaLevel->wallSet, g_areaLevel->wallVariant);
+        if (g_areaLevel->wallSet != WALL_TEXTURE_KEEP_CURRENT) {
+            LoadRoomWallTexture(g_areaLevel->wallSet, g_areaLevel->wallVariant);
         }
         RespawnAreaActors();
     }

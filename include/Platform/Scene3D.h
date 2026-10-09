@@ -30,8 +30,7 @@ extern D3DRECT g_viewClearRect;
 // The FIGHT banner (w\fight.bmp, 224x48), drawn above the scene at x 208.
 extern Picture g_fightBannerPicture;
 
-// @identity-TODO: set when the billboards keep full brightness; its setter
-// is unrecovered.
+// The room-wall selector sets the full-bright rendering and fog mode.
 extern b32 g_fixedLighting;
 
 // The direction the party faces (0..3).

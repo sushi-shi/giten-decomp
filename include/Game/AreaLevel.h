@@ -6,24 +6,24 @@
 #include <EnumDomain.h>
 #include <Enums.h>
 #include <Game/MapArea.h>
+#include <Gfx/TextureLoad.h>
 #include <Ints.h>
 
 struct MapSpawn;
+
+GZ_ENUM_CONST_BEGIN(FlagPreservationControls)
+    FLAG_PRESERVATION_KEEP = -1
+GZ_ENUM_CONST_END(FlagPreservationControls)
 
 // The area-level switch (areamap.c) and its callees. Codegen constraint: kept
 // apart from <Game/FieldMap.h> (field.c's RunFieldEncounter) and
 // <Game/AreaMap.h> (reached by winmain through Platform/GameApi.h).
 
-GZ_ENUM_BEGIN(WallTextureKind)
-    WALL_TEXTURE_UNLIT = 6,
-    WALL_TEXTURE_MAP_OVERRIDE = 10
-GZ_ENUM_END(WallTextureKind)
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-    void SetAreaFlagPreservation(i16 area, i16 level);
+    void SetAreaFlagPreservation(i16 preserveAreaFlags, i16 preserveLevelFlags);
     void SelectAreaLevel(i16 level, i16 force);
 
     void SpawnMapObjects(i16 cellCode);
@@ -44,9 +44,6 @@ extern "C" {
 
     // Clears the 0x100-byte field memory (unless it is kept).
     void ResetFieldMemory(void);
-
-    RVA_DECL(0x00057e80)
-    void LoadWallTextures(GZ_ENUM_PARAM(WallTextureKind, i16) wallSet, i16 variant);
 
 #ifdef __cplusplus
 }

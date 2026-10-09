@@ -709,9 +709,9 @@ void LoadWorldMapOverlay(BmpFile* bmp, i16 slot) {
 }
 
 RVA(0x00057e80, 0x94)
-void LoadWallTextures(i16 wallSet, i16 variant) {
+void LoadRoomWallTexture(i16 wallSet, i16 variant) {
     DATA(0x0006ddc8)
-    static const char* s_wallTextureNames[16][4] = {
+    static const char* s_wallTextureNames[ROOM_WALL_SET_COUNT][ROOM_WALL_VARIANT_COUNT] = {
         {"w\\wall00_0.bmp", "w\\wall00_1.bmp", "w\\wall00_2.bmp", "w\\wall00_3.bmp"},
         {"w\\wall01_0.bmp", "w\\wall01_0.bmp", "w\\wall01_0.bmp", "w\\wall01_0.bmp"},
         {"w\\wall02_0.bmp", "w\\wall02_1.bmp", "w\\wall02_2.bmp", "w\\wall02_0.bmp"},
@@ -733,7 +733,7 @@ void LoadWallTextures(i16 wallSet, i16 variant) {
     u8 level;
     ReleaseTexture(&g_roomTexture);
     g_fixedLighting = false;
-    if ((wallSet & 0xf) == WALL_TEXTURE_UNLIT) {
+    if ((wallSet & ROOM_WALL_SET_MASK) == WALL_TEXTURE_UNLIT) {
         g_fixedLighting = true;
     }
     if (wallSet == WALL_TEXTURE_MAP_OVERRIDE) {
@@ -745,7 +745,11 @@ void LoadWallTextures(i16 wallSet, i16 variant) {
             return;
         }
     }
-    LoadTexture(&g_roomTexture, s_wallTextureNames[wallSet & 0xf][variant & 3], true);
+    LoadTexture(
+        &g_roomTexture,
+        s_wallTextureNames[wallSet & ROOM_WALL_SET_MASK][variant & ROOM_WALL_VARIANT_MASK],
+        true
+    );
 }
 
 RVA(0x00057f20, 0x112)

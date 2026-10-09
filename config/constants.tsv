@@ -1,3 +1,5 @@
+src/Gfx/bitmapio.cpp	LoadRoomWallTexture	1	*	*	Unsigned current-party map level must be greater than one for the Chiyoda Line wall-file override. This is a strict level threshold, independent of set and variant masks and the level being selected by the caller.
+src/Gfx/bitmapio.cpp	LoadRoomWallTexture	4	*	*	Unsigned current-party map level must be below four for the Hibiya Line wall-file override. Preserve the strict endpoint; this is not the four-variant table count or a closed level domain.
 src/Gfx/bitmapio.cpp	LoadWorldMapTile	1	*	*	Count minus one is the upper slot bound; the native loader deliberately has no lower slot check.
 src/Gfx/bitmapio.cpp	LoadWorldMapOverlay	1	*	*	Count minus one is the upper slot bound; retain negative-slot admission and keyed overlay behavior.
 src/Gfx/bitmapio.cpp	HitTestWorldMap	0	*	*	Signed layer-stack index zero is the valid lower bound; absent layers are negative.
@@ -702,7 +704,6 @@ src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0
 src/Gfx/bitmapio.cpp	*	*	*	*	BMP reading: 256-entry colour tables, 2 bytes per 16-bit pixel, fread/fseek results, the 640x328 view rectangle, six world-map tile slots (0..5), the diffuse material colour, and API arguments left 0
 src/Platform/joystick.cpp	*	*	*	*	joystick ranges: the axis centre (half the range) and a quarter-range dead zone; GetAsyncKeyState's down bit (0x8000); joystick 1 (id 0)
 src/Gfx/bitmapio.cpp	*	*	*	*	sprite placement: 8 pixels per column, one-slot shifts of the placement list, and demon images (0x2000..0x2fff) whose low nibble selects the half-size variant
-src/Gfx/bitmapio.cpp	LoadWallTextures	*	*	*	wall sets: the low nibble selects the set, levels 1..3 its variant
 src/Gfx/bitmapio.cpp	*	*	*	*	effect sprite geometry: 8-pixel columns, the 640x328 view and 640x480 screen, frame 0xfff (none), per-shot lateral and height offsets, and the 11/10 screen aspect
 src/Text/font.cpp	*	*	*	*	the Windows text-plane renderer: accessors answer 0 (lookups -1) for a missing plane, line or cell; 4-bit colour fields of text attributes; 8-pixel cells, 80 columns and glyph buffers; -1 for no highlight or no hit; hook values, header rows and line steps
 src/Gfx/bitmapio.cpp	CopySurfaceSquare	0	call-argument	StretchBlt(*	the source and destination origins (0, 0)
@@ -824,13 +825,12 @@ src/Game/clock.c	InitClock	*	*	*	the clock's pacing: a tick every 5 frames, 2 mi
 src/Game/clock.c	TickClock	*	*	*	60 minutes per hour, 24 hours per day
 src/Game/clock.c	ClearMoonFlags	*	*	*	the moon flag list: bank and index byte pairs ending at 0xff
 src/Game/clock.c	TickGameClock	*	*	*	24 ticks a round; a frame's tick advances the clock one minute
-src/Game/clock.c	SetAreaFlagPreservation	-1	*	*	-1 keeps the current area or level
 src/Game/clock.c	UnloadAreaMap	-1	*	*	no area loaded
 src/Game/clock.c	SpawnMapObjects	*	*	*	@identity-TODO: two spawn exceptions: Harajuku level 6 skips the spawn at (4, 0), Shan Shan City level 4 moves the one at (9, 2) to y 1; 0xff ends the spawn list; RaiseObjectEvent's clear/raise
 src/Game/clock.c	IsSpawnEnabled	*	*	*	a spawn's flag operand: bank 0xff always spawns; the negate bit and the bank's low bits
 src/Game/clock.c	BuildRoomMap	0	*	*	no room map built
 src/Game/clock.c	RespawnAreaActors	0	call-argument	*	@identity-TODO: room 0 rebuilt on respawn
-src/Game/clock.c	SelectAreaLevel	*	*	*	out-of-range levels select level 0; wall set 0xff keeps the loaded walls; the level-flag preservation is reset
+src/Game/clock.c	SelectAreaLevel	0	*	*	Zero replaces levels at or above the stored count, but negative signed levels are not rejected. Separately zero clears the one-use level-flag preservation word after changed/forced selection; identical unforced selection leaves that word untouched. The wall keep sentinel now has its own named policy.
 src/Game/clock.c	LoadAreaMap	*	*	*	the area record buffer size; the area-flag preservation is reset; Shinjuku Tocho's level 1 shows as basement floor 1
 src/Game/clock.c	DecodeAreaMap	*	*	*	area record layout: a word per level after a word header, 28-byte level entries, one-byte copies and the 0x2800-byte map block
 src/Game/clock.c	PlayLevelMusic	5	*	*	@identity-TODO: the five level-music slots
@@ -910,7 +910,6 @@ src/Script/scriptvars.c	Call*Name	*	call-argument	GetTextToken(*	the second memb
 src/Game/fieldmain.c	AdvancePartyMove	*	*	*	@identity-TODO: turn commands less 3 give quarter turns (3 = one left); door kinds and the named solid stop block a step that is not forward; a step takes 3..6 minutes; movement results are named
 src/Game/fieldmain.c	CommitPartyStep	3	*	*	a step takes 3 minutes
 src/Game/fieldmain.c	*AutoMove*	*	*	*	the auto-move queue: read position and capacity reset to 0, grown by one; 0xff ends it; -1 once it is empty
-src/Game/fieldmain.c	SetReturnPoint	-1	*	*	no selected hotspot
 src/Game/fieldmain.c	MovePartyTo	1	*	*	@identity-TODO: SetRebuildRoom's 1
 src/Game/fieldmain.c	SetReturnPointAhead	3	*	*	@identity-TODO: a three-quarter turn of the facing
 src/Game/fieldmain.c	FindExitDirection	*	*	*	the four sides; WALL_KIND_DOOR marks an exit, WALL_KIND_NONE an open side
@@ -918,7 +917,6 @@ src/Game/fieldmain.c	RunPendingTalk	*	*	*	@identity-TODO: talk: the pick window'
 src/Game/fieldmain.c	TickStepDamage	*	*	*	damage every third step: one point (-1) to each member
 src/Game/fieldmain.c	TickFieldSteps	*	*	*	three steps between field ticks
 src/Game/fieldmain.c	PollFieldCommand	*	*	*	@identity-TODO: no move (-1); RunMoveCommand's next phase 1
-src/Game/fieldmain.c	ReturnToCurrentCell	1	*	*	@identity-TODO: both flag banks preserved
 src/Game/fieldmain.c	*FieldMemory	*	*	*	field memory: 0x100 event bytes and 0x40 state words (0x20 bytes)
 src/Game/fieldmain.c	RaiseObjectEvent	0	trivial-function-literal	0 store event	out-of-range event ids fall back to the first event
 src/Game/fieldmain.c	QueueObjectEvent	0	trivial-function-literal	0 store event	out-of-range event ids fall back to the first event
