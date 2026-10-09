@@ -726,7 +726,7 @@ include/Game/AutomapData.h	GetAutomapLevelTableSize	4	*	*	four bytes per automap
 src/Platform/devicesettings.cpp	LoadDeviceSettings	0	call-argument	RegOpenKeyExA(*	RegOpenKeyEx's reserved options (0)
 include/Game/SkillUse.h	ClearAllBattleTallies	0	*	*	battle tallies start at 0
 include/Game/FieldView.h	ApplyFacingOffset	3	*	*	the four directions (a 2-bit value)
-include/Game/Attack.h	GetExceptionalAttackLuck	0.5	*	*	half the exceptional-attack value
+include/Game/Attack.h	GetExceptionalAttackLuckScore	0.5	*	*	Half the signed total intuition stat in native double precision, before adding the full signed total fortune stat. The helper returns a score without rounding; its callers apply separate random scaling and RoundToInt.
 include/Game/ActionWait.h	QueueActionWait	1	*	*remaining	a queued wait runs at least one more tick
 src/Script/scriptop.c	OpSaveDataCommand	1	*	*result	reading the summary always succeeds (script result 1)
 src/Script/scriptop.c	SetActorMode	*	*	*g_scriptRegs*	@identity-TODO: script register 0 set to 1 when an actor's mode changes
@@ -1308,9 +1308,7 @@ src/Game/partyaction.c	GetEquipmentHitModifier	1	trivial-function-literal	1 boun
 src/Game/partyaction.c	GetCombatantFacingDifference	0	trivial-function-literal	0 return	zero means no facing difference when both combatants are party members
 src/Game/partyaction.c	GetCombatantAttackRange	1	trivial-function-literal	1 bound pickTarget	a missing attack item uses one grid cell of reach
 src/Game/partyaction.c	GetCombatantAttackRange	1	trivial-function-literal	1 return	a missing attack item uses one grid cell of reach
-src/Game/partyaction.c	RollExceptionalAttack	13	arithmetic	operator + moonPhase	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls
-src/Game/partyaction.c	RollExceptionalAttack	14	arithmetic	operator %	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls
-src/Game/partyaction.c	RollExceptionalAttack	4	arithmetic	operator /	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls
+src/Game/partyaction.c	RollExceptionalAttack	4	arithmetic	operator /	Signed i32 moon-weight square divided by four before the strict random comparison. The weight ranges from one through fourteen; division truncates before the comparison. This is a probability threshold scale, not a quarter-turn direction, moon-phase count or percentage conversion.
 src/Game/partyaction.c	RollExceptionalAttack	0	trivial-function-literal	0 equality resistance	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls
 src/Game/partyaction.c	RollExceptionalAttack	-6	comparison-or-bound	operator != resistance	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls
 src/Game/partyaction.c	RollExceptionalAttack	0.01	arithmetic	compound assignment to value	@identity-TODO: moon-cycle formula and resistance exceptions; decimal factors convert percent rolls

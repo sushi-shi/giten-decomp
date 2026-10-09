@@ -1937,29 +1937,29 @@ i16 RollExceptionalAttack(
     i16 mode,
     i16 resistance
 ) {
-    i32 phase = GetExceptionalAttackPhase(g_clock.moonPhase);
+    i32 moonWeight = GetExceptionalAttackMoonWeight(g_clock.moonPhase);
     i16 modifier;
     i32 attack;
     i32 defense;
     double value;
-    if (phase * phase / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
+    if (moonWeight * moonWeight / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
         modifier = GetEquipmentHitModifier(attacker, target);
         if (!mode) {
-            value = GetExceptionalAttackLuck(attacker);
+            value = GetExceptionalAttackLuckScore(attacker);
             value *= RandomAverage(80, 120, 0);
             value *= 0.01;
             value += modifier;
             attack = RoundToInt(value);
-            value = GetExceptionalAttackLuck(target);
+            value = GetExceptionalAttackLuckScore(target);
             defense = RoundToInt(value * RandomAverage(100, 200, 0) * 0.01);
             if (attack > defense) {
                 SetActionResult(attacker, BATTLE_ACTION_LETHAL);
                 return BATTLE_ACTION_LETHAL;
             }
         }
-        attack = GetExceptionalAttackBase(attacker);
+        attack = GetExceptionalAttackStatSum(attacker);
         attack += RandomUpTo(7);
-        defense = GetExceptionalAttackBase(target);
+        defense = GetExceptionalAttackStatSum(target);
         defense += RandomUpTo(31);
         if (modifier + attack > defense) {
             SetActionResult(attacker, BATTLE_ACTION_CRITICAL);
@@ -3053,28 +3053,28 @@ i16 RollExceptionalWeaponAttack(
     i16 mode,
     i16 resistance
 ) {
-    i32 phase = GetExceptionalAttackPhase(g_clock.moonPhase);
+    i32 moonWeight = GetExceptionalAttackMoonWeight(g_clock.moonPhase);
     i16 modifier;
     i32 attack;
     i32 defense;
     double value;
-    if (phase * phase / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
+    if (moonWeight * moonWeight / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
         modifier = GetEquipmentHitModifier(attacker, target);
         if (!mode) {
-            value = GetExceptionalAttackLuck(attacker);
+            value = GetExceptionalAttackLuckScore(attacker);
             value *= RandomAverage(80, 120, 0);
             value *= 0.01;
             value += modifier;
             attack = RoundToInt(value);
-            value = GetExceptionalAttackLuck(target);
+            value = GetExceptionalAttackLuckScore(target);
             defense = RoundToInt(value * RandomAverage(100, 200, 0) * 0.01);
             if (attack > defense) {
                 return SetActionResult(attacker, BATTLE_ACTION_LETHAL);
             }
         }
-        attack = GetExceptionalAttackBase(attacker);
+        attack = GetExceptionalAttackStatSum(attacker);
         attack += RandomUpTo(7);
-        defense = GetExceptionalAttackBase(target);
+        defense = GetExceptionalAttackStatSum(target);
         defense += RandomUpTo(31);
         if (modifier + attack > defense) {
             return SetActionResult(attacker, BATTLE_ACTION_CRITICAL);

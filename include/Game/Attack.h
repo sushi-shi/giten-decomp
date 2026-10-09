@@ -15,18 +15,25 @@ extern i16 g_attackResistance;
 extern GZ_ENUM_STORAGE(AttackAttribute, i16) g_attackAttribute;
 extern i16 g_attackCondition;
 
-static __inline i32 GetExceptionalAttackPhase(GZ_ENUM_PARAM(MoonPhase, u8) moonPhase) {
-    return (moonPhase + 13) % 14 + 1;
+GZ_ENUM_CONST_BEGIN(ExceptionalAttackMoonWeight)
+    EXCEPTIONAL_ATTACK_MOON_SHIFT = 13,
+    EXCEPTIONAL_ATTACK_MOON_PERIOD = 14,
+    EXCEPTIONAL_ATTACK_MOON_FIRST = 1
+GZ_ENUM_CONST_END(ExceptionalAttackMoonWeight)
+
+static __inline i32 GetExceptionalAttackMoonWeight(GZ_ENUM_PARAM(MoonPhase, u8) moonPhase) {
+    return (moonPhase + EXCEPTIONAL_ATTACK_MOON_SHIFT) % EXCEPTIONAL_ATTACK_MOON_PERIOD
+           + EXCEPTIONAL_ATTACK_MOON_FIRST;
 }
 
-static __inline double GetExceptionalAttackLuck(CharacterCore* actor) {
+static __inline double GetExceptionalAttackLuckScore(CharacterCore* actor) {
     double value = GetStatTotal(actor, STAT_INTUITION);
     value *= 0.5;
     value += GetStatTotal(actor, STAT_FORTUNE);
     return value;
 }
 
-static __inline i32 GetExceptionalAttackBase(CharacterCore* actor) {
+static __inline i32 GetExceptionalAttackStatSum(CharacterCore* actor) {
     return GetStatTotal(actor, STAT_PROTECTION) + GetStatTotal(actor, STAT_INTUITION);
 }
 
