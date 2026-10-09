@@ -5,6 +5,7 @@
 
 #include <EnumDomain.h>
 #include <Enums.h>
+#include <Gfx/ScreenSave.h>
 #include <Ints.h>
 
 // The command picker waits for a member, prepares its role, runs its action
@@ -62,8 +63,9 @@ GZ_ENUM_RETURN(TargetPickResult, i16) RunPickTargetWindow(i16 minimumRange, i16 
 b16 PickFieldObjectTarget(i16 minimumRange, i16 maximumRange);
 GZ_ENUM_RETURN(TargetPickResult, i16) PickPartySlotTarget(i16 minimumRange, i16 mode);
 
-// Four screen-save handles used while picking a target.
-extern i32 g_pickScreenSave[4];
+// @identity-TODO: four native screen-save storage words used while picking
+// a target; the disabled Windows API does not establish their slot roles.
+extern i32 g_pickScreenSave[SCREEN_SAVE_STORAGE_DWORDS];
 
 i16 RunPartyCommandInput(void);
 

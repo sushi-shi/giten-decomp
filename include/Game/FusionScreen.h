@@ -7,10 +7,12 @@
 #include <Game/Character.h>
 #include <Game/Fusion.h>
 #include <Gfx/Palette.h>
+#include <Gfx/ScreenSave.h>
 #include <Ui/MenuBox.h>
 
-// Four screen-save handles used by the fusion preview.
-extern i32 g_fusionPreviewSave[4];
+// @identity-TODO: screen-save storage passed to the disabled Windows API;
+// its original slot roles are unproved.
+extern i32 g_fusionPreviewSave[SCREEN_SAVE_STORAGE_DWORDS];
 // Text buffers used by the fusion screen.
 extern char g_fusionNameBuffer[128];
 extern char g_fusionMissingRace[];

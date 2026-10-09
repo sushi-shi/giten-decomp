@@ -19,11 +19,11 @@ static b16 s_refreshRequested;
 DATA(0x00091550)
 i16 g_fieldRedrawRequest;
 
-// Text screen offset of a cell on the 80-column grid.
+// Store the row/column offset with native word narrowing.
 RVA(0x000038e0, 0x1c)
-void SetTextCursorOffset(i16* offset, i16 column, i16 row) {
+void SetScreenSaveOffset(i16* offset, i16 column, i16 row) {
     if (offset != NULL) {
-        *offset = row * 80 + column;
+        *offset = row * SCREEN_SAVE_OFFSET_ROW_STRIDE + column;
     }
 }
 

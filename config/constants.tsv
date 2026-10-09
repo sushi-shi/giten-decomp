@@ -1,3 +1,7 @@
+src/Gfx/vramaccess.c	InitCheckerPatterns	0	*	*	Zero-initialize loop indices and clear the orphan native word after two pattern fills; no Windows reader establishes a nonzero state domain.
+src/Gfx/vramaccess.c	SaveCellState	0	*	*	Empty Windows native i16 token result; callers transport it to the restore side without Boolean interpretation. Original saved-state meaning is unproved.
+src/Gfx/vramaccess.c	SaveScreenState	0	*	*	Empty Windows native i16 token result; callers transport it to the restore side without Boolean interpretation. Original saved-state meaning is unproved.
+src/Gfx/vramaccess.c	SaveDrawState	0	*	*	Empty Windows native i16 token result; callers transport it to the restore side without Boolean interpretation. Original saved-state meaning is unproved.
 src/Gfx/vram.c	s_paletteFlags	0	data-or-extent	*	Initialize the native palette-update flag byte with neither dirty nor queued set; this is a scalar flag initializer, not an array extent.
 src/Gfx/vram.c	s_paletteRgb	3	data-or-extent	array extent	@identity-TODO: each of sixteen orphan byte records retains its existing three-byte storage extent; no Windows reader proves RGB channels, ordering or the original upload role.
 src/Gfx/vram.c	ClearMaskSeam	0xfe	arithmetic	*	Clear bit zero at the right edge of the first byte column while preserving its other seven MSB-first pixels.
@@ -616,7 +620,6 @@ src/Gfx/shot.c	RunClosingEffectState	0	call-argument	*	the effect's image set an
 src/Text/windowtext.c	PrintWindowText	0	*	*inputWait	printed text waits for no input
 src/Text/windowtext.c	PutTextChar	*	*	*	a character's cell width (1 or 2, 8 pixels per cell), the slack its punctuation may use at the line end (0, -2 or -4), and -2 when the character is deferred to the next line
 src/Gfx/vram.c	FindPaletteEntry	2	return	*	@identity-TODO: the unused Windows entry returns byte value two and ignores its input; an independent original or PC-98 consumer must establish the original lookup/fallback identity and signature.
-src/Gfx/vramaccess.c	*	*	*	*	screen-save buffers of 4 planes x 128 bytes and 640-pixel rows (8 lines per band); the 0x55aa checkerboard dither patterns and their inverse
 src/Gfx/blit.c	PrepareFullSceneSprite	*	call-argument	PrepareSceneSprite(*	the full 80x400 sprite cell with no origin or offset
 src/Gfx/videostate.c	GetPlane*	*	*	*	@identity-TODO: video planes 0..2 map to their data and headers; which screen layer each is is unrecovered
 src/Gfx/displayconfig.c	*	*	*	*	registry value sizes, key-open options and the display-config version (4) Win32 reads and writes
@@ -661,7 +664,6 @@ src/Gfx/bitmapio.cpp	*	*	*	*	world-map screens: the 640x328 view, 16-pixel edge 
 src/Text/font.cpp	*	*	*	*	the Windows text-plane renderer: accessors answer 0 (lookups -1) for a missing plane, line or cell; 4-bit colour fields of text attributes; 8-pixel cells, 80 columns and glyph buffers; -1 for no highlight or no hit; hook values, header rows and line steps
 src/Gfx/bitmapio.cpp	CopySurfaceSquare	0	call-argument	StretchBlt(*	the source and destination origins (0, 0)
 src/Script/scriptswitch.c	SwitchOnValue	0	call-argument	PushCallFrame(*argument 2	@identity-TODO: PushCallFrame's second argument, 0 for a switch call
-src/Gfx/screensave.c	SetTextCursorOffset	80	*	*	the PC-98 text screen's 80 columns
 src/Gfx/screensave.c	RedrawScreen	*	call-argument	*	@identity-TODO: FieldScreenNop's 0 and RefreshInfoBar's 1 on a full redraw
 include/Util/Text.h	AppendTextChar	*	*	*	a two-byte Shift-JIS character (above 0xff) stores its high byte first and advances two bytes
 include/Script/Script.h	ClearScriptPosition	0	*	*	a cleared script position (no code, pc 0)

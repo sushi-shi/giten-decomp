@@ -2153,14 +2153,14 @@ void OpSaveRestoreScreen(void) {
         if (!(flags & SCRIPT_SCREEN_SAVE_SKIP_DRAW_STATE)) {
             state = SaveDrawState();
         }
-        SetTextCursorOffset(&save->offset, x, y);
+        SetScreenSaveOffset(&save->offset, x, y);
         if (!(flags & SCRIPT_SCREEN_SAVE_SKIP_DRAW_STATE)) {
             RestoreDrawState(state);
         }
     } else {
         handle = GetScriptLongVar(index);
         save = HandleWritePtr(handle);
-        save->offset = y * 80 + x;
+        save->offset = y * SCREEN_SAVE_OFFSET_ROW_STRIDE + x;
         if (!(flags & SCRIPT_SCREEN_SAVE_SKIP_DRAW_STATE)) {
             state = SaveDrawState();
         }

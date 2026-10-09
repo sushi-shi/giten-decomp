@@ -346,7 +346,7 @@ static MenuBox* s_ddsMenu = NULL;
 
 // Four screen-save handles kept while the level-up screen is open.
 DATA(0x0007beb8)
-static i32 s_screenSave[4] = {0};
+static i32 s_screenSave[SCREEN_SAVE_STORAGE_DWORDS] = {0};
 
 DATA(0x0007bec8)
 Character* g_rosterPendingMember = NULL;

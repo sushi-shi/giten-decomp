@@ -6,16 +6,19 @@
 #include <Gfx/VramAccess.h>
 #include <Ints.h>
 
+#define SCREEN_SAVE_STORAGE_DWORDS 4
+
 // Redraw request consumed by RedrawScreen and field state updates.
 extern i16 g_fieldRedrawRequest;
 
 void RestoreSavedCursor(i16* offset);
 
-void SetTextCursorOffset(i16* offset, i16 column, i16 row);
+void SetScreenSaveOffset(i16* offset, i16 column, i16 row);
 
 // @identity-TODO: ApplyTextCursor is an empty Windows body; its argument
 // type is unrecovered.
-// Screen saves contain four handles, one per 100-scanline strip.
+// @identity-TODO: callers provide four native i32 storage words; the
+// disabled Windows bodies do not prove a strip layout or result domain.
 void ApplyTextCursor();
 b32 AllocScreenSave(i32* save);
 b32 FreeScreenSave(i32* save);
