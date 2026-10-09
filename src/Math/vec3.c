@@ -8,37 +8,44 @@
 
 #include <limits.h>
 
-// Perspective projection onto the 640x400 screen (centre 320, horizon 114).
+#define PROJECTION_CENTER_X 320
+#define PROJECTION_EYE_HEIGHT 233
+#define PROJECTION_HORIZON_Y 114
+#define FIELD_CELL_SUBSTEP_STRIDE 6
+#define FIELD_SUBSTEP_UNITS 75
+#define FIELD_CELL_DEPTH_ORIGIN 356
+#define FIELD_SUBCELL_AXIS_COUNT 3
+
 RVA(0x0000d3f0, 0x4f)
 ScreenPoint ProjectPoint(i16 x, i16 y, i16 z) {
     ScreenPoint point;
-    point.x = x * FOCAL_LENGTH / z + 320;
-    point.y = (233 - y) * FOCAL_LENGTH / z + 114;
+    point.x = x * FOCAL_LENGTH / z + PROJECTION_CENTER_X;
+    point.y = (PROJECTION_EYE_HEIGHT - y) * FOCAL_LENGTH / z + PROJECTION_HORIZON_Y;
     return point;
 }
 
 RVA(0x0000d440, 0x15)
 ScreenPoint ProjectFloorPoint(i16 x, i16 z) {
-    return ProjectPoint(x, 0, z);
+    return ProjectPoint(x, FIELD_MIN_Y, z);
 }
 
 // Moves by the 8.8 fixed-point velocity; returns whether any axis moved.
 RVA(0x0000d460, 0xa2)
-b16 MoveBySubVelocity(Vec3* pos, const Vec3* velocity) {
+b16 MoveByFixedVelocity(Vec3* pos, const Vec3* velocity) {
     b16 moved = false;
     i16 before;
     before = pos->x;
-    pos->x += ClampDelta(before, velocity->x >> 8, SHRT_MIN, SHRT_MAX);
+    pos->x += ClampDelta(before, velocity->x >> FIXED_VELOCITY_FRACTION_BITS, SHRT_MIN, SHRT_MAX);
     if (before != pos->x) {
         moved = true;
     }
     before = pos->y;
-    pos->y += ClampDelta(before, velocity->y >> 8, SHRT_MIN, SHRT_MAX);
+    pos->y += ClampDelta(before, velocity->y >> FIXED_VELOCITY_FRACTION_BITS, SHRT_MIN, SHRT_MAX);
     if (before != pos->y) {
         moved = true;
     }
     before = pos->z;
-    pos->z += ClampDelta(before, velocity->z >> 8, SHRT_MIN, SHRT_MAX);
+    pos->z += ClampDelta(before, velocity->z >> FIXED_VELOCITY_FRACTION_BITS, SHRT_MIN, SHRT_MAX);
     if (before != pos->z) {
         moved = true;
     }
@@ -46,15 +53,13 @@ b16 MoveBySubVelocity(Vec3* pos, const Vec3* velocity) {
 }
 
 RVA(0x0000d510, 0x65)
-void StepBody(Body* body) {
-    body->pos.x += ClampDelta(body->pos.x, body->vel.x, SHRT_MIN, SHRT_MAX);
-    body->pos.y += ClampDelta(body->pos.y, body->vel.y, SHRT_MIN, SHRT_MAX);
-    body->pos.z += ClampDelta(body->pos.z, body->vel.z, SHRT_MIN, SHRT_MAX);
+void AdvanceFixedVelocityState(FixedVelocityState* state) {
+    state->velocity.x += ClampDelta(state->velocity.x, state->delta.x, SHRT_MIN, SHRT_MAX);
+    state->velocity.y += ClampDelta(state->velocity.y, state->delta.y, SHRT_MIN, SHRT_MAX);
+    state->velocity.z += ClampDelta(state->velocity.z, state->delta.z, SHRT_MIN, SHRT_MAX);
 }
 
-// @identity-TODO: returns an FIELD_OUT_* code for the first axis outside the
-// field; inside it the function reaches its end without a return value (the
-// callers only test for the three codes).
+// ABI constraint: the in-bounds return retains z, not a Boolean success code.
 RVA(0x0000d580, 0x41)
 i16 CheckFieldBounds(i16 x, i16 y, i16 z) {
     if (x < FIELD_MIN_X || x > FIELD_MAX_X) {
@@ -66,16 +71,17 @@ i16 CheckFieldBounds(i16 x, i16 y, i16 z) {
     if (z < FIELD_MIN_Z || z > FIELD_MAX_Z) {
         return FIELD_OUT_Z;
     }
+    return z;
 }
 
 RVA(0x0000d5d0, 0x1e)
-void ClearBody(Body* body) {
-    body->vel.x = 0;
-    body->pos.x = 0;
-    body->vel.y = 0;
-    body->pos.y = 0;
-    body->vel.z = 0;
-    body->pos.z = 0;
+void ClearFixedVelocityState(FixedVelocityState* state) {
+    state->delta.x = 0;
+    state->velocity.x = 0;
+    state->delta.y = 0;
+    state->velocity.y = 0;
+    state->delta.z = 0;
+    state->velocity.z = 0;
 }
 
 RVA(0x0000d5f0, 0x53)
@@ -87,9 +93,13 @@ void ClampToField(Vec3* pos) {
 
 // Floor position of sub-cell `cell` (3x3) of map cell (column, row).
 RVA(0x0000d650, 0x5d)
-Vec3* CellToField(i16 column, i16 row, i16 cell, Vec3* out) {
-    out->x = (column * 6 + cell % 3) * 75 - 75;
-    out->z = 356 - (row * 6 + cell / 3) * 75;
+Vec3* CellToField(i16 column, i16 row, GZ_ENUM_PARAM(FieldSubcell, i16) cell, Vec3* out) {
+    out->x =
+        (column * FIELD_CELL_SUBSTEP_STRIDE + cell % FIELD_SUBCELL_AXIS_COUNT) * FIELD_SUBSTEP_UNITS
+        - FIELD_SUBSTEP_UNITS;
+    out->z =
+        FIELD_CELL_DEPTH_ORIGIN
+        - (row * FIELD_CELL_SUBSTEP_STRIDE + cell / FIELD_SUBCELL_AXIS_COUNT) * FIELD_SUBSTEP_UNITS;
     return out;
 }
 
@@ -101,11 +111,6 @@ Vec3* UnprojectPoint(i16 x, i16 y, i16 depth, Vec3* out) {
     return out;
 }
 
-// Makes (*x, *y) relative to the origin and rotates it into the frame of an
-// observer facing `facing` (0..3).
-// Makes (*x, *y) relative to the origin and rotates it into the frame of an
-// observer facing `facing` (0..3); the origin arguments are reused for the
-// result, so other facings store them back.
 RVA(0x0000d700, 0x84)
 void RotateOffset(
     i16* x,

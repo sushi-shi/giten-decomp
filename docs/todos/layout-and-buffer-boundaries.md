@@ -16,7 +16,7 @@ bytes are semantically empty.
 | `CMMChunk::CMMChunk()` in `Sound/Mmio.h` | The only empty in-class constructor found in the project headers. It has a distinct three-byte retail function at `0x0568c0`, exact in the current source, and `CMMIdChunk`/`CMMTypeChunk` construct the base under the platform `/Ob0` profile. An implicit constructor would remove that body and change the derived call set. Retain it. `CIme` and `CMidiStream` have nonempty lifetime bodies. |
 | `CharacterCore` copies in `CopyCharacterCore` (`character.c`), `PreviewEquipChange` (`statuspanel.c`), and the analyze copy in `treasurebox.c` | Each assigns the 505-byte shared core, then handles skill storage or recalculation separately. `CopyCharacterCore` deep-copies the skill words; equipment/analyze previews borrow them and detach the scratch list before cleanup. Full roster allocation, assignment and persistence still use the 543-byte `Character`. Preserve these ownership boundaries. |
 | `TreasureBoxCell` and `MapPosition` in `PrepareViewedTreasureBox` (`treasurebox.c`) | The function copies two bytes from a box cell and a ten-byte `MapPosition` by value into adjacent statics. The source already notes that retail placement may be one record, but nothing reads the leading bytes or uses such a record whole. Adjacency alone does not establish an aggregate type or ownership. |
-| `s_shotMotion = *motions` in `StartShot` (`shot.c`) | This is already a typed whole-`Body` copy. It does not justify replacing the distinct partial copies above. |
+| `s_shotVelocity = *motions` in `StartShot` (`shot.c`) | This is already a typed whole-`FixedVelocityState` copy. It does not justify replacing the distinct partial copies above. |
 
 ## Named layout spans
 

@@ -25,7 +25,7 @@ static Vec3 s_shotPos = {0};
 
 // Velocity (8.8 fixed point) and its per-step change.
 DATA(0x00078350)
-static Body s_shotMotion = {0};
+static FixedVelocityState s_shotVelocity = {0};
 
 DATA(0x00078360)
 static Vec3 s_shotStart = {0};
@@ -53,7 +53,8 @@ void LoadShotTable(FILE* fp) {
     ReadRawBlock(fp, &s_shotData);
     s_shotTable->count = s_shotData.table.count;
     for (i = 0; i < s_shotData.table.count; i++) {
-        s_shotTable->kinds[i] = (Body*)(s_shotData.bytes + s_shotData.table.offsets[i]);
+        s_shotTable->kinds[i] =
+            (FixedVelocityState*)(s_shotData.bytes + s_shotData.table.offsets[i]);
     }
 }
 
@@ -85,21 +86,21 @@ i16 SetShotPath(i16 fromX, i16 fromY, i16 toX, i16 toY) {
 
 RVA(0x00005620, 0xb3)
 i16 StartShot(i16 kind, i16 depthDistance, i16 height) {
-    Body* motions;
+    FixedVelocityState* motions;
     if (depthDistance < 0) {
         depthDistance = -depthDistance;
     }
     motions = GetShotKindMotion(s_shotTable, kind);
-    s_shotMotion = *motions;
+    s_shotVelocity = *motions;
     if (depthDistance > 0) {
-        s_shotMotion = GetShotKindMotion(s_shotTable, kind)[depthDistance - 1];
+        s_shotVelocity = GetShotKindMotion(s_shotTable, kind)[depthDistance - 1];
     }
     s_shotPos.x = s_shotStart.x;
     s_shotPos.y = height;
     s_shotPos.z = s_shotStart.z;
     if (s_shotTarget.z <= s_shotStart.z) {
-        s_shotMotion.pos.z = -s_shotMotion.pos.z;
-        s_shotMotion.vel.z = -s_shotMotion.vel.z;
+        s_shotVelocity.velocity.z = -s_shotVelocity.velocity.z;
+        s_shotVelocity.delta.z = -s_shotVelocity.delta.z;
     }
     return depthDistance;
 }
@@ -113,8 +114,8 @@ RVA(0x000056e0, 0xdb)
 GZ_ENUM_RETURN(ShotStepResult, i16) StepShot(void) {
     Vec3 before = s_shotPos;
     i16 result;
-    MoveBySubVelocity(&s_shotPos, &s_shotMotion.pos);
-    StepBody(&s_shotMotion);
+    MoveByFixedVelocity(&s_shotPos, &s_shotVelocity.velocity);
+    AdvanceFixedVelocityState(&s_shotVelocity);
     s_shotPos.x += (i16)((s_shotPos.z - before.z) * s_shotSlope);
     if (s_shotTarget.z - s_shotStart.z > 0) {
         if (s_shotPos.z < s_shotTarget.z) {
@@ -152,7 +153,7 @@ Vec3* ShotRelativePoint(i16 x, i16 y, i16 depth, Vec3* out) {
 
 RVA(0x00005800, 0xe)
 void StopShot(void) {
-    ClearBody(&s_shotMotion);
+    ClearFixedVelocityState(&s_shotVelocity);
 }
 
 // @dead-code

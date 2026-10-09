@@ -24,7 +24,7 @@ b16 PushPromptState(i16 sub, i16 x, i16 y, i16 z, i16 mode);
 
 static __inline void PushFieldUsePrompt(void) {
     Vec3 position;
-    CellToField(0, 0, 4, &position);
+    CellToField(0, 0, FIELD_SUBCELL_CENTER, &position);
     PushPromptState(0, position.x, 0xba, position.z, 0);
 }
 

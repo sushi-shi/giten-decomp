@@ -17,7 +17,7 @@ GZ_ENUM_END_SPLIT(ShotStepResult)
 // clang-format on
 
 // The shot file block: kind count, byte offsets from the block start, then
-// arrays of Body records selected by absolute rotated row distance.
+// arrays of FixedVelocityState records selected by absolute rotated row distance.
 // @identity-TODO: this existing 256-byte storage has no checked block bound.
 typedef union ShotFile {
     struct {
@@ -31,10 +31,10 @@ typedef union ShotFile {
 // pointers follow the count on a 2-byte boundary.
 typedef struct ShotTable {
     u16 count;
-    Body* kinds[63];
+    FixedVelocityState* kinds[63];
 } ShotTable;
 
-static __inline Body* GetShotKindMotion(ShotTable* table, i16 kind) {
+static __inline FixedVelocityState* GetShotKindMotion(ShotTable* table, i16 kind) {
     return table->kinds[kind];
 }
 
