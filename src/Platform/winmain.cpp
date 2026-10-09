@@ -3599,7 +3599,7 @@ void RenderFieldView(BOOL draw) {
         return;
     }
     BlitPicture(g_renderTarget, 0, 0, &g_scenePicture, DDBLTFAST_WAIT);
-    if (IsFieldObjectImageLit(GetObjectImageCode(0))) {
+    if (IsFieldObjectImageLit(GetObjectStateImageCode(0))) {
         vanishFrame = GetObjectVanishFrame(0);
         if (vanishFrame > OBJECT_VANISH_FRAME_COUNT) {
             vanishFrame = 7;

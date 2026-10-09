@@ -3,6 +3,7 @@ rva	unit	function	lost_max	cur
 0x0413f0	character	_ApplyMoonPhase	97.2603	95.5479
 0x0589e0	effectdraw	_DrawProjectedEffectSprite	96.0887	94.6086
 0x058e40	effectdraw	_DrawScreenEffectSprite	98.0000	92.4556
+0x00df30	fieldobj	_GetObjectViewFacing	100.0000	79.6667
 0x00f290	fieldobj	_StepObjectTowardParty	83.5707	81.7016
 0x059180	hotspotclick	_ClickHotspotAt	95.2963	92.8148
 0x01a400	itemuse	_RunItemUse	97.4486	97.3596

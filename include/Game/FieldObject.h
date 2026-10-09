@@ -19,19 +19,29 @@
 // Negative image codes request horizontal mirroring. Nonnegative codes
 // can include the lit flag for the animated specular-lighting path.
 // clang-format off
-GZ_ENUM_BEGIN(FieldObjectImageCode)
+GZ_ENUM_BEGIN_SPLIT(FieldObjectImageVariant, i16)
     FIELD_OBJECT_IMAGE_SIDE_MIRRORED = -1,
     FIELD_OBJECT_IMAGE_FRONT = 0,
     FIELD_OBJECT_IMAGE_SIDE = 1,
     FIELD_OBJECT_IMAGE_BACK = 2,
     FIELD_OBJECT_IMAGE_ACTING = 3,
-    FIELD_OBJECT_IMAGE_REACTION = 4,
+    FIELD_OBJECT_IMAGE_REACTION = 4
+GZ_ENUM_END_SPLIT(FieldObjectImageVariant)
+
+GZ_ENUM_CONST_BEGIN(FieldObjectImageEncoding)
     FIELD_OBJECT_IMAGE_INDEX_MASK = 0x0f,
-    FIELD_OBJECT_IMAGE_LIT = 0x10
-GZ_ENUM_END(FieldObjectImageCode);
+    FIELD_OBJECT_IMAGE_LIT_FIRST = 0x10
+GZ_ENUM_CONST_END(FieldObjectImageEncoding)
 // clang-format on
 
-#define IsFieldObjectImageLit(code) ((code) >= FIELD_OBJECT_IMAGE_LIT)
+GZ_ENUM_BEGIN_SPLIT(FieldObjectViewFacing, i16)
+    OBJECT_VIEW_FACING_FRONT = 0,
+    OBJECT_VIEW_FACING_SIDE = 1,
+    OBJECT_VIEW_FACING_BACK = 2,
+    OBJECT_VIEW_FACING_SIDE_MIRRORED = 3
+GZ_ENUM_END_SPLIT(FieldObjectViewFacing)
+
+#define IsFieldObjectImageLit(code) ((code) >= FIELD_OBJECT_IMAGE_LIT_FIRST)
 
 // One of the sixteen actors placed on the field map. Layer -1 is a free slot;
 // hidden actors are removed on the next check.
@@ -176,7 +186,10 @@ GZ_ENUM_RETURN(ViewDirection, i16) GetObjectDirection(i16 index);
 i16 ExchangeObjectCheckBypass(i16 bypass);
 i16 FlushObjectRedraws(void);
 GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeState(FieldObject* object);
-i16 RelativeFacing(i16 from, i16 to);
+GZ_ENUM_RETURN(FieldObjectViewFacing, i16) GetObjectViewFacing(
+    GZ_ENUM_PARAM(ViewDirection, i16) viewDirection,
+    GZ_ENUM_PARAM(ViewDirection, i16) objectDirection
+);
 
 b16 DrawFieldObject(FieldObject* object, u32 image, i16 index, i16 total, i16 drawn);
 MapCoord GetApproachOffset(i16 scale, i16 step);
@@ -196,7 +209,7 @@ GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeStateAt(i16 index);
 MapCoord* GetObjectCoordPtr(i16 index);
 i16 GetObjectSlot(i16 index);
 i16 GetObjectVanishFrame(i16 index);
-i16 GetObjectImageCode(i16 index);
+i16 GetObjectStateImageCode(i16 index);
 i16 GetObjectFacingImageCode(i16 index);
 i16 CountActiveObjects(void);
 i16 AdvanceObjectVanishFrames(void);

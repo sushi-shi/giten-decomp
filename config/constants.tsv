@@ -275,7 +275,6 @@ src/Game/fieldobj.c	SpawnMapObject	-1	*	*	a map cell code of -1 holds nothing; -
 src/Game/fieldobj.c	GetLiveObject	0	*	*	the object checks are not bypassed
 src/Game/fieldobj.c	GetLiveObject	-1	*	*	no live object
 src/Game/fieldobj.c	RespawnFieldObject	-1	*	*	no object spawned
-src/Game/fieldobj.c	RelativeFacing	*	*	*	quarter-turn arithmetic on ViewDirection values: add a half turn and wrap to 0..3
 src/Game/fieldobj.c	GetApproachOffset	-80	store	*	@identity-TODO: the approach offset outside the table's five steps
 src/Game/fieldobj.c	GetApproachOffset	-4	*	*	the table covers steps 0..-4
 src/Game/fieldobj.c	DrawFieldObject	9	*	*	@identity-TODO: the near/far cell tables cover up to 9 objects in a cell

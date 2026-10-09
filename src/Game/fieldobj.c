@@ -283,11 +283,11 @@ static i16 s_approachY[8] = {224, 120, 72, 48, 32};
 
 // @identity-TODO: the sprite for each facing relative to the view.
 DATA(0x00068600)
-static i16 s_facingSprite[4] = {0, 1, 2, -1};
+static i16 s_facingSprite[VIEW_DIRECTION_COUNT] = {0, 1, 2, -1};
 
 // Image codes by facing relative to the party; negative mirrors the side image.
 DATA(0x00068608)
-static i16 s_facingImageCodes[4] = {
+static GZ_ENUM_STORAGE(FieldObjectImageVariant, i16) s_facingImageCodes[VIEW_DIRECTION_COUNT] = {
     FIELD_OBJECT_IMAGE_FRONT,
     FIELD_OBJECT_IMAGE_SIDE,
     FIELD_OBJECT_IMAGE_BACK,
@@ -732,8 +732,11 @@ GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeState(FieldObject* object) {
 }
 
 RVA(0x0000df30, 0x11)
-i16 RelativeFacing(i16 from, i16 to) {
-    return (to - (from + 2)) & 3;
+GZ_ENUM_RETURN(FieldObjectViewFacing, i16) GetObjectViewFacing(
+    GZ_ENUM_PARAM(ViewDirection, i16) viewDirection,
+    GZ_ENUM_PARAM(ViewDirection, i16) objectDirection
+) {
+    return (objectDirection - viewDirection - VIEW_DIRECTION_HALF_TURN) & VIEW_DIRECTION_MASK;
 }
 
 RVA(0x0000df50, 0x51)
@@ -754,7 +757,7 @@ RVA(0x0000dfb0, 0x1a9)
 b16 DrawFieldObject(FieldObject* object, u32 image, i16 index, i16 total, i16 drawn) {
     Vec3 cell;
     ScreenPoint point;
-    i16 facing;
+    GZ_ENUM_LOCAL(FieldObjectViewFacing, i16) facing;
     i16 sprite;
     u32 frame;
     i16 redraw;
@@ -767,7 +770,7 @@ b16 DrawFieldObject(FieldObject* object, u32 image, i16 index, i16 total, i16 dr
     if (drawn > 8) {
         drawn = 8;
     }
-    facing = RelativeFacing(g_viewFacing, object->actor.direction);
+    facing = GetObjectViewFacing(g_viewFacing, object->actor.direction);
     point = GetApproachOffset(g_viewLateral, g_viewDepth);
     sprite = s_facingSprite[facing];
     CellToField(g_viewLateral, g_viewDepth, FIELD_SUBCELL_CENTER, &cell);
@@ -963,15 +966,15 @@ i16 GetObjectVanishFrame(i16 index) {
 }
 
 RVA(0x0000e5b0, 0x4f)
-i16 GetObjectImageCode(i16 index) {
+i16 GetObjectStateImageCode(i16 index) {
     FieldObject* object = &s_objects[index];
-    i16 imageCode = 0;
+    i16 imageCode = FIELD_OBJECT_IMAGE_FRONT;
     if (object->redraw != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->vanishFrame != OBJECT_VANISH_IDLE) {
-        imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
+        imageCode = FIELD_OBJECT_IMAGE_LIT_FIRST | FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.hidden != false) {
-        imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
+        imageCode = FIELD_OBJECT_IMAGE_LIT_FIRST | FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.core.acting) {
         imageCode = FIELD_OBJECT_IMAGE_ACTING;
     }
@@ -981,12 +984,12 @@ i16 GetObjectImageCode(i16 index) {
 RVA(0x0000e600, 0x77)
 i16 GetObjectFacingImageCode(i16 index) {
     FieldObject* object = &s_objects[index];
-    i16 imageCode =
-        s_facingImageCodes[RelativeFacing(g_party.field.pos.direction, object->actor.direction)];
+    i16 imageCode = s_facingImageCodes
+        [GetObjectViewFacing(g_party.field.pos.direction, object->actor.direction)];
     if (object->redraw != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->vanishFrame != OBJECT_VANISH_IDLE) {
-        imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
+        imageCode = FIELD_OBJECT_IMAGE_LIT_FIRST | FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.hidden != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.core.acting) {
