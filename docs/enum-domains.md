@@ -245,6 +245,36 @@ reset index, unchecked oversized chunk counts and orphan decoder storage.
 Naming the protocol does not establish an original API signature or justify
 repairing the unused implementation without an independent witness.
 
+## Field panel checks and handler operations
+
+`ExchangeFieldPanelRowChecked` returns the previous normalized check state
+before setting or clearing the requested field row. Its status-screen and
+DDS-menu close callers discard that state and request clear. The standalone
+`IsFieldPanelRowChecked` and generic `IsPanelRowChecked` queries do not mutate
+state; they retain unchecked signed word indices.
+
+`RunFieldPanelRowAndChangeFlags` snapshots the previous check, runs the row
+handler, clears the supplied flag mask, then sets the supplied flag mask.
+It ignores the handler's result and returns the snapshot even when the
+handler is locked. A bit present in both masks ends set. The native 32-bit
+check command is tested for equality to `BIT_CHANGE_SET`: exactly one
+becomes set, and every other value becomes clear. This is not an arbitrary
+nonzero Boolean test or a direct forwarding of the toggle operation.
+
+`RunPanelRow` preserves the raw native word operation sent to the callback.
+A handler lock on the panel or row returns the original row index without
+calling the handler; there is no null-handler guard or input-disabled test.
+`ApplyRowCheck` recognizes exactly `BIT_CHANGE_TOGGLE`, `BIT_CHANGE_CLEAR`
+and `BIT_CHANGE_SET`. It ignores its value argument and returns the new
+normalized check for toggle, false for clear, and true for set. Toggle also
+clears the left-click latch; other mode words leave state unchanged and
+return false. This exact decoder differs from `ChangeBit`'s sign decoder.
+
+Automap close runs physical field row seven, whose handler is
+`MappingRowHandler`, with the clear command and two `PANEL_FLAGS_NONE` masks.
+The native index and command/mask boundaries remain separate; naming these
+arguments does not prove the role of unrelated unused panel tables.
+
 ## Command panel flag exchanges
 
 The two-row command panel has an input-disabled row zero with no handler

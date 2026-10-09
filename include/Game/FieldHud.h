@@ -44,8 +44,13 @@ i16 TalkRowHandler(PanelRow* row, i16 value, i16 op);
 i16 MappingRowHandler(PanelRow* row, i16 value, i16 op);
 i16 MenuRowHandler(PanelRow* row, i16 value, i16 op);
 void SetFieldPanelImage(u32 image);
-b32 RunFieldPanelRow(i16 row, i32 op, u16 clear, u16 set);
-b32 SetFieldPanelRowChecked(i16 row, i16 on);
+b32 RunFieldPanelRowAndChangeFlags(
+    i16 row,
+    i32 checkCommand,
+    GZ_ENUM_PARAM(PanelFlags, u16) clearMask,
+    GZ_ENUM_PARAM(PanelFlags, u16) setMask
+);
+b32 ExchangeFieldPanelRowChecked(i16 row, i16 checked);
 b32 IsFieldPanelRowChecked(i16 row);
 void TalkCommand(void);
 void FightCommand(i16 id);

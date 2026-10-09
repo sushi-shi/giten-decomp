@@ -532,23 +532,25 @@ void SetFieldPanelImage(u32 image) {
     s_fieldPanel.panel.image = image;
 }
 
-// Runs field panel row `row` (checking it for op 1), then clears `clear` and
-// sets `set` in its flags; returns whether it was checked before.
 RVA(0x00014e70, 0x5e)
-b32 RunFieldPanelRow(i16 row, i32 op, u16 clear, u16 set) {
-    b32 checked = TestFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, PANEL_ROW_CHECKED);
-    RunPanelRow(&s_fieldPanel.panel, row, op == 1);
-    ClearFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, clear);
-    SetFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, set);
-    return checked;
+b32 RunFieldPanelRowAndChangeFlags(
+    i16 row,
+    i32 checkCommand,
+    GZ_ENUM_PARAM(PanelFlags, u16) clearMask,
+    GZ_ENUM_PARAM(PanelFlags, u16) setMask
+) {
+    b32 wasChecked = TestFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, PANEL_ROW_CHECKED);
+    RunPanelRow(&s_fieldPanel.panel, row, checkCommand == BIT_CHANGE_SET);
+    ClearFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, clearMask);
+    SetFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, setMask);
+    return wasChecked;
 }
 
-// Sets or clears field panel row `row`'s check; returns whether it was set.
 RVA(0x00014ed0, 0x30)
-b32 SetFieldPanelRowChecked(i16 row, i16 on) {
-    b32 checked = IsPanelRowChecked(&s_fieldPanel.panel, row);
-    SetPanelRowFlags(&s_fieldPanel.panel, row, PANEL_ROW_CHECKED, on);
-    return checked;
+b32 ExchangeFieldPanelRowChecked(i16 row, i16 checked) {
+    b32 wasChecked = IsPanelRowChecked(&s_fieldPanel.panel, row);
+    SetPanelRowFlags(&s_fieldPanel.panel, row, PANEL_ROW_CHECKED, checked);
+    return wasChecked;
 }
 
 // @dead-code

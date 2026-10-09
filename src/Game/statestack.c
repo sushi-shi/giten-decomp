@@ -616,7 +616,7 @@ b16 RunStatusScreen(void) {
             RequestFieldRefresh();
             LeaveStatusScreen(0);
             g_statusFixedMember = false;
-            SetFieldPanelRowChecked(1, 0);
+            ExchangeFieldPanelRowChecked(1, false);
             g_statusMember = 0;
             ErasePictureSurface(0x36);
             ClearStatusPicture();
@@ -852,7 +852,7 @@ b16 RunDdsMenu(void) {
         case MENU_STEP_CLOSE:
             ReturnFromGameState();
             s_ddsMenu = DestroyMenuBox(s_ddsMenu);
-            SetFieldPanelRowChecked(4, 0);
+            ExchangeFieldPanelRowChecked(4, false);
             RequestFieldRefresh();
             break;
         case MENU_STEP_RUN:

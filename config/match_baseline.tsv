@@ -755,6 +755,7 @@ fieldscreen	_DrawWorldMapBlock	100.0000	100.0000	1	ast4:a2faa92a1a36	0x16460	100
 fieldscreen	_DropLayerImage	100.0000	100.0000	1	ast4:99e83718a6f9	0x16910	100.0000	
 fieldscreen	_ExchangeCommandRowChecked	100.0000	100.0000	5	ast4:fd784f39ced5	0x158b0	100.0000	
 fieldscreen	_ExchangeCommandRowHitTestSkip	100.0000	100.0000	4	ast4:4539cde96e5a	0x15870	100.0000	
+fieldscreen	_ExchangeFieldPanelRowChecked	100.0000	100.0000	4	ast4:8a79f358aa9a	0x14ed0	100.0000	
 fieldscreen	_ExchangeObjectsHidden	100.0000	100.0000	1	ast4:48063e5bb6b0	0x15a90	100.0000	
 fieldscreen	_ExchangeViewHold	100.0000	100.0000	1	ast4:ef69c5de658f	0x14730	100.0000	
 fieldscreen	_FieldScreenNop	100.0000	100.0000	2	ast4:e8b258689a6a	0x15830	100.0000	
@@ -813,13 +814,12 @@ fieldscreen	_ReturnCommand	100.0000	100.0000	3	ast4:66b15a286ded	0x15410	100.000
 fieldscreen	_RevealAutomapCells	100.0000	100.0000	1	ast4:8c7b9733fe93	0x155d0	100.0000	
 fieldscreen	_RevealAutomapRoom	100.0000	100.0000	2	ast4:09e5dd558ebe	0x155a0	100.0000	
 fieldscreen	_RotateWorldMapBlocks	100.0000	100.0000	1	ast4:b8aa24212ed2	0x16560	100.0000	
-fieldscreen	_RunFieldPanelRow	100.0000	100.0000	4	ast4:7011e9d9196f	0x14e70	100.0000	
+fieldscreen	_RunFieldPanelRowAndChangeFlags	100.0000	100.0000	5	ast4:744b67018fc5	0x14e70	100.0000	
 fieldscreen	_ScrollWorldMapView	100.0000	100.0000	1	ast4:b1c020e8640e	0x16470	100.0000	
 fieldscreen	_SelectEffectImages	100.0000	100.0000	2	ast4:721bc1d5dd53	0x15c60	100.0000	
 fieldscreen	_SetEncounterPending	100.0000	100.0000	2	ast4:f2fea03d0818	0x15490	100.0000	
 fieldscreen	_SetFieldMenuMode	100.0000	100.0000	2	ast4:b6f0c274c915	0x14f20	100.0000	
 fieldscreen	_SetFieldPanelImage	100.0000	100.0000	2	ast4:f32dbf9a1d48	0x14e60	100.0000	
-fieldscreen	_SetFieldPanelRowChecked	100.0000	100.0000	3	ast4:6d2d33509cea	0x14ed0	100.0000	
 fieldscreen	_SkillCommand	100.0000	100.0000	3	ast4:3c9b39838770	0x15230	100.0000	
 fieldscreen	_SkillRowHandler	100.0000	100.0000	1	ast4:6379ebbade65	0x14a80	100.0000	
 fieldscreen	_StatusCommand	100.0000	100.0000	1	ast4:ce8af1cd0fa5	0x15470	100.0000	
@@ -2224,7 +2224,7 @@ statestack	_ReturnFromGameState	100.0000	100.0000	1	ast4:5ebeb7a134b6	0x16c20	10
 statestack	_RollWeightedStat	100.0000	100.0000	4	ast4:3270df4c65e6	0x19370	100.0000	
 statestack	_RunBackgroundScene	100.0000	100.0000	6	ast4:4eaaf8ca0acb	0x18590	100.0000	
 statestack	_RunCellScene	100.0000	100.0000	7	ast4:3c89f3941841	0x17ef0	100.0000	
-statestack	_RunDdsMenu	100.0000	100.0000	4	ast4:2738e29b0ca9	0x17330	100.0000	
+statestack	_RunDdsMenu	100.0000	100.0000	5	ast4:b1f75f3def74	0x17330	100.0000	
 statestack	_RunDdsSummon	100.0000	100.0000	3	ast4:90509298fd54	0x174b0	100.0000	
 statestack	_RunDismissMenuState	100.0000	100.0000	2	ast4:625b08262caf	0x17030	100.0000	
 statestack	_RunFieldTextScene	100.0000	100.0000	2	ast4:dbe77ebbe2ed	0x18230	100.0000	
@@ -2234,7 +2234,7 @@ statestack	_RunLevelUp	100.0000	100.0000	17	ast4:68178f004257	0x18b60	100.0000
 statestack	_RunPartyPicker	100.0000	100.0000	2	ast4:5f287a57a3f5	0x19ea0	100.0000	
 statestack	_RunPickerMenu	100.0000	100.0000	1	ast4:d817a5ee15aa	0x19e60	100.0000	
 statestack	_RunPictureTransition	100.0000	100.0000	6	ast4:4cab8a66c4ae	0x184a0	100.0000	
-statestack	_RunStatusScreen	100.0000	100.0000	4	ast4:07bc99a5c38f	0x16e70	100.0000	
+statestack	_RunStatusScreen	100.0000	100.0000	5	ast4:293fed839183	0x16e70	100.0000	
 statestack	_RunWorldMap	100.0000	100.0000	13	ast4:18727ff46eb5	0x197f0	100.0000	
 statestack	_SaveFieldPosition	100.0000	100.0000	3	ast4:bec7c8e6d897	0x1a0d0	100.0000	
 statestack	_SaveGameState	100.0000	100.0000	1	ast4:7377457583ac	0x169f0	100.0000	
@@ -2469,7 +2469,7 @@ treasurebox	_ResetFieldScene	100.0000	100.0000	1	ast4:ee169f6720b5	0x1ef30	100.0
 treasurebox	_RoomRegionsChanged	100.0000	100.0000	4	ast4:21a244b9f793	0x1ed70	100.0000	
 treasurebox	_RotateAutomapRegion	100.0000	100.0000	2	ast4:e5095112ab89	0x1d210	100.0000	
 treasurebox	_RunAnalyzeWindow	100.0000	100.0000	14	ast4:92bbd423a212	0x1ad50	100.0000	
-treasurebox	_RunAutomapState	100.0000	100.0000	7	ast4:2fb5ac4064ca	0x1d530	100.0000	
+treasurebox	_RunAutomapState	100.0000	100.0000	8	ast4:fcd4accf6718	0x1d530	100.0000	
 treasurebox	_RunCellTrap	100.0000	100.0000	7	ast4:d0fb8526efaf	0x1c9f0	100.0000	
 treasurebox	_RunFieldEffect	100.0000	100.0000	2	ast4:0df1de912e91	0x1f700	100.0000	
 treasurebox	_RunItemBuyMenu	100.0000	100.0000	2	ast4:503df3d296a6	0x1be10	100.0000	

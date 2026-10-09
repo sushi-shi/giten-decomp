@@ -1844,7 +1844,7 @@ i16 ClickPanel(Panel* panel) {
     if (!s_panelSilent) {
         PlaySoundEffect(1);
     }
-    row = RunPanelRow(panel, row, -1);
+    row = RunPanelRow(panel, row, BIT_CHANGE_TOGGLE);
     s_activePanel = NULL;
     return row;
 }
@@ -1861,7 +1861,7 @@ i16 PollPanel(Panel* panel) {
 
 RVA(0x0001cd80, 0x5f)
 i16 ApplyRowCheck(PanelRow* row, i16 value, GZ_ENUM_PARAM(BitChangeMode, i16) op) {
-    i16 result = 0;
+    i16 result = false;
     switch (op) {
         case BIT_CHANGE_TOGGLE:
             g_mouseLeftClick = MOUSE_CLICK_NONE;
@@ -1872,7 +1872,7 @@ i16 ApplyRowCheck(PanelRow* row, i16 value, GZ_ENUM_PARAM(BitChangeMode, i16) op
             break;
         case BIT_CHANGE_SET:
             SetFlagBits(&row->flags, PANEL_ROW_CHECKED);
-            result = 1;
+            result = true;
             break;
     }
     return result;
@@ -2236,7 +2236,7 @@ b16 RunAutomapState(void) {
             CloseTextWindow(s_mapPlane);
             s_mapPanel = ReleasePanel(s_mapPanel, true);
             RequestFieldRefresh();
-            RunFieldPanelRow(7, 0, 0, 0);
+            RunFieldPanelRowAndChangeFlags(7, BIT_CHANGE_CLEAR, PANEL_FLAGS_NONE, PANEL_FLAGS_NONE);
             ReturnFromGameState();
             s_mapActive = false;
             break;

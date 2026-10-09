@@ -434,9 +434,7 @@ src/Game/treasurebox.c	GetCellTrapDamage	*	trivial-function-literal	*	no damage 
 src/Game/treasurebox.c	GetCellTrapDamage	100	*	*	damage is a percentage of the maximum HP
 src/Game/treasurebox.c	FindPanelRowAt	-1	*	*	no row
 src/Game/treasurebox.c	ClickPanel	-1	trivial-function-literal	*	no row
-src/Game/treasurebox.c	ClickPanel	-1	call-argument	*	a click runs the row with op -1 (BIT_CHANGE_TOGGLE for a check row)
 src/Game/treasurebox.c	PollPanel	-1	*	*	no click
-src/Game/treasurebox.c	ApplyRowCheck	1	*	*	the row is checked
 src/Game/treasurebox.c	AllocAutomapLevels	*	arithmetic	*	one bit per cell, rounded up to bytes
 src/Game/treasurebox.c	*Automap*	1	call-argument	CreateArrayHandle(*argument 2	byte-sized elements
 src/Game/treasurebox.c	IsAutomapCellHidden	0	*	*	explored
@@ -842,7 +840,6 @@ src/Game/clock.c	TestFlagBits	0	*	*	no bit of the mask set
 src/Game/fieldscreen.c	PrepareFieldRedraw	*	*	*	@identity-TODO: the mask reset (1) and the view reset flag cleared
 src/Game/fieldscreen.c	UpdateFieldScreen	*	call-argument	*	@identity-TODO: the info-bar layout 0, the status refresh 1 and the full redraw (1, 0)
 src/Game/fieldscreen.c	*Cursor*	-1	*	*	no cursor cell
-src/Game/fieldscreen.c	RunFieldPanelRow	1	call-argument	*	@identity-TODO: RunPanelRow's third argument 1
 src/Game/fieldscreen.c	RevealAutomap*	*	*	*	automap reveal: one cell ahead; a hidden cell is 0
 src/Game/fieldscreen.c	CanRevealAutomap*	0	*	*	a hidden automap cell is 0
 src/Game/fieldscreen.c	LoadCommandMenuImage	0x11	*	*	@identity-TODO: menu image 0x11
@@ -917,7 +914,7 @@ src/Game/fieldmain.c	MarkVisibleFieldCells	*	*	*	the 3D view's occlusion: 4-cell
 src/Game/fieldmain.c	RunFieldExploration	*	*	*	@identity-TODO: exploration's special cases and parameters: the world-map request 1, scene scripts (7, 8), field text scenes (0x1a/6, 0x59/6, 0x16/0xd, 0x2a/0), battle-message scene 0xdd/0x59, script register 1, Chiyoda Line level 3 (5, 0), Hatsudai levels 0xc..0xe, fade speeds 1 and the room rebuild 1
 src/Game/fieldmain.c	RunCellEvent	*	*	*	@identity-TODO: cell event parameters: scene scripts (7, 8) and (5, 6), the stairs' script 0x7f04/7 and sound 4, forced-move steps and turns, traps (1), field maps entered at rates 100 and a map id packed as y << 8 | x
 src/Game/treasurebox.c	DrawMoneyCounter	0xffffb*	store	*attr	a half-width, flag-1, opaque attribute (white or red text) held sign-extended in an i32
-src/Game/treasurebox.c	RunAutomapState	*	call-argument	RunFieldPanelRow*	@identity-TODO: field panel row 7 with no op or flag changes (the automap command row)
+src/Game/treasurebox.c	RunAutomapState	7	call-argument	RunFieldPanelRowAndChangeFlags*argument 1	Physical field-panel row seven has MappingRowHandler and ID seven. Automap close requests its clear operation and supplies no clear/set mask bits; preserve the ignored previous-check result and distinguish the row index from other panel row IDs.
 src/Game/skilluse.c	AddCombatTarget	270	*	*	@identity-TODO: the target list's 270 slots
 src/Game/skilluse.c	NextTarget	*	*	*	the first target of a non-empty list
 src/Game/skilluse.c	FlashHitObject	*	*	*	@identity-TODO: no change; redraw mode 2
