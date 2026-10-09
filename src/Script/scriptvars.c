@@ -820,7 +820,7 @@ void OpMaskScreenCells(void) {
 RVA(0x0003a640, 0x10)
 void OpEnableBackground(void) {
     ShowScenePicture();
-    SetSceneFlags(7);
+    OrSceneFlags(7);
 }
 
 // @identity-TODO: Reads a value operand and a variable index and does nothing else (a Windows

@@ -1335,7 +1335,8 @@ void DrawProjectedEffectSprite(EffectImageCode code, i16 x, i16 y) {
     if (left > right || top > bottom) {
         return;
     }
-    if (static_cast<i16>(GetEffectImageBase()) == EFFECT_IMAGE_LATERAL_ADJUST && code.frame == 0) {
+    if (static_cast<i16>(GetEffectImageSetFileIdOffset()) == EFFECT_IMAGE_LATERAL_ADJUST
+        && code.frame == 0) {
         dest.left = screenX < 320 ? left + s_effectLateralOffsets[frame / 2]
                                   : left - s_effectLateralOffsets[frame / 2];
         dest.right = screenX < 320 ? right + s_effectLateralOffsets[frame / 2]

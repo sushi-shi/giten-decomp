@@ -31,9 +31,9 @@ typedef struct EffectSprite {
 } EffectSprite;
 
 // clang-format off
-GZ_ENUM_BEGIN(EffectImageBase)
+GZ_ENUM_BEGIN(EffectImageSetFileIdOffset)
     EFFECT_IMAGE_LATERAL_ADJUST = 0x100
-GZ_ENUM_END(EffectImageBase);
+GZ_ENUM_END(EffectImageSetFileIdOffset);
 // clang-format on
 
 typedef struct EffectFrameCommand {
@@ -151,7 +151,7 @@ typedef struct EffectPalette {
     (SetAndRetainPaletteEntry(EFFECT_PALETTE_FIRST, (palette)->colors[0]),                         \
      SetAndRetainPaletteEntry(EFFECT_PALETTE_FIRST + 1, (palette)->colors[1]))
 
-void SetSceneFlags(i32 bits);
+void OrSceneFlags(i32 bits);
 i16 GetSceneFlags(void);
 void StartMotion(i16 index, i16 delay, i16 scale);
 b16 StepMotion(i16 frameCountdown);
@@ -172,7 +172,7 @@ void FreeEffectImageSet(i16 slot);
 i16 AcquireEffectImageSet(i16 id);
 i16 ProjectEffectFrame(i16 x, i16 y, i16* screenX, i16* screenY);
 struct BmpFile* GetEffectFrame(i32* size, i16 frame);
-i32 GetEffectImageBase(void);
+i32 GetEffectImageSetFileIdOffset(void);
 void InitEffectSlots(void);
 i16 FindEffectSlot(i16 id);
 void LoadEffectRecord(i16 slot, i16 id);

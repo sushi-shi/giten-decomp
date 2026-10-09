@@ -1,3 +1,9 @@
+src/Gfx/motion.c	*EffectImageSet*	0	*	*	Zero loop/start indices, initialize managed frame byte sizes, test positive/missing slot indices and choose eviction slot zero. Keep zero variant separately as the native image lookup default; none of these zeros proves another domain.
+src/Gfx/motion.c	*EffectImageSet*	1	*	*	Move a found cache slot one position forward or begin the reverse free loop at managed frame count minus one. These are structural index/count adjustments, not record/image ID values.
+src/Gfx/motion.c	LoadEffectImageSet	2	*	*	@identity-TODO: write native i32 request flags value two; LoadImageDataWithSize does not read request flags or extra. Preserve the store and uninitialized extra instead of claiming compression, ownership or draw policy.
+src/Gfx/motion.c	ProjectEffectFrame	0	*	*	Clamp negative signed depth quotient to zero before multiplication; the selected frame zero remains valid when its image pointer exists. This is not a minimum frame index of two.
+src/Gfx/motion.c	ProjectEffectFrame	1	*	*	The last projected frame is the managed frame count minus one; retain the distinction from ten physical stored frame records.
+src/Gfx/motion.c	LoadEffectRecord	0	call-argument	*	Use the effect data-file kind with native variant zero; retain unchecked open/read/close behavior.
 include/Sound/Mmio.h	CMMMemoryIOInfo::CMMMemoryIOInfo	0	*	*	Use SDK-defined memory-I/O expansion slot adwInfo[0] for the full native DWORD expansion byte count. This zero is a structural member index, not an open flag or stream-state selector.
 src/Platform/winmain.cpp	s_musicFiles	26	data-or-extent	array extent	The original initialized pointer table stores twenty-four nonnull filenames and two trailing nulls. Preserve its twenty-six-pointer extent; the native playback lookup bound is separately twenty-four.
 src/Platform/winmain.cpp	PlayMusic	0	*	*	Disabled audio returns native word zero without changing request cache. Signed negative-track dispatch compares against zero and StopMusic receives an unread zero word. Keep these distinct transport/control zeros; zero is also a valid file selector.
@@ -765,14 +771,10 @@ src/Script/eventflags.c	ResetEventFlags	*	call-argument	*	flag 0 of bank 0 is th
 src/Script/eventflags.c	TestEventFlag	0	*	*	flag 0 of bank 0 always reads clear
 src/Script/eventflags.c	OpModifyEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
 src/Script/eventflags.c	OpTestEventFlagByValue	0xff	call-argument	*argument [12]	Extract the full eight-bit bank and index from the scalar flag operand. This is not FLAG_BANK_MASK: these scalar opcodes do not decode/invert bit seven. Preserve signed i8 bank capture, arithmetic i32 index shift and unchecked full-byte bank transport.
-src/Gfx/motion.c	ResetSceneInput	0	*	*	@identity-TODO: the scene input words and scene flags cleared
+src/Gfx/motion.c	ResetSceneInput	0	*	*	@identity-TODO: Clear three orphan scene-input words and both mouse click latches; the trailing OrSceneFlags(0) preserves every accumulated scene flag bit.
 src/Gfx/motion.c	*Motion*	0	*	*	a motion restarts at step 0 with no delay
 src/Gfx/motion.c	*EffectScript	*	*	*	effect scripts: no delay at the start; a delay under one tick runs the next command; the effect layer to clear (0 scene, 1 screen)
-src/Gfx/motion.c	*EffectImageSet	*	*	*	image sets: file ids 0x6000 + 16 * set, the loaded image's variant 0 and flags 2; slot 0 is reused when none is free
 src/Gfx/motion.c	AcquireEffectRecord	0	*	*	slot 0 is reused when none is free
-src/Gfx/motion.c	InitEffectImageSets	0	*	*	no image loaded
-src/Gfx/motion.c	ProjectEffectFrame	*	*	*	the depth frame from the shot depth (z - 56) / 450, doubled and clamped to frames 2..6
-src/Gfx/motion.c	GetEffectImageBase	4	*	*	16 pictures per image set
 src/Gfx/motion.c	CloseEffect	0	call-argument	StartMotion(*	Select unchecked path zero, set delay/countdown zero and multiply every path offset by zero; stepping can still advance, and shot position is not reset.
 src/Script/recordcache.c	AllocWordArray	1	*	*	at least one word
 src/Script/recordcache.c	StripZeroWords	0	call-argument	*	word 0 (no skill)

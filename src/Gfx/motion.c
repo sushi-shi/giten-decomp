@@ -27,6 +27,14 @@
 #define MOTION_UNPROJECT_DEPTH 731
 #define MOTION_STEP_SCALE_DIVISOR 16384
 #define EFFECT_FRAME_SPRITE_LIMIT 32
+#define EFFECT_IMAGE_SET_FILE_ID_SHIFT 4
+#define EFFECT_IMAGE_FILE_ID_BASE 0x6000
+#define EFFECT_RECORD_ID_BASE 0x600
+#define EFFECT_RECORD_FILE_ID_STRIDE 16
+#define EFFECT_FRAME_DEPTH_ORIGIN 56
+#define EFFECT_FRAME_DEPTH_INTERVAL 450
+#define EFFECT_FRAME_INDEX_STRIDE 2
+#define EFFECT_FRAME_FALLBACK_INDEX 2
 
 // @identity-TODO: this build only clears these three scene-input words.
 DATA(0x00078060)
@@ -72,7 +80,7 @@ DATA(0x00078118)
 static EffectPalette s_paletteData[64] = {0};
 
 DATA(0x00078218)
-static i16 s_currentImageSet = 0;
+static i16 s_currentImageSetSlot = 0;
 
 // @identity-TODO: set by the effect state's first phase (0) and its skip
 // path (1); nothing reads it back.
@@ -110,7 +118,7 @@ DATA(0x00078244)
 static u16 s_motionStep = 0;
 
 DATA(0x000683f4)
-static i16 s_currentEffect = EFFECT_ID_NONE;
+static i16 s_currentEffectSlot = EFFECT_ID_NONE;
 
 DATA(0x000683f8)
 static i16 s_motionScale = 1;
@@ -119,7 +127,7 @@ static i16 s_motionScale = 1;
 // cl folds `|=` into one `or word ptr` unless the word is volatile, and no
 // asynchronous writer or reader exists. Swapped, widened and u16 forms fold.
 RVA(0x00004920, 0x14)
-void SetSceneFlags(i32 bits) {
+void OrSceneFlags(i32 bits) {
     s_sceneFlags |= bits;
 }
 
@@ -132,7 +140,7 @@ void ResetSceneInput(void) {
     s_sceneInputPending = 0;
     s_sceneInputFirst = 0;
     s_sceneInputSecond = 0;
-    SetSceneFlags(0);
+    OrSceneFlags(0);
 }
 
 // @identity-TODO: this unused empty scene-input hook has no recovered name
@@ -381,7 +389,7 @@ void InitEffectImageSets(void) {
             s_imageSets[i].frames[frame].image = NULL;
         }
     }
-    s_currentImageSet = EFFECT_ID_NONE;
+    s_currentImageSetSlot = EFFECT_ID_NONE;
 }
 
 RVA(0x00004ea0, 0x12)
@@ -410,9 +418,9 @@ void LoadEffectImageSet(i16 slot, i16 id) {
     ImageRequest request;
     i16 frame;
     s_imageSets[slot].id = id;
-    id <<= 4;
+    id <<= EFFECT_IMAGE_SET_FILE_ID_SHIFT;
     for (frame = 0; frame < EFFECT_FRAMES; frame++) {
-        request.file = frame + id + 0x6000;
+        request.file = frame + id + EFFECT_IMAGE_FILE_ID_BASE;
         request.variant = 0;
         request.flags = 2;
         s_imageSets[slot].frames[frame].image =
@@ -450,7 +458,7 @@ i16 AcquireEffectImageSet(i16 id) {
         }
         LoadEffectImageSet(slot, id);
     }
-    s_currentImageSet = slot;
+    s_currentImageSetSlot = slot;
     return slot;
 }
 
@@ -465,28 +473,29 @@ i16 ProjectEffectFrame(i16 x, i16 y, i16* screenX, i16* screenY) {
     screen = ProjectPoint(point.x, point.y, point.z);
     *screenX = screen.x;
     *screenY = screen.y;
-    frame = (i16)(point.z - 56) / 450;
+    frame = (i16)(point.z - EFFECT_FRAME_DEPTH_ORIGIN) / EFFECT_FRAME_DEPTH_INTERVAL;
     if (frame < 0) {
         frame = 0;
     }
-    frame *= 2;
-    if (frame > 6) {
-        frame = 6;
-    } else if (frame < 2 && s_imageSets[s_currentImageSet].frames[frame].image == NULL) {
-        frame = 2;
+    frame *= EFFECT_FRAME_INDEX_STRIDE;
+    if (frame > EFFECT_FRAMES - 1) {
+        frame = EFFECT_FRAMES - 1;
+    } else if (frame < EFFECT_FRAME_FALLBACK_INDEX
+               && s_imageSets[s_currentImageSetSlot].frames[frame].image == NULL) {
+        frame = EFFECT_FRAME_FALLBACK_INDEX;
     }
     return frame;
 }
 
 RVA(0x00005110, 0x37)
 struct BmpFile* GetEffectFrame(i32* size, i16 frame) {
-    *size = s_imageSets[s_currentImageSet].frames[frame].size;
-    return s_imageSets[s_currentImageSet].frames[frame].image;
+    *size = s_imageSets[s_currentImageSetSlot].frames[frame].size;
+    return s_imageSets[s_currentImageSetSlot].frames[frame].image;
 }
 
 RVA(0x00005150, 0x19)
-i32 GetEffectImageBase(void) {
-    return s_imageSets[s_currentImageSet].id << 4;
+i32 GetEffectImageSetFileIdOffset(void) {
+    return s_imageSets[s_currentImageSetSlot].id << EFFECT_IMAGE_SET_FILE_ID_SHIFT;
 }
 
 RVA(0x00005170, 0x1b)
@@ -513,7 +522,11 @@ RVA(0x000051c0, 0x49)
 void LoadEffectRecord(i16 slot, i16 id) {
     FILE* fp;
     s_effectSlots[slot].id = id;
-    fp = OpenDataFile((id + 0x600) * 16, DATA_FILE_EFFECT, 0);
+    fp = OpenDataFile(
+        (id + EFFECT_RECORD_ID_BASE) * EFFECT_RECORD_FILE_ID_STRIDE,
+        DATA_FILE_EFFECT,
+        0
+    );
     s_effectSlots[slot].record = ReadRawAlloc(fp);
     CloseDataFile(fp);
 }
@@ -542,7 +555,7 @@ i16 AcquireEffectRecord(i16 id) {
         }
         LoadEffectRecord(slot, id);
     }
-    s_currentEffect = slot;
+    s_currentEffectSlot = slot;
     return slot;
 }
 
@@ -561,7 +574,7 @@ u16 StartEffect(i16 id, i16 strength) {
 
 RVA(0x00005350, 0x32)
 void CloseEffect(void) {
-    EffectRecord* record = s_effectSlots[s_currentEffect].record;
+    EffectRecord* record = s_effectSlots[s_currentEffectSlot].record;
     StartEffectScript((u8*)record, record->closingScript);
     StartMotion(0, 0, 0);
     StopShot();
