@@ -132,7 +132,9 @@ static i16 s_effectFramesKey = -1;
 DATA(0x0006869c)
 static i16 s_effectBackdropKey = -1;
 
-// @identity-TODO: the cursor-state selector domain is unrecovered.
+// @identity-TODO: only the two raw word reset stores are observed; cursor
+// identity, selector domain and original aggregate boundary need a reader
+// or independent whole-object witness.
 DATA(0x000686a0)
 static i16 s_cursorStates[2] = {-1, -1};
 
@@ -151,7 +153,10 @@ static struct {
      {0, 6, 0, WorldRowHandler}},
 };
 
-// @identity-TODO: role, domain, signedness and original name are unknown.
+// @identity-TODO: this raw word span has no observed source consumer or
+// relocated reader in its admitted extent. Its original boundary, type,
+// signedness, owner and role need an independent witness; do not infer a
+// panel-row domain from the same declared count.
 DATA(0x00064528)
 static const i16 s_panelValues[9] = {6, 2, 4, 3, 5, 1, 6, 0, 4};
 
@@ -1011,6 +1016,8 @@ static b16 CanRevealAutomapNorth(i16 x, i16 y) {
 }
 
 RVA(0x00015820, 0x10)
+// @identity-TODO: writes the second then first represented word to all ones;
+// no observed reader establishes a cursor operation or selector sentinel.
 void ResetFieldCursors(void) {
     s_cursorStates[0] = s_cursorStates[1] = -1;
 }

@@ -245,6 +245,30 @@ reset index, unchecked oversized chunk counts and orphan decoder storage.
 Naming the protocol does not establish an original API signature or justify
 repairing the unused implementation without an independent witness.
 
+## Unidentified field reset and raw data spans
+
+`ResetFieldCursors` is a provisional name. Its observed contract is two
+sixteen-bit all-one stores, second represented word before first, called
+during `ResetGameSession`. The stored pair has no observed source reader;
+retail relocated references within its admitted extent are those two stores.
+This does not establish cursor selectors, coordinate axes, mouse buttons,
+or the original aggregate boundary. Its raw value and represented positions
+remain explicit deferrals rather than a fabricated enum.
+
+Two neighboring read-only spans are represented by `s_wallFrameOffsets` and
+`s_panelValues`. The first contains one all-one word followed by fifteen
+zero words; the second contains the ordered word values
+6, 2, 4, 3, 5, 1, 6, 0, 4. These names, array boundaries, signedness and
+purposes remain unresolved. Neither has an observed source consumer or
+relocated reader within its admitted extent. The second representation's
+nine elements do not justify reuse of `FieldPanelRowIndex` or its count.
+
+Absence of relocated references does not rule out neighboring-base
+arithmetic or whole-region copies. Recover those access paths and an
+independent whole-object, record or lineage witness before assigning types,
+owners or domains. The raw-byte checks support preservation of the current
+representation; they do not certify recovery of the original declarations.
+
 ## Field panel checks and handler operations
 
 `FieldPanelRowIndex` names the nine physical positions of the fixed field

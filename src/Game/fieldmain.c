@@ -200,7 +200,9 @@ static i16 s_fieldImageCacheKey = -1;
 DATA(0x00068650)
 static i16 s_fieldImageCacheVariant = -1;
 
-// @identity-TODO: original name unknown; geometry-stop wall-frame offsets.
+// @identity-TODO: the represented raw word span has no observed consumer;
+// its original boundary, type, owner and wall/geometry role need an
+// independent reader or whole-object witness.
 DATA(0x00064508)
 static const i16 s_wallFrameOffsets[16] = {-1};
 
