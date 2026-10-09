@@ -1798,7 +1798,7 @@ scriptactor	_OpShiftPlayerAlignmentB	100.0000	100.0000	1	ast4:7c7c589e00c3	0x37f
 scriptactor	_OpShlLongVar	100.0000	100.0000	1	ast4:8c4640de7e62	0x33790	100.0000	
 scriptactor	_OpSkipJumpTarget	100.0000	100.0000	1	ast4:ac559db971d1	0x35c00	100.0000	
 scriptactor	_OpSqrtLongVar	100.0000	100.0000	1	ast4:ea82055f048f	0x33830	100.0000	
-scriptactor	_OpStashItemLists	100.0000	100.0000	4	ast4:f6e69b87ac7f	0x35830	100.0000	
+scriptactor	_OpStashBagAndGemItems	100.0000	100.0000	5	ast4:f90dcbffe892	0x35830	100.0000	
 scriptactor	_OpStoreActorDistance	100.0000	100.0000	2	ast4:8131c352ffd5	0x32d80	100.0000	
 scriptactor	_OpSubLongVar	100.0000	100.0000	1	ast4:2d348458f902	0x336d0	100.0000	
 scriptactor	_OpSwapLongVars	100.0000	100.0000	1	ast4:333e3ca8f89c	0x33940	100.0000	
@@ -2066,7 +2066,7 @@ scriptvars	_TopCallFrame	100.0000	100.0000	1	ast4:d22fe665d585	0x3c3c0	100.0000
 scriptvars	_TransferFrameVars	100.0000	100.0000	2	ast4:ee12292f6cf1	0x3c370	100.0000	
 scriptvars	_UnwindCallFrames	100.0000	100.0000	1	ast4:73fc8d688b72	0x3c2f0	100.0000	
 scriptvars	_WaitForScriptText	100.0000	100.0000	4	ast4:bdc1df8b0e22	0x3b270	100.0000	
-scriptvm	_ExecScriptOpcode	100.0000	100.0000	18	ast4:f5eedae8e6ba	0x2ff50	100.0000	
+scriptvm	_ExecScriptOpcode	100.0000	100.0000	19	ast4:3a0c1c31e16d	0x2ff50	100.0000	
 scriptvm	_GetScriptOpcode	100.0000	100.0000	2	ast4:59270ec60037	0x2ff40	100.0000	
 shot	_GetShotDistanceIndex	100.0000	100.0000	2	ast4:683737441c3c	0x5920	100.0000	
 shot	_GetShotPosition	100.0000	100.0000	1	ast4:a39063f80dce	0x58a0	100.0000	

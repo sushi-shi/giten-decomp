@@ -1417,7 +1417,7 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
                 OpLevelUpMember();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_STASH_ITEM_LISTS:
-                OpStashItemLists();
+                OpStashBagAndGemItems();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_GET_BATTLE_OUTCOME:
                 OpGetBattleOutcome();

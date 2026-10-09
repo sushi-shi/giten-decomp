@@ -104,7 +104,7 @@ include/Game/GameState.h	ROSTER_SLOT_NONE	d0b82215d3bb601bf976d8fda4081c57fd530e
 include/Game/GameState.h	PARTY_POSITION_NONE	d429edf3286a50fc5133045f301e2d5e9ded76752eb9931720152f56c050271e	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
 include/Game/GameState.h	CHARACTER_ID_NONE	bdbfba2eafcd35e09b47663032c0df9d7b3af14d5bd05e28d8dbad407284b795	ifndef GITEN_GAME_GAMESTATE_H	1	-1	pending			
 include/Game/GemItemIndex.h	GEM_ITEM_INDEX_NONE	3fc313d2869a8b4da4f96b01d4b521e8e4150501a8ee6e83057cfdacf2012191	ifndef GITEN_GAME_GEMITEMINDEX_H	1	-1	pending			
-include/Game/GemItems.h	GEM_ITEM_COUNT	6e04eaa8a06082901658eafa6342d58ea99251aed9fdb6e5e8277c6b1db3c8ef	ifndef GITEN_GAME_GEMITEMS_H	1	16	pending			
+include/Game/GemItems.h	GEM_ITEM_COUNT	6e04eaa8a06082901658eafa6342d58ea99251aed9fdb6e5e8277c6b1db3c8ef	ifndef GITEN_GAME_GEMITEMS_H	1	16	name	GEM_ITEM_COUNT	Sixteen is the proven physical gem-table extent: native reset and whole-copy loops advance sixteen packed four-byte entries. Range checks, serialization counts, reward/gift row indices and the script stash bag offset use those same table positions. Keep the extent name and unchanged value; do not conflate unrelated record sizes or selectors.	
 include/Game/Growth.h	GetAffiliationGrowthStat	8d0f78e7ccce5c8d50230a466412745347268187ca8b4ff193a27509219a5521	ifndef GITEN_GAME_GROWTH_H	1	1	pending			
 include/Game/InfoBar.h	ClearLocationCaption	35783c4887eb2acdad676d14bae5d3ad076c676f96957dc0b40aea7851cb811a	ifndef GITEN_GAME_INFOBAR_H	1	8	pending			
 include/Game/InfoBar.h	ClearLocationCaption	35783c4887eb2acdad676d14bae5d3ad076c676f96957dc0b40aea7851cb811a	ifndef GITEN_GAME_INFOBAR_H	2	8	pending			

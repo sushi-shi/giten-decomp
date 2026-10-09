@@ -391,9 +391,7 @@ void OpGetItemPrice(void);
 
 // Saves or restores the 16-entry list 0x47fe60 (and related state) through
 // consecutive g_scriptVars words starting at the operand (capped at 176).
-// @identity-TODO: what the list (re-filled with consecutive ids by 0x246b0)
-// holds is unrecovered.
-void OpStashItemLists(void);
+void OpStashBagAndGemItems(void);
 
 void OpAdjustItemCount(void);
 

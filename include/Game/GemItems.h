@@ -34,7 +34,8 @@ i16 TakeGemItemsAt(i16 index, i16 amount);
 // The first item id in the loaded gem group.
 i16 GetGemItemBase(void);
 
-// Numbers the table from `base` and empties every entry.
+// Stores the base, sets consecutive packed item IDs and zeroes counts.
+// Attachment, detail and hasAttachment bits retain their previous values.
 void ResetGemItems(i16 base);
 
 // AddGemItemsAt/TakeGemItemsAt by item id (-1 for an id outside the

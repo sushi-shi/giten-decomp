@@ -787,7 +787,7 @@ b32 PooledItemsFit(void) {
     ClearBag();
     ResetGemItems(GetGemItemBase());
     RestoreBagEntries(savedBag);
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < GEM_ITEM_COUNT; i++) {
         AddGemItems(GetItemStackItem(&savedGems[i]), GetItemStackCount(&savedGems[i]));
     }
     FreeBlock(savedBag);
@@ -1123,7 +1123,7 @@ ItemStack* SaveOrRestoreBag(ItemStack* buffer, GZ_ENUM_PARAM(ItemStashAction, i1
 
     if (action == ITEM_STASH_SAVE) {
         if (buffer == NULL) {
-            buffer = AllocCleared(64, sizeof(ItemStack));
+            buffer = AllocCleared(BAG_ENTRY_COUNT, sizeof(ItemStack));
         }
         for (i = 0; i < BAG_ENTRY_COUNT; i++) {
             buffer[i] = g_bagItems[i];

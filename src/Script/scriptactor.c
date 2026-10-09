@@ -95,6 +95,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(ScriptItemStashBounds)
+    SCRIPT_ITEM_STASH_LAST_START = SCRIPT_VAR_COUNT - GEM_ITEM_COUNT - BAG_ENTRY_COUNT
+GZ_ENUM_CONST_END(ScriptItemStashBounds)
+
 #define SCRIPT_CHOICE_NONE (-1)
 
 GZ_ENUM_BEGIN_SPLIT(ScriptChoicePollResult, i16)
@@ -2079,23 +2083,19 @@ void OpGetItemPrice(void) {
     SetScriptLongVar(index, GetItemPrice(item));
 }
 
-// Saves (0) or restores the kind-9 item table and the bag through the
-// script variables from the operand on (capped at 176): the table at the
-// operand, the bag 16 words on. Saving also resets the table and empties
-// the bag.
 RVA(0x00035830, 0x7d)
-void OpStashItemLists(void) {
+void OpStashBagAndGemItems(void) {
     GZ_ENUM_STORAGE(ItemStashAction, i16) action = ReadScriptValue();
-    i16 var = ReadScriptValue();
-    var = min(var, 0xb0);
+    i16 firstVar = ReadScriptValue();
+    firstVar = min(firstVar, SCRIPT_ITEM_STASH_LAST_START);
     if (action == ITEM_STASH_SAVE) {
-        SaveGemItems((ItemStack*)&g_scriptVars[var]);
+        SaveGemItems((ItemStack*)&g_scriptVars[firstVar]);
         ResetGemItems(GetGemItemBase());
-        SaveOrRestoreBag((ItemStack*)&g_scriptVars[var + 16], ITEM_STASH_SAVE);
+        SaveOrRestoreBag((ItemStack*)&g_scriptVars[firstVar + GEM_ITEM_COUNT], ITEM_STASH_SAVE);
         ClearBag();
     } else {
-        RestoreGemItems((ItemStack*)&g_scriptVars[var]);
-        SaveOrRestoreBag((ItemStack*)&g_scriptVars[var + 16], ITEM_STASH_RESTORE);
+        RestoreGemItems((ItemStack*)&g_scriptVars[firstVar]);
+        SaveOrRestoreBag((ItemStack*)&g_scriptVars[firstVar + GEM_ITEM_COUNT], ITEM_STASH_RESTORE);
     }
 }
 

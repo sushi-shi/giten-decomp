@@ -685,6 +685,32 @@ progress while inactive or clear all keyboard state. The command's exact
 Hatsudai cell condition for resetting party/text sprites remains a deferred
 identity; its purpose does not justify naming it as a new-game location.
 
+## Script bag and gem snapshots
+
+`OpStashBagAndGemItems` uses consecutive script-variable dwords as a snapshot
+of the sixteen-entry gem array followed by the sixty-four-entry bag array.
+Each packed `ItemStack` and each variable occupies four bytes. The last start
+that fits is `SCRIPT_VAR_COUNT - GEM_ITEM_COUNT - BAG_ENTRY_COUNT`, or 176;
+the native command applies only that upper bound. Negative indices remain
+unchecked. Keep these physical extents separate from unrelated equally sized
+records and from counted `ItemStackList` values, which have another layout.
+
+Zero action saves and every nonzero signed word restores. Saving copies gems,
+resets their IDs/counts using the current base, copies the bag and then clears
+it. Restoring copies both complete arrays without restoring the gem base or
+clearing the variable bank. The copy helpers themselves do not clear either
+inventory, and their returned pointers are ignored by the command. Preserve
+operand evaluation, ordering, full packed bits and unchecked buffer contents.
+The script's encoded selector retains `SCRIPT_OP_STASH_ITEM_LISTS`; the handler
+name identifies the concrete arrays that selector transfers.
+
+`SaveGemItems` and the save arm of `SaveOrRestoreBag` allocate only for a null
+buffer and leave ownership to the caller. The restore helpers accept null as
+a no-op. `ResetGemItems` stores the base and changes only packed item IDs and
+counts: attachment, detail and attachment-presence bits survive. Returning
+from a snapshot does not reinitialize those fields or validate IDs against
+the item-record table.
+
 ## Item hit and action-result boundaries
 
 `RollItemHit` computes resistance and the hit decision; it does not compute
