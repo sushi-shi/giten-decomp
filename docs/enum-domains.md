@@ -711,6 +711,37 @@ counts: attachment, detail and attachment-presence bits survive. Returning
 from a snapshot does not reinitialize those fields or validate IDs against
 the item-record table.
 
+## Battle-stat skill reporting and limits
+
+`ResetBattleStatSkillReport` sets the user's no-effect-picking bit, clears the
+reported condition and HP-change word, initializes the global and user result
+to `BATTLE_ACTION_MISSED`, and clears the user's result flag. It does not reset
+stats or clear `lastChange`, MP-change or target state. The modifying skill
+uses it before the hit query; the reset skill uses it before reporting success.
+
+`BattleStatSkillAmountFormula` names the inclusive random percentage endpoints.
+Zero additional samples requests one draw; the rounded amount is that draw
+times `sqrt(total magic) + valueB`, times
+`BATTLE_STAT_SKILL_PERCENT_FACTOR`. Preserve the double multiplication order,
+native rounded word and negation selected by the lower flag. The hit query's mode depends on
+the resulting signed amount, with zero taking the nonnegative branch.
+
+The effect kind chooses ordered weapon/gun power, accuracy or defense pairs,
+magic power/accuracy, magic evasion/defense, or all four magic fields. Returned
+word changes are sign-extended and summed. An exact zero sum, including an
+unhandled masked kind, reports `BATTLE_ACTION_NO_EFFECT` while retaining the
+already-set result flag. It does not test whether any individual field changed.
+
+`BattleStatChangeLimits` names the base multiplier and current-value multiplier
+in `ChangeBattleStat`. The first cap clamps a word-narrowed base-times-four
+to the battle-stat range. The tentative sum narrows to a word before that cap;
+the second comparison uses promoted current-times-two, then narrows on
+assignment. The final clamp receives a word and the returned difference is a
+word. Preserve this order and all narrowing: raw inputs need not produce a
+monotonic increase or decrease. The reset skill separately recalculates derived
+stats, copies all twenty-four base words to shown stats and clears fifteen
+tally bytes, without a hit query or condition application.
+
 ## Script character classification
 
 `ReadCodeChar` reads an unsigned byte and consults the CRT lead-byte table.

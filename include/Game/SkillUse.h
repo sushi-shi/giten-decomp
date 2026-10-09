@@ -112,6 +112,19 @@ GZ_ENUM_CONST_BEGIN(BattleStatEffectEncoding)
 GZ_ENUM_CONST_END(BattleStatEffectEncoding)
 
 void UseBattleStatSkill(CharacterCore* user, CharacterCore* target);
+
+GZ_ENUM_CONST_BEGIN(BattleStatSkillAmountFormula)
+    BATTLE_STAT_SKILL_RANDOM_PERCENT_MIN = 80,
+    BATTLE_STAT_SKILL_RANDOM_PERCENT_MAX = 120
+GZ_ENUM_CONST_END(BattleStatSkillAmountFormula)
+
+#define BATTLE_STAT_SKILL_PERCENT_FACTOR 0.01
+
+GZ_ENUM_CONST_BEGIN(BattleStatChangeLimits)
+    BATTLE_STAT_CHANGE_BASE_MULTIPLIER = 4,
+    BATTLE_STAT_CHANGE_CURRENT_MULTIPLIER = 2
+GZ_ENUM_CONST_END(BattleStatChangeLimits)
+
 i16 ChangeBattleStat(i16* value, i16 amount, i16 base);
 
 #define ChangeCharacterBattleStat(character, stat, amount)                                         \

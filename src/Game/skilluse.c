@@ -1683,23 +1683,26 @@ void UseBattleTallySkill(CharacterCore* user, CharacterCore* target) {
     SetActionOutcome(ACTION_OUTCOME_BATTLE_TALLY);
 }
 
-static __inline void PrepareBattleStatSkill(CharacterCore* user) {
+static __inline void ResetBattleStatSkillReport(CharacterCore* user) {
     user->pickNoEffect = true;
     g_statusCondition = INFLICT_NONE;
     g_hpChange = 0;
-    g_actionResult = 0;
-    SetCharacterResult(user, 0, false);
+    g_actionResult = BATTLE_ACTION_MISSED;
+    SetCharacterResult(user, BATTLE_ACTION_MISSED, false);
 }
 
 RVA(0x0002d060, 0x2e0)
 void UseBattleStatSkill(CharacterCore* user, CharacterCore* target) {
     double power = sqrt(GetStatTotal(user, STAT_MAGIC)) + GetSkillValueB(&s_effectSkill);
     i32 changed = 0;
-    i16 amount = RoundToShort(RandomAverage(80, 120, 0) * power * 0.01);
+    i16 amount = RoundToShort(
+        RandomAverage(BATTLE_STAT_SKILL_RANDOM_PERCENT_MIN, BATTLE_STAT_SKILL_RANDOM_PERCENT_MAX, 0)
+        * power * BATTLE_STAT_SKILL_PERCENT_FACTOR
+    );
     if (GetSkillEffectCode(&s_effectSkill) & BATTLE_STAT_EFFECT_LOWER) {
         amount = -amount;
     }
-    PrepareBattleStatSkill(user);
+    ResetBattleStatSkillReport(user);
     if (amount < 0) {
         if (RollSkillHit(user, target, false) <= 0) {
             return;
@@ -1742,20 +1745,20 @@ void UseBattleStatSkill(CharacterCore* user, CharacterCore* target) {
     }
     if (!changed) {
         g_actionResult = BATTLE_ACTION_NO_EFFECT;
-        user->result = 1;
+        user->result = BATTLE_ACTION_NO_EFFECT;
     }
 }
 
 RVA(0x0002d340, 0x50)
 i16 ChangeBattleStat(i16* value, i16 amount, i16 base) {
-    i16 limit = ClampBattleStatValue(base * 4);
+    i16 limit = ClampBattleStatValue(base * BATTLE_STAT_CHANGE_BASE_MULTIPLIER);
     i16 next = *value + amount;
     i16 change;
     if (next > limit) {
         next = limit;
     }
-    if (next > *value * 2) {
-        next = *value * 2;
+    if (next > *value * BATTLE_STAT_CHANGE_CURRENT_MULTIPLIER) {
+        next = *value * BATTLE_STAT_CHANGE_CURRENT_MULTIPLIER;
     }
     next = ClampBattleStatValue(next);
     change = next - *value;
@@ -1782,7 +1785,7 @@ void UseClearBattleTallySkill(CharacterCore* user, CharacterCore* target) {
 
 RVA(0x0002d400, 0x80)
 void UseResetBattleStatsSkill(CharacterCore* user, CharacterCore* target) {
-    PrepareBattleStatSkill(user);
+    ResetBattleStatSkillReport(user);
     SetFlaggedActionResult(user, BATTLE_ACTION_SUCCESS);
     RecalcDerivedStats(target);
     ResetBattleStatsToBase(target);
