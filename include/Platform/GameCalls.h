@@ -96,9 +96,6 @@ RVA_DECL(0x00057520)
 b32 LoadPictureFile(struct Picture* picture, const char* path);
 RVA_DECL(0x000572e0)
 b32 DrawResourceBitmap(struct IDirectDrawSurface* surface, u16 bitmap);
-// Frees text plane `plane` (returns -1), and the font's glyph scratch
-// surface (font.cpp).
-i16 FreeTextPlane(u16 plane);
 void FreeGlyphSurface(void);
 
 void RedrawPartyStatus(void);

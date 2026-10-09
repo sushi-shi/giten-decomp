@@ -3885,7 +3885,7 @@ i16 CreateTextPlane(u16 kind, i16 arg) {
 }
 
 RVA(0x00052400, 0x23)
-void ResetTextPlanes(void) {
+void InitTextPlaneSlots(void) {
     int i;
 
     for (i = 0; i < TEXT_PLANE_COUNT; i++) {
@@ -3896,14 +3896,12 @@ void ResetTextPlanes(void) {
     }
 }
 
-// Frees text plane `plane`: its rows, surfaces and record, which becomes a
-// free slot. Returns -1.
 RVA(0x00052430, 0xd3)
 i16 FreeTextPlane(u16 plane) {
     i32 i;
 
     if (GetTextPlane(plane)->surface == NULL) {
-        return -1;
+        return TEXT_PLANE_NONE;
     }
     for (i = 0; i < TEXT_PLANE_MAX_ROWS; i++) {
         delete GetTextPlane(plane)->text[i];
@@ -3916,7 +3914,7 @@ i16 FreeTextPlane(u16 plane) {
     memset(GetTextPlane(plane), 0, sizeof(TextPlane));
     GetTextPlane(plane)->kind = TEXT_PLANE_FREE;
     GetTextPlane(plane)->visible = false;
-    return -1;
+    return TEXT_PLANE_NONE;
 }
 
 // Closes a window; window 0 stays allocated and is hidden.

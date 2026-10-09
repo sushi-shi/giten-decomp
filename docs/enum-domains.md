@@ -759,13 +759,27 @@ returns this slot only when its surface already exists, after checking for a
 free slot. Its separate surface-descriptor failure still returns numeric zero.
 Neither path justifies changing the kind domain or the failure convention.
 
-Initialization resets the plane records before requesting kind zero and
+`InitTextPlaneSlots` marks all thirty-seven slots free, hides them and clears
+their two surface pointers. It leaves other fields untouched and performs no
+release; invoking it on live records can discard surface references. Its
+declaration belongs beside the plane type, as does `FreeTextPlane`.
+
+Initialization marks the plane slots before requesting kind zero and
 stores the returned index in `g_infoPlane`. The ordinary successful allocation
 then uses the first slot, but the unchecked failure path does not establish
-that this global always equals zero. Resetting records clears kind, visibility
-and surface pointers without releasing existing allocations. Preserve these
-boundaries and unchecked inputs; broader creation, hotspot routing and plane
-ownership reviews remain separate work.
+that this global always equals zero.
+
+`FreeTextPlane` takes an unchecked unsigned word index. A null frame surface
+returns `TEXT_PLANE_NONE` without clearing any other state or releasing a
+remaining glyph surface or text allocation. Otherwise it deletes all twenty
+text and attribute rows with the observed scalar-delete referent, frees both
+row-pointer arrays through `FreeBlock`, releases the two nonnull COM surfaces
+and zeros the entire record before marking it free and hidden. Both paths
+return the no-plane sentinel. It does not traverse `menuLines`; full-record
+clearing discards that pointer. Graphics teardown applies this operation to
+every slot, including the retained slot. Preserve these release boundaries,
+unchecked inputs and native allocation/deallocation conventions. Creation,
+hotspot routing and broader menu ownership remain separate reviews.
 
 ## Camera translation steps
 

@@ -65,7 +65,6 @@ void ResetTextPlaneAccentAttr(i16 plane);
 void ResetTextPlaneAttr(i16 plane);
 void ResetTextPlaneHighlight(i16 plane);
 void ResetTextPlaneNormalAttr(i16 plane);
-void ResetTextPlanes(void);
 void RestoreTextPlaneAttr(i16 plane);
 void ReverseTextPlaneAttr(i16 plane);
 void ReverseTextRun(i16 plane, i16 x, i16 y, i16 count);

@@ -105,7 +105,7 @@ b16 InitGameData(void) {
     ResetSceneInput();
     PlayMusic(5, true);
     ResetSubscreen();
-    ResetTextPlanes();
+    InitTextPlaneSlots();
     g_infoPlane = CreateTextPlane(0, 0x4001);
     LoadMask();
     LoadEffectTables();

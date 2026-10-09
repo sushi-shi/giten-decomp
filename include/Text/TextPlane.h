@@ -20,6 +20,9 @@ GZ_ENUM_CONST_BEGIN(TextPlaneRetainedSlot)
     TEXT_PLANE_RETAINED_SLOT = 0
 GZ_ENUM_CONST_END(TextPlaneRetainedSlot)
 
+void InitTextPlaneSlots(void);
+i16 FreeTextPlane(u16 plane);
+
 void SaveAndResetTextPlaneAttrs(i16 plane);
 void ForgetTextPlaneAttr(i16 plane);
 
