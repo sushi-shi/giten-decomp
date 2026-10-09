@@ -87,7 +87,7 @@ statuspanel	59	57
 textapi	5	5
 textchar	1	0
 textstate	21	20
-treasurebox	150	146
+treasurebox	150	147
 vec3	10	8
 videostate	5	5
 vram	44	37
@@ -2235,7 +2235,7 @@ statestack	_RunPartyPicker	100.0000	100.0000	2	ast4:5f287a57a3f5	0x19ea0	100.000
 statestack	_RunPickerMenu	100.0000	100.0000	1	ast4:d817a5ee15aa	0x19e60	100.0000	
 statestack	_RunPictureTransition	100.0000	100.0000	6	ast4:4cab8a66c4ae	0x184a0	100.0000	
 statestack	_RunStatusScreen	100.0000	100.0000	5	ast4:293fed839183	0x16e70	100.0000	
-statestack	_RunWorldMap	100.0000	100.0000	13	ast4:18727ff46eb5	0x197f0	100.0000	
+statestack	_RunWorldMap	100.0000	100.0000	14	ast4:807370536a52	0x197f0	100.0000	
 statestack	_SaveFieldPosition	100.0000	100.0000	3	ast4:bec7c8e6d897	0x1a0d0	100.0000	
 statestack	_SaveGameState	100.0000	100.0000	1	ast4:7377457583ac	0x169f0	100.0000	
 statestack	_ScaleByMoonValue	100.0000	100.0000	3	ast4:6052803f9cf1	0x17a40	100.0000	
@@ -2362,7 +2362,6 @@ treasurebox	_ApplyTraining	100.0000	100.0000	6	ast4:3509ad60055b	0x1c6f0	100.000
 treasurebox	_CellCodeDiffers	100.0000	100.0000	1	ast4:38bc8d7e842d	0x1ef10	100.0000	
 treasurebox	_CheckPanelLeftClick	100.0000	100.0000	6	ast4:841ca3eb77ac	0x1cb10	100.0000	
 treasurebox	_CheckPanelRightClick	100.0000	100.0000	6	ast4:f9aa0396baf0	0x1cb80	100.0000	
-treasurebox	_CheckWorldMapEvent	100.0000	100.0000	7	ast4:577ef863a78f	0x1b430	100.0000	
 treasurebox	_ClearAreaNpcs	100.0000	100.0000	1	ast4:cee7d3659ed8	0x1f2a0	100.0000	
 treasurebox	_ClickPanel	100.0000	100.0000	1	ast4:5276fb1cd263	0x1ccc0	100.0000	
 treasurebox	_CloseItemMenu	100.0000	100.0000	1	ast4:cfe17323db0a	0x1c100	100.0000	
@@ -2407,7 +2406,7 @@ treasurebox	_GetAreaNpcCount	100.0000	100.0000	1	ast4:d55746da311d	0x1f420	100.0
 treasurebox	_GetAreaNpcTextureSlot	100.0000	100.0000	2	ast4:8275daeef11d	0x1f480	100.0000	
 treasurebox	_GetCellObjectTable	100.0000	100.0000	2	ast4:3323fa5c4320	0x1efb0	100.0000	
 treasurebox	_GetCellSpawnRate	100.0000	100.0000	2	ast4:d019d64d9be7	0x1eef0	100.0000	
-treasurebox	_GetCellTrapDamage	100.0000	98.8571	4	ast4:1edb8b715d6d	0x1c920	100.0000	
+treasurebox	_GetCellTrapDamage	100.0000	100.0000	4	ast4:1edb8b715d6d	0x1c920	100.0000	
 treasurebox	_GetGridByte	100.0000	100.0000	3	ast4:0cf11f404c5d	0x1eba0	100.0000	
 treasurebox	_GetItemMenuStock	100.0000	100.0000	2	ast4:3d24e7938324	0x1c120	100.0000	
 treasurebox	_GetItemMenuTotal	100.0000	100.0000	6	ast4:d108c9d8168a	0x1bb60	100.0000	
@@ -2445,7 +2444,7 @@ treasurebox	_MarkAutomapCell	100.0000	100.0000	2	ast4:04ef26caf169	0x1d0e0	100.0
 treasurebox	_MarkMapCell	100.0000	100.0000	3	ast4:492cb8acd180	0x1d440	100.0000	
 treasurebox	_MarkRegionList	100.0000	100.0000	3	ast4:222ea11501ad	0x1ec10	100.0000	
 treasurebox	_MarkRoomRegions	100.0000	100.0000	1	ast4:375ee17b4522	0x1ed20	100.0000	
-treasurebox	_MarkWorldMapEventSpot	100.0000	100.0000	2	ast4:b6c1c501c30f	0x1b3e0	100.0000	
+treasurebox	_MarkWorldMapEventSpot	100.0000	100.0000	3	ast4:73498cfcf8b3	0x1b3e0	100.0000	
 treasurebox	_NextNpcSlot	100.0000	100.0000	1	ast4:6f1d829d642f	0x1f250	100.0000	
 treasurebox	_NormalizeAffiliations	100.0000	100.0000	3	ast4:9fefa04d9bb4	0x1c830	100.0000	
 treasurebox	_NotifyEncounterEnd	100.0000	100.0000	1	ast4:a600eb0f3418	0x1f530	100.0000	
@@ -2455,6 +2454,7 @@ treasurebox	_PickGrowthStats	100.0000	100.0000	6	ast4:6f75b0739435	0x1c460	100.0
 treasurebox	_PickReorderSlot	100.0000	100.0000	1	ast4:7269d4f0da2d	0x1ad00	100.0000	
 treasurebox	_PollPanel	100.0000	100.0000	1	ast4:683406837bb7	0x1cd30	100.0000	
 treasurebox	_PollScriptItemMenu	100.0000	100.0000	1	ast4:37cf94119e06	0x1c0e0	100.0000	
+treasurebox	_PrepareNearbyWorldMapEvent	100.0000	100.0000	8	ast4:d7374351b86e	0x1b430	100.0000	
 treasurebox	_PrepareViewedTreasureBox	100.0000	100.0000	6	ast4:34dada939d7f	0x1aaa0	100.0000	
 treasurebox	_RaiseAffiliationLevels	100.0000	100.0000	3	ast4:e714403669c8	0x1c8d0	100.0000	
 treasurebox	_RaiseTargetFlag23	100.0000	100.0000	5	ast4:ecf4351e51d8	0x1fc70	100.0000	
@@ -2495,7 +2495,7 @@ treasurebox	_StoreAutomapLevel	100.0000	100.0000	8	ast4:663343ab5c5e	0x1cfc0	100
 treasurebox	_TakeLearnableSkill	100.0000	100.0000	6	ast4:d25f397c32cd	0x1c330	100.0000	
 treasurebox	_TrainingThreshold	100.0000	100.0000	1	ast4:ef653e6fe1ad	0x1c650	100.0000	
 treasurebox	_TransformAutomapPoint	100.0000	100.0000	1	ast4:52170a1be960	0x1d380	100.0000	
-treasurebox	_UpdateAutomapScrollPanel	100.0000	98.1469	3	ast4:0d20708e69ab	0x1d890	100.0000	
+treasurebox	_UpdateAutomapScrollPanel	100.0000	98.9510	3	ast4:0d20708e69ab	0x1d890	100.0000	
 treasurebox	_UpdateCurrentRoom	100.0000	100.0000	2	ast4:e1d142da7cf8	0x1f070	100.0000	
 treasurebox	_UpdateInfoBar	100.0000	100.0000	3	ast4:da7f1c8a2bf9	0x1ea50	100.0000	
 treasurebox	_WriteAutomapAreas	100.0000	100.0000	8	ast4:991d721f9276	0x1e3c0	100.0000	

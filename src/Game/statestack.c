@@ -2387,7 +2387,7 @@ b16 RunWorldMap(void) {
                 PushFieldTextScene(0x2a, 0);
                 return false;
             }
-            if (CheckWorldMapEvent(g_worldMapX, g_worldMapY)) {
+            if (PrepareNearbyWorldMapEvent(g_worldMapX, g_worldMapY)) {
                 CloseMessageWindow();
                 SetGamePhase(WORLD_MAP_PHASE_LEAVE_FOR_STATE);
                 s_traveling = false;

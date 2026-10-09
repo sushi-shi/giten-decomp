@@ -471,6 +471,39 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## World-map event preparation
+
+`MarkWorldMapEventSpot` converts absolute world coordinates into a block
+index and signed block-local remainders, then marks that position without
+looking up an event. The stored `s_markedEventListIndex` combines the block
+index with the low map-layer bit using `WORLD_MAP_EVENT_LISTS_PER_BLOCK`.
+It is not merely the current map layer. The event lookup uses the same
+encoding to select an unchecked byte-offset entry in the loaded table.
+
+`PrepareNearbyWorldMapEvent` examines only that selected list, in record
+order. Its inclusive rectangle extends `WORLD_MAP_EVENT_TRIGGER_RADIUS`
+pixels on each side of the local position; it does not inspect neighboring
+block lists. Native word conversions and signed comparisons remain intact.
+`WORLD_MAP_EVENT_LIST_END_X` terminates the list by the x word alone. A
+nonzero flag bank or index enables the flag check; a set flag suppresses the
+record, while a zero/zero pair bypasses that check.
+
+An eligible nearby record matching the marked list index and coordinates
+preserves the mark but does not end the search. The first eligible unmarked
+record replaces all three mark words, copies its complete sixteen-byte
+record into the scene cell, selects the script and entry bytes through
+their `WorldMapEvent` member offsets, and returns true. The caller performs
+the background-scene state transition. This helper prepares the scene;
+it does not execute the script or set the event flag. Mark identity is the
+list-and-coordinate tuple, not the record index or script identity.
+
+If no new event is prepared, the return is false. The mark survives only
+if an eligible nearby marked record was encountered; otherwise all three
+words become `WORLD_MAP_EVENT_MARK_NONE`. That cleared-mark sentinel is
+separate from the event-list terminator despite their equal value. Loading
+or freeing the event-table handle does not clear the mark. The lookup does
+not validate the handle, table count, list index, byte offset or terminator.
+
 ## Weighted stat bounds and selection
 
 `BuildCumulativeStatWeightBounds` writes one cumulative upper bound per stat

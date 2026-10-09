@@ -121,6 +121,19 @@ GZ_ENUM_CONST_BEGIN(TrainingPointCapLevel)
     TRAINING_POINT_CAP_LEVEL = 99
 GZ_ENUM_CONST_END(TrainingPointCapLevel)
 
+GZ_ENUM_CONST_BEGIN(WorldMapEventLookupFormula)
+    WORLD_MAP_EVENT_LISTS_PER_BLOCK = 2,
+    WORLD_MAP_EVENT_TRIGGER_RADIUS = 2
+GZ_ENUM_CONST_END(WorldMapEventLookupFormula)
+
+GZ_ENUM_CONST_BEGIN(WorldMapEventListTermination)
+    WORLD_MAP_EVENT_LIST_END_X = -1
+GZ_ENUM_CONST_END(WorldMapEventListTermination)
+
+GZ_ENUM_CONST_BEGIN(WorldMapEventMarkSentinel)
+    WORLD_MAP_EVENT_MARK_NONE = -1
+GZ_ENUM_CONST_END(WorldMapEventMarkSentinel)
+
 DATA(0x000919fc)
 i16 g_effectCondition;
 
@@ -302,13 +315,13 @@ static char* s_attitudeNames[ATTITUDE_COUNT] = {
 };
 
 DATA(0x00068c0c)
-static i16 s_markedLayer = -1;
+static i16 s_markedEventListIndex = WORLD_MAP_EVENT_MARK_NONE;
 
 DATA(0x00068c10)
-static i16 s_markedX = -1;
+static i16 s_markedEventX = WORLD_MAP_EVENT_MARK_NONE;
 
 DATA(0x00068c14)
-static i16 s_markedY = -1;
+static i16 s_markedEventY = WORLD_MAP_EVENT_MARK_NONE;
 
 // The window with the target's name (and the prompts).
 DATA(0x00068c18)
@@ -831,11 +844,11 @@ void LoadWorldMapEvents(void) {
     CloseDataFile(fp);
 }
 
-#define SetMarkedWorldMapEvent(layerValue, xValue, yValue)                                         \
+#define SetMarkedWorldMapEvent(listIndexValue, xValue, yValue)                                     \
     do {                                                                                           \
-        s_markedLayer = (layerValue);                                                              \
-        s_markedX = (xValue);                                                                      \
-        s_markedY = (yValue);                                                                      \
+        s_markedEventListIndex = (listIndexValue);                                                 \
+        s_markedEventX = (xValue);                                                                 \
+        s_markedEventY = (yValue);                                                                 \
     } while (0)
 
 RVA(0x0001b3e0, 0x4f)
@@ -843,48 +856,55 @@ void MarkWorldMapEventSpot(i16 x, i16 y) {
     i16 block = GetWorldMapBlock(x, y);
     x = GetWorldBlockX(x);
     y = GetWorldBlockY(y);
-    SetMarkedWorldMapEvent(block * 2 + IsOddMapLayer(), x, y);
+    SetMarkedWorldMapEvent(block * WORLD_MAP_EVENT_LISTS_PER_BLOCK + IsOddMapLayer(), x, y);
 }
 
 RVA(0x0001b430, 0x189)
-b16 CheckWorldMapEvent(i16 x, i16 y) {
+b16 PrepareNearbyWorldMapEvent(i16 x, i16 y) {
     i16 block = GetWorldMapBlock(x, y);
     i16 left;
     i16 top;
-    i16 marked;
+    b16 foundMarked;
     i16 index;
     WorldMapEventTable* table;
     WorldMapEvent* events;
     x = GetWorldBlockX(x);
     y = GetWorldBlockY(y);
-    left = x - 2;
-    x += 2;
-    top = y - 2;
-    y += 2;
-    block = block * 2 + IsOddMapLayer();
+    left = x - WORLD_MAP_EVENT_TRIGGER_RADIUS;
+    x += WORLD_MAP_EVENT_TRIGGER_RADIUS;
+    top = y - WORLD_MAP_EVENT_TRIGGER_RADIUS;
+    y += WORLD_MAP_EVENT_TRIGGER_RADIUS;
+    block = block * WORLD_MAP_EVENT_LISTS_PER_BLOCK + IsOddMapLayer();
     table = HandleReadPtr(s_events);
     events = OffsetBy(table, table->offsets[block]);
-    marked = false;
-    for (index = 0; events[index].x != -1; index++) {
+    foundMarked = false;
+    for (index = 0; events[index].x != WORLD_MAP_EVENT_LIST_END_X; index++) {
         if (events[index].x >= left && events[index].x <= x && events[index].y >= top
             && events[index].y <= y) {
             if ((events[index].flagBank || events[index].flagIndex)
                 && IsEventFlagSet(events[index].flagBank, events[index].flagIndex)) {
                 continue;
             }
-            if (events[index].x == s_markedX && events[index].y == s_markedY
-                && block == s_markedLayer) {
-                marked = true;
+            if (events[index].x == s_markedEventX && events[index].y == s_markedEventY
+                && block == s_markedEventListIndex) {
+                foundMarked = true;
             } else {
                 SetMarkedWorldMapEvent(block, events[index].x, events[index].y);
                 SetSceneCell(&events[index]);
-                SetSceneScriptByIndex(7, 8);
+                SetSceneScriptByIndex(
+                    offsetof(WorldMapEvent, script),
+                    offsetof(WorldMapEvent, entry)
+                );
                 return true;
             }
         }
     }
-    if (!marked) {
-        SetMarkedWorldMapEvent(-1, -1, -1);
+    if (!foundMarked) {
+        SetMarkedWorldMapEvent(
+            WORLD_MAP_EVENT_MARK_NONE,
+            WORLD_MAP_EVENT_MARK_NONE,
+            WORLD_MAP_EVENT_MARK_NONE
+        );
     }
     return false;
 }

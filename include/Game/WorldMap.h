@@ -263,7 +263,7 @@ void LoadWorldMapEvents(void);
 
 void MarkWorldMapEventSpot(i16 x, i16 y);
 
-b16 CheckWorldMapEvent(i16 x, i16 y);
+b16 PrepareNearbyWorldMapEvent(i16 x, i16 y);
 
 // The phases of the world map state (RunWorldMap): load it, save the video
 // state, enter, load the view blocks, scroll the view, wait for a destination,

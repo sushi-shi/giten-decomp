@@ -1,3 +1,4 @@
+src/Game/treasurebox.c	PrepareNearbyWorldMapEvent	0	trivial-function-literal	0 for-init	Start the native signed-word event record index at the first record. Preserve table order, x-only termination and unchecked record traversal; zero is not a marked state, script entry or block/layer ID.
 src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 initializer	Initialize the native word cumulative weight accumulator to numerical zero before the first stat; bounds remain word stores.
 src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 equality baseStat	An eligible stored base stat of exactly zero receives one weight unit through total increment; other eligible values use the named ten-per-point multiplier. Preserve equality and original branch/store order.
 src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 equality total	Return a null output pointer only when the native word cumulative total is exactly zero, after writing the first-pass bounds/sentinels. Do not consume RNG or normalize on this branch.
@@ -496,9 +497,6 @@ src/Game/fieldobj.c	AnyObjectInReach	*	call-argument	HasObjectInReach*	@identity
 src/Game/treasurebox.c	*	0	call-argument	FindTreasureBoxAt(*argument 3	find the box without making it the scene cell
 src/Game/treasurebox.c	IsHotspotTreasureOpen	1	*	*	dead legacy selector skips a box whose open flag selects frame 1
 src/Game/treasurebox.c	IsHotspotTreasureOpen	2	*	*	dead legacy selector advances two frames per treasure-box texture pair
-src/Game/treasurebox.c	CheckWorldMapEvent	2	*	*	an event triggers within two pixels of its spot; a world block has two layers (block * 2 + odd layer)
-src/Game/treasurebox.c	CheckWorldMapEvent	-1	*	*	a world event list ends at x -1
-src/Game/treasurebox.c	CheckWorldMapEvent	*	call-argument	SetSceneScriptByIndex*	the scene cell's bytes 7 and 8 name its script (file, entry)
 src/Game/treasurebox.c	SetItemMenuCharacter	-1	*	*	no equipment group or ammunition type (no member chosen)
 src/Game/treasurebox.c	FormatItemMenuEntry	-1	*	*	no equipment group (no member chosen)
 src/Game/treasurebox.c	*	1	call-argument	*ItemMenuTotal(*argument 2	prices scale by 1/priceDivisor (numerator 1)
