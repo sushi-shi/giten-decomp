@@ -744,3 +744,45 @@ are capped. This is not a clamp to the inclusive range one through thirty
 thousand. Keep these bounds separate from the initial use count and from the
 discarded quotients' word arithmetic. The source export preserves both
 arithmetic boundaries and all scalar values in retail and fixed builds.
+
+## Condition infliction rolls
+
+The weapon, gun, skill and item condition rolls share a fortune draw from zero
+through twenty, a power multiplier of ten and a separate resistance multiplier
+of two. Weapon/gun defense draws span zero through forty; skill/item defense
+draws span zero through thirty. Each `RandomAverage` call requests zero
+additional samples and therefore consumes one draw. These are formula bounds
+and coefficients, not attack modes or closed parameter domains.
+
+All four clear the reported condition first. They reject an absent supplied
+code, damage below `target->level / 2 + 1`, and action results at or beyond
+reflection. The target's level is an unsigned byte; the threshold is a dword
+numerical amount, with equality sufficient to pass. Fortune plus its roll
+narrows to a signed word before comparison. Defense times its roll also narrows
+to a signed word before subtraction from the scaled dword power. Both later
+comparisons require strictly positive differences; no probability or overflow
+normalization is performed.
+
+Skill/item rolls use their record hit value plus the cached record value,
+narrow through `WearSkillValue` and retain its returned low word. They use
+weapon defense rather than magic defense. Gun rolls use gun power/defense;
+weapon rolls use weapon power/defense and apply the existing dance and berserk
+power boosts in dword arithmetic. Keep these stat and width differences even
+where the scalar coefficients are shared.
+
+Weapon restrictions depend on any nonzero native mode word. The other three
+check the supplied condition against the restricted list only for a nonnegative
+global target ID while field mode is active. Nonnegative IDs are field targets;
+zero is a valid field ID, not an absent handle. The weapon/gun rolls use the
+supplied condition in these early gates, but use `g_attackCondition` for the
+later resistance check, reported condition and infliction call. Skill/item
+rolls keep using the supplied code. Their current callers pass the global or
+record code respectively; do not erase the parameter/global distinction.
+
+A true return means the helper reached its `InflictCondition` call. The
+resistance helper and infliction helper resolve a composite inflict code
+independently, potentially drawing again and choosing different conditions.
+The void infliction helper need not add a new condition. Neither the return nor
+the reported inflict code proves overall attack success or a newly applied
+condition. Existing caller ordering, ignored return paths and separate hit,
+damage and resistance-result protocols remain intact in both source builds.

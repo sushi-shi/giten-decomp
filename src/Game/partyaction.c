@@ -107,6 +107,14 @@ GZ_ENUM_CONST_BEGIN(MagicHitComparisonFormula)
     MAGIC_HIT_RESISTANCE_MULTIPLIER = 4
 GZ_ENUM_CONST_END(MagicHitComparisonFormula)
 
+GZ_ENUM_CONST_BEGIN(ConditionInflictionFormula)
+    CONDITION_FORTUNE_ROLL_MAX = 20,
+    CONDITION_MAGIC_DEFENSE_ROLL_MAX = 30,
+    CONDITION_PHYSICAL_DEFENSE_ROLL_MAX = 40,
+    CONDITION_POWER_MULTIPLIER = 10,
+    CONDITION_RESISTANCE_MULTIPLIER = 2
+GZ_ENUM_CONST_END(ConditionInflictionFormula)
+
 GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
     GUN_REQUIREMENT_MIN = 1,
     GUN_REQUIREMENT_PENALTY_BASE = 5,
@@ -2145,17 +2153,20 @@ b16 RollGunCondition(
     if (g_targetId >= 0 && IsFieldModeAtLeast(false) && IsFieldConditionRestricted(condition)) {
         return false;
     }
-    roll = RandomAverage(0, 20, 0);
+    roll = RandomAverage(0, CONDITION_FORTUNE_ROLL_MAX, 0);
     luck = GetStatTotal(attacker, STAT_FORTUNE);
     luck += roll;
     if (luck <= GetStatTotal(target, STAT_FORTUNE)) {
         return false;
     }
-    roll = RandomAverage(0, 40, 0);
+    roll = RandomAverage(0, CONDITION_PHYSICAL_DEFENSE_ROLL_MAX, 0);
     defense = GetBattleStatShown(target, BATTLE_STAT_GUN_DEFENSE);
     defense *= roll;
-    if (ScaleActionValue(GetBattleStatShown(attacker, BATTLE_STAT_GUN_POWER) * 10, resistance, 2)
-            - defense
+    if (ScaleActionValue(
+            GetBattleStatShown(attacker, BATTLE_STAT_GUN_POWER) * CONDITION_POWER_MULTIPLIER,
+            resistance,
+            CONDITION_RESISTANCE_MULTIPLIER
+        ) - defense
         <= 0) {
         return false;
     }
@@ -2958,18 +2969,23 @@ b16 RollWeaponCondition(
     if (mode && IsFieldConditionRestricted(condition)) {
         return false;
     }
-    roll = RandomAverage(0, 20, 0);
+    roll = RandomAverage(0, CONDITION_FORTUNE_ROLL_MAX, 0);
     luck = GetStatTotal(attacker, STAT_FORTUNE);
     luck += roll;
     if (luck <= GetStatTotal(target, STAT_FORTUNE)) {
         return false;
     }
-    roll = RandomAverage(0, 40, 0);
+    roll = RandomAverage(0, CONDITION_PHYSICAL_DEFENSE_ROLL_MAX, 0);
     defense = GetBattleStatShown(target, BATTLE_STAT_WEAPON_DEFENSE);
     defense *= roll;
     power = GetBattleStatShown(attacker, BATTLE_STAT_WEAPON_POWER);
     ApplyWeaponPowerConditions(attacker, power);
-    if (ScaleActionValue(power * 10, resistance, 2) - defense <= 0) {
+    if (ScaleActionValue(
+            power * CONDITION_POWER_MULTIPLIER,
+            resistance,
+            CONDITION_RESISTANCE_MULTIPLIER
+        ) - defense
+        <= 0) {
         return false;
     }
     if (IsConditionResisted(target, g_attackCondition)) {
@@ -3289,19 +3305,24 @@ b16 RollSkillCondition(
     if (g_targetId >= 0 && IsFieldModeAtLeast(false) && IsFieldConditionRestricted(condition)) {
         return false;
     }
-    roll = RandomAverage(0, 20, 0);
+    roll = RandomAverage(0, CONDITION_FORTUNE_ROLL_MAX, 0);
     luck = GetStatTotal(attacker, STAT_FORTUNE);
     luck += roll;
     if (luck <= GetStatTotal(target, STAT_FORTUNE)) {
         return false;
     }
-    roll = RandomAverage(0, 30, 0);
+    roll = RandomAverage(0, CONDITION_MAGIC_DEFENSE_ROLL_MAX, 0);
     defense = GetBattleStatShown(target, BATTLE_STAT_WEAPON_DEFENSE);
     defense *= roll;
     value = GetSkillValueA(GetCachedSkill(attacker->pickTarget));
     value += GetRecordValue();
     power = WearSkillValue(value);
-    if (ScaleActionValue(power * 10, resistance, 2) - defense <= 0) {
+    if (ScaleActionValue(
+            power * CONDITION_POWER_MULTIPLIER,
+            resistance,
+            CONDITION_RESISTANCE_MULTIPLIER
+        ) - defense
+        <= 0) {
         return false;
     }
     if (IsConditionResisted(target, condition)) {
@@ -3487,19 +3508,24 @@ b16 RollItemCondition(
     if (g_targetId >= 0 && IsFieldModeAtLeast(false) && IsFieldConditionRestricted(condition)) {
         return false;
     }
-    roll = RandomAverage(0, 20, 0);
+    roll = RandomAverage(0, CONDITION_FORTUNE_ROLL_MAX, 0);
     luck = GetStatTotal(attacker, STAT_FORTUNE);
     luck += roll;
     if (luck <= GetStatTotal(target, STAT_FORTUNE)) {
         return false;
     }
-    roll = RandomAverage(0, 30, 0);
+    roll = RandomAverage(0, CONDITION_MAGIC_DEFENSE_ROLL_MAX, 0);
     defense = GetBattleStatShown(target, BATTLE_STAT_WEAPON_DEFENSE);
     defense *= roll;
     value = GetItemHitPower(GetLoadedRecord(attacker->pickTarget));
     value += GetRecordValue();
     power = WearSkillValue(value);
-    if (ScaleActionValue(power * 10, resistance, 2) - defense <= 0) {
+    if (ScaleActionValue(
+            power * CONDITION_POWER_MULTIPLIER,
+            resistance,
+            CONDITION_RESISTANCE_MULTIPLIER
+        ) - defense
+        <= 0) {
         return false;
     }
     if (IsConditionResisted(target, condition)) {
