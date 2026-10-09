@@ -1,3 +1,6 @@
+src/Game/fieldobj.c	StepObjectTowardParty	1	trivial-function-literal	1 store word21d	@identity-TODO: Preserve the native sixteen-bit store of one after an accepted wrapped cell step. SpawnFieldObject stores zero, but the complete source member search finds no reader. An original offset-reader/copy census and independent schema or PC-98 witness must establish the field purpose and value domain before giving this literal a Boolean or movement-latch name.
+src/Game/fieldobj.c	ChoosePartySideMove	1	call-argument	RandomUpTo*argument 1	Inclusive upper bound of the random bit used only when the party lateral offset is zero; preserve the random call and map its zero/one result to right/left commands.
+src/Game/fieldobj.c	ChoosePartySideMove	1	trivial-function-literal	1 arithmetic	Offset the doubled random bit to the odd movement commands MOVE_RIGHT (1) and MOVE_LEFT (3); retain this formula rather than treating equal numeric one as an unrelated index increment.
 src/Game/fieldobj.c	InitObjectFromRecord	1	trivial-function-literal	1 store unknownRecordState	@identity-TODO: Preserve the explicit native record-state byte store of one after equipment/condition/personal-flag initialization. It is separate from acting=false and the following unknown record word; an independent original schema or complete retail offset-reader set must establish its domain and purpose.
 include/Game/CharacterCore.h	EnsurePositiveReturnedItemQuantity	1	trivial-function-literal	1 bound quantity	The signed native returned-item quantity must be positive before this return path sends the item to the bag. Values below one, including negative quantities, become one; positive quantities remain unchanged. This is the specific return helper lower bound, not a universal equipped-ammunition minimum or item ID.
 include/Game/CharacterCore.h	EnsurePositiveReturnedItemQuantity	1	trivial-function-literal	1 store quantity	One item is the replacement quantity only when this return helper observes a signed quantity below one. Preserve item ID, gem attachment and all already-positive quantities; status-screen direct ammunition removal bypasses this helper and may retain zero.
@@ -330,7 +333,7 @@ src/Game/fieldobj.c	TickEnemySpawnTimer	-1	*	*	no enemy spawned
 src/Game/fieldobj.c	ScanSightRow	3	*	*	wraps a turned ViewDirection to 0..3
 src/Game/fieldobj.c	BuildSightGrid	*	*	*	the four ViewDirections from the facing, wrapped to 0..3
 src/Game/fieldobj.c	GetSightCell	0	*	*	unseen
-src/Game/fieldobj.c	GetPartySide	2	*	*	a random side: MOVE_RIGHT (1) or MOVE_LEFT (3)
+src/Game/fieldobj.c	ChoosePartySideMove	2	arithmetic	operator * RandomUpTo()	Map the inclusive random bit to MOVE_RIGHT (1) or MOVE_LEFT (3); this arithmetic spacing is not MOVE_BACK despite its equal numeric value.
 src/Game/fieldobj.c	IsWithinRange	*	*	*	a range byte packs the near distance in its high nibble and the far one in its low nibble
 src/Game/fieldobj.c	UseObjectSkill	-1	*	*	the skill cannot be used, is out of range or fails
 src/Game/fieldobj.c	UseObjectSkill	*	*	operator >> max	three quarters of the maximum HP

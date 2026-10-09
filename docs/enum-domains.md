@@ -245,6 +245,36 @@ reset index, unchecked oversized chunk counts and orphan decoder storage.
 Naming the protocol does not establish an original API signature or justify
 repairing the unused implementation without an independent witness.
 
+## Field object movement and refresh results
+
+`ChoosePartySideMove` returns `MOVE_LEFT` or `MOVE_RIGHT` from the party's
+signed lateral offset in the supplied facing. A zero lateral offset, whether
+the party is ahead, behind or coincident, consumes a random bit and chooses
+one of those two commands. It never reports a separate on-axis result.
+The random-bit doubling and offset are a command-selection formula, not
+another use of the numerically equal `MOVE_BACK` value.
+
+`RequestFieldRefreshIfVisibleChange` requests a field refresh only when both
+native word arguments are nonzero. Its Boolean result reports that request;
+the helper neither redraws immediately nor determines visibility itself.
+Its callers supply either a direction-change flag or true after an accepted
+step. `FaceObjectToParty` changes facing without stepping and discards the
+refresh result.
+
+`StepObjectTowardParty` attempts a wrapped step relative to the party direction,
+including the supplied backward or sideways command. An initial blocked
+forward attempt can retry once on the chosen party side. The turn-change flag
+is reset on each attempt, so the blocked return concerns the final attempt's
+turn rather than accumulated changes. Successful offscreen movement can
+return false; a blocked visible turn can return true. The stop policy tests
+whether the object is already on the party cell before stepping away.
+
+The accepted-step store of one to the unresolved actor word remains raw.
+Spawning stores zero, but no source reader establishes a Boolean domain,
+latch-clearing protocol or original role. Its evidence boundary remains in
+the constants and naming ledgers; the movement review does not complete the
+actor layout or the whole source file's literal review.
+
 ## Stat value bounds and scaling
 
 [Stats.h](../include/Game/Stats.h) keeps character-stat value bounds (1–100)

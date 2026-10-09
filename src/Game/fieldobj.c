@@ -1457,19 +1457,17 @@ i16 RollEncounterSlot(i16 row) {
 }
 
 RVA(0x0000f220, 0x1e)
-b16 RefreshIfTurned(b16 visible, b16 turned) {
-    if (visible && turned) {
+b16 RequestFieldRefreshIfVisibleChange(b16 visible, b16 changed) {
+    if (visible && changed) {
         RequestFieldRefresh();
         return true;
     }
     return false;
 }
 
-// The side (1 or 3) the party is on seen from x/y facing `direction`; a
-// random side when straight ahead or behind.
 RVA(0x0000f240, 0x48)
 GZ_ENUM_RETURN(MoveCommand, i16)
-GetPartySide(i16 x, i16 y, GZ_ENUM_PARAM(ViewDirection, i16) direction) {
+ChoosePartySideMove(i16 x, i16 y, GZ_ENUM_PARAM(ViewDirection, i16) direction) {
     MapCoord offset;
     GZ_ENUM_LOCAL(MoveCommand, i16) side;
     offset = RelativeOffset(x, y, direction, g_party.field.pos.x, g_party.field.pos.y);
@@ -1483,11 +1481,6 @@ GetPartySide(i16 x, i16 y, GZ_ENUM_PARAM(ViewDirection, i16) direction) {
     return side;
 }
 
-// Turns an object towards the party (plus `turn` quarter turns) and steps it
-// one cell forward when the way is free; when blocked and not already turned
-// aside, retries once towards the party's side. Returns whether a visible
-// change was refreshed. The stop mode keeps an object already on the party's
-// cell from stepping away.
 RVA(0x0000f290, 0x24d)
 b16 StepObjectTowardParty(
     FieldObject* object,
@@ -1508,7 +1501,7 @@ b16 StepObjectTowardParty(
     code = GetMapCellCode(object->actor.pos.x, object->actor.pos.y);
     visible = GetPartyView(object->actor.pos.x, object->actor.pos.y);
     visible |= IsCellInView(object->actor.pos.x, object->actor.pos.y);
-    while (1) {
+    while (true) {
         x = object->actor.pos.x;
         y = object->actor.pos.y;
         turned = false;
@@ -1516,7 +1509,7 @@ b16 StepObjectTowardParty(
         direction = TurnDirection(direction, turn);
         SetObjectDirection(object, direction, turned);
         if (!DistanceFromParty(x, y) && stop == OBJECT_PARTY_CELL_STOP) {
-            return RefreshIfTurned(visible, turned);
+            return RequestFieldRefreshIfVisibleChange(visible, turned);
         }
         if (!WallStops(GetMapWallKind(x, y, direction), WALL_STOP_MOVEMENT)) {
             StepMapCoord(&x, &y, object->actor.direction, MOVE_FORWARD);
@@ -1527,10 +1520,10 @@ b16 StepObjectTowardParty(
             }
         }
         if (turn != MOVE_FORWARD || retried != false) {
-            return RefreshIfTurned(visible, turned);
+            return RequestFieldRefreshIfVisibleChange(visible, turned);
         }
         retried = true;
-        turn = GetPartySide(object->actor.pos.x, object->actor.pos.y, direction);
+        turn = ChoosePartySideMove(object->actor.pos.x, object->actor.pos.y, direction);
     }
     visible |= GetPartyView(x, y);
     object->actor.pos.x = x;
@@ -1542,10 +1535,9 @@ b16 StepObjectTowardParty(
     if (GetGameState() == GAME_STATE_FIELD) {
         ClearSelectedHotspot();
     }
-    return RefreshIfTurned(visible, true);
+    return RequestFieldRefreshIfVisibleChange(visible, true);
 }
 
-// Faces the party plus `turn` quarter turns; refreshes when turned in view.
 RVA(0x0000f4e0, 0x66)
 void FaceObjectToParty(FieldObject* object, GZ_ENUM_PARAM(MoveCommand, i16) turn) {
     i16 x = object->actor.pos.x;
@@ -1555,7 +1547,7 @@ void FaceObjectToParty(FieldObject* object, GZ_ENUM_PARAM(MoveCommand, i16) turn
     i16 direction = DirectionToParty(x, y);
     direction = TurnDirection(direction, turn);
     SetObjectDirection(object, direction, turned);
-    RefreshIfTurned(view, turned);
+    RequestFieldRefreshIfVisibleChange(view, turned);
 }
 
 // The grid distance from a field actor to the party.

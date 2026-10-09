@@ -603,6 +603,7 @@ fieldobj	_CheckAllObjects	100.0000	100.0000	1	ast4:31fb4b4ef435	0xe720	100.0000
 fieldobj	_CheckObjectState	100.0000	100.0000	2	ast4:4be1bb0271bf	0xe1e0	100.0000	
 fieldobj	_CheckWorldEncounterInterval	100.0000	100.0000	2	ast4:7d91439d855d	0x11130	100.0000	
 fieldobj	_ChooseObjectTarget	100.0000	100.0000	11	ast4:5b5977a72893	0xfd20	100.0000	
+fieldobj	_ChoosePartySideMove	100.0000	100.0000	2	ast4:e5eec00aed76	0xf240	100.0000	
 fieldobj	_ClearAnalyzed	100.0000	100.0000	2	ast4:3032eb5ed8a0	0x10e40	100.0000	
 fieldobj	_ClearObjectStuns	100.0000	100.0000	6	ast4:fbec8fc2138d	0xe470	100.0000	
 fieldobj	_CopyFirstCharacterIntoObject	100.0000	100.0000	13	ast4:4e42c5fd35bc	0x10930	100.0000	
@@ -616,7 +617,7 @@ fieldobj	_DrawFieldObjects	100.0000	100.0000	1	ast4:419ffb3731ff	0xe160	100.0000
 fieldobj	_ExchangeObjectCheckBypass	100.0000	100.0000	1	ast4:26366d83ed3d	0xde80	100.0000	
 fieldobj	_ExchangeObjectRemovalDeferred	100.0000	100.0000	1	ast4:6a7b857a10ac	0xe450	100.0000	
 fieldobj	_ExchangeObjectsFrozen	100.0000	100.0000	1	ast4:cae6e7cf110c	0xd9b0	100.0000	
-fieldobj	_FaceObjectToParty	100.0000	100.0000	5	ast4:bde0c2dc0669	0xf4e0	100.0000	
+fieldobj	_FaceObjectToParty	100.0000	100.0000	6	ast4:34a5ecc6abfb	0xf4e0	100.0000	
 fieldobj	_FindDemonOfRace	100.0000	100.0000	1	ast4:f3e83a61cafb	0x10250	100.0000	
 fieldobj	_FindLayerOfKind	100.0000	100.0000	2	ast4:53633b184271	0xeaa0	100.0000	
 fieldobj	_FindLayerScriptEntry	100.0000	100.0000	6	ast4:5952ced1bd68	0xe910	100.0000	
@@ -664,7 +665,6 @@ fieldobj	_GetObjectVanishFrame	100.0000	100.0000	2	ast4:86a16651e0e1	0xe590	100.
 fieldobj	_GetObjectViewFacing	79.6667	79.6667	2	ast4:4052300561a2	0xdf30	100.0000	
 fieldobj	_GetObjectsFrozen	100.0000	100.0000	1	ast4:8c7e056e61a4	0xe520	100.0000	
 fieldobj	_GetPartyEncounterSizeBonus	100.0000	100.0000	6	ast4:38a0f4450433	0x11330	100.0000	
-fieldobj	_GetPartySide	100.0000	100.0000	2	ast4:e5eec00aed76	0xf240	100.0000	
 fieldobj	_GetRaceClass	100.0000	100.0000	3	ast4:5daf6e27da49	0x10080	100.0000	
 fieldobj	_GetSightCell	100.0000	100.0000	1	ast4:1f0b93c8b919	0xf0c0	100.0000	
 fieldobj	_GetWorldEncounterMaximum	100.0000	100.0000	2	ast4:b70dbced2120	0x11300	100.0000	
@@ -695,10 +695,10 @@ fieldobj	_ReadObjectRecord	100.0000	100.0000	1	ast4:a3dba61f67af	0x10a20	100.000
 fieldobj	_ReadObjectRecordField	100.0000	100.0000	1	ast4:279a2508d80f	0x10b20	100.0000	
 fieldobj	_ReadRecordIfWanted	100.0000	100.0000	1	ast4:827bd07863f5	0x10b00	100.0000	
 fieldobj	_RefreshFamiliarity	100.0000	100.0000	6	ast4:7e90c960d46b	0x10bf0	100.0000	
-fieldobj	_RefreshIfTurned	100.0000	100.0000	3	ast4:5109de859888	0xf220	100.0000	
 fieldobj	_RefreshObjectDraw	100.0000	100.0000	2	ast4:31a0d9fd9052	0xea50	100.0000	
 fieldobj	_RemoveFieldObject	100.0000	100.0000	9	ast4:a5a9a1f97bcc	0xd7f0	100.0000	
 fieldobj	_RequestAllObjectVanishes	100.0000	100.0000	2	ast4:30ca623f90ec	0xdd60	100.0000	
+fieldobj	_RequestFieldRefreshIfVisibleChange	100.0000	100.0000	4	ast4:fd27fb42d76d	0xf220	100.0000	
 fieldobj	_RequestObjectVanish	100.0000	100.0000	2	ast4:5a95bf02a757	0xdd80	100.0000	
 fieldobj	_ResetFieldLayer	100.0000	100.0000	2	ast4:c5461142d609	0xe7e0	100.0000	
 fieldobj	_ResetFieldObjects	100.0000	100.0000	2	ast4:9d8cdaca0228	0xd940	100.0000	
@@ -724,7 +724,7 @@ fieldobj	_SetSpawnInterval	100.0000	100.0000	2	ast4:8941fab4e643	0xec60	100.0000
 fieldobj	_SpawnFieldObject	100.0000	100.0000	11	ast4:ff904e0fdbe1	0xda40	100.0000	
 fieldobj	_SpawnMapObject	100.0000	100.0000	2	ast4:cd78d8601330	0xdbf0	100.0000	
 fieldobj	_SpawnRandomEnemy	100.0000	100.0000	2	ast4:996531d51e1a	0xeca0	100.0000	
-fieldobj	_StepObjectTowardParty	100.0000	100.0000	14	ast4:96dee9f6d1e1	0xf290	100.0000	
+fieldobj	_StepObjectTowardParty	100.0000	100.0000	15	ast4:3acdf95fb33b	0xf290	100.0000	
 fieldobj	_TestWorldEncounterChance	100.0000	100.0000	4	ast4:ac79802a1d72	0x11220	100.0000	
 fieldobj	_TickEnemySpawnTimer	100.0000	100.0000	3	ast4:de014e87bb01	0xee20	100.0000	
 fieldobj	_TraceSight	100.0000	100.0000	3	ast4:efc7edf8b1df	0xee70	100.0000	
