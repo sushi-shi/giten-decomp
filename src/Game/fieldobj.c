@@ -457,7 +457,7 @@ void RemoveFieldObject(i16 index, b16 announce) {
     s_objects[index].script = FreeScriptBlock(s_objects[index].script);
     s_objects[index].actor.hidden = false;
     ClearCondition(GetFieldObjectConditions(&s_objects[index]), CONDITION_ZOMBIE);
-    ResetWordList(&s_objects[index].actor.core.skills, 0);
+    RecreateWordList(&s_objects[index].actor.core.skills, 0);
     for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
         if (s_objects[i].layer != FIELD_LAYER_NONE) {
             return;
@@ -2228,7 +2228,7 @@ void InitObjectFromRecord(FieldObject* object, const ObjectRecord* record) {
     for (i = 0; i < AFFILIATION_COUNT; i++) {
         SetCharacterAffiliation(&object->actor.core, i, record->affiliation[i]);
     }
-    ResetWordList(&object->actor.core.skills, OBJECT_SKILL_COUNT);
+    RecreateWordList(&object->actor.core.skills, OBJECT_SKILL_COUNT);
     for (i = 0; i < OBJECT_SKILL_COUNT; i++) {
         SetWord(&object->actor.core.skills, i, record->skills[i]);
         object->skills[i] = record->skills[i];

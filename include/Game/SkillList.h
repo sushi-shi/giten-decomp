@@ -3,6 +3,7 @@
 
 #include <rva.h>
 
+#include <EnumDomain.h>
 #include <Game/CharacterCore.h>
 #include <Util/WordList.h>
 
@@ -32,7 +33,13 @@ int CompareSkillRanks(const void* left, const void* right);
 
 b16 RollSkillLearning(const CharacterCore* character, i16 skill);
 
-i16 AddSkill(WordList* list, i16 skill);
+GZ_ENUM_CONST_BEGIN(RosterSkillPrefix)
+    ROSTER_SKILL_PREFIX_COUNT = 6
+GZ_ENUM_CONST_END(RosterSkillPrefix)
+;
+
+i16 AppendUniqueSkill(WordList* list, i16 skill);
+i16 TrimSkillListPrefix(WordList* list);
 
 // Copies `from`'s skill list into `to` (resized to fit).
 void CopySkillList(CharacterCore* from, WordList* to);

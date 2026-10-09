@@ -1962,7 +1962,7 @@ b16 RunLevelUp(void) {
                         ReturnFromGameState();
                         return false;
                     }
-                    AddSkill(GetCharacterSkills(member), skill);
+                    AppendUniqueSkill(GetCharacterSkills(member), skill);
                     sprintf(
                         g_scratchBuffer,
                         "%s\202\360\211\357\223\276\202\265\202\275\201I",
@@ -2162,7 +2162,7 @@ i16 LearnAllSkills(CharacterCore* character, i16 source) {
     for (skill = TakeLearnableSkill(character, s_learnableSkills); skill != SKILL_ID_NONE;
          skill = TakeLearnableSkill(character, s_learnableSkills)) {
         count++;
-        AddSkill(GetCharacterSkills(character), skill);
+        AppendUniqueSkill(GetCharacterSkills(character), skill);
     }
     return count;
 }

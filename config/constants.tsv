@@ -902,7 +902,6 @@ src/Gfx/motion.c	AcquireEffectRecord	0	*	*	slot 0 is reused when none is free
 src/Gfx/motion.c	CloseEffect	0	call-argument	StartMotion(*	Select unchecked path zero, set delay/countdown zero and multiply every path offset by zero; stepping can still advance, and shot position is not reset.
 src/Script/recordcache.c	AllocWordArray	1	*	*	at least one word
 src/Script/recordcache.c	StripZeroWords	0	call-argument	*	word 0 (no skill)
-src/Script/recordcache.c	KeepFirstSixWords	*	*	*	six skills kept; -1 when the list is missing or already short
 src/Script/recordcache.c	RollSkillLearning	10	*	*	a tenth-scaled learning chance
 src/Script/recordcache.c	LearnLevelSkill	*	*	*	no skill learned (0); -1 before one is picked
 src/Script/recordcache.c	RemoveLowestAffiliatedSkill	*	*	*	the lowest level starts above any (1000); -1 before a skill is found
@@ -1436,3 +1435,4 @@ src/Script/scriptvars.c	ReadScriptBlock	2	*	*	Two bytes in the plain seed word a
 src/Script/scriptvars.c	ResizeScriptEntry	0	*	*	Only zero length is replaced; signed delta zero selects no resize/move, and the range scan starts at zero.
 src/Script/scriptvars.c	ResizeScriptEntry	1	*	*	Reserve one payload byte when requested signed length is exactly zero; retain unchecked negative transport.
 src/Script/scriptvars.c	ShiftScriptEntries	0	*	*	No trailing bytes means no move and no current-length or later-offset updates.
+src/Script/recordcache.c	TrimSkillListPrefix	-1	*	*	Return the native signed no-change result for null list or count at most the six-word roster prefix; do not compact short lists. This is not a missing skill ID.

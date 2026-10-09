@@ -24,6 +24,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(WordListScratchExtent)
+    WORD_LIST_SCRATCH_COUNT = 64
+GZ_ENUM_CONST_END(WordListScratchExtent)
+;
+
 GZ_ENUM_CONST_BEGIN(CachedSkillWearPercentFormula)
     CACHED_SKILL_WEAR_PERCENT_BASE = 100,
     CACHED_SKILL_WEAR_PERCENT_MAX = 100,
@@ -51,7 +56,7 @@ DATA(0x00080e38)
 static SkillHeader s_cachedSkill = {0};
 
 DATA(0x00080e50)
-static i16 s_wordScratch[64] = {0};
+static i16 s_wordListScratch[WORD_LIST_SCRATCH_COUNT] = {0};
 
 DATA(0x00080ed0)
 static SkillView s_skillView = {0};
@@ -113,7 +118,7 @@ void FreeWordList(WordList* list) {
 }
 
 RVA(0x0002dc40, 0x20)
-void ResetWordList(WordList* list, i16 count) {
+void RecreateWordList(WordList* list, i16 count) {
     FreeWordList(list);
     InitWordList(list, count);
 }
@@ -143,7 +148,7 @@ i16 FindWord(const WordList* list, i16 word) {
 }
 
 RVA(0x0002dce0, 0x99)
-i16 AddSkill(WordList* list, i16 skill) {
+i16 AppendUniqueSkill(WordList* list, i16 skill) {
     i16 i;
     if (!list) {
         return WORD_NONE;
@@ -152,12 +157,12 @@ i16 AddSkill(WordList* list, i16 skill) {
         return WORD_NONE;
     }
     for (i = 0; i < list->count; i++) {
-        s_wordScratch[i] = GetWord(list, i);
+        s_wordListScratch[i] = GetWord(list, i);
     }
     list->count++;
-    ResetWordList(list, list->count);
+    RecreateWordList(list, list->count);
     for (i = 0; i < list->count - 1; i++) {
-        SetWord(list, i, s_wordScratch[i]);
+        SetWord(list, i, s_wordListScratch[i]);
     }
     SetWord(list, list->count - 1, skill);
     return list->count;
@@ -196,11 +201,11 @@ i16 RemoveWord(WordList* list, i16 word) {
     MoveWord(list, index, WORD_LAST);
     list->count--;
     for (i = 0; i < list->count; i++) {
-        s_wordScratch[i] = GetWord(list, i);
+        s_wordListScratch[i] = GetWord(list, i);
     }
-    ResetWordList(list, list->count);
+    RecreateWordList(list, list->count);
     for (i = 0; i < list->count; i++) {
-        SetWord(list, i, s_wordScratch[i]);
+        SetWord(list, i, s_wordListScratch[i]);
     }
     return list->count;
 }
@@ -213,20 +218,20 @@ void StripZeroWords(WordList* list) {
 }
 
 RVA(0x0002dee0, 0x74)
-i16 KeepFirstSixWords(WordList* list) {
-    i16 words[6];
+i16 TrimSkillListPrefix(WordList* list) {
+    i16 words[ROSTER_SKILL_PREFIX_COUNT];
     i16 i;
     if (!list) {
         return -1;
     }
-    if (list->count <= 6) {
+    if (list->count <= ROSTER_SKILL_PREFIX_COUNT) {
         return -1;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ROSTER_SKILL_PREFIX_COUNT; i++) {
         words[i] = GetWord(list, i);
     }
-    ResetWordList(list, 6);
-    for (i = 0; i < 6; i++) {
+    RecreateWordList(list, ROSTER_SKILL_PREFIX_COUNT);
+    for (i = 0; i < ROSTER_SKILL_PREFIX_COUNT; i++) {
         SetWord(list, i, words[i]);
     }
     StripZeroWords(list);
@@ -237,7 +242,7 @@ RVA(0x0002df60, 0x4f)
 void CopySkillList(CharacterCore* from, WordList* to) {
     i16 i;
     if (from) {
-        ResetWordList(to, GetWordCount(GetCharacterSkills(from)));
+        RecreateWordList(to, GetWordCount(GetCharacterSkills(from)));
         for (i = 0; i < GetWordCount(GetCharacterSkills(from)); i++) {
             SetWord(to, i, GetWord(GetCharacterSkills(from), i));
         }
@@ -286,7 +291,7 @@ i16 LearnLevelSkill(CharacterCore* character) {
                 if (IsSkillListFull(skills)) {
                     RemoveLowestAffiliatedSkill(character);
                 }
-                AddSkill(skills, skill);
+                AppendUniqueSkill(skills, skill);
                 break;
             }
         }

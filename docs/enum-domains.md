@@ -1413,3 +1413,35 @@ loading may replace it with a lookup ID, and layer/object loaders assign their
 own identities. `SCRIPT_BLOCK_OBJECT` selects the object-script path;
 `SCRIPT_ENTRY_COUNT` describes the table extent. Neither establishes a closed
 domain for all block IDs or entry parameters.
+
+## Word-list ownership and roster skill prefix
+
+`RecreateWordList` frees the old array and allocates a cleared replacement;
+it does not preserve entries. Initialization stores the requested signed word
+count even when it is nonpositive, in which case the array is null. Freeing
+clears the count and releases a nonnull array. These functions require a valid
+list pointer and retain the allocator's unchecked failure behavior.
+
+`AppendUniqueSkill` rejects a null list or an existing equal word, otherwise
+copies through the shared scratch array, increments the signed word count,
+recreates the allocation, restores the old words and appends the supplied
+word. Its result is the new count, not the appended index or a Boolean.
+It validates neither the skill ID nor the learning capacity. `RemoveWord`
+removes the first match, stably shifts it to the end and recreates the shorter
+array; it returns the remaining count. `WordListScratchExtent` names the
+existing sixty-four-word scratch storage, not an enforced input limit.
+
+`RosterSkillPrefix` names the six-word prefix retained by
+`TrimSkillListPrefix` on non-human roster admission. Only a list longer than
+that prefix is reallocated and then stripped of zero words; shorter lists,
+including their zero words, remain unchanged. Null or already-short lists
+return minus one. Successful trimming returns the count after zero removal,
+which can be less than six. This rule does not establish a universal skill
+capacity or share the thirty-skill learning threshold's identity.
+
+`WORD_NONE` reports an absent search/removal or rejected append;
+`WORD_LAST` selects the final destination in `MoveWord`. Their equal minus-one
+values have distinct roles. Movement reads the source before resolving the
+last-slot selector and retains unchecked signed indices and stable shifting.
+The access helpers preserve raw signed word storage rather than retyping all
+words or indices as skill identities.

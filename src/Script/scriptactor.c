@@ -2660,7 +2660,7 @@ void OpAddMemberSkill(void) {
     i16 skill = ReadScriptValue();
     CharacterCore* character = GetRosterCharacter(index);
     if (character != NULL) {
-        AddSkill(GetCharacterSkills(character), skill);
+        AppendUniqueSkill(GetCharacterSkills(character), skill);
     }
 }
 

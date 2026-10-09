@@ -2084,7 +2084,7 @@ i16 AddToRoster(Character* character) {
             RaiseExperienceToLevel(GetCharacterCore(character));
             return slot;
         }
-        KeepFirstSixWords(GetCharacterSkills(GetCharacterCore(character)));
+        TrimSkillListPrefix(GetCharacterSkills(GetCharacterCore(character)));
         RaiseExperienceToLevel(GetCharacterCore(character));
     }
     return slot;

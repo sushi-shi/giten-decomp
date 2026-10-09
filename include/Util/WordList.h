@@ -8,7 +8,7 @@
 #include <stddef.h>
 
 // A counted word list (count, then an allocated array): InitWordList allocates
-// it, ResetWordList frees and reallocates it.
+// it, RecreateWordList frees and reallocates it.
 typedef struct WordList {
     i16 count;
     i16* words;
@@ -40,7 +40,7 @@ void InitWordList(WordList* list, i16 count);
 void FreeWordList(WordList* list);
 
 RVA_DECL(0x0002dc40)
-void ResetWordList(WordList* list, i16 count);
+void RecreateWordList(WordList* list, i16 count);
 
 // FindWord and RemoveWord report an absent word as WORD_NONE; MoveWord takes
 // WORD_LAST for the last slot.
@@ -64,6 +64,5 @@ i16 RemoveWord(WordList* list, i16 word);
 i16* CopyWordArray(const i16* words, i16 count);
 
 void StripZeroWords(WordList* list);
-i16 KeepFirstSixWords(WordList* list);
 
 #endif // GITEN_UTIL_WORDLIST_H
