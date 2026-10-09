@@ -742,6 +742,37 @@ monotonic increase or decrease. The reset skill separately recalculates derived
 stats, copies all twenty-four base words to shown stats and clears fifteen
 tally bytes, without a hit query or condition application.
 
+## Script context allocation and cleanup
+
+`AllocScriptContext` allocates one zero-filled context, stores the raw signed
+mode word and borrowed actor pointer, and clears its frame-stack handle,
+code handle and position. It neither makes the context current nor starts a
+script. Allocation failure is not checked before the stores. The mode word
+has zero, one and raw scene-index producers; no current source consumer
+establishes a finite domain, so keep its identity unresolved rather than
+introducing an ordinary/actor enum.
+
+`SetCurrentScript` only swaps the global pointer and returns its previous
+value. `StartScript` and `StartScriptInCode` make the supplied context current
+before delegating to file-entry resolution or the supplied code's entry table.
+They ignore the replaced context and do not allocate, free or unwind it.
+The code-entry variant also passes the supplied argument and entry as the two
+script call arguments. Preserve raw word narrowing and unchecked entries.
+
+`EndScript` discards the supplied context's call frames and closes the shared
+script-window stack. It does not clear that context's code/position, free the
+context, release cached code or change the current pointer. `ClearScriptPosition`
+is the separate two-store helper used during allocation and a normal return
+with no remaining call frame. `FreeScriptContext` runs the cleanup and frees
+the context, returning null without clearing the current pointer. Its argument
+is not null-safe because cleanup dereferences it first.
+
+Scene cleanup explicitly stores the returned null into the current pointer;
+the message hook restores its saved pointer after freeing the nested context.
+Other callers preserve their existing behavior, including `RunScript` ending
+without freeing its allocated context. These ownership differences are part
+of the native contract, not fixes to apply during naming cleanup.
+
 ## Script character classification
 
 `ReadCodeChar` reads an unsigned byte and consults the CRT lead-byte table.

@@ -432,7 +432,7 @@ i16 RunConditionActionScript(CharacterCore* actor) {
     ChangeCharacterFlag(actor, 21, BIT_CHANGE_CLEAR);
     ChangeCharacterFlag(actor, 22, BIT_CHANGE_CLEAR);
     ClearFlagBank(EVENT_FLAG_BANK_SCRATCH);
-    StartScript(0xdb, 0, NewScriptContext(0, NULL));
+    StartScript(0xdb, 0, AllocScriptContext(0, NULL));
     ClearScriptLongVars();
     do {
         result = RunScriptStep(0);
@@ -614,7 +614,7 @@ GZ_ENUM_RETURN(ActorActionAdjustResult, i16) AdjustActorAction(i16 id, i16 actio
     ClearFlagBank(EVENT_FLAG_BANK_SCRATCH);
     hold = SetHold(true);
     window = OpenMessageWindow();
-    StartScript(0xdb, 1, NewScriptContext(0, NULL));
+    StartScript(0xdb, 1, AllocScriptContext(0, NULL));
     ClearScriptLongVars();
     RefreshMessageWindow();
     ResetTextStateDelayed();

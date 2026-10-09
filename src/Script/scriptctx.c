@@ -286,7 +286,7 @@ void EndScript(ScriptContext* script) {
 }
 
 RVA(0x00038df0, 0x28)
-ScriptContext* NewScriptContext(i16 mode, FieldActor* actor) {
+ScriptContext* AllocScriptContext(i16 mode, FieldActor* actor) {
     ScriptContext* script = AllocCleared(1, sizeof(ScriptContext));
     script->mode = mode;
     script->actor = actor;
@@ -438,7 +438,7 @@ i16 StepScript(i16 window, u16 ch) {
 RVA(0x00039090, 0x54)
 i16 RunScript(i16 file, i16 entry, i16 window) {
     i16 result;
-    StartScript(file, entry, NewScriptContext(0, NULL));
+    StartScript(file, entry, AllocScriptContext(0, NULL));
     ResetTextStateInstant();
     do {
         result = StepNextScriptChar(window);

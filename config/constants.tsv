@@ -1,3 +1,10 @@
+src/Game/partyaction.c	RunConditionActionScript	0	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 0; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Game/partyaction.c	AdjustActorAction	0	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 0; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Script/scriptctx.c	RunScript	0	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 0; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Script/scriptvars.c	RunScriptScene	0	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 0; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Script/scriptvars.c	RunMessageHook	0	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 0; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Game/fieldobj.c	RunObjectStep	1	call-argument	AllocScriptContext(*argument 1	@identity-TODO: Preserve the raw signed creation word copied into ScriptContext.mode. Current producers include zero, one and a scene index, and no current source reader establishes its role. This caller supplies 1; actor binding is a separate pointer argument. A native or PC-98 consumer of this exact field, correlated with all producers, is required before naming a closed mode domain.
+src/Script/scriptctx.c	AllocScriptContext	0	trivial-function-literal	0 store callStack	Initialize the frame-list handle to its existing empty zero value. Preserve the explicit store after allocation; this is independent of the raw mode word, code handle and program counter.
 src/Game/skilluse.c	ResetBattleStatSkillReport	0	trivial-function-literal	0 store g_hpChange	Reset the native reported HP-change word to numeric zero, separately from the named missed-action result and cleared condition. No MP-change, lastChange, target-state or battle-stat reset.
 src/Game/skilluse.c	UseBattleStatSkill	0	trivial-function-literal	0 initializer	Initialize the signed dword sum of returned stat changes to numerical zero. The final exact zero test is about the sum, not whether each field remained unchanged.
 src/Game/skilluse.c	UseBattleStatSkill	0	call-argument	RandomAverage(*argument 3	Zero additional samples requests one inclusive uniform draw between the named percentage endpoints. Preserve random consumption and the signed-word draw; this is not a result code or hit-test mode.
@@ -466,7 +473,6 @@ src/Game/fieldobj.c	RunObjectStep	0	trivial-function-literal	0 equality g_tickEl
 src/Game/fieldobj.c	RunObjectStep	1	call-argument	AgeConditions*	conditions age one turn
 src/Game/fieldobj.c	RunObjectStep	0xff	call-argument	StartScriptInCode*	@identity-TODO: the object script's call argument
 src/Game/fieldobj.c	RunObjectStep	0	call-argument	StartScriptInCode*	entry 0 of the object script
-src/Game/fieldobj.c	RunObjectStep	1	call-argument	NewScriptContext*	@identity-TODO: script context mode 1 runs for an actor
 src/Game/fieldobj.c	RunObjectStep	0	call-argument	Run*	text window 0
 src/Game/fieldobj.c	RunObjectStep	0	call-argument	RetakeDeferredChar*	text window 0
 src/Game/fieldobj.c	RunObjectStep	2	store	store to action	After UseObjectSkill returns a nonzero nonnegative result, store two in the local action transport before the shared attack tail. That marker reaches the same target-ready branch as ACTOR_ACTION_ATTACK_QUEUED from AdjustActorAction; it is not a direct condition-script selector or a universal skill-versus-weapon code. Preserve the native word and existing target/prompt flow; the local also carries a packed script result before adjustment.
@@ -727,7 +733,6 @@ src/Game/partyaction.c	ApplyResistanceOutcome	2	call-argument	SetCharacterChange
 src/Game/partyaction.c	RunConditionActionScript	-1	trivial-function-literal	*return	no condition is active, so no condition action was picked
 src/Game/partyaction.c	RunConditionActionScript	0xdb	call-argument	StartScript*	@identity-TODO: Native script file 0xdb entry zero supplies the condition-action flow; the original call and Shift-JIS flow diagnostic establish this use, but its disc resource identity and complete script flag protocol require extraction/decoding before assigning a resource-ID name.
 src/Game/partyaction.c	RunConditionActionScript	0	call-argument	StartScript*	entry zero of the condition-action script selects an action
-src/Game/partyaction.c	RunConditionActionScript	0	call-argument	NewScriptContext*	ordinary script context mode zero, with no actor bound
 src/Game/partyaction.c	RunConditionActionScript	0	call-argument	RunScriptStep*	the condition-action script runs without a text window
 src/Game/partyaction.c	RunConditionActionScript	0	call-argument	RetakeDeferredChar*	the condition-action script has no text window to restore
 src/Game/partyaction.c	RunConditionActionScript	64	arithmetic	*	@identity-TODO: actor flag 31 raises action-result bit 6; the message-script decoder is needed to name it
@@ -869,9 +874,7 @@ src/Script/scriptctx.c	ResolveObjectId	*	comparison-or-bound	*== slot	the specia
 src/Script/scriptctx.c	ResolveScriptObject	14	call-argument	GetCharacter(*	@identity-TODO: character slot 14, the scratch slot a character id loads into
 src/Script/scriptctx.c	OpConvertCharacterRef	-15	store	*	@identity-TODO: -15 (slot 14's ref) when the character is not loaded
 src/Script/scriptctx.c	GetObject*	0	*	*	no such object: no macca or magnetite
-src/Script/scriptctx.c	NewScriptContext	0	*	*	a new context has no call stack
 src/Script/scriptctx.c	Read*	*	*	*	script code decoding: little-endian bytes and words; 0 at the end of the code
-src/Script/scriptctx.c	RunScript	0	call-argument	NewScriptContext(*	@identity-TODO: NewScriptContext's first argument, 0 for RunScript
 src/Script/scriptctx.c	TickScript	0	*	*	no delay skip; 0 while the script runs on
 src/Script/scriptctx.c	RetakeDeferredChar	*	*	*	PutTextChar's -2 (deferred) and no character
 src/Game/*.c	*	*	call-argument	Set*Result(*	@identity-TODO: mixed action-result codes outside the base combat outcomes; they are sent through GetActionValue to the message scripts
@@ -977,9 +980,8 @@ src/Script/scriptvars.c	*ScriptEntr*	*	*	*	script entries: the 3- or 7-byte head
 src/Script/scriptvars.c	ThawObjectsForScript	0	*	*	objects unfrozen
 src/Script/scriptvars.c	StartDebugScene	*	*	*	@identity-TODO: debug scene 0xe0 runs as an actor scene of object 0 (entry 1)
 src/Script/scriptvars.c	Run*Scene	*	*	*	@identity-TODO: a scene window's indent and scroll-top rows
-src/Script/scriptvars.c	*Scene	*	call-argument	*	@identity-TODO: a scene window's indent (0), scroll-top rows (0, 2) and NewScriptContext's 0
+src/Script/scriptvars.c	*Scene	*	call-argument	*	@identity-TODO: a scene window's indent (0), scroll-top rows (0, 2) and AllocScriptContext's 0
 src/Script/scriptvars.c	WaitForScriptText	1	*	*	a wait of at least one frame
-src/Script/scriptvars.c	*MessageHook	*	*	*	no message hook (-1; 0xff in the operand); NewScriptContext's 0
 src/Script/scriptvars.c	ScriptFileListTail	1	*	*	loop until the list's end
 src/Script/scriptvars.c	PreloadScriptFiles	*	*	*	@identity-TODO: the bank script files 0x7f00..0x7f07 and the system script files 0xdb..0xdf kept loaded
 src/Script/scriptvars.c	*ScriptFiles	0	*	*	no holds

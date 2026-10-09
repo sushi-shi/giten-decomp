@@ -1220,7 +1220,7 @@ b16 RunScriptScene(void) {
             ClearTextPeriod();
             ForgetTextPlaneAttr(window);
             ResetScriptPanels();
-            StartScript(s_pendingScene, s_pendingSceneEntry, NewScriptContext(0, NULL));
+            StartScript(s_pendingScene, s_pendingSceneEntry, AllocScriptContext(0, NULL));
             SetTextScrollMode(true);
             SetTextTimedWait(false);
             ClearScriptLongVars();
@@ -1337,7 +1337,7 @@ void StartActorScene(i16 scene, i16 entry, i16 index, FieldActor* actor) {
     SetTextScrollMode(false);
     ForgetTextPlaneAttr(window);
     ResetScriptPanels();
-    StartScript(s_pendingScene, s_pendingSceneEntry, NewScriptContext(index, actor));
+    StartScript(s_pendingScene, s_pendingSceneEntry, AllocScriptContext(index, actor));
 }
 
 RVA(0x0003b450, 0x134)
@@ -1406,7 +1406,7 @@ void RunMessageHook(void) {
     if (s_messageHookFile != SCRIPT_MESSAGE_HOOK_NONE
         && s_messageHookEntry != SCRIPT_MESSAGE_HOOK_NONE) {
         ScriptContext* saved = GetCurrentScript();
-        StartScript(s_messageHookFile, s_messageHookEntry, NewScriptContext(0, NULL));
+        StartScript(s_messageHookFile, s_messageHookEntry, AllocScriptContext(0, NULL));
         RunCurrentScript();
         FreeScriptContext(GetCurrentScript());
         SetCurrentScript(saved);

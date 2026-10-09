@@ -17,7 +17,7 @@
 // position that jumps and calls rewrite, relative to the code block (a memory
 // handle) at +0x0a; +0x06 is the handle list of its call frames.
 typedef struct ScriptContext {
-    i16 mode; // @identity-TODO: set at creation (0, or 1 for an actor's script)
+    i16 mode; // @identity-TODO: stores 0, 1 or a scene index; its consumer is unproven.
     FieldActor* actor;
     i32 callStack;
     u32 codeBase;
@@ -78,7 +78,7 @@ i16 ScriptEntryPc(u32 code, i16 entry);
 void StartScript(i16 file, i16 entry, ScriptContext* script);
 void StartScriptInCode(u32 code, i16 arg, i16 entry, ScriptContext* script);
 void EndScript(ScriptContext* script);
-ScriptContext* NewScriptContext(i16 mode, FieldActor* actor);
+ScriptContext* AllocScriptContext(i16 mode, FieldActor* actor);
 ScriptContext* FreeScriptContext(ScriptContext* script);
 u16 NextScriptChar(i16 window);
 #ifdef GITEN_COMPAT

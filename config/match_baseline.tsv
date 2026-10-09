@@ -709,7 +709,7 @@ fieldobj	_RollCharacterMagnetite	100.0000	100.0000	4	ast4:d41504586918	0x10d50	1
 fieldobj	_RollEncounterSlot	100.0000	100.0000	2	ast4:081aba232f4f	0xf1e0	100.0000	
 fieldobj	_RollWorldMapEncounter	100.0000	100.0000	8	ast4:1a87a7555cad	0x11030	100.0000	
 fieldobj	_RunFieldIdle	100.0000	100.0000	3	ast4:c199606c9393	0xe250	100.0000	
-fieldobj	_RunObjectStep	100.0000	100.0000	17	ast4:4a4bc1f0e95e	0xf890	100.0000	
+fieldobj	_RunObjectStep	100.0000	100.0000	18	ast4:7344cee151e8	0xf890	100.0000	
 fieldobj	_SaveAnalyzed	100.0000	100.0000	1	ast4:48cf41b5c229	0x10f10	100.0000	
 fieldobj	_SaveFamiliarityCounts	100.0000	100.0000	1	ast4:36244021f409	0x10eb0	100.0000	
 fieldobj	_SaveFieldLayer	100.0000	100.0000	1	ast4:8de56bf2d466	0xe760	100.0000	
@@ -1450,7 +1450,7 @@ nibble	_SwapTextDimBackground	100.0000	44.4545	2	ast4:34be4dd89923	0x45260	100.0
 nibble	_SwapTextForegroundBackground	100.0000	100.0000	2	ast4:673258eec243	0x45200	100.0000	
 nibble	_SwapTextForegroundDim	100.0000	100.0000	4	ast4:c64865ab2650	0x45230	100.0000	
 partyaction	_ActorCommandMenuHandler	100.0000	100.0000	4	ast4:e5bdc2efc097	0x6390	100.0000	
-partyaction	_AdjustActorAction	100.0000	100.0000	2	ast4:f4a54ead4242	0x6180	100.0000	
+partyaction	_AdjustActorAction	100.0000	100.0000	3	ast4:2212cb54fafa	0x6180	100.0000	
 partyaction	_ApplyResistanceOutcome	100.0000	100.0000	5	ast4:1840a2dc2ec7	0x6f20	100.0000	
 partyaction	_ApplySkillResistanceOutcome	100.0000	100.0000	2	ast4:3d09b2eb6856	0xaf70	100.0000	
 partyaction	_CheckBattleProtection	100.0000	100.0000	3	ast4:9b3604e03c71	0x6a80	100.0000	
@@ -1544,7 +1544,7 @@ partyaction	_RollSkillHit	100.0000	100.0000	12	ast4:412ab7e73695	0xaa20	100.0000
 partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	100.0000	
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
-partyaction	_RunConditionActionScript	100.0000	100.0000	7	ast4:7e4e7bebb171	0x5cd0	100.0000	
+partyaction	_RunConditionActionScript	100.0000	100.0000	8	ast4:3fe9bc05dd98	0x5cd0	100.0000	
 partyaction	_RunFieldEncounter	100.0000	100.0000	15	ast4:d90a72c0bf98	0x7390	100.0000	
 partyaction	_RunFieldState	100.0000	100.0000	15	ast4:5086fe0efdd4	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	5	ast4:f89a3386e47c	0xb620	100.0000	
@@ -1840,6 +1840,7 @@ scriptactor	_StoreLongResult	100.0000	100.0000	1	ast4:d483b8d0e41a	0x33610	100.0
 scriptactor	_StoreLongVar	100.0000	100.0000	1	ast4:3c0f6e53edcb	0x338b0	100.0000	
 scriptactor	_SwapCallFrames	100.0000	100.0000	2	ast4:c19a1403a8d6	0x33f70	100.0000	
 scriptactor	_SwapFrameLocals	100.0000	100.0000	2	ast4:65e3f6ccffa9	0x33b80	100.0000	
+scriptctx	_AllocScriptContext	100.0000	100.0000	3	ast4:23b1ece30a3e	0x38df0	100.0000	
 scriptctx	_EndScript	100.0000	100.0000	1	ast4:bd689673a0dc	0x38dd0	100.0000	
 scriptctx	_FreeScriptContext	100.0000	100.0000	2	ast4:ba99e86deb65	0x38e20	100.0000	
 scriptctx	_GetCurrentScript	100.0000	100.0000	1	ast4:bbc65a94c552	0x38e40	100.0000	
@@ -1847,7 +1848,6 @@ scriptctx	_GetObjectMacca	100.0000	100.0000	2	ast4:2ccca0d21747	0x38cc0	100.0000
 scriptctx	_GetObjectMagnetite	100.0000	100.0000	2	ast4:9cccaf72c628	0x38d10	100.0000	
 scriptctx	_GetScriptActor	100.0000	100.0000	3	ast4:cf75b970ca0d	0x38a40	100.0000	
 scriptctx	_GetScriptActorId	100.0000	100.0000	2	ast4:ec5835a16fbb	0x38800	100.0000	
-scriptctx	_NewScriptContext	100.0000	100.0000	3	ast4:23b1ece30a3e	0x38df0	100.0000	
 scriptctx	_NextScriptChar	100.0000	100.0000	1	ast4:0ef8a9149ffc	0x39000	100.0000	
 scriptctx	_ObjectSlotOfId	100.0000	100.0000	2	ast4:9fd581cd25ff	0x387f0	100.0000	
 scriptctx	_OpConvertCharacterRef	100.0000	100.0000	3	ast4:3cce12c8cca9	0x38900	100.0000	
@@ -1868,7 +1868,7 @@ scriptctx	_ResolveScriptObject	100.0000	100.0000	3	ast4:29d9ec214cda	0x38a50	100
 scriptctx	_ResolveScriptObjectCoord	100.0000	100.0000	3	ast4:c90d0e0150a8	0x38b90	100.0000	
 scriptctx	_RetakeDeferredChar	100.0000	100.0000	3	ast4:832354561038	0x39180	100.0000	
 scriptctx	_RunCurrentScript	100.0000	100.0000	1	ast4:8963812e9364	0x390f0	100.0000	
-scriptctx	_RunScript	100.0000	100.0000	2	ast4:e85f527c7f1f	0x39090	100.0000	
+scriptctx	_RunScript	100.0000	100.0000	3	ast4:40e135586daf	0x39090	100.0000	
 scriptctx	_RunScriptStep	100.0000	100.0000	1	ast4:e0937d175a53	0x39120	100.0000	
 scriptctx	_SetCurrentScript	100.0000	100.0000	1	ast4:82a9451ef286	0x38d60	100.0000	
 scriptctx	_StartScript	100.0000	100.0000	1	ast4:033d213c7ab7	0x38d70	100.0000	
@@ -2043,8 +2043,8 @@ scriptvars	_ReleaseScriptFiles	100.0000	100.0000	2	ast4:dc83edef2b1d	0x3b810	100
 scriptvars	_ResizeScriptEntry	100.0000	98.0000	3	ast4:ed41dca651ba	0x3abc0	100.0000	
 scriptvars	_RestoreSystemVars	100.0000	100.0000	2	ast4:1702bc79cc7c	0x3bf30	100.0000	
 scriptvars	_RunActorScene	100.0000	100.0000	5	ast4:d54fccb46278	0x3b450	100.0000	
-scriptvars	_RunMessageHook	100.0000	100.0000	2	ast4:e5b8fcd2c46a	0x3b5e0	100.0000	
-scriptvars	_RunScriptScene	100.0000	100.0000	8	ast4:f5dc488b800b	0x3afe0	100.0000	
+scriptvars	_RunMessageHook	100.0000	100.0000	3	ast4:e0e564b305a0	0x3b5e0	100.0000	
+scriptvars	_RunScriptScene	100.0000	100.0000	9	ast4:e88b7ce57c35	0x3afe0	100.0000	
 scriptvars	_RunTextScript	100.0000	100.0000	1	ast4:5b42673f187d	0x3b8c0	100.0000	
 scriptvars	_SaveSystemVars	100.0000	100.0000	2	ast4:e4c1cab83c5c	0x3bf00	100.0000	
 scriptvars	_ScriptEntryPc	100.0000	100.0000	4	ast4:bb7402999fe4	0x3bcf0	100.0000	
@@ -2055,7 +2055,7 @@ scriptvars	_SetTickCountOn	100.0000	100.0000	1	ast4:7d5f570cef5e	0x3baf0	100.000
 scriptvars	_SetTickCounter	100.0000	100.0000	1	ast4:7eb85737b6e2	0x3bae0	100.0000	
 scriptvars	_SetWindowOption	100.0000	100.0000	1	ast4:9ec6bc8ae06c	0x3a740	100.0000	
 scriptvars	_ShiftScriptEntries	100.0000	100.0000	3	ast4:a9c699ba524a	0x3ac90	100.0000	
-scriptvars	_StartActorScene	100.0000	100.0000	7	ast4:b387dbeae891	0x3b340	100.0000	
+scriptvars	_StartActorScene	100.0000	100.0000	8	ast4:e12d2fc94a24	0x3b340	100.0000	
 scriptvars	_StartDebugScene	100.0000	100.0000	2	ast4:38b1e86ff3c5	0x3af40	100.0000	
 scriptvars	_StepOnTextPeriod	100.0000	100.0000	4	ast4:8253a1211cf7	0x3b240	100.0000	
 scriptvars	_SwapScriptLongVars	100.0000	100.0000	2	ast4:d75414050665	0x3bfc0	100.0000	

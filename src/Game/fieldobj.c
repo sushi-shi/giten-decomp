@@ -1697,7 +1697,7 @@ b16 RunObjectStep(FieldObject* object, i16 index) {
     if (!DistanceToParty(actor)) {
         AlertActor(GetFieldActorCore(actor), ATTITUDE_VERY_HOSTILE);
     }
-    StartScriptInCode(object->script->code, 0xff, 0, NewScriptContext(1, actor));
+    StartScriptInCode(object->script->code, 0xff, 0, AllocScriptContext(1, actor));
     do {
         result = RunScriptStep(0);
     } while (result >= 0);
