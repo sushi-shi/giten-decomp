@@ -1088,11 +1088,11 @@ i16 GetActionResistance(
 
 RVA(0x00006d70, 0x4d)
 i16 GetSkillResistance(CharacterCore* actor, i16 skill, b16 report, b16 sameSide, i16* attribute) {
-    *attribute = GetSkillAttackAttribute(GetCachedSkill(skill));
+    *attribute = GetSkillAttackAttribute(GetSkillHeader(skill));
     return GetActionResistance(
         actor,
         *attribute,
-        GetCachedSkill(skill)->parameters.mode,
+        GetSkillHeader(skill)->parameters.mode,
         report,
         sameSide
     );
@@ -1119,8 +1119,8 @@ GZ_ENUM_RETURN(AttackAttribute, i16) GetPickedAttackAttribute(CharacterCore* act
             }
             break;
         case PICK_ROLE_MAGIC:
-            *condition = GetSkillInflictedCondition(GetCachedSkill(actor->pickTarget));
-            return GetSkillAttackAttribute(GetCachedSkill(actor->pickTarget));
+            *condition = GetSkillInflictedCondition(GetSkillHeader(actor->pickTarget));
+            return GetSkillAttackAttribute(GetSkillHeader(actor->pickTarget));
         case PICK_ROLE_GUN:
         case PICK_ROLE_ITEM:
             *condition = GetEquipmentInflictedCondition(GetLoadedRecord(actor->pickTarget));
@@ -3281,7 +3281,7 @@ b16 RollSkillHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
     if (GetCombatantFacingDifference(g_actorId, g_targetId) != FACING_FACE_TO_FACE) {
         accuracy = accuracy * MAGIC_HIT_NONFRONTAL_ACCURACY_SCALE / MAGIC_HIT_STAT_SCALE;
     }
-    skillValue = GetSkillValueA(GetCachedSkill(attacker->pickTarget));
+    skillValue = GetSkillValueA(GetSkillHeader(attacker->pickTarget));
     skillValue *= MAGIC_HIT_STAT_SCALE;
     value = WearSkillValue(skillValue + accuracy);
     skillValue = value;
@@ -3319,7 +3319,7 @@ i32 ComputeSkillDamage(CharacterCore* attacker, CharacterCore* target, b16 hit) 
     if (!hit) {
         return 0;
     }
-    skill = GetCachedSkill(attacker->pickTarget);
+    skill = GetSkillHeader(attacker->pickTarget);
     skillPower = GetSkillValueB(skill);
     power = skillPower + GetBattleStatShown(attacker, BATTLE_STAT_MAGIC_POWER);
     power = WearSkillValue(power);
@@ -3385,7 +3385,7 @@ b16 RollSkillCondition(
     roll = RandomAverage(0, CONDITION_MAGIC_DEFENSE_ROLL_MAX, 0);
     defense = GetBattleStatShown(target, BATTLE_STAT_WEAPON_DEFENSE);
     defense *= roll;
-    value = GetSkillValueA(GetCachedSkill(attacker->pickTarget));
+    value = GetSkillValueA(GetSkillHeader(attacker->pickTarget));
     value += GetRecordValue();
     power = WearSkillValue(value);
     if (ScaleActionValue(
@@ -3449,7 +3449,7 @@ b16 ResolveSkillAttack(CharacterCore* attacker, CharacterCore* target) {
         attacker,
         target,
         g_attackResistance,
-        GetSkillInflictedCondition(GetCachedSkill(attacker->pickTarget))
+        GetSkillInflictedCondition(GetSkillHeader(attacker->pickTarget))
     );
 }
 

@@ -70,14 +70,14 @@ static SavedScriptState* s_savedScripts = NULL;
 
 // The handle of the loaded skill file.
 DATA(0x00080ff4)
-static i32 s_skillTable = 0;
+static i32 s_skillTableHandle = 0;
 
 // One byte per map area; bit 0 allows Traesto, Traport and Trafuri there.
 DATA(0x00080ff8)
 static u8* s_areaSkillFlags = NULL;
 
 DATA(0x00080ffc)
-static i16 s_skillCount = 0;
+static i16 s_loadedSkillCount = 0;
 
 DATA(0x00081000)
 static i16 s_valueA = 0;
@@ -421,13 +421,13 @@ int CompareSkillRanks(const void* left, const void* right) {
 
 // Loads the skill file and the per-area skill flags.
 RVA(0x0002e3a0, 0x69)
-void LoadSkillFiles(void) {
+void LoadSkillTables(void) {
     SkillTable* table;
     FILE* fp = OpenDataFile(DATA_TABLE_SKILLS, DATA_FILE_TABLE, 0);
-    s_skillTable = ReadCryptHandle(fp);
+    s_skillTableHandle = ReadCryptHandle(fp);
     CloseDataFile(fp);
-    table = HandleReadPtr(s_skillTable);
-    s_skillCount = table->count;
+    table = HandleReadPtr(s_skillTableHandle);
+    s_loadedSkillCount = table->count;
     fp = OpenDataFile(DATA_TABLE_AREA_SKILL_FLAGS, DATA_FILE_TABLE, 0);
     s_areaSkillFlags = ReadRawAlloc(fp);
     CloseDataFile(fp);
@@ -435,14 +435,14 @@ void LoadSkillFiles(void) {
 
 RVA(0x0002e410, 0x11)
 char* GetSkillName(i16 id) {
-    return GetSkillRecordText(GetSkill(id));
+    return GetSkillRecordText(GetSkillTableHeader(id));
 }
 
 RVA(0x0002e430, 0x43)
-SkillHeader* GetSkill(i16 id) {
-    SkillTable* table = HandleReadPtr(s_skillTable);
+SkillHeader* GetSkillTableHeader(i16 id) {
+    SkillTable* table = HandleReadPtr(s_skillTableHandle);
     if (id < 0 || id >= table->count) {
-        table = HandleReadPtr(s_skillTable);
+        table = HandleReadPtr(s_skillTableHandle);
         id = SKILL_AGI;
     }
     return OffsetBy(table, table->offsets[id]);
@@ -450,23 +450,23 @@ SkillHeader* GetSkill(i16 id) {
 
 RVA(0x0002e480, 0x25)
 char* GetSkillDescription(i16 id) {
-    char* name = GetSkillRecordText(GetSkill(id));
+    char* name = GetSkillRecordText(GetSkillTableHeader(id));
     name += strlen(name) + 1;
     return name;
 }
 
 // The cached copy when `id` is the cached skill.
 RVA(0x0002e4b0, 0x24)
-SkillHeader* GetCachedSkill(i16 id) {
+SkillHeader* GetSkillHeader(i16 id) {
     if (g_cachedRecordId >= 0 && g_cachedRecordId == id) {
         return &s_cachedSkill;
     }
-    return GetSkill(id);
+    return GetSkillTableHeader(id);
 }
 
 RVA(0x0002e4e0, 0x1d)
-SkillMessage* GetSkillMessage(i16 id, i16 after) {
-    SkillHeader* skill = GetCachedSkill(id);
+SkillMessage* GetSkillMessage(i16 id, b16 after) {
+    SkillHeader* skill = GetSkillHeader(id);
     if (!after) {
         return &skill->parameters.beforeMessage;
     }
@@ -475,12 +475,12 @@ SkillMessage* GetSkillMessage(i16 id, i16 after) {
 
 RVA(0x0002e500, 0x13)
 i16 GetSkillCost(i16 id) {
-    return GetSkillParameterCost(&GetCachedSkill(id)->parameters);
+    return GetSkillParameterCost(&GetSkillHeader(id)->parameters);
 }
 
 RVA(0x0002e520, 0x12)
 i16 GetSkillCount(void) {
-    SkillTable* table = HandleReadPtr(s_skillTable);
+    SkillTable* table = HandleReadPtr(s_skillTableHandle);
     return table->count;
 }
 
@@ -490,7 +490,7 @@ SkillHeader* CopySkillHeader(i16 id, SkillHeader* dst) {
     if (!dst) {
         dst = AllocCleared(1, sizeof(SkillHeader));
     }
-    *dst = *GetCachedSkill(id);
+    *dst = *GetSkillHeader(id);
     return dst;
 }
 
@@ -536,7 +536,7 @@ i16 HpMpLeftAfterCost(i16 cost, CharacterCore* character) {
 // its cost, else CheckSkillArea's verdict.
 RVA(0x0002e630, 0x53)
 i16 CanUseSkill(i16 id, CharacterCore* character) {
-    if (IsSkillUsableNow(GetSkillUseModes(GetCachedSkill(id))) < 0) {
+    if (CheckSkillUseModes(GetSkillUseModes(GetSkillHeader(id))) < 0) {
         return -1;
     }
     if (HpMpLeftAfterCost(GetSkillCost(id), character) < 0) {
@@ -549,7 +549,7 @@ i16 CanUseSkill(i16 id, CharacterCore* character) {
 RVA(0x0002e690, 0x8f)
 SkillView* GetSkillView(i16 id) {
     // The copy spans the text-pointer slots; both are overwritten below.
-    memcpy(&s_skillView, GetCachedSkill(id), sizeof(s_skillView));
+    memcpy(&s_skillView, GetSkillHeader(id), sizeof(s_skillView));
     s_skillView.name = strcpy(s_skillViewName, GetSkillName(id));
     s_skillView.description = strcpy(s_skillViewDescription, GetSkillDescription(id));
     return &s_skillView;
@@ -557,22 +557,22 @@ SkillView* GetSkillView(i16 id) {
 
 RVA(0x0002e720, 0x13)
 GZ_ENUM_RETURN(SkillKind, i32) GetSkillKind(i16 id) {
-    return GetCachedSkill(id)->parameters.kind;
+    return GetSkillHeader(id)->parameters.kind;
 }
 
 RVA(0x0002e740, 0x18)
 GZ_ENUM_RETURN(AttackMode, u16) GetSkillMode(i16 id) {
-    return GetCachedSkill(id)->parameters.mode;
+    return GetSkillHeader(id)->parameters.mode;
 }
 
 RVA(0x0002e760, 0x13)
 GZ_ENUM_RETURN(SkillFamily, u16) GetSkillFamily(i16 id) {
-    return GetCachedSkill(id)->parameters.family;
+    return GetSkillHeader(id)->parameters.family;
 }
 
 RVA(0x0002e780, 0x13)
 u16 GetSkillLevel(i16 id) {
-    return GetCachedSkill(id)->parameters.level;
+    return GetSkillHeader(id)->parameters.level;
 }
 
 // The first skill from `start` on of family `a`, `b` or `c` (0 never matches)
@@ -582,8 +582,8 @@ i16 FindSkill(i16 start, u16 a, u16 b, u16 c, i16 maxLevel) {
     i16 id;
     SkillHeader* skill;
     GZ_ENUM_LOCAL(SkillFamily, u16) family;
-    for (id = start; id < s_skillCount; id++) {
-        skill = GetCachedSkill(id);
+    for (id = start; id < s_loadedSkillCount; id++) {
+        skill = GetSkillHeader(id);
         if (skill->parameters.family != SKILL_FAMILY_NONE) {
             family = skill->parameters.family;
             if ((family == a || family == b || family == c)

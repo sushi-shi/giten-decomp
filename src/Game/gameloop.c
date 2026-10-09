@@ -110,7 +110,7 @@ b16 InitGameData(void) {
     LoadMask();
     LoadEffectTables();
     PreloadScriptFiles();
-    LoadSkillFiles();
+    LoadSkillTables();
     LoadItemFiles();
     LoadEquipTable();
     ClearBag();

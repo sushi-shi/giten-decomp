@@ -2697,7 +2697,7 @@ void ItemListMenuHandler(MenuBox* menu, i16 index, GZ_ENUM_PARAM(MenuEvent, i16)
                     AddItemUseMenuLine(menu, GetItemListItem(entries, index), MENU_LINE_DISABLED);
                     return;
                 }
-                if (IsSkillUsableNow(modes) != 1) {
+                if (CheckSkillUseModes(modes) != SKILL_USE_MODE_ALLOWED) {
                     AddItemUseMenuLine(menu, GetItemListItem(entries, index), MENU_LINE_DISABLED);
                     return;
                 }

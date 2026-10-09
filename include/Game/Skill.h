@@ -14,11 +14,18 @@
 #include <Ints.h>
 
 // clang-format off
-GZ_ENUM_BEGIN(SkillUseModes)
+GZ_ENUM_FLAGS_BEGIN(SkillUseModes, u8)
     SKILL_USE_FIELD = 1,
     SKILL_USE_WORLD_MAP = 2,
     SKILL_USE_FIELD_BATTLE = 4
-GZ_ENUM_END(SkillUseModes);
+GZ_ENUM_FLAGS_END(SkillUseModes);
+// clang-format on
+
+// clang-format off
+GZ_ENUM_BEGIN_SPLIT(SkillUseModeResult, i16)
+    SKILL_USE_MODE_FORBIDDEN = -1,
+    SKILL_USE_MODE_ALLOWED = 1
+GZ_ENUM_END_SPLIT(SkillUseModeResult);
 // clang-format on
 
 // Traesto, Traport and Trafuri can be blocked by the current field marker
@@ -74,9 +81,9 @@ typedef struct SkillParameters {
     GZ_ENUM_STORAGE(TargetFlags, u8) targetFlags;
     u8 targetCounts; // Low nibble: hits; high nibble: target count or selection mode.
     u8 attackRange;  // Packed minimum/maximum distance; also selects the target-picker range icon.
-    u8 valueA;       // @identity-TODO: the two values a use of the skill wears down
+    u8 valueA; // @identity-TODO: kind-specific numeric parameters; their units remain unproved.
     u8 valueB;
-    u8 wear; // percent lost per use (randomized by 20 either way)
+    u8 wear; // Per-use contribution to the cached wear percentage.
     GZ_ENUM_STORAGE(AttackAttribute, u8) attackAttribute;
     u8 inflictedCondition;
     u8 effectCode; // Effect selector interpreted according to the skill kind.
@@ -117,16 +124,16 @@ typedef struct SkillTable {
     u16 offsets[1];
 } SkillTable;
 
-SkillHeader* GetSkill(i16 id);
+SkillHeader* GetSkillTableHeader(i16 id);
 char* GetSkillName(i16 id);
 char* GetSkillDescription(i16 id);
-SkillHeader* GetCachedSkill(i16 id);
+SkillHeader* GetSkillHeader(i16 id);
 
 static __inline GZ_ENUM_RETURN(TargetFlags, u8) GetSkillTargetFlags(i16 id) {
-    return GetCachedSkill(id)->parameters.targetFlags;
+    return GetSkillHeader(id)->parameters.targetFlags;
 }
 
-#define GetSkillShotId(id) (GetCachedSkill(id)->parameters.effect)
+#define GetSkillShotId(id) (GetSkillHeader(id)->parameters.effect)
 
 #define GetSkillValueA(record) ((record)->parameters.valueA)
 
@@ -146,9 +153,9 @@ static __inline u8 GetSkillInflictedCondition(SkillHeader* record) {
 
 #define GetSkillUseModes(record) ((record)->parameters.usable)
 
-#define GetSkillAttackRange(id) (GetCachedSkill(id)->parameters.attackRange)
+#define GetSkillAttackRange(id) (GetSkillHeader(id)->parameters.attackRange)
 
-SkillMessage* GetSkillMessage(i16 id, i16 after);
+SkillMessage* GetSkillMessage(i16 id, b16 after);
 i16 GetSkillCost(i16 id);
 i16 GetSkillCount(void);
 SkillHeader* CopySkillHeader(i16 id, SkillHeader* dst);
@@ -158,7 +165,7 @@ void ResetRecordCache(void);
 i16 GetRecordValue(void);
 i16 HpMpLeftAfterCost(i16 cost, struct CharacterCore* character);
 SkillView* GetSkillView(i16 id);
-void LoadSkillFiles(void);
+void LoadSkillTables(void);
 GZ_ENUM_RETURN(SkillAreaAvailability, i16) CheckSkillArea(i16 id);
 i16 CanUseSkill(i16 id, struct CharacterCore* character);
 GZ_ENUM_RETURN(SkillKind, i32) GetSkillKind(i16 id);
@@ -174,6 +181,7 @@ void ApplySkillEffect(i16 skill, struct CharacterCore* user, struct CharacterCor
 void AdvanceCachedSkillWear(void);
 
 // 1 when a skill with these `usable` bits works in the current mode, else -1.
-i16 IsSkillUsableNow(GZ_ENUM_PARAM(SkillUseModes, u16) usable);
+GZ_ENUM_RETURN(SkillUseModeResult, i16)
+CheckSkillUseModes(GZ_ENUM_PARAM(SkillUseModes, u16) usable);
 
 #endif // GITEN_GAME_SKILL_H

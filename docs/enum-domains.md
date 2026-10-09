@@ -1445,3 +1445,36 @@ values have distinct roles. Movement reads the source before resolving the
 last-slot selector and retains unchecked signed indices and stable shifting.
 The access helpers preserve raw signed word storage rather than retyping all
 words or indices as skill identities.
+
+## Skill table headers, cached headers and use-mode results
+
+`LoadSkillTables` loads the encrypted skill table into a handle, snapshots its
+signed record count for searches, then loads the raw per-area flags into a
+separate allocation. It closes each stream in that order, without checking
+open/read failures or releasing previous allocations on repeated loading.
+`GetSkillCount` rereads the live table count rather than that search snapshot.
+
+`GetSkillTableHeader` always selects table storage. A negative or out-of-range
+signed ID reacquires the handle pointer and selects Agi, without validating
+that fallback index or the stored offset. `GetSkillHeader` first selects the
+cached twenty-byte header only for a matching nonnegative cached ID; all
+other requests go through the table getter. It neither loads nor populates
+the cache. Returned pointers borrow their respective storage.
+
+Names and descriptions always come from the table record's tail after its
+twenty-byte header, even when parameters are cached. The description follows
+the first null-terminated string. No terminator or payload-bound check is
+added. `CopySkillHeader` copies exactly the header, optionally allocating its
+destination; it does not copy either string. The message selector keeps its
+native word Boolean: zero selects before-message, any nonzero value selects
+after-message. The cost accessor sign-extends the stored signed byte.
+
+`SkillUseModes` is a bit set stored in a byte and transported to the checker
+as an unsigned word. `CheckSkillUseModes` checks field-battle permission first,
+then field and world-map permission through separate mode queries. Composite
+bits and concurrent mode flags retain this ordered short-circuit behavior;
+unrecognized bits do not independently grant permission. The result domain
+`SkillUseModeResult` contains allowed one and forbidden minus one, with no
+zero result. Consumers compare these codes rather than treating both nonzero
+values as C Boolean truth. This check is separate from area restrictions and
+resource affordability.

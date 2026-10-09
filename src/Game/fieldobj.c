@@ -1601,7 +1601,7 @@ i16 UseObjectSkill(FieldObject* object, i16 skill) {
         for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
             InitFieldSkillCandidate(&candidates[i]);
         }
-        if (GetSkillValueB(GetCachedSkill(skill))) {
+        if (GetSkillValueB(GetSkillHeader(skill))) {
             for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
                 if (GetLiveObject(i) >= 0) {
                     target = GetFieldObject(i);
@@ -1625,7 +1625,7 @@ i16 UseObjectSkill(FieldObject* object, i16 skill) {
                     coord = GetObjectCoord(i);
                     if (GetSightCell(object->actor.pos.x, object->actor.pos.y, coord.x, coord.y)
                         && ConditionKindApplies(
-                            GetSkillEffectCode(GetCachedSkill(skill)),
+                            GetSkillEffectCode(GetSkillHeader(skill)),
                             GetFieldObjectConditions(target)
                         )) {
                         SetFieldSkillCandidate(

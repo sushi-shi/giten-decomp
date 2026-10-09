@@ -590,7 +590,7 @@ i16 ResolveCombatAction(void) {
         GetCharacterFlags(target)[1] |= 0x40;
         if (attacker->pickRole == PICK_ROLE_MAGIC) {
             i16 kind;
-            kind = GetCachedSkill(attacker->pickTarget)->parameters.type;
+            kind = GetSkillHeader(attacker->pickTarget)->parameters.type;
             if (kind == 2 || kind == 3 || kind == 4 || kind == 10 || kind == 11) {
                 return targetHp->cur;
             }
@@ -842,7 +842,7 @@ b16 RunBattleAction(void) {
                 g_battleOutcome = 0;
                 ClearCombatTargets();
                 if (actor->pickTarget < 1) {
-                    skill = GetCachedSkill(SKILL_SWORD_ATTACK);
+                    skill = GetSkillHeader(SKILL_SWORD_ATTACK);
                     count = CollectCurrentSkillTargets(&skill->parameters);
                 } else {
                     record = GetLoadedRecord(actor->pickTarget);
@@ -860,7 +860,7 @@ b16 RunBattleAction(void) {
                 }
                 g_battleOutcome = 1;
                 ClearCombatTargets();
-                skill = GetCachedSkill(actor->pickTarget);
+                skill = GetSkillHeader(actor->pickTarget);
                 count = CollectCurrentSkillTargets(&skill->parameters);
             }
             if (count < 1) {
@@ -872,7 +872,7 @@ b16 RunBattleAction(void) {
             g_targetCount = count;
             if (g_actorId >= 0
                 && (actor->pickRole != PICK_ROLE_MAGIC
-                    || GetCachedSkill(actor->pickTarget)->parameters.kind != SKILL_KIND_INERT)) {
+                    || GetSkillHeader(actor->pickTarget)->parameters.kind != SKILL_KIND_INERT)) {
                 actor->acting = true;
                 RedrawFieldView();
                 RequestFieldRefresh();
@@ -1228,17 +1228,18 @@ void PaySkillCost(i16 who, i16 skill) {
 }
 
 RVA(0x0002c440, 0x54)
-i16 IsSkillUsableNow(GZ_ENUM_PARAM(SkillUseModes, u16) usable) {
+GZ_ENUM_RETURN(SkillUseModeResult, i16)
+CheckSkillUseModes(GZ_ENUM_PARAM(SkillUseModes, u16) usable) {
     if (g_fieldBattleActive && (usable & SKILL_USE_FIELD_BATTLE)) {
-        return 1;
+        return SKILL_USE_MODE_ALLOWED;
     }
     if (TestModeFlags(MODE_FIELD) && (usable & SKILL_USE_FIELD)) {
-        return 1;
+        return SKILL_USE_MODE_ALLOWED;
     }
     if (TestModeFlags(MODE_WORLD_MAP) && (usable & SKILL_USE_WORLD_MAP)) {
-        return 1;
+        return SKILL_USE_MODE_ALLOWED;
     }
-    return -1;
+    return SKILL_USE_MODE_FORBIDDEN;
 }
 
 RVA(0x0002c4a0, 0x60)
@@ -1279,7 +1280,7 @@ void MemberSkillMenuHandler(MenuBox* menu, i16 index, GZ_ENUM_PARAM(MenuEvent, i
                 style =
                     TEXT_ATTR_FLAG1 | TEXT_ATTR(TEXT_COLOR_RED, TEXT_COLOR_BLACK, TEXT_COLOR_BLACK);
                 disabled = true;
-            } else if (IsSkillUsableNow(GetSkillUseModes(skill)) < 1) {
+            } else if (CheckSkillUseModes(GetSkillUseModes(skill)) < SKILL_USE_MODE_ALLOWED) {
                 style =
                     TEXT_ATTR_FLAG1 | TEXT_ATTR(TEXT_COLOR_RED, TEXT_COLOR_BLACK, TEXT_COLOR_BLACK);
                 disabled = true;
@@ -1343,10 +1344,10 @@ i16 CountUsableMemberSkills(CharacterCore* character, i16 checkCost) {
                 continue;
             }
         } else {
-            if (IsSkillUsableNow(
+            if (CheckSkillUseModes(
                     GetSkillUseModes(GetSkillView(GetWord(GetCharacterSkills(character), index)))
                 )
-                < 1) {
+                < SKILL_USE_MODE_ALLOWED) {
                 continue;
             }
         }
@@ -2035,7 +2036,7 @@ RVA(0x0002db90, 0x4e)
 void PrepareSkillAction(void) {
     SkillHeader* skill;
     g_skillActionResetValue = 0;
-    skill = GetCachedSkill(g_actionId);
+    skill = GetSkillHeader(g_actionId);
     g_statusCondition = GetSkillInflictedCondition(skill);
     g_actionResult = GetSkillEffectCode(skill);
     g_drainAmount = 0;
