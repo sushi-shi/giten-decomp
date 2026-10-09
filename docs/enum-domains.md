@@ -1544,3 +1544,28 @@ a word, and family/level getters zero-extend their stored bytes to words.
 Known enum names do not add validation: unknown stored values remain
 unchanged. These getters do not populate the cache, mutate records, or require
 the shared menu view.
+
+## Field-effect skill handlers
+
+`UseFieldTravelSkill` handles the traversal group, including Estoma as well as
+Traesto, Traport and Trafuri. `UseSummonSkill` handles summon records, including
+Sabatoma and summon actions whose field-effect selector is zero. They preserve
+separate native entry points despite identical bodies. Both prepare non-damage
+bookkeeping, run the current skill's field effect, discard its returned verdict
+and report flagged action success unconditionally.
+
+`UseFieldEffectSkillAndReportSuccess` performs the same sequence for a separate
+effect category with no record in the current Windows skill table. Its name
+describes the native behavior; the original category remains unresolved.
+`UseFieldEffectSkill` instead leaves the action result unmodified after running
+the field effect. It discards the handler's return value too. `UseInertSkill`
+prepares bookkeeping and reports success without invoking a field effect.
+
+The shared preparation sets both actors' no-effect pick flags and clears the
+reported condition, HP change and user's last change. It does not clear the MP
+change, action result, target's last change or the cached skill.
+
+`SELF_RECOVERY_SKILL_TYPE` names the dispatcher's whole-byte override for Self
+Recovery: restore kind with magic mode. Retain the whole-byte store, which
+replaces both packed fields, and leave the table/cached header unchanged; the
+override applies only to the dispatcher’s copied effect header.

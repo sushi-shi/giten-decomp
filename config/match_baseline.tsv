@@ -2088,7 +2088,7 @@ skilluse	_AddObjectTargetsAtCell	100.0000	100.0000	1	ast4:05347fa240d5	0x2caa0	1
 skilluse	_AddPartyTargetsAtCell	100.0000	100.0000	2	ast4:5ade4d4ce323	0x2cb00	100.0000	
 skilluse	_AddRelatedCombatTargets	100.0000	100.0000	3	ast4:75608bb4b8c3	0x2c9e0	100.0000	
 skilluse	_AlertActor	100.0000	100.0000	4	ast4:8cf28ee37107	0x2ac50	100.0000	
-skilluse	_ApplySkillEffect	100.0000	100.0000	3	ast4:fb7324b3c047	0x2d480	100.0000	
+skilluse	_ApplySkillEffect	100.0000	100.0000	4	ast4:503b0298cfbc	0x2d480	100.0000	
 skilluse	_CancelFieldTargetMenu	100.0000	100.0000	1	ast4:64dcba22f178	0x2d7a0	100.0000	
 skilluse	_CannotPaySkill	100.0000	100.0000	6	ast4:caf081501086	0x2c2c0	100.0000	
 skilluse	_ChangeBattleStat	100.0000	100.0000	2	ast4:2b74b72e6a03	0x2d340	100.0000	
@@ -2130,12 +2130,12 @@ skilluse	_UseBattleStatSkill	100.0000	100.0000	14	ast4:e75681f5eebe	0x2d060	100.
 skilluse	_UseBattleTallySkill	100.0000	100.0000	10	ast4:4f4acc38c890	0x2cf90	100.0000	
 skilluse	_UseClearBattleTallySkill	100.0000	100.0000	6	ast4:7de218caeb78	0x2d390	100.0000	
 skilluse	_UseFieldEffectSkill	100.0000	100.0000	5	ast4:c236600f1e68	0x2d700	100.0000	
+skilluse	_UseFieldEffectSkillAndReportSuccess	100.0000	100.0000	7	ast4:3f20373d8744	0x2d6a0	100.0000	
+skilluse	_UseFieldTravelSkill	100.0000	100.0000	7	ast4:3f20373d8744	0x2d5e0	100.0000	
 skilluse	_UseInertSkill	100.0000	100.0000	5	ast4:0a96f3bfdc3b	0x2d750	100.0000	
-skilluse	_UseKind12Skill	100.0000	100.0000	7	ast4:3f20373d8744	0x2d5e0	100.0000	
-skilluse	_UseKind13Skill	100.0000	100.0000	7	ast4:3f20373d8744	0x2d640	100.0000	
-skilluse	_UseKind14Skill	100.0000	100.0000	7	ast4:3f20373d8744	0x2d6a0	100.0000	
 skilluse	_UseResetBattleStatsSkill	100.0000	100.0000	8	ast4:b359b4d1bde5	0x2d400	100.0000	
 skilluse	_UseRestoreSkill	100.0000	100.0000	10	ast4:4a495b9aa11c	0x2ceb0	100.0000	
+skilluse	_UseSummonSkill	100.0000	100.0000	7	ast4:3f20373d8744	0x2d640	100.0000	
 statestack	@PushGameState@4	100.0000	100.0000	1	cpp:846e0b839bc4	0x16c00	100.0000	
 statestack	@SetGameState@4	100.0000	100.0000	1	cpp:846e0b839bc4	0x16a70	100.0000	
 statestack	@SetGameStep@4	100.0000	100.0000	1	cpp:846e0b839bc4	0x16b50	100.0000	

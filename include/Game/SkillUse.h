@@ -137,11 +137,10 @@ i16 ChangeBattleStat(i16* value, i16 amount, i16 base);
 void UseClearBattleTallySkill(CharacterCore* user, CharacterCore* target);
 void UseResetBattleStatsSkill(CharacterCore* user, CharacterCore* target);
 
-// @identity-TODO: kinds 12..14 share the field-effect operation; their
-// separate domain meanings are unproven.
-void UseKind12Skill(CharacterCore* user, CharacterCore* target);
-void UseKind13Skill(CharacterCore* user, CharacterCore* target);
-void UseKind14Skill(CharacterCore* user, CharacterCore* target);
+void UseFieldTravelSkill(CharacterCore* user, CharacterCore* target);
+void UseSummonSkill(CharacterCore* user, CharacterCore* target);
+// @identity-TODO: original category; label describes the forced success report.
+void UseFieldEffectSkillAndReportSuccess(CharacterCore* user, CharacterCore* target);
 void UseFieldEffectSkill(CharacterCore* user, CharacterCore* target);
 void UseInertSkill(CharacterCore* user, CharacterCore* target);
 

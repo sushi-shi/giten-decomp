@@ -72,6 +72,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(SelfRecoverySkillType)
+    SELF_RECOVERY_SKILL_TYPE = SKILL_KIND_RESTORE | (ATTACK_MAGIC << SKILL_KIND_BITS)
+GZ_ENUM_CONST_END(SelfRecoverySkillType)
+
 // The conditions that block a skill as they would a spell: severe poison and
 // sealed magic.
 DATA(0x00064678)
@@ -1799,7 +1803,7 @@ void ApplySkillEffect(i16 skill, CharacterCore* user, CharacterCore* target) {
     CopySkillHeader(skill, &s_effectSkill);
     s_effectSkillId = skill;
     if (skill == SKILL_SELF_RECOVERY) {
-        s_effectSkill.parameters.type = 2;
+        s_effectSkill.parameters.type = SELF_RECOVERY_SKILL_TYPE;
     }
     switch (s_effectSkill.parameters.kind) {
         case SKILL_KIND_RESTORE:
@@ -1819,13 +1823,13 @@ void ApplySkillEffect(i16 skill, CharacterCore* user, CharacterCore* target) {
             UseResetBattleStatsSkill(user, target);
             break;
         case SKILL_KIND_FIELD_TRAVEL:
-            UseKind12Skill(user, target);
+            UseFieldTravelSkill(user, target);
             break;
         case SKILL_KIND_SUMMON:
-            UseKind13Skill(user, target);
+            UseSummonSkill(user, target);
             break;
         case SKILL_KIND_FIELD_EFFECT_REPORT_SUCCESS:
-            UseKind14Skill(user, target);
+            UseFieldEffectSkillAndReportSuccess(user, target);
             break;
         case SKILL_KIND_FIELD_EFFECT:
             UseFieldEffectSkill(user, target);
@@ -1840,21 +1844,21 @@ void ApplySkillEffect(i16 skill, CharacterCore* user, CharacterCore* target) {
 }
 
 RVA(0x0002d5e0, 0x60)
-void UseKind12Skill(CharacterCore* user, CharacterCore* target) {
+void UseFieldTravelSkill(CharacterCore* user, CharacterCore* target) {
     PrepareNonDamageSkill(user, target);
     RunFieldEffect(GetSkillEffectCode(&s_effectSkill));
     SetFlaggedActionResult(user, BATTLE_ACTION_SUCCESS);
 }
 
 RVA(0x0002d640, 0x60)
-void UseKind13Skill(CharacterCore* user, CharacterCore* target) {
+void UseSummonSkill(CharacterCore* user, CharacterCore* target) {
     PrepareNonDamageSkill(user, target);
     RunFieldEffect(GetSkillEffectCode(&s_effectSkill));
     SetFlaggedActionResult(user, BATTLE_ACTION_SUCCESS);
 }
 
 RVA(0x0002d6a0, 0x60)
-void UseKind14Skill(CharacterCore* user, CharacterCore* target) {
+void UseFieldEffectSkillAndReportSuccess(CharacterCore* user, CharacterCore* target) {
     PrepareNonDamageSkill(user, target);
     RunFieldEffect(GetSkillEffectCode(&s_effectSkill));
     SetFlaggedActionResult(user, BATTLE_ACTION_SUCCESS);

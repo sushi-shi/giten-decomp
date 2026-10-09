@@ -1034,7 +1034,6 @@ src/Game/skilluse.c	CollectTargetsAlongLine	*	*	*	the line's step (-1 or 0) and 
 src/Game/skilluse.c	CollectTargetsInView	*	*	*	the 3D view's 7-cell grid and its six-cell reach
 src/Game/skilluse.c	UseAttackSkill	*	*	*	@identity-TODO: the resistance outcome's amount 0; the hit results 0 and -1
 src/Game/skilluse.c	UseRestoreSkill	0	call-argument	ApplyRestoreEffect(*	@identity-TODO: ApplyRestoreEffect's fourth argument 0
-src/Game/skilluse.c	ApplySkillEffect	*	*	*	Self Recovery overrides the combined kind/mode byte to 2
 src/Game/skilluse.c	CancelFieldTargetMenu	-1	*	*	no command picked
 src/Game/skilluse.c	LocateFieldSkillUser	1	*	*	@identity-TODO: FindRosterSlotIn's 1
 src/Game/skilluse.c	RunFieldSkillUse	*	*	*	@identity-TODO: target flags 0x10, 0x11 and 0x30 and the pick windows (5, 4, 6, 3) they open; user -2; no pick (-1); screen layer 1 hidden
