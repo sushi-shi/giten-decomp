@@ -647,7 +647,7 @@ void ResolveKnockout(i16 previousHp, i16 id) {
         if (combatant->dropChance > RandomUpTo(99)) {
             AddDropSlot(combatant->pickItem, 1);
         }
-        ResetObjectAnim(id);
+        RequestObjectVanish(id);
         RunFieldIdle();
         RemoveCombatTarget(id);
     } else {
@@ -656,7 +656,7 @@ void ResolveKnockout(i16 previousHp, i16 id) {
             return;
         }
         ClearCharacterFlag(combatant, ACTOR_FLAG_DESAMAN);
-        ResetObjectAnim(id);
+        RequestObjectVanish(id);
         RunFieldIdle();
         RemoveCombatTarget(id);
     }

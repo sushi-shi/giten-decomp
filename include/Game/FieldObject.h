@@ -81,11 +81,18 @@ GZ_ENUM_BEGIN_SPLIT(ObjectPartyCellStop, i16)
     OBJECT_PARTY_CELL_STOP = 1
 GZ_ENUM_END_SPLIT(ObjectPartyCellStop)
 
+GZ_ENUM_CONST_BEGIN(ObjectVanishFrames)
+    OBJECT_VANISH_IDLE = 0,
+    OBJECT_VANISH_PENDING = -1,
+    OBJECT_VANISH_FIRST_FRAME = 1,
+    OBJECT_VANISH_FRAME_COUNT = 8
+GZ_ENUM_CONST_END(ObjectVanishFrames)
+
 typedef struct FieldObject {
     u8 pad000[0x14];
     i16 layer;
     i16 redraw;
-    i16 anim;
+    i16 vanishFrame;
     FieldActor actor;
     u8 flagBank;
     u8 flagIndex;
@@ -156,8 +163,8 @@ i16 SpawnFieldObject(
 i16 SpawnMapObject(i16 layer, i16 x, i16 y, i16 direction, i8 event);
 i16 GetLiveObject(i16 index);
 i16 RespawnFieldObject(i16 index, b16 alternate, i8 event, b16 fresh);
-void ResetObjectAnims(void);
-void ResetObjectAnim(i16 index);
+void RequestAllObjectVanishes(void);
+void RequestObjectVanish(i16 index);
 FieldObject* GetFieldObject(i16 index);
 FieldActor* GetFieldActor(i16 index);
 b16 IsFieldActor(const void* actor);
@@ -188,11 +195,11 @@ i16 GetObjectsFrozen(void);
 GZ_ENUM_RETURN(ObjectLifeState, i16) GetObjectLifeStateAt(i16 index);
 MapCoord* GetObjectCoordPtr(i16 index);
 i16 GetObjectSlot(i16 index);
-i16 GetObjectAnim(i16 index);
+i16 GetObjectVanishFrame(i16 index);
 i16 GetObjectImageCode(i16 index);
 i16 GetObjectFacingImageCode(i16 index);
 i16 CountActiveObjects(void);
-i16 AdvanceObjectAnims(void);
+i16 AdvanceObjectVanishFrames(void);
 void CheckAllObjects(void);
 i16 GetObjectLayer(i16 index);
 

@@ -871,7 +871,7 @@ b16 RunFieldExploration(void) {
                 }
             }
             s_eventRunning = false;
-            s_fieldActivity = AdvanceObjectAnims();
+            s_fieldActivity = AdvanceObjectVanishFrames();
             if (g_tickElapsed != 0) {
                 if ((s_enemyTick = (s_enemyTick + 1) & 3) == 0) {
                     RunFieldIdle();

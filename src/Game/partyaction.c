@@ -1344,7 +1344,7 @@ b16 RunFieldEncounter(void) {
             if (HasTurnElapsed() && TickPartyConditions()) {
                 RequestFieldRefresh();
             }
-            if (!AdvanceObjectAnims()) {
+            if (!AdvanceObjectVanishFrames()) {
                 AllowImmediateInput();
             }
             allFallen = true;
@@ -1521,7 +1521,7 @@ b16 RunFieldState(void) {
             if (HasTurnElapsed() && TickPartyConditions()) {
                 RequestFieldRefresh();
             }
-            if (!AdvanceObjectAnims() && !GetPickMode()) {
+            if (!AdvanceObjectVanishFrames() && !GetPickMode()) {
                 AllowImmediateInput();
             }
             key = CountFieldObjects();

@@ -507,7 +507,7 @@ void DismissTalkTarget(void) {
     }
     if (g_actionId == SKILL_FUSION) {
         FlashHitObject(g_targetId, 0x37);
-        ResetObjectAnim(g_targetId);
+        RequestObjectVanish(g_targetId);
     } else {
         GetFieldActor(g_targetId)->hidden = 1;
         RequestFieldRefresh();

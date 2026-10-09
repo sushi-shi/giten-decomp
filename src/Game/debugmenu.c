@@ -128,7 +128,7 @@ i16 RunDebugMenu(void) {
             break;
         case MENU_STEP_PICK_FIRST + DEBUG_ROW_DESTROY_ALL_DEMONS:
             SetGameStep(MENU_STEP_CLOSE);
-            ResetObjectAnims();
+            RequestAllObjectVanishes();
             return SUBSTATE_RUNNING;
         case MENU_STEP_PICK_FIRST + 6:
         case MENU_STEP_PICK_FIRST + DEBUG_ROW_MOVE_3D:

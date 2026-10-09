@@ -519,9 +519,9 @@ static D3DVALUE s_boxUV[4][4][2] = {
     {{0.51f, 0.51f}, {0.99f, 0.51f}, {0.99f, 0.99f}, {0.51f, 0.99f}},
 };
 
-// The billboard size of each enemy animation frame.
+// The billboard size of each object disappearance frame.
 DATA(0x0006bbd8)
-static i32 s_enemySizes[8][2] = {
+static i32 s_objectVanishSizes[OBJECT_VANISH_FRAME_COUNT][2] = {
     {128, 232},
     {128, 184},
     {128, 136},
@@ -2557,7 +2557,7 @@ void RenderEnemy(BOOL shade, BOOL anyCell, BOOL byDistance) {
     D3DVALUE lift;
     i16 dx;
     i16 dz;
-    i32 anim;
+    i32 vanishFrame;
     i32 width;
     i32 height;
     i16 layer;
@@ -2709,10 +2709,10 @@ void RenderEnemy(BOOL shade, BOOL anyCell, BOOL byDistance) {
                         break;
                 }
                 if (lit) {
-                    anim = GetObjectAnim(index);
-                    width = s_enemySizes[anim - 1][0];
-                    height = s_enemySizes[anim - 1][1];
-                    light = D3DVAL(anim) * 0.125f;
+                    vanishFrame = GetObjectVanishFrame(index);
+                    width = s_objectVanishSizes[vanishFrame - OBJECT_VANISH_FIRST_FRAME][0];
+                    height = s_objectVanishSizes[vanishFrame - OBJECT_VANISH_FIRST_FRAME][1];
+                    light = D3DVAL(vanishFrame) * 0.125f;
                     level = static_cast<int>(light * 255.0f);
                     SetQuadSpecular(s_enemy, RGBA_MAKE(level, level, level, 0xff));
                 } else {
@@ -2803,10 +2803,10 @@ void RenderEnemy(BOOL shade, BOOL anyCell, BOOL byDistance) {
                             NULL
                         );
                     } else {
-                        rect.left = 256 - s_enemySizes[anim][0];
-                        rect.top = 214 - s_enemySizes[anim][1] / 2;
+                        rect.left = 256 - s_objectVanishSizes[vanishFrame][0];
+                        rect.top = 214 - s_objectVanishSizes[vanishFrame][1] / 2;
                         rect.right = 640 - rect.left;
-                        rect.bottom = s_enemySizes[anim][1] / 2 + 178;
+                        rect.bottom = s_objectVanishSizes[vanishFrame][1] / 2 + 178;
                         g_renderTarget->Blt(
                             &rect,
                             g_enemyPictures[ENEMY_PICTURE_LIT].surface,
@@ -3591,7 +3591,7 @@ void RenderFieldView(BOOL draw) {
         D3DTLVERTEX(D3DVECTOR(160.0f, 324.0f, 0.0f), 1.0f, 0xffffffff, 0xff000000, 0.0f, 1.0f),
         D3DTLVERTEX(D3DVECTOR(480.0f, 324.0f, 0.0f), 1.0f, 0xffffffff, 0xff000000, 1.0f, 1.0f),
     };
-    int level;
+    int vanishFrame;
     D3DVALUE light;
     D3DCOLOR specular;
 
@@ -3600,11 +3600,11 @@ void RenderFieldView(BOOL draw) {
     }
     BlitPicture(g_renderTarget, 0, 0, &g_scenePicture, DDBLTFAST_WAIT);
     if (IsFieldObjectImageLit(GetObjectImageCode(0))) {
-        level = GetObjectAnim(0);
-        if (level > 8) {
-            level = 7;
+        vanishFrame = GetObjectVanishFrame(0);
+        if (vanishFrame > OBJECT_VANISH_FRAME_COUNT) {
+            vanishFrame = 7;
         }
-        light = D3DVAL(level) * 0.125f;
+        light = D3DVAL(vanishFrame) * 0.125f;
         specular = D3DRGB(light, light, light);
         s_backdrop[0].specular = s_backdrop[1].specular = s_backdrop[2].specular =
             s_backdrop[3].specular = specular;

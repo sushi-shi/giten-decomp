@@ -1,3 +1,4 @@
+src/Platform/winmain.cpp	RenderFieldView	7	*	*	The native backdrop alone substitutes frame seven when its raw object-zero vanish frame exceeds eight. Preserve this fallback without a lower clamp; it is not the last visible frame or the renderer table extent.
 src/Game/fieldmain.c	FindExitDirection	0	*	*	Zero begins each independent ordered cardinal-side search. Door sides are searched before open sides; the count is VIEW_DIRECTION_COUNT. This loop origin is not a returned no-exit value, which is VIEW_NONE.
 src/Gfx/bitmapio.cpp	LoadRoomWallTexture	1	*	*	Unsigned current-party map level must be greater than one for the Chiyoda Line wall-file override. This is a strict level threshold, independent of set and variant masks and the level being selected by the caller.
 src/Gfx/bitmapio.cpp	LoadRoomWallTexture	4	*	*	Unsigned current-party map level must be below four for the Hibiya Line wall-file override. Preserve the strict endpoint; this is not the four-variant table count or a closed level domain.
@@ -191,7 +192,7 @@ src/Game/debugmenu.c	s_debugEntries	*	data-or-extent	*	debug menu rows: flags an
 src/Game/debugmenu.c	s_magicEntries	*	data-or-extent	*	magic test rows: flags and the skill-number step
 src/Game/treasurebox.c	g_npcTextures	*	data-or-extent	*	NPC texture slots, 0xffff when unloaded
 src/Platform/winmain.cpp	s_quadY	*	data-or-extent	*	quad vertex screen y in pixels
-src/Platform/winmain.cpp	s_enemySizes	*	data-or-extent	*	billboard size of each enemy frame in pixels
+src/Platform/winmain.cpp	s_objectVanishSizes	*	data-or-extent	*	Eight ordered object-disappearance width/height pairs in pixels, with separate two-component pair extent. The billboard uses frame minus one; the native large fallback blit uses the raw frame. Preserve table contents and both unchecked index paths.
 src/Platform/winmain.cpp	s_wallCorners	*	data-or-extent	*	wall quad corner offsets in world units
 src/Game/character.c	s_affinity	*	data-or-extent	*	alignment affinity scores
 src/Game/itemrecord.c	s_timedItemFlags	-1	data-or-extent	*	the lover's heart has no expiry flag
@@ -264,7 +265,6 @@ src/Game/fieldobj.c	s_depthRise	*	data-or-extent	*	@identity-TODO: screen rise i
 src/Game/fieldobj.c	s_approach[XY]	*	data-or-extent	*	@identity-TODO: approach offsets in pixels per step (0..-4)
 src/Game/fieldobj.c	s_facingSprite	*	data-or-extent	*	sprite per facing relative to the view (-1 mirrors the side sprite)
 src/Game/fieldobj.c	s_encounterSpread	*	data-or-extent	*	how far across an encounter object may land, per step along (0..-3)
-src/Game/fieldobj.c	*	*	*	*anim*	anim is a frame counter: 0 idle, -1 restart, frames from 1, hidden past frame 8
 src/Game/fieldobj.c	*	0	call-argument	*WordList(*argument 2	an empty word list
 src/Game/fieldobj.c	RemoveFieldObject	0	trivial-function-literal	0 equality flag*	flag 0 of bank 0 is the object's no-flag value (it always reads clear)
 src/Game/fieldobj.c	RemoveFieldObject	7	call-argument	ModifyEventFlag*	shifts the bank byte's negate bit (FLAG_NEGATE) down to a BitChangeMode

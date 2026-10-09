@@ -419,7 +419,7 @@ b16 InitFieldObjects(void) {
     for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
         s_objects[i].layer = FIELD_LAYER_NONE;
         s_objects[i].redraw = false;
-        s_objects[i].anim = 0;
+        s_objects[i].vanishFrame = OBJECT_VANISH_IDLE;
         s_objects[i].script = NULL;
         InitWordList(&s_objects[i].actor.core.skills, 0);
     }
@@ -453,7 +453,7 @@ void RemoveFieldObject(i16 index, b16 announce) {
     }
     s_objects[index].layer = FIELD_LAYER_NONE;
     s_objects[index].redraw = false;
-    s_objects[index].anim = 0;
+    s_objects[index].vanishFrame = OBJECT_VANISH_IDLE;
     s_objects[index].script = FreeScriptBlock(s_objects[index].script);
     s_objects[index].actor.hidden = false;
     ClearCondition(GetFieldObjectConditions(&s_objects[index]), CONDITION_ZOMBIE);
@@ -543,7 +543,7 @@ i16 SpawnFieldObject(
     s_objects[slot].slot = slot;
     s_objects[slot].event = event;
     s_objects[slot].redraw = false;
-    s_objects[slot].anim = 0;
+    s_objects[slot].vanishFrame = OBJECT_VANISH_IDLE;
     s_objects[slot].layer = layer;
     s_objects[slot].actor.byte21a = 0;
     s_objects[slot].actor.byte21b = 0;
@@ -645,17 +645,17 @@ i16 RespawnFieldObject(i16 index, b16 alternate, i8 event, b16 fresh) {
 }
 
 RVA(0x0000dd60, 0x15)
-void ResetObjectAnims(void) {
+void RequestAllObjectVanishes(void) {
     i16 i;
     for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
-        ResetObjectAnim(i);
+        RequestObjectVanish(i);
     }
 }
 
 RVA(0x0000dd80, 0x20)
-void ResetObjectAnim(i16 index) {
+void RequestObjectVanish(i16 index) {
     if (index >= 0) {
-        s_objects[index].anim = -1;
+        s_objects[index].vanishFrame = OBJECT_VANISH_PENDING;
     }
 }
 
@@ -897,7 +897,7 @@ void UpdateFieldObjects(void) {
     i16 i;
     for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
         if (IsFieldObjectActive(&s_objects[i]) && s_objects[i].actor.pos.y >= 4) {
-            ResetObjectAnim(i);
+            RequestObjectVanish(i);
             s_objects[i].actor.hidden = true;
         }
     }
@@ -958,8 +958,8 @@ i16 GetObjectSlot(i16 index) {
 }
 
 RVA(0x0000e590, 0x16)
-i16 GetObjectAnim(i16 index) {
-    return s_objects[index].anim;
+i16 GetObjectVanishFrame(i16 index) {
+    return s_objects[index].vanishFrame;
 }
 
 RVA(0x0000e5b0, 0x4f)
@@ -968,7 +968,7 @@ i16 GetObjectImageCode(i16 index) {
     i16 imageCode = 0;
     if (object->redraw != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
-    } else if (object->anim != 0) {
+    } else if (object->vanishFrame != OBJECT_VANISH_IDLE) {
         imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.hidden != false) {
         imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
@@ -985,7 +985,7 @@ i16 GetObjectFacingImageCode(i16 index) {
         s_facingImageCodes[RelativeFacing(g_party.field.pos.direction, object->actor.direction)];
     if (object->redraw != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
-    } else if (object->anim != 0) {
+    } else if (object->vanishFrame != OBJECT_VANISH_IDLE) {
         imageCode = FIELD_OBJECT_IMAGE_LIT | FIELD_OBJECT_IMAGE_REACTION;
     } else if (object->actor.hidden != false) {
         imageCode = FIELD_OBJECT_IMAGE_REACTION;
@@ -1007,20 +1007,19 @@ i16 CountActiveObjects(void) {
     return count;
 }
 
-// Steps each running object animation (-1 restarts it); past frame 8 the
-// object is hidden. Returns how many ran.
 RVA(0x0000e6b0, 0x65)
-i16 AdvanceObjectAnims(void) {
+i16 AdvanceObjectVanishFrames(void) {
     i32 count = 0;
     i16 i;
     for (i = 0; i < FIELD_OBJECT_COUNT; i++) {
-        if (s_objects[i].layer != FIELD_LAYER_NONE && s_objects[i].anim != 0) {
-            if (s_objects[i].anim == -1) {
-                s_objects[i].anim = 1;
+        if (s_objects[i].layer != FIELD_LAYER_NONE
+            && s_objects[i].vanishFrame != OBJECT_VANISH_IDLE) {
+            if (s_objects[i].vanishFrame == OBJECT_VANISH_PENDING) {
+                s_objects[i].vanishFrame = OBJECT_VANISH_FIRST_FRAME;
             } else {
-                s_objects[i].anim++;
+                s_objects[i].vanishFrame++;
             }
-            if (s_objects[i].anim > 8) {
+            if (s_objects[i].vanishFrame > OBJECT_VANISH_FRAME_COUNT) {
                 s_objects[i].actor.hidden = true;
             }
             RedrawFieldView();
