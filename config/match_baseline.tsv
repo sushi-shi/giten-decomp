@@ -1577,6 +1577,7 @@ pool	_GetLegacyPoolResetResult	100.0000	100.0000	3	ast4:eba47d2547b9	0x3550	100.
 pool	_GetPoolChunk	100.0000	100.0000	2	ast4:d00151f4e5c4	0x3570	100.0000	
 pool	_ResetPool	100.0000	100.0000	2	ast4:b658a0052052	0x34e0	100.0000	
 recordcache	_AddSkill	100.0000	100.0000	5	ast4:67021d6bdd54	0x2dce0	100.0000	
+recordcache	_AdvanceCachedSkillWear	100.0000	89.0600	5	ast4:539614eeadaa	0x2e8a0	100.0000	
 recordcache	_BuildLearnableSkillRanks	100.0000	100.0000	7	ast4:d9ad0d1440af	0x2e240	100.0000	
 recordcache	_CacheSkill	100.0000	100.0000	3	ast4:94191c267e2e	0x2e840	100.0000	
 recordcache	_CanUseSkill	100.0000	100.0000	4	ast4:fd7fb10b2bf2	0x2e630	100.0000	
@@ -1617,7 +1618,6 @@ recordcache	_RestoreScriptState	100.0000	100.0000	1	ast4:6dba75e0782e	0x2ea30	10
 recordcache	_RollSkillLearning	100.0000	100.0000	6	ast4:c58506f11073	0x2dfb0	100.0000	
 recordcache	_SaveScriptState	100.0000	100.0000	1	ast4:75285708a685	0x2e9d0	100.0000	
 recordcache	_StripZeroWords	100.0000	100.0000	3	ast4:c1064b14effe	0x2dea0	100.0000	
-recordcache	_WearCachedSkill	100.0000	89.0600	5	ast4:539614eeadaa	0x2e8a0	100.0000	
 recordcache	_WearSkillValue	100.0000	78.5161	4	ast4:0a22fd878a91	0x2e960	100.0000	
 savegame	_LoadGame	100.0000	100.0000	5	ast4:51e09d78d4ed	0x3c30	100.0000	
 savegame	_ReadSaveHeader	100.0000	100.0000	1	ast4:b0e4d8a2d512	0x3da0	100.0000	
@@ -2116,7 +2116,7 @@ skilluse	_PrepareSkillAction	100.0000	100.0000	6	ast4:fc2dbf95a148	0x2db90	100.0
 skilluse	_PushPromptState	100.0000	100.0000	2	ast4:eb3e27ffec92	0x2ab40	100.0000	
 skilluse	_RemoveCombatTarget	100.0000	100.0000	2	ast4:c3b5b2e13407	0x2aae0	100.0000	
 skilluse	_ReportBattleTally	100.0000	99.5556	3	ast4:c93887177fff	0x2b5f0	100.0000	
-skilluse	_ResolveCombatAction	96.1504	96.1504	32	ast4:6252670aa4db	0x2ac90	96.1504	
+skilluse	_ResolveCombatAction	96.1504	96.1504	33	ast4:1ec1ef983235	0x2ac90	96.1504	
 skilluse	_ResolveKnockout	100.0000	100.0000	14	ast4:e603c6fa1f17	0x2b490	100.0000	
 skilluse	_RunBattleAction	99.9817	99.9817	28	ast4:d310aae398b4	0x2b6a0	100.0000	
 skilluse	_RunFieldSkillUse	100.0000	100.0000	9	ast4:47689684ad0d	0x2d7c0	100.0000	

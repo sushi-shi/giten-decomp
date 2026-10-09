@@ -711,3 +711,36 @@ that first stored character's maxima. It does not clone the character's ID,
 name, equipment, skills or current pool values. First storage position does
 not imply current party-leader identity. The raw record-state byte and
 uninterpreted serialized spans retain their explicit identity deferrals.
+
+## Cached skill wear
+
+`CacheSkill` copies the selected skill header, caches its A/B parameter bytes
+in word slots, stores the supplied word record value as both base and current
+value, and starts the word use counter at one. The battle animation callers
+supply shown magic accuracy as that value. Resetting the record cache marks
+its ID absent and restores current value from base; it does not clear the
+header, A/B values or use counter.
+
+`RollCachedSkillWearPercent` narrows use-count times cached wear to a signed
+word, calls `RandomPercent` with offsets minus twenty through twenty, narrows
+the return to a signed word and caps it only from above at one hundred.
+Negative percentages remain possible. Its scale and cap are separate roles
+despite both being one hundred; the random helper's signed rounding remains
+unchanged.
+
+`AdvanceCachedSkillWear` returns immediately for an absent cached ID.
+Otherwise it rolls once, computes three discarded quotients from cached A,
+B and base value, and advances the word use counter. Each product narrows to
+a signed word before division by one hundred. The three volatile local stores
+follow the existing exact-body rule exception; none replaces the cached
+values. The skill branch calls it after `ApplySkillEffect` independently of
+hit success. Native word wraparound remains intact.
+
+`WearSkillValue` has no absent-ID guard and does not advance the counter.
+It uses the same cached wear even for item callers, but multiplies the supplied
+signed word into a dword and divides before any result substitution. Only
+negative results become one; zero stays zero, and values above thirty thousand
+are capped. This is not a clamp to the inclusive range one through thirty
+thousand. Keep these bounds separate from the initial use count and from the
+discarded quotients' word arithmetic. The source export preserves both
+arithmetic boundaries and all scalar values in retail and fixed builds.

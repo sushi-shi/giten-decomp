@@ -506,7 +506,7 @@ i16 ResolveCombatAction(void) {
         ApplyItemEffect(attacker->pickTarget, attacker, target);
     } else if (IsSkillAction(attacker)) {
         ApplySkillEffect(attacker->pickTarget, attacker, target);
-        WearCachedSkill();
+        AdvanceCachedSkillWear();
     }
 
     {

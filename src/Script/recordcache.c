@@ -24,6 +24,22 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(CachedSkillWearPercentFormula)
+    CACHED_SKILL_WEAR_PERCENT_BASE = 100,
+    CACHED_SKILL_WEAR_PERCENT_MAX = 100,
+    CACHED_SKILL_WEAR_JITTER_MIN = -20,
+    CACHED_SKILL_WEAR_JITTER_MAX = 20
+GZ_ENUM_CONST_END(CachedSkillWearPercentFormula)
+
+GZ_ENUM_CONST_BEGIN(CachedSkillWornValueBounds)
+    CACHED_SKILL_WORN_NEGATIVE_RESULT = 1,
+    CACHED_SKILL_WORN_VALUE_MAX = 30000
+GZ_ENUM_CONST_END(CachedSkillWornValueBounds)
+
+GZ_ENUM_CONST_BEGIN(CachedSkillUseCountStart)
+    CACHED_SKILL_INITIAL_USE_COUNT = 1
+GZ_ENUM_CONST_END(CachedSkillUseCountStart)
+
 // The id of the record held in the one-entry record cache (-1 = none).
 DATA(0x00069108)
 i16 g_cachedRecordId = SKILL_ID_NONE;
@@ -590,27 +606,30 @@ void CacheSkill(i16 id, i16 value) {
     g_cachedRecordId = id;
     g_recordBaseValue = value;
     g_recordValue = value;
-    s_skillUses = 1;
+    s_skillUses = CACHED_SKILL_INITIAL_USE_COUNT;
 }
 
 static __inline i16 RollCachedSkillWearPercent(void) {
     i16 wear = s_skillUses * s_cachedSkill.parameters.wear;
-    i16 percent = RandomPercent(wear, -20, 20);
-    return min(percent, 100);
+    i16 percent = RandomPercent(wear, CACHED_SKILL_WEAR_JITTER_MIN, CACHED_SKILL_WEAR_JITTER_MAX);
+    return min(percent, CACHED_SKILL_WEAR_PERCENT_MAX);
 }
 
 // Retail keeps the three discarded wear quotients in one volatile stack slot.
 RVA(0x0002e8a0, 0xad)
-void WearCachedSkill(void) {
+void AdvanceCachedSkillWear(void) {
     i16 percent;
     volatile i32 worn;
     if (g_cachedRecordId == SKILL_ID_NONE) {
         return;
     }
     percent = RollCachedSkillWearPercent();
-    worn = (i16)((100 - percent) * s_valueA) / 100;
-    worn = (i16)((100 - percent) * s_valueB) / 100;
-    worn = (i16)((100 - percent) * g_recordBaseValue) / 100;
+    worn = (i16)((CACHED_SKILL_WEAR_PERCENT_BASE - percent) * s_valueA)
+           / CACHED_SKILL_WEAR_PERCENT_BASE;
+    worn = (i16)((CACHED_SKILL_WEAR_PERCENT_BASE - percent) * s_valueB)
+           / CACHED_SKILL_WEAR_PERCENT_BASE;
+    worn = (i16)((CACHED_SKILL_WEAR_PERCENT_BASE - percent) * g_recordBaseValue)
+           / CACHED_SKILL_WEAR_PERCENT_BASE;
     s_skillUses++;
 }
 
@@ -619,17 +638,16 @@ i16 GetRecordValue(void) {
     return g_recordValue;
 }
 
-// `value` less the wear of the cached skill's uses, kept in 1..30000.
 RVA(0x0002e960, 0x66)
 i32 WearSkillValue(i16 value) {
     i16 percent = RollCachedSkillWearPercent();
     i32 result;
-    result = (100 - percent) * value / 100;
+    result = (CACHED_SKILL_WEAR_PERCENT_BASE - percent) * value / CACHED_SKILL_WEAR_PERCENT_BASE;
     if (result < 0) {
-        return 1;
+        return CACHED_SKILL_WORN_NEGATIVE_RESULT;
     }
-    if (result > 30000) {
-        return 30000;
+    if (result > CACHED_SKILL_WORN_VALUE_MAX) {
+        return CACHED_SKILL_WORN_VALUE_MAX;
     }
     return result;
 }

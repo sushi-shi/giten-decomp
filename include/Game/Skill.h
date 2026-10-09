@@ -171,7 +171,7 @@ i16 FindSkill(i16 start, u16 a, u16 b, u16 c, i16 maxLevel);
 void ApplySkillEffect(i16 skill, struct CharacterCore* user, struct CharacterCore* target);
 
 // Evaluates wear for the cached skill and advances its use count.
-void WearCachedSkill(void);
+void AdvanceCachedSkillWear(void);
 
 // 1 when a skill with these `usable` bits works in the current mode, else -1.
 i16 IsSkillUsableNow(GZ_ENUM_PARAM(SkillUseModes, u16) usable);

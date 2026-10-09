@@ -1,3 +1,4 @@
+src/Script/recordcache.c	WearSkillValue	0	trivial-function-literal	0 bound result	Only a negative computed dword result is replaced by one; exact zero remains zero, and positive values are separately upper-capped. Preserve this numerical sign test, native word input and dword multiplication/division; it is not a Boolean hit or a minimum-one clamp.
 src/Game/partyaction.c	RollSkillHit	0	trivial-function-literal	0 equality GetCombatantDistance()	Exact native grid distance zero selects the two-hundred accuracy scale, otherwise one hundred. Preserve equality, global combatant IDs and call order; zero is a numerical distance boundary, not a hit Boolean or facing code.
 src/Game/partyaction.c	RollSkillHit	*	call-argument	RandomAverage(*argument 1	Both native full-hit distributions begin at zero offset; retain the numerical lower bound, inclusive draw interpretation and strong/weak branch selection before resistance scaling. This is not a miss/result code or Boolean mode.
 src/Game/partyaction.c	RollSkillHit	*	call-argument	RandomAverage(*argument 2	Native stronger-accuracy path averages two draws from zero through fourteen, weaker path uses one from zero through fifteen. Preserve distinct inclusive endpoints and the strict greater-than final test; these are numerical roll weights, not MoonPhase or target/slot bounds.
@@ -841,9 +842,6 @@ src/Script/recordcache.c	BuildLearnableSkillRanks	*	*	*	skill ids from 1; -1 end
 src/Script/recordcache.c	CheckSkillArea	*	*	*	the area flag's bit 0 is converted arithmetically to the named allowed/forbidden results
 src/Script/recordcache.c	HpMpLeftAfterCost	*	*	*	-1 with the pool already empty, else what is left (0 when spent)
 src/Script/recordcache.c	CanUseSkill	*	*	*	-1 when unusable, else 0
-src/Script/recordcache.c	WearCachedSkill	*	*	*	percent wear of the cached skill's values; -1 when nothing is cached
-src/Script/recordcache.c	CacheSkill	1	*	*	a skill starts with one use
-src/Script/recordcache.c	WearSkillValue	*	*	*	percent wear, at least 1 and at most 30000
 src/Game/worldtravel.c	StepWorldMapTravel	*	*	*	@identity-TODO: history index 1 and the no-step result 0
 src/Game/worldtravel.c	GetWorldTravelLateralDelta	0	*	*	no lateral offset
 src/Game/worldtravel.c	MarkReachableWorldTravelCells	1	call-argument	*	the neighbouring rows (row + 1, row - 1)
