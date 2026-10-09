@@ -809,10 +809,10 @@ src/Game/fusion.c	StageTripleFusionCharacter	59dea4be40e0e1605158cc864c332012bfb
 src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		1	4	pending			
 src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		2	5	pending			
 src/Game/itemrecord.c	ReadItemTargeting	46528d9961c00397044c966fa1f5c16bf66c2931986d7f568c3bc2eefd55d65c		3	6	pending			
-src/Game/partyaction.c	GUN_BURST_MAX_TARGETS	847f582213b17389e8422941dfae62e9c824c585935ec1af9a8535c3357eb22d		1	15	pending			
-src/Game/partyaction.c	GUN_BURST_SLOT_COUNT	257c2fcc59231b7675f7b566c590815dcd216fbe8045bbe90f33a59af2f3b622		1	1	pending			
-src/Game/partyaction.c	GUN_BURST_LIMIT_SHIFT	300e1b21c7b478c4f0384f041849dbb79a98879ce51e32b16dc498b9c43ed6cf		1	4	pending			
-src/Game/partyaction.c	GUN_BURST_LIMIT_MASK	4876c0f723b078a16ae9549b69dedb546503cb66a2f126e4fa2801f189fd337d		1	0x0f	pending			
+src/Game/partyaction.c	GUN_BURST_MAX_TARGETS	847f582213b17389e8422941dfae62e9c824c585935ec1af9a8535c3357eb22d		1	15	name	GUN_BURST_MAX_TARGETS	Named maximum of fifteen targets from the four-bit gun limit, count clamps and native fifteen-byte distribution-row addressing; preserve the unchecked public word count and do not infer the raw table whole extent or normalized weights.	
+src/Game/partyaction.c	GUN_BURST_SLOT_COUNT	257c2fcc59231b7675f7b566c590815dcd216fbe8045bbe90f33a59af2f3b622		1	1	keep-structural		One extra trailing word slot beyond the fifteen active target slots. Native queues copy slot fifteen into fourteen before clearing fifteen; both arrays have sixteen word slots and distribution clears their full extent. This addition is structural capacity, separate from a one-round share, requirement floor or one-power floor.	
+src/Game/partyaction.c	GUN_BURST_LIMIT_SHIFT	300e1b21c7b478c4f0384f041849dbb79a98879ce51e32b16dc498b9c43ed6cf		1	4	name	GUN_BURST_LIMIT_SHIFT	Four selects the high nibble of the gun target-limit byte, which supplies the minimum count before clamping; preserve the distinct low-nibble maximum and unsigned byte representation.	
+src/Game/partyaction.c	GUN_BURST_LIMIT_MASK	4876c0f723b078a16ae9549b69dedb546503cb66a2f126e4fa2801f189fd337d		1	0x0f	name	GUN_BURST_LIMIT_MASK	Low four-bit mask selects the gun target-limit byte maximum count before clamping. Its numeric fifteen is a packed-field mask, distinct from target index/count transport and the same-valued maximum count.	
 src/Game/skilluse.c	KNOCKOUT_NONE	c94181e9fbf2e5350c6f3eb3ca8cfbda5a0c077ca9dad415da04de17e4438419		1	0x7fff	pending			
 src/Game/skilluse.c	CanAffectCombatant	86da0ba4684b12ecf967dcc9a1b0ba18ad4d310ebc38d88491129b932c534549		1	0	pending			
 src/Game/skilluse.c	ApplyShieldedDamage	93110957b7d36535c9ba812fbac720a48825e79eb41e50ebb4ea15edc080ddce		1	0	pending			

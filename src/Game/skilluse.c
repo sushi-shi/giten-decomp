@@ -833,7 +833,7 @@ b16 RunBattleAction(void) {
             } else if (actor->pickRole == PICK_ROLE_GUN) {
                 g_battleOutcome = 0;
                 ClearCombatTargets();
-                count = FilterGunTargets(
+                count = PrepareGunRoundDistribution(
                     actor,
                     CollectTargets(TARGET_AREA_VISIBLE_LAST, 0xa, 0xf1, g_targetId, g_actorId)
                 );

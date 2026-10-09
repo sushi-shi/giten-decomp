@@ -66,7 +66,7 @@ modeflags	4	2
 motion	43	42
 mouse	10	10
 nibble	4	3
-partyaction	117	114
+partyaction	117	113
 playtime	4	4
 pool	6	6
 recordcache	43	40
@@ -1456,7 +1456,7 @@ partyaction	_ApplySkillResistanceOutcome	100.0000	100.0000	2	ast4:3d09b2eb6856	0
 partyaction	_CheckBattleProtection	100.0000	100.0000	3	ast4:9b3604e03c71	0x6a80	100.0000	
 partyaction	_CheckPickTarget	100.0000	100.0000	5	ast4:3d535502d16a	0x9420	100.0000	
 partyaction	_CloseFieldWindows	100.0000	100.0000	3	ast4:ba29f6114a50	0x93e0	100.0000	
-partyaction	_ComputeGunBurstPower	100.0000	100.0000	2	ast4:afb78321b06d	0x92e0	100.0000	
+partyaction	_ComputeGunBurstPower	100.0000	100.0000	3	ast4:ecf94d1343d5	0x92e0	100.0000	
 partyaction	_ComputeGunDamage	100.0000	100.0000	10	ast4:0c7e4052fc13	0x8b40	100.0000	
 partyaction	_ComputeItemDamage	100.0000	100.0000	11	ast4:bc5d803cf672	0xb320	100.0000	
 partyaction	_ComputeSkillDamage	100.0000	100.0000	11	ast4:5beecb3f9114	0xac50	100.0000	
@@ -1467,7 +1467,6 @@ partyaction	_DistributeGunRounds	97.7027	97.7027	10	ast4:6b7288518640	0x91f0	97.
 partyaction	_EnterFieldMap	100.0000	100.0000	1	ast4:e9dba8b8c087	0x7190	100.0000	
 partyaction	_ExchangeFieldOption	100.0000	100.0000	1	ast4:7c0125f8a0d0	0x70e0	100.0000	
 partyaction	_FillCharacterCommands	100.0000	100.0000	3	ast4:dee1f9b55283	0x6900	100.0000	
-partyaction	_FilterGunTargets	100.0000	100.0000	3	ast4:fe8269e186ed	0x9010	100.0000	
 partyaction	_FindAbleHumanMember	100.0000	100.0000	4	ast4:b54de2b11df5	0x81b0	100.0000	
 partyaction	_FindFirstAblePartyMember	100.0000	100.0000	3	ast4:32f2b32b4bdf	0x8170	100.0000	
 partyaction	_FindPickablePartyMember	100.0000	100.0000	1	ast4:eb780fcd61bd	0x5b10	100.0000	
@@ -1493,7 +1492,7 @@ partyaction	_GetFieldMap	100.0000	100.0000	1	ast4:78585f27cd85	0x71f0	100.0000
 partyaction	_GetFieldMarker	100.0000	100.0000	1	ast4:bb9d140b938d	0x7160	100.0000	
 partyaction	_GetGunAttackPower	100.0000	100.0000	5	ast4:3e51f1438965	0x8b20	100.0000	
 partyaction	_GetGunBurstRounds	100.0000	100.0000	6	ast4:6ece7560b142	0x9050	100.0000	
-partyaction	_GetGunRequirementPenalty	100.0000	91.5625	1	ast4:cc93ce01754a	0x91b0	100.0000	
+partyaction	_GetGunRequirementPenalty	100.0000	100.0000	1	ast4:cc93ce01754a	0x91b0	100.0000	
 partyaction	_GetItemResistance	100.0000	100.0000	2	ast4:ccc455e552f2	0x6dc0	100.0000	
 partyaction	_GetMemberPanelState	100.0000	100.0000	11	ast4:05ed9b9c46b3	0x5b80	100.0000	
 partyaction	_GetMemberPickRange	100.0000	100.0000	8	ast4:1bc05107f8ef	0x9c20	100.0000	
@@ -1521,7 +1520,8 @@ partyaction	_PickRandomAttack	100.0000	100.0000	4	ast4:648f3d30d4bc	0x60c0	100.0
 partyaction	_PickRandomCombatant	100.0000	100.0000	6	ast4:2449cc20c128	0x5e50	100.0000	
 partyaction	_PickRandomOpponentAttack	100.0000	100.0000	4	ast4:77d6e0166764	0x5dc0	100.0000	
 partyaction	_PollActorCommandMenu	100.0000	100.0000	1	ast4:d817a5ee15aa	0x6440	100.0000	
-partyaction	_PrepareGunBurst	100.0000	100.0000	10	ast4:a9741274d1e8	0x90c0	100.0000	
+partyaction	_PrepareGunBurst	100.0000	100.0000	11	ast4:53086b922d33	0x90c0	100.0000	
+partyaction	_PrepareGunRoundDistribution	100.0000	100.0000	3	ast4:fe8269e186ed	0x9010	100.0000	
 partyaction	_PrepareMemberPickTarget	100.0000	100.0000	5	ast4:1735b0b3db9d	0x6840	100.0000	
 partyaction	_QueryPickMode	100.0000	100.0000	1	ast4:3564721fc679	0x9cf0	100.0000	
 partyaction	_ReadConditionActionFlags	100.0000	100.0000	1	ast4:ca384ea6822e	0x5c60	100.0000	
@@ -1533,8 +1533,8 @@ partyaction	_ResolveItemAttack	100.0000	100.0000	10	ast4:1bc7d5d9656a	0xb0f0	100
 partyaction	_ResolveSkillAttack	100.0000	100.0000	6	ast4:8799480c2a6c	0xafb0	100.0000	
 partyaction	_ResolveWeaponAttack	100.0000	100.0000	7	ast4:437a759f97b2	0xa8a0	100.0000	
 partyaction	_RestoreSwappedMember	100.0000	100.0000	1	ast4:1f8a2791a0b8	0x9dc0	100.0000	
-partyaction	_RollExceptionalAttack	99.9739	99.9739	8	ast4:3a731dc00c58	0x8700	100.0000	
-partyaction	_RollExceptionalWeaponAttack	100.0000	100.0000	8	ast4:d324ae785132	0xa690	100.0000	
+partyaction	_RollExceptionalAttack	100.0000	100.0000	8	ast4:3a731dc00c58	0x8700	100.0000	
+partyaction	_RollExceptionalWeaponAttack	100.0000	99.9869	8	ast4:d324ae785132	0xa690	100.0000	
 partyaction	_RollGunCondition	100.0000	100.0000	12	ast4:c86f2aa46241	0x8d30	100.0000	
 partyaction	_RollGunHit	100.0000	100.0000	10	ast4:a023cab16310	0x8910	100.0000	
 partyaction	_RollItemCondition	100.0000	100.0000	9	ast4:420983c6677f	0xb4d0	100.0000	
@@ -1545,14 +1545,14 @@ partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	1
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
 partyaction	_RunConditionActionScript	100.0000	100.0000	7	ast4:7e4e7bebb171	0x5cd0	100.0000	
-partyaction	_RunFieldEncounter	100.0000	100.0000	14	ast4:5dc3afd8af89	0x7390	100.0000	
+partyaction	_RunFieldEncounter	100.0000	99.8723	14	ast4:5dc3afd8af89	0x7390	100.0000	
 partyaction	_RunFieldState	100.0000	100.0000	14	ast4:b85bdb738fe0	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	4	ast4:5d94b5820adb	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
 partyaction	_RunPartyCommandInput	100.0000	100.0000	25	ast4:02a00c3d726b	0x9620	100.0000	
 partyaction	_RunPartyTurn	100.0000	100.0000	11	ast4:19e1f3755e3e	0x8330	100.0000	
 partyaction	_RunPickTargetWindow	100.0000	100.0000	9	ast4:97dc2ab18702	0x9e30	100.0000	
-partyaction	_ScaleActionValue	100.0000	100.0000	1	ast4:9dbda73b5e56	0x6a40	100.0000	
+partyaction	_ScaleActionValue	100.0000	92.5000	1	ast4:9dbda73b5e56	0x6a40	100.0000	
 partyaction	_ScaleByFieldRate	100.0000	100.0000	1	ast4:6acb14ed2703	0x72a0	100.0000	
 partyaction	_SetFieldCounts	100.0000	100.0000	1	ast4:fe59ffe4c913	0x7210	100.0000	
 partyaction	_SetFieldPair	100.0000	100.0000	1	ast4:538d4c674ce4	0x7170	100.0000	
@@ -2118,7 +2118,7 @@ skilluse	_RemoveCombatTarget	100.0000	100.0000	2	ast4:c3b5b2e13407	0x2aae0	100.0
 skilluse	_ReportBattleTally	100.0000	99.5556	3	ast4:c93887177fff	0x2b5f0	100.0000	
 skilluse	_ResolveCombatAction	96.1504	96.1504	32	ast4:6252670aa4db	0x2ac90	96.1504	
 skilluse	_ResolveKnockout	100.0000	100.0000	14	ast4:e603c6fa1f17	0x2b490	100.0000	
-skilluse	_RunBattleAction	99.9817	99.9817	27	ast4:50ab3055312f	0x2b6a0	100.0000	
+skilluse	_RunBattleAction	99.9817	99.9817	28	ast4:d310aae398b4	0x2b6a0	100.0000	
 skilluse	_RunFieldSkillUse	100.0000	100.0000	9	ast4:47689684ad0d	0x2d7c0	100.0000	
 skilluse	_SetActionOutcome	100.0000	100.0000	1	ast4:efc88edbbee4	0x2c2b0	100.0000	
 skilluse	_SetFieldSkillUser	100.0000	100.0000	1	ast4:87064b9eecf9	0x2dbe0	100.0000	

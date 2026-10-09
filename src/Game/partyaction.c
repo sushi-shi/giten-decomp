@@ -75,6 +75,7 @@
 #include <Util/Range.h>
 #include <Util/Scratch.h>
 
+#include <limits.h>
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -85,6 +86,21 @@
 #define GUN_BURST_SLOT_COUNT (GUN_BURST_MAX_TARGETS + 1)
 #define GUN_BURST_LIMIT_SHIFT 4
 #define GUN_BURST_LIMIT_MASK 0x0f
+
+GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
+    GUN_REQUIREMENT_MIN = 1,
+    GUN_REQUIREMENT_PENALTY_BASE = 5,
+    GUN_REQUIREMENT_PENALTY_MIN = 1
+GZ_ENUM_CONST_END(GunRequirementPenaltyFormula)
+
+GZ_ENUM_CONST_BEGIN(GunRoundShareScale)
+    GUN_ROUND_PERCENT_BASE = 100,
+    GUN_ROUND_MIN_SHARE = 1
+GZ_ENUM_CONST_END(GunRoundShareScale)
+
+GZ_ENUM_CONST_BEGIN(GunBurstPowerFloor)
+    GUN_BURST_POWER_MIN = 1
+GZ_ENUM_CONST_END(GunBurstPowerFloor)
 
 DATA(0x00078488)
 static i16 s_gunPower[GUN_BURST_SLOT_COUNT] = {0};
@@ -113,13 +129,11 @@ GZ_ENUM_STORAGE(AttackAttribute, i16) g_attackAttribute = ATTACK_ATTRIBUTE_SWORD
 DATA(0x000784e0)
 i16 g_attackCondition = 0;
 
-// @identity-TODO: the penalties use total stats 8 and 6 respectively;
-// the stat names are not yet recovered.
 DATA(0x000784e4)
-static i16 s_gunPenaltyA = 0;
+static i16 s_gunDexterityPowerPenalty = 0;
 
 DATA(0x000784e8)
-static i16 s_gunPenaltyB = 0;
+static i16 s_gunVitalityPowerPenalty = 0;
 
 DATA(0x000784ec)
 static i16 s_gunRoundPower = 0;
@@ -2176,7 +2190,7 @@ void LoadGunDistributionTable(void) {
 }
 
 RVA(0x00009010, 0x38)
-i16 FilterGunTargets(const CharacterCore* attacker, i16 count) {
+i16 PrepareGunRoundDistribution(const CharacterCore* attacker, i16 count) {
     i16 rounds = GetGunBurstRounds(attacker);
     if (rounds < 1) {
         return 0;
@@ -2212,11 +2226,11 @@ i16 PrepareGunBurst(const CharacterCore* attacker, i16 count) {
     u8 limits;
     i16 minimum;
     i16 maximum;
-    s_gunPenaltyA = GetGunRequirementPenalty(
+    s_gunDexterityPowerPenalty = GetGunRequirementPenalty(
         GetStatTotal(attacker, STAT_DEXTERITY),
         GetItemRequiredDexterity(record)
     );
-    s_gunPenaltyB = GetGunRequirementPenalty(
+    s_gunVitalityPowerPenalty = GetGunRequirementPenalty(
         GetStatTotal(attacker, STAT_VITALITY),
         GetItemRequiredVitality(record)
     );
@@ -2247,10 +2261,14 @@ i16 PrepareGunBurst(const CharacterCore* attacker, i16 count) {
 
 RVA(0x000091b0, 0x32)
 i16 GetGunRequirementPenalty(i16 stat, i16 requirement) {
-    if (requirement < 1) {
-        requirement = 1;
+    if (requirement < GUN_REQUIREMENT_MIN) {
+        requirement = GUN_REQUIREMENT_MIN;
     }
-    return ClampShort(5 - stat / requirement, 1, 0x7fff);
+    return ClampShort(
+        GUN_REQUIREMENT_PENALTY_BASE - stat / requirement,
+        GUN_REQUIREMENT_PENALTY_MIN,
+        SHRT_MAX
+    );
 }
 
 static __inline u8
@@ -2271,13 +2289,13 @@ i16 DistributeGunRounds(const i16 rounds, const i16 count) {
     for (index = 0; index < count; index++) {
         i16 share;
         const i32 weightedRounds = rounds * GetGunRoundPercent(table, count, index);
-        if (weightedRounds == 0 || remaining < 1) {
+        if (weightedRounds == 0 || remaining < GUN_ROUND_MIN_SHARE) {
             break;
         }
         share = rounds * GetGunRoundPercent(table, count, index);
-        share /= 100;
-        if (share < 1) {
-            share = 1;
+        share /= GUN_ROUND_PERCENT_BASE;
+        if (share < GUN_ROUND_MIN_SHARE) {
+            share = GUN_ROUND_MIN_SHARE;
         }
         if (share > remaining) {
             share = remaining;
@@ -2291,15 +2309,15 @@ i16 DistributeGunRounds(const i16 rounds, const i16 count) {
 
 RVA(0x000092e0, 0x3e)
 i16 ComputeGunBurstPower(i16 rounds) {
-    i16 penalty = s_gunPenaltyB;
+    i16 penalty = s_gunVitalityPowerPenalty;
     i16 power = s_gunRoundPower;
     i16 total = 0;
     i16 index;
-    penalty += s_gunPenaltyA;
+    penalty += s_gunDexterityPowerPenalty;
     for (index = 0; index < rounds; index++) {
         total += power;
         power -= penalty;
-        power = max(1, power);
+        power = max(GUN_BURST_POWER_MIN, power);
     }
     return total + s_gunBasePower;
 }

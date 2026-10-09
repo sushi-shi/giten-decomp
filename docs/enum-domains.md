@@ -463,6 +463,53 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Gun round distribution and cached power
+
+`PrepareGunRoundDistribution` obtains the gun's available burst rounds. A
+result below one returns zero before changing the distribution caches. Otherwise
+it prepares the dexterity/vitality requirement penalties and gun/ammunition
+power, clamps the requested target count using the gun's packed limits, and
+distributes rounds into a cached prefix. The clamp can increase a requested
+count to the gun's minimum, so this operation does not filter a target list.
+Its caller uses the returned prefix length as the target-list count. Native
+party ammunition quantities remain signed words; field actors use the existing
+255-round supply before applying the gun's byte burst limit.
+
+`GetGunRoundPercent` interprets the loaded raw handle as byte rows with stride
+`GUN_BURST_MAX_TARGETS`. Its `table + count`, followed by row index minus one,
+selects row `count - 1`; the second index is unchecked. The normal count clamp
+is one through fifteen. That access pattern does not establish the raw file's
+whole extent, validate its bytes, or prove that any row sums to 100.
+
+`DistributeGunRounds` clears both sixteen-word caches, then resolves the raw
+handle even when the requested count is nonpositive. For each requested entry,
+it tests the signed `i32` rounds-times-percentage-byte product for zero and
+stops when that product is zero or fewer than `GUN_ROUND_MIN_SHARE` rounds
+remain. It computes the product again into an `i16` share **before** dividing
+by `GUN_ROUND_PERCENT_BASE`, floors the share to one and caps it at the remaining
+rounds. It stores that share and its computed power, subtracts the share, and
+returns the filled prefix length. A zero-weight entry stops the whole loop;
+the function does not redistribute leftovers. For example, 1000 rounds at a
+percentage byte of 100 produce a nonzero wide product, but the word share
+becomes minus 31072 before division and is subsequently floored to one.
+
+Each requirement penalty floors the divisor to `GUN_REQUIREMENT_MIN`, computes
+`GUN_REQUIREMENT_PENALTY_BASE - stat / requirement`, narrows that expression at
+`ClampShort`'s input and clamps between `GUN_REQUIREMENT_PENALTY_MIN` and the
+CRT's `SHRT_MAX`. The two cached penalties come from total dexterity and vitality
+with their corresponding item requirements. They are power losses, separate
+from target counts, round shares and the equal-valued minimum-power constant.
+
+`ComputeGunBurstPower` starts from the ammunition power without flooring it,
+adds each round's power, then subtracts the combined native word penalties and
+floors the decayed word to `GUN_BURST_POWER_MIN`. It adds gun base power once
+after the loop. Preserve word wrapping, the unfloored first round and base-only
+result for nonpositive round counts. `GetGunAttackPower` accepts any nonzero
+cached head power, including negative values, and otherwise uses the shown gun
+stat. `SpendGunRounds` charges only party-side ammunition, but always shifts
+both caches and clears their extra tail slot. `SpendAllGunRounds` skips a null
+actor and otherwise repeats while the current round count is nonzero.
+
 ## Skill-attack hit and result storage
 
 `ResolveSkillAttack` forwards weapon/gun modes to their respective resolvers;

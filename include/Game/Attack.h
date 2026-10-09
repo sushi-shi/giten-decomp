@@ -144,8 +144,7 @@ b16 ResolveSkillAttack(CharacterCore* attacker, CharacterCore* target);
 // Spends the rounds a party member's gun attack used.
 void SpendGunRounds(CharacterCore* attacker);
 
-// Keeps the gun's targets up to the rounds loaded; returns the new count.
-i16 FilterGunTargets(const CharacterCore* attacker, i16 count);
+i16 PrepareGunRoundDistribution(const CharacterCore* attacker, i16 count);
 i16 GetGunBurstRounds(const CharacterCore* attacker);
 i16 PrepareGunBurst(const CharacterCore* attacker, i16 count);
 i16 GetGunRequirementPenalty(i16 stat, i16 requirement);
