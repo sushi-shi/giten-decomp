@@ -99,6 +99,14 @@ GZ_ENUM_CONST_BEGIN(GunHitConditionScale)
     GUN_HIT_DANCE_EVASION_MULTIPLIER = 2
 GZ_ENUM_CONST_END(GunHitConditionScale)
 
+GZ_ENUM_CONST_BEGIN(MagicHitComparisonFormula)
+    MAGIC_HIT_STAT_SCALE = 100,
+    MAGIC_HIT_ZERO_DISTANCE_ACCURACY_SCALE = 200,
+    MAGIC_HIT_NONFRONTAL_ACCURACY_SCALE = 150,
+    MAGIC_HIT_VALUE_WEIGHT = 4,
+    MAGIC_HIT_RESISTANCE_MULTIPLIER = 4
+GZ_ENUM_CONST_END(MagicHitComparisonFormula)
+
 GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
     GUN_REQUIREMENT_MIN = 1,
     GUN_REQUIREMENT_PENALTY_BASE = 5,
@@ -3160,12 +3168,12 @@ b16 RollSkillHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
     g_attackResistance =
         GetSkillResistance(target, attacker->pickTarget, true, sameSide, &attribute);
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
-    if (g_attackResistance == -6) {
-        SetResistanceResult(attacker, -6, BATTLE_ACTION_PROTECTED);
+    if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
+        SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);
         return false;
     }
     SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
-    if (g_attackResistance <= -4) {
+    if (g_attackResistance <= ATTACK_RESIST_REFLECT) {
         return true;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
@@ -3178,23 +3186,31 @@ b16 RollSkillHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
     ApplyAttackAccuracyConditions(attacker, accuracy);
     defense = GetBattleStatShown(target, BATTLE_STAT_MAGIC_EVASION);
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        accuracy *= 200;
+        accuracy *= MAGIC_HIT_ZERO_DISTANCE_ACCURACY_SCALE;
     } else {
-        accuracy *= 100;
+        accuracy *= MAGIC_HIT_STAT_SCALE;
     }
-    defense *= 100;
+    defense *= MAGIC_HIT_STAT_SCALE;
     if (GetCombatantFacingDifference(g_actorId, g_targetId) != FACING_FACE_TO_FACE) {
-        accuracy = accuracy * 150 / 100;
+        accuracy = accuracy * MAGIC_HIT_NONFRONTAL_ACCURACY_SCALE / MAGIC_HIT_STAT_SCALE;
     }
     skillValue = GetSkillValueA(GetCachedSkill(attacker->pickTarget));
-    skillValue *= 100;
+    skillValue *= MAGIC_HIT_STAT_SCALE;
     value = WearSkillValue(skillValue + accuracy);
     skillValue = value;
     if (accuracy >= defense) {
-        accuracy = ScaleActionValue(skillValue + defense * 4, g_attackResistance, 4);
+        accuracy = ScaleActionValue(
+            skillValue + defense * MAGIC_HIT_VALUE_WEIGHT,
+            g_attackResistance,
+            MAGIC_HIT_RESISTANCE_MULTIPLIER
+        );
         roll = defense * RandomAverage(0, 14, 1);
     } else {
-        accuracy = ScaleActionValue(skillValue * 4, g_attackResistance, 4);
+        accuracy = ScaleActionValue(
+            skillValue * MAGIC_HIT_VALUE_WEIGHT,
+            g_attackResistance,
+            MAGIC_HIT_RESISTANCE_MULTIPLIER
+        );
         roll = defense * RandomAverage(0, 15, 0);
     }
     if (accuracy > roll) {
@@ -3374,23 +3390,31 @@ b16 RollItemHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
     ApplyAttackAccuracyConditions(attacker, accuracy);
     defense = GetBattleStatShown(target, BATTLE_STAT_MAGIC_EVASION);
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        accuracy *= 200;
+        accuracy *= MAGIC_HIT_ZERO_DISTANCE_ACCURACY_SCALE;
     } else {
-        accuracy *= 100;
+        accuracy *= MAGIC_HIT_STAT_SCALE;
     }
-    defense *= 100;
+    defense *= MAGIC_HIT_STAT_SCALE;
     if (GetCombatantFacingDifference(g_actorId, g_targetId) != FACING_FACE_TO_FACE) {
-        accuracy = accuracy * 150 / 100;
+        accuracy = accuracy * MAGIC_HIT_NONFRONTAL_ACCURACY_SCALE / MAGIC_HIT_STAT_SCALE;
     }
     itemValue = GetItemHitPower(GetLoadedRecord(attacker->pickTarget));
-    itemValue *= 100;
+    itemValue *= MAGIC_HIT_STAT_SCALE;
     value = WearSkillValue(itemValue + accuracy);
     itemValue = value;
     if (accuracy >= defense) {
-        accuracy = ScaleActionValue(itemValue + defense * 4, g_attackResistance, 4);
+        accuracy = ScaleActionValue(
+            itemValue + defense * MAGIC_HIT_VALUE_WEIGHT,
+            g_attackResistance,
+            MAGIC_HIT_RESISTANCE_MULTIPLIER
+        );
         roll = defense * RandomAverage(0, 14, 1);
     } else {
-        accuracy = ScaleActionValue(itemValue * 4, g_attackResistance, 4);
+        accuracy = ScaleActionValue(
+            itemValue * MAGIC_HIT_VALUE_WEIGHT,
+            g_attackResistance,
+            MAGIC_HIT_RESISTANCE_MULTIPLIER
+        );
         roll = defense * RandomAverage(0, 15, 0);
     }
     if (accuracy > roll) {

@@ -471,6 +471,40 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Shared skill and item hit comparison formula
+
+`RollSkillHit` and `RollItemHit` share the same comparison units, but read
+different records and resistance producers. `MAGIC_HIT_STAT_SCALE` scales
+record accuracy, target magic evasion and skill/item hit value by 100.
+Zero distance uses a 200 accuracy scale; nonfrontal facing multiplies accuracy
+by 150 and divides by 100, preserving the existing signed operation order.
+These are formula coefficients rather than finite percent inputs.
+
+The scaled hit value plus accuracy is narrowed at `WearSkillValue`'s signed
+word input, and its dword return is narrowed again into the local word before
+being widened for the comparison formula. That wear helper uses cached skill
+wear state even on the item path. It returns one only for a negative computed
+result, preserves zero, and caps values above 30000; it is not a lower clamp
+to one. Do not widen away either caller boundary or replace its call with a
+local stat formula.
+
+The branch compares scaled accuracy against scaled defense **before** applying
+resistance. The stronger path adds four times defense to the worn hit value;
+the weaker path multiplies the worn hit value by four. Both then pass the
+separate `MAGIC_HIT_RESISTANCE_MULTIPLIER` of four to `ScaleActionValue`.
+The formula weight and resistance multiplier remain distinct names despite
+their equal values. The helper treats every negative resistance as 50 and
+computes `resistance * multiplier * value / 100` using native signed dword
+products and division; its third argument is not a selector or mode.
+
+The stronger path averages two inclusive zero-through-fourteen offset draws;
+the weaker path draws once from zero through fifteen. The final comparison is
+strictly greater than defense times the draw, so equality misses. Preserve
+all signed word/dword narrowing, unchecked values, random-call order and
+early automatic-hit/protection exits. The skill callers use both true and
+false `sameSide` values; item callers currently use false. The shared scalar
+group introduces no new parameter enum or record identity.
+
 ## Item hit and action-result boundaries
 
 `RollItemHit` computes resistance and the hit decision; it does not compute
