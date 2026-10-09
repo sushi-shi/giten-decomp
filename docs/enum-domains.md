@@ -786,3 +786,37 @@ The void infliction helper need not add a new condition. Neither the return nor
 the reported inflict code proves overall attack success or a newly applied
 condition. Existing caller ordering, ignored return paths and separate hit,
 damage and resistance-result protocols remain intact in both source builds.
+
+## Floating damage factors
+
+The four damage paths keep their original double literals through named macro
+expansions. `MAGIC_DAMAGE_BELOW_DEFENSE_FACTOR` is the skill/item-only 0.8
+factor applied before square-root subtraction when worn signed-word power is
+below magic defense. Common factors separately identify pick-blocking 1.2,
+zero-distance 1.5, and the 100.0 scale passed into `RoundToInt`. The facing
+macro has independent behind 1.5 and other-nonfront 1.2 factors. These roles
+can compound; equal values do not make them the same gameplay quantity or
+prove that physically distinct compiler literal data should be merged.
+Macros preserve literal precision without adding named static storage.
+
+Skill/item damage retains native word narrowing on both sides of
+`WearSkillValue`, signed magic defense, and the existing unguarded square root
+for negative defense. A zero defense skips division rather than rejecting the
+attack. Weapon/gun damage retains its separate floored radicand, power/defense
+ratio and critical/graze adjustments. Weapon power boosts affect the numerator,
+while its ratio-branch comparison reads unboosted power again. Neither the
+shared factors nor their names unify these algorithms or result-word inputs.
+
+Only skill damage has element-guard halving: any nonzero guard count divides
+the rounded hundredfold dword amount by `SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR`
+once, with signed truncation toward zero. It precedes the integer resistance,
+moon and random-percentage stages and their final division/clamp. Additional
+guards do not repeatedly halve damage. Item damage has no such stage.
+
+The helpers return a damage amount independently of hit/action results. A
+false skill/item hit, or exact zero weapon/gun result word, returns zero before
+record/stat reads. After finalization, skill/item/gun test exact zero for
+no-effect; weapon preserves its nonpositive test. Skill/item resolvers can
+subsequently overwrite hit-with-zero as missed. Keep rounding, signed overflow,
+all floating spills and queries, and those later caller decisions unchanged
+in both generated source modes.

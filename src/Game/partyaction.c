@@ -115,6 +115,15 @@ GZ_ENUM_CONST_BEGIN(ConditionInflictionFormula)
     CONDITION_RESISTANCE_MULTIPLIER = 2
 GZ_ENUM_CONST_END(ConditionInflictionFormula)
 
+#define MAGIC_DAMAGE_BELOW_DEFENSE_FACTOR 0.8
+#define ATTACK_DAMAGE_PICK_BLOCK_FACTOR 1.2
+#define ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR 1.5
+#define ATTACK_DAMAGE_ROUNDING_SCALE 100.0
+
+GZ_ENUM_CONST_BEGIN(SkillElementGuardDamageFormula)
+    SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR = 2
+GZ_ENUM_CONST_END(SkillElementGuardDamageFormula)
+
 GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
     GUN_REQUIREMENT_MIN = 1,
     GUN_REQUIREMENT_PENALTY_BASE = 5,
@@ -2112,7 +2121,7 @@ i32 ComputeGunDamage(CharacterCore* attacker, CharacterCore* target, i16 result)
         amount += attacker->level + 5;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
-        amount *= 1.2;
+        amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
     }
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
@@ -2120,9 +2129,9 @@ i32 ComputeGunDamage(CharacterCore* attacker, CharacterCore* target, i16 result)
         amount *= 0.25;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        amount *= 1.5;
+        amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
     }
-    damage = RoundToInt(amount * 100.0);
+    damage = RoundToInt(amount * ATTACK_DAMAGE_ROUNDING_SCALE);
     FinalizeAttackDamage(damage, attacker);
     if (damage == 0) {
         SetActionResult(attacker, BATTLE_ACTION_NO_EFFECT);
@@ -3027,7 +3036,7 @@ i32 ComputeWeaponDamage(CharacterCore* attacker, CharacterCore* target, i16 resu
         amount += attacker->level + 5;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
-        amount *= 1.2;
+        amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
     }
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
@@ -3035,9 +3044,9 @@ i32 ComputeWeaponDamage(CharacterCore* attacker, CharacterCore* target, i16 resu
         amount *= 0.25;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        amount *= 1.5;
+        amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
     }
-    damage = RoundToInt(amount * 100.0);
+    damage = RoundToInt(amount * ATTACK_DAMAGE_ROUNDING_SCALE);
     FinalizeAttackDamage(damage, attacker);
     if (damage <= 0) {
         SetActionResult(attacker, BATTLE_ACTION_NO_EFFECT);
@@ -3255,23 +3264,23 @@ i32 ComputeSkillDamage(CharacterCore* attacker, CharacterCore* target, b16 hit) 
     defense = GetBattleStatShown(target, BATTLE_STAT_MAGIC_DEFENSE);
     amount = power;
     if (power < defense) {
-        amount *= 0.8;
+        amount *= MAGIC_DAMAGE_BELOW_DEFENSE_FACTOR;
     }
     amount = power * (amount - sqrt(defense));
     if (defense) {
         amount /= defense;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
-        amount *= 1.2;
+        amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
     }
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        amount *= 1.5;
+        amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
     }
-    damage = RoundToInt(amount * 100.0);
+    damage = RoundToInt(amount * ATTACK_DAMAGE_ROUNDING_SCALE);
     if (CountElementGuards(target, GetSkillAttackAttribute(skill))) {
-        damage /= 2;
+        damage /= SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR;
     }
     FinalizeAttackDamage(damage, attacker);
     if (damage == 0) {
@@ -3461,21 +3470,21 @@ i32 ComputeItemDamage(CharacterCore* attacker, CharacterCore* target, b16 hit) {
     amount = power;
     defense = GetBattleStatShown(target, BATTLE_STAT_MAGIC_DEFENSE);
     if (power < defense) {
-        amount *= 0.8;
+        amount *= MAGIC_DAMAGE_BELOW_DEFENSE_FACTOR;
     }
     amount = power * (amount - sqrt(defense));
     if (defense) {
         amount /= defense;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
-        amount *= 1.2;
+        amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
     }
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        amount *= 1.5;
+        amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
     }
-    damage = RoundToInt(amount * 100.0);
+    damage = RoundToInt(amount * ATTACK_DAMAGE_ROUNDING_SCALE);
     FinalizeAttackDamage(damage, attacker);
     if (damage == 0) {
         SetActionResult(attacker, BATTLE_ACTION_NO_EFFECT);

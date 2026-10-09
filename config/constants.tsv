@@ -1,3 +1,6 @@
+src/Game/partyaction.c	ComputeSkillDamage	0	trivial-function-literal	0 return	False native Boolean hit returns a numerical dword zero damage amount before any record/stat reads; the amount is separate from the hit Boolean and action-result codes.
+src/Game/partyaction.c	ComputeSkillDamage	0	trivial-function-literal	0 equality damage	Only exact final damage zero records no-effect. Preserve equality and native finalizer order; the resolver independently overwrites hit-with-zero as missed.
+src/Game/partyaction.c	ComputeSkillDamage	0	trivial-function-literal	0 equality GetCombatantDistance()	Exact zero global combatant grid distance selects the separate proximity factor. It is a numeric distance boundary, not a hit Boolean or facing selector.
 src/Game/partyaction.c	RollGunCondition	0	call-argument	RandomAverage(*argument 1	Both condition-roll distributions start at numerical zero offset. Preserve inclusive endpoints, signed word fortune/defense intermediates and the two ordered one-draw calls; zero is not a condition/result code.
 src/Game/partyaction.c	RollGunCondition	0	call-argument	RandomAverage(*argument 3	Zero additional draws selects one uniform draw per fortune/defense roll in RandomAverage. Preserve call order and random consumption; it is not an absent condition or Boolean mode.
 src/Game/partyaction.c	RollGunCondition	0	trivial-function-literal	0 bound	Strict positive signed dword scaled-power minus signed word defense is required to reach resistance testing. Equality or a negative difference fails; preserve subtraction/overflow and this numerical comparison, not a handle-validity interpretation.
@@ -1356,11 +1359,8 @@ src/Game/partyaction.c	ComputeGunDamage	0.0	store	store to amount	gun damage for
 src/Game/partyaction.c	ComputeGunDamage	2.2	arithmetic	compound assignment to ratio	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ComputeGunDamage	1.0	arithmetic	compound assignment to ratio	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ComputeGunDamage	5	arithmetic	operator + level	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
-src/Game/partyaction.c	ComputeGunDamage	1.2	arithmetic	compound assignment to amount	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
-src/Game/partyaction.c	ComputeGunDamage	1.5	arithmetic	compound assignment to amount	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ComputeGunDamage	0.25	arithmetic	compound assignment to amount	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ComputeGunDamage	0	trivial-function-literal	0 equality GetCombatantDistance()	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
-src/Game/partyaction.c	ComputeGunDamage	100.0	call-argument	RoundToInt(double) argument 1	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ComputeGunDamage	0	trivial-function-literal	0 equality damage	gun damage formula uses numeric ratios, multipliers, percentage scale and clamps
 src/Game/partyaction.c	ResolveGunAttack	0	trivial-function-literal	0 equality result	@identity-TODO: zero means no exceptional hit; 0x7fff saturates lethal damage
 src/Game/partyaction.c	ResolveGunAttack	5	comparison-or-bound	operator < result	@identity-TODO: zero means no exceptional hit; 0x7fff saturates lethal damage

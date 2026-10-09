@@ -66,12 +66,15 @@ static __inline i32 GetExceptionalAttackStatSum(CharacterCore* actor) {
         (damage) = ClampInt((damage) / 100, 0, 0x7fffffff);                                        \
     } while (0)
 
+#define ATTACK_DAMAGE_FROM_BEHIND_FACTOR 1.5
+#define ATTACK_DAMAGE_NONFRONTAL_FACTOR 1.2
+
 #define ApplyFacingDamageBonus(amount, facing)                                                     \
     do {                                                                                           \
         if ((facing) == FACING_FROM_BEHIND) {                                                      \
-            (amount) *= 1.5;                                                                       \
+            (amount) *= ATTACK_DAMAGE_FROM_BEHIND_FACTOR;                                          \
         } else if ((facing) != FACING_FACE_TO_FACE) {                                              \
-            (amount) *= 1.2;                                                                       \
+            (amount) *= ATTACK_DAMAGE_NONFRONTAL_FACTOR;                                           \
         }                                                                                          \
     } while (0)
 
