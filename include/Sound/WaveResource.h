@@ -6,13 +6,13 @@
 
 // Embedded PCM resources have a 16-byte format chunk followed by sample data.
 struct WaveResource {
-    char riffTag[4];
+    FOURCC riffTag;
     DWORD riffSize;
-    char waveTag[4];
-    char formatTag[4];
+    FOURCC waveTag;
+    FOURCC formatTag;
     DWORD formatSize;
     PCMWAVEFORMAT format;
-    char dataTag[4];
+    FOURCC dataTag;
     DWORD dataSize;
     u8 samples[];
 };

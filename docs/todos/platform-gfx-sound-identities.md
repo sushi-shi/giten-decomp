@@ -14,6 +14,7 @@ not prove the original API name, an unused operation, or a record layout.
 | `RenderFieldView` in `winmain.cpp` | Retail initializes and tints a backdrop quad, yet the reconstructed live path does not submit that quad. | Find a retail draw reference or an independently recovered renderer branch before deleting or repurposing the quad. |
 | `WinMain` in `winmain.cpp` | Two error captions are zeroed four-byte BSS arrays passed to failure boxes. | Recover a declaration or use that distinguishes their intended storage form; nearby zero bytes do not prove a larger object. |
 | `ReadWorldMapTileCode` in `worldmap.cpp` | Four marker colors map to tile codes 15, 4, 5 and 2. `g_worldTravelTerrainFlags` marks all four as passable, so its consumer does not distinguish them. | Find map data or rendering behavior that distinguishes the marker kinds and identifies the colors independently. |
+| `PlayMusic` / `GetRequestedMusicTrack` in `winmain.cpp` | Enabled requests update the signed selector cache even after allocation/open failure or an out-of-range selection. Negative requests stop without deleting the player; equal nonnegative requests return early. Disabled requests return zero without changing the cache. | Recover original track names and the unused second-argument role; the cache and return value do not establish actual playback or success. |
 | `ClearMaskView` in `vram.c` | The empty Windows hook runs before `ResetMask(true)` on map or scene entry. | Recover an original API declaration or platform implementation; a no-op body cannot show what view state the legacy call once cleared. |
 | `ResetCachedImageHandle` in `vram.c` | The body returns zero without freeing its argument. Callers assign the result back to image slots, including the field image cache and menu/effect images. | The Windows reset name describes its observed zero result. Recover the original ownership contract or platform counterpart before claiming a release or removing the call boundary. |
 | `AllocScreenSaveHandle` in `vramaccess.c` | It allocates header + four bytes per dimension-product unit + 128 bytes; known Windows stubs do not consume the 128-byte tail. | Find a reader of the tail or a screen-save record format before assigning it a field or enlarging the declared header. |
@@ -25,9 +26,10 @@ not prove the original API name, an unused operation, or a record layout.
 The D3D device query's MMX and RAMP line-cap fallback reads HAL flags in retail.
 That behavior is retained as a source comment; it does not need an identity TODO.
 
-Two initialized negative values have no existing same-domain constant:
-`s_musicTrack` starts at `-1` for no track, while `s_joystickCount` starts at
-`-1` until `InitJoystick` runs. `EFFECT_ID_NONE`, `FIELD_OUT_X` and the
+`MUSIC_TRACK_NONE` initializes the requested-music selector cache. The cache
+also stores negative and out-of-range requests; it does not prove playback.
+`s_joystickCount` starts at `-1` until `InitJoystick` runs and has no proven
+same-domain constant. `EFFECT_ID_NONE`, `FIELD_OUT_X` and the
 hotspot sentinel each belong to different domains. The joystick axis values
 and signed enemy-image entries use negative arithmetic or encoding, rather
 than an absent-object sentinel. Keep these meanings separate unless a shared

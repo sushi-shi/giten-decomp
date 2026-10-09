@@ -1787,7 +1787,7 @@ scriptactor	_OpSetActorAttitude	100.0000	100.0000	2	ast4:59a65a2e0d3f	0x38130	10
 scriptactor	_OpSetActorFamiliarity	100.0000	100.0000	2	ast4:98c864ab0c5f	0x380f0	100.0000	
 scriptactor	_OpSetActorFieldState	100.0000	100.0000	2	ast4:5d706e90a7f9	0x38150	100.0000	
 scriptactor	_OpSetActorLevelGap	100.0000	100.0000	2	ast4:4182c7835e82	0x38110	100.0000	
-scriptactor	_OpSetLongVar	100.0000	100.0000	1	ast4:1832baa5b33d	0x338d0	100.0000	
+scriptactor	_OpSetLongVar	100.0000	100.0000	2	ast4:a748cadc4482	0x338d0	100.0000	
 scriptactor	_OpSetObjectFamiliarity	100.0000	100.0000	4	ast4:cea2e7ab2a7b	0x38170	100.0000	
 scriptactor	_OpSetObjectField	100.0000	100.0000	12	ast4:2317f141ecf4	0x375b0	100.0000	
 scriptactor	_OpSetObjectPresence	100.0000	100.0000	1	ast4:d8f6c9876dbc	0x33320	100.0000	
@@ -2689,12 +2689,12 @@ winmain	_AllocClearedLong	100.0000	92.7826	1	ast4:353a5b795032	0x49680	100.0000
 winmain	_AllowImmediateInput	100.0000	100.0000	2	ast4:62c8a85be6f8	0x49b80	100.0000	
 winmain	_CancelLayerDrag	100.0000	100.0000	2	ast4:1e623f29ec84	0x49780	100.0000	
 winmain	_ClearPendingNonNavigationRightClick	100.0000	100.0000	3	ast4:182ecdcfeb3f	0x4a090	100.0000	
-winmain	_CurrentMusicTrack	100.0000	100.0000	1	ast4:ac3102478e73	0x49b70	100.0000	
 winmain	_DebugTrace	100.0000	100.0000	1	ast4:d27298996680	0x49610	100.0000	
 winmain	_EndSaveRenderMode	100.0000	100.0000	2	ast4:2e11ecd22628	0x49be0	100.0000	
 winmain	_FinishScreenFade	100.0000	100.0000	4	ast4:a2f6fef5a9ad	0x49ea0	100.0000	
 winmain	_FreeBlock	100.0000	100.0000	1	ast4:02983d5b71fc	0x496c0	100.0000	
 winmain	_GetRenderMode	100.0000	100.0000	2	ast4:97c93cf9329a	0x49d50	100.0000	
+winmain	_GetRequestedMusicTrack	100.0000	100.0000	2	ast4:bc06e5824aa4	0x49b70	100.0000	
 winmain	_GetSavePath	100.0000	100.0000	1	ast4:29a5ab2d2b36	0x49710	100.0000	
 winmain	_GetScreenFade	100.0000	100.0000	2	ast4:843dd52f82ce	0x49e90	100.0000	
 winmain	_GetSpriteMode	100.0000	100.0000	2	ast4:47d4fc55268a	0x49800	100.0000	
@@ -2705,7 +2705,7 @@ winmain	_HideBusyCursor	100.0000	100.0000	2	ast4:f465fcf1ef7b	0x49700	100.0000
 winmain	_HideTextPlane	100.0000	100.0000	3	ast4:96e7385bd99b	0x4a0a0	100.0000	
 winmain	_InvalidateSelectedHotspot	100.0000	100.0000	1	ast4:137e93cf09e1	0x497c0	100.0000	
 winmain	_OpenTreasureBox	100.0000	100.0000	2	ast4:b075253823fe	0x49fc0	100.0000	
-winmain	_PlayMusic	100.0000	100.0000	1	ast4:6c81062963d7	0x49a60	100.0000	
+winmain	_PlayMusic	100.0000	100.0000	2	ast4:bb717c3da42e	0x49a60	100.0000	
 winmain	_ReallocBlock	100.0000	100.0000	1	ast4:a6451e299b33	0x49620	100.0000	
 winmain	_RebuildViewScene	100.0000	100.0000	2	ast4:4493612627c5	0x49770	100.0000	
 winmain	_RedrawFieldView	100.0000	100.0000	4	ast4:e91ea0d331b5	0x49fa0	100.0000	

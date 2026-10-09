@@ -725,12 +725,13 @@ void StoreLongVar(void) {
 }
 
 // Sets a variable to a value. Setting variable 23 to 15 while slot 0 is empty
-// and track 7 plays shows picture 0x73 in slot 31.
+// and requested track 7 is cached shows picture 0x73 in slot 31.
 RVA(0x000338d0, 0x6d)
 void OpSetLongVar(void) {
     ReadLongVarIndex();
     s_longAcc = ReadScriptValue();
-    if (s_longVarIndex == 23 && s_longAcc == 15 && !IsSpritePlaced(0) && CurrentMusicTrack() == 7) {
+    if (s_longVarIndex == 23 && s_longAcc == 15 && !IsSpritePlaced(0)
+        && GetRequestedMusicTrack() == 7) {
         LoadSpriteImage(31, 0x73, 0);
         PlaceSprite(31, 31, 0, 40, 240);
         // 邪教のところ以外このメッセージをみたらお知らせください

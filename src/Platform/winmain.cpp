@@ -397,9 +397,10 @@ static D3DVALUE s_softwareAtlasUV[4][4][2] = {
 DATA(0x0006b968)
 static b32 s_busyCursor = true;
 
-// The music track PlayMusic last started (-1 = none).
+// @identity-TODO: original track names are unproved. The cache records
+// requests, including negative selectors and failed/out-of-range playback.
 DATA(0x0006b96c)
-static i16 s_musicTrack = -1;
+static i16 s_requestedMusicTrack = MUSIC_TRACK_NONE;
 
 DATA(0x0006b970)
 static const char* s_musicFiles[26] = {
@@ -1031,7 +1032,7 @@ void StopMusic(i16 unused) {
 }
 
 RVA(0x00049a60, 0x106)
-i16 PlayMusic(i16 track, i16 loop) {
+i16 PlayMusic(i16 track, i16 unused) {
     i16 previous;
 
     if (!g_soundEnabled) {
@@ -1040,29 +1041,29 @@ i16 PlayMusic(i16 track, i16 loop) {
     if (track < 0) {
         StopMusic(0);
     } else {
-        if (s_musicTrack == track) {
-            return s_musicTrack;
+        if (s_requestedMusicTrack == track) {
+            return s_requestedMusicTrack;
         }
         if (g_midiStream != NULL) {
             g_midiStream->Stop();
             delete g_midiStream;
             g_midiStream = NULL;
         }
-        if (track < 24 && s_musicFiles[track] != NULL) {
+        if (track < MUSIC_FILE_COUNT && s_musicFiles[track] != NULL) {
             g_midiStream = new CMidiStream;
             if (g_midiStream != NULL) {
                 g_midiStream->Play(s_musicFiles[track], NULL, true, 100, NULL);
             }
         }
     }
-    previous = s_musicTrack;
-    s_musicTrack = track;
+    previous = s_requestedMusicTrack;
+    s_requestedMusicTrack = track;
     return previous;
 }
 
 RVA(0x00049b70, 0x7)
-i16 CurrentMusicTrack(void) {
-    return s_musicTrack;
+i16 GetRequestedMusicTrack(void) {
+    return s_requestedMusicTrack;
 }
 
 RVA(0x00049b80, 0xb)

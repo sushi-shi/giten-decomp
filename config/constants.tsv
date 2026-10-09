@@ -1,3 +1,7 @@
+include/Sound/Mmio.h	CMMMemoryIOInfo::CMMMemoryIOInfo	0	*	*	Use SDK-defined memory-I/O expansion slot adwInfo[0] for the full native DWORD expansion byte count. This zero is a structural member index, not an open flag or stream-state selector.
+src/Platform/winmain.cpp	s_musicFiles	26	data-or-extent	array extent	The original initialized pointer table stores twenty-four nonnull filenames and two trailing nulls. Preserve its twenty-six-pointer extent; the native playback lookup bound is separately twenty-four.
+src/Platform/winmain.cpp	PlayMusic	0	*	*	Disabled audio returns native word zero without changing request cache. Signed negative-track dispatch compares against zero and StopMusic receives an unread zero word. Keep these distinct transport/control zeros; zero is also a valid file selector.
+src/Platform/winmain.cpp	PlayMusic	100	call-argument	*	Supply the MIDI player its existing default raw MIDI volume value one hundred with no per-channel scaling pointer; PlayMusic ignores the stream result and its own second argument. Preserve full DWORD transport rather than calling this full scale or a percentage.
 src/Gfx/blit.c	DrawImageFrame	0	*	*	Return the empty native i32 frame-save handle value in the disabled Windows body. The legacy caller stores this result for HandleReadPtr/FreeHandle; zero is not a success Boolean.
 src/Gfx/blit.c	PrepareFullSceneSprite	0	call-argument	CopySceneSpritePrefix(*	Pass zero origin/leading clip words unchanged through the fixed-prefix-copy API; Windows ignores them and no interpreted reader proves their original coordinate units.
 src/Gfx/blit.c	PrepareFullSceneSprite	79	call-argument	CopySceneSpritePrefix(*	@identity-TODO: fixed horizontal trailing clip argument, also used as the offset reflection origin; no Windows interpreted blitter proves a general view dimension or coordinate units.
@@ -547,7 +551,6 @@ src/Platform/winmain.cpp	CreateMainWindow	*	*	*	Win32/DirectX API arguments and 
 src/Platform/winmain.cpp	GetSavePath	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	LoadGraphics	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	MainWindowProc	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
-src/Platform/winmain.cpp	PlayMusic	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	ResetDisplayGlobals	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	RestoreScreenMode	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
 src/Platform/winmain.cpp	WinMain	*	*	*	Win32/DirectX API arguments and results: window class sizes, message filters, exit codes, marker colour pixels, MIDI volume
@@ -657,9 +660,9 @@ src/Platform/d3dapp.cpp	*	*	*	*	DirectDraw, Direct3D, DirectSound and DirectInpu
 src/Sound/midistream.cpp	CMidiStream::CMidiStream	*	*	*	@identity-TODO: both constructors zero the first and last unused DWORD slots and volume, clear both filename starts and buffer counts, and select the intro part. The reset value is proven; original roles/grouping of the four unused DWORDs require a recovered class declaration or an independent use.
 src/Sound/midistream.cpp	CMidiStream::CloseStream	*	*	*	Zero ends the per-part prepared-buffer countdown before closing the WinMM stream; each nonzero count unprepares one header.
 src/Sound/midistream.cpp	CMidiStream::FreeBuffers	*	*	*	Zero selects the first filename byte to clear after freeing each owned allocation; the two part count is independently named.
-src/Sound/midistream.cpp	CMidiStream::ReadFormat	*	*	*	CMMMemoryIOInfo receives zero stream flags and Ascend receives zero flags; RIFF format names and MidsFormat size are separately typed.
+src/Sound/midistream.cpp	CMidiStream::ReadFormat	*	*	*	CMMMemoryIOInfo receives zero buffer-expansion bytes and Ascend receives zero flags; RIFF format names and MidsFormat size are separately typed.
 src/Sound/midistream.cpp	CMidiStream::ConvertBuffer	*	*	*	WinMM stream events contain three fixed DWORDs (delta time, reserved zero stream id, event). The input omits stream id. Mask 3 and (length+3)&~3 test/round to four-byte DWORD alignment, two DWORDs account for copied delta plus inserted id, and zero tests empty byte counts or no long payload. Authentic MMSYSTEM.H defines this event header and MEVT_EVENTPARM long payload.
-src/Sound/midistream.cpp	CMidiStream::ReadBuffers	*	*	*	Memory MMIO flags, prepared header dwFlags/dwUser start at zero; the buffer countdown stops at zero. Buffer record counts, max payload and no-stream-id flag use their own stored values/types.
+src/Sound/midistream.cpp	CMidiStream::ReadBuffers	*	*	*	Memory MMIO expansion bytes and prepared header dwFlags/dwUser start at zero; the buffer countdown stops at zero. Buffer record counts, max payload and no-stream-id flag use their own stored values/types.
 src/Sound/midistream.cpp	CMidiStream::OpenStream	*	*	*	midiStreamOpen receives one device because &m_device points to the single selected UINT device; callback and time division are separately SDK-named.
 src/Sound/midistream.cpp	CMidiStream::QueueBuffers	*	*	*	Zero ends the per-part prepared-buffer countdown; each nonzero iteration submits one owned event buffer.
 src/Sound/midistream.cpp	CMidiStream::SetVolume	*	*	*	Zero per-channel scale means skip that channel; divide by 100 converts its percentage multiplier before packing MIDI channel volume. Loop origins are zero, the channel count is named, and packet status/controller fields are named.
@@ -695,7 +698,6 @@ include/Game/CombatantId.h	*	-1	*	*	party combatant ids count down from -1 (posi
 include/Game/BattleEffect.h	GetConditionDamageThreshold	2	*	*	half the target's level
 include/Game/AutomapData.h	GetAutomapLevelTableSize	4	*	*	four bytes per automap level entry after a 4-byte header
 src/Platform/devicesettings.cpp	LoadDeviceSettings	0	call-argument	RegOpenKeyExA(*	RegOpenKeyEx's reserved options (0)
-include/Sound/Mmio.h	*	0	*	*	MMIOINFO's first info word
 include/Game/SkillUse.h	ClearAllBattleTallies	0	*	*	battle tallies start at 0
 include/Game/FieldView.h	ApplyFacingOffset	3	*	*	the four directions (a 2-bit value)
 include/Game/Attack.h	GetExceptionalAttackLuck	0.5	*	*	half the exceptional-attack value

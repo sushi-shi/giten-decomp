@@ -43,12 +43,12 @@ public:
 class CMMMemoryIOInfo : public CMMIOInfo {
 public:
     RVA(0x00056910, 0x31)
-    CMMMemoryIOInfo(char* buffer, LONG size, DWORD minExpand) {
+    CMMMemoryIOInfo(char* buffer, LONG size, DWORD expansionBytes) {
         pIOProc = NULL;
         fccIOProc = FOURCC_MEM;
         pchBuffer = buffer;
         cchBuffer = size;
-        adwInfo[0] = minExpand;
+        adwInfo[0] = expansionBytes;
     }
 };
 
