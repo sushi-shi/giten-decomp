@@ -409,7 +409,7 @@ clock	_LoadClock	100.0000	100.0000	1	ast4:481ffec6791b	0x20f60	100.0000
 clock	_PaintPanel	100.0000	100.0000	1	ast4:58da2c7af8e0	0x229f0	100.0000	
 clock	_PanelRowHandlerDefault	100.0000	100.0000	1	ast4:f8601a1d4dc5	0x22790	100.0000	
 clock	_PlayLevelMusic	100.0000	100.0000	2	ast4:12d7aa0e737a	0x21680	100.0000	
-clock	_ReleasePanel	100.0000	100.0000	1	ast4:65680f65e23d	0x22980	100.0000	
+clock	_ReleasePanel	100.0000	100.0000	2	ast4:577d19c15dc3	0x22980	100.0000	
 clock	_RespawnAreaActors	100.0000	100.0000	1	ast4:3b13c2f39f6c	0x21260	100.0000	
 clock	_RestorePanelChecks	100.0000	100.0000	6	ast4:bd50651258a5	0x22c60	100.0000	
 clock	_RevealAreaMapAt	100.0000	100.0000	1	ast4:d70a79d0dd2b	0x222e0	100.0000	
@@ -536,7 +536,7 @@ fieldmain	_CancelFieldMap	100.0000	100.0000	2	ast4:5244d52f1a24	0x13600	100.0000
 fieldmain	_CommitPartyStep	100.0000	100.0000	3	ast4:6a08daabe493	0x12510	100.0000	
 fieldmain	_FindExitDirection	100.0000	100.0000	1	ast4:497350ba125a	0x12a20	100.0000	
 fieldmain	_FreeAutoMoves	100.0000	100.0000	1	ast4:b32a92bc90d9	0x126e0	100.0000	
-fieldmain	_FreeFieldImageCache	100.0000	100.0000	1	ast4:34f2adfa0c72	0x14410	100.0000	
+fieldmain	_FreeFieldImageCache	100.0000	100.0000	2	ast4:d1c8e2d850db	0x14410	100.0000	
 fieldmain	_GetFieldBusy	100.0000	100.0000	1	ast4:01200f1e67d1	0x12860	100.0000	
 fieldmain	_GetFieldExplorationActive	100.0000	100.0000	2	ast4:7a452ead0286	0x12b20	100.0000	
 fieldmain	_GetReturnPoint	100.0000	100.0000	2	ast4:5e45d07fde70	0x12930	100.0000	
@@ -545,7 +545,7 @@ fieldmain	_GrowAutoMoves	100.0000	100.0000	1	ast4:0bd64cab1f03	0x12720	100.0000
 fieldmain	_HasAutoMoves	100.0000	100.0000	2	ast4:8c3f457d419d	0x127a0	100.0000	
 fieldmain	_HasQueuedObjectEvents	100.0000	100.0000	1	ast4:a4d2903e9995	0x13c00	100.0000	
 fieldmain	_LoadFieldEventTable	100.0000	100.0000	2	ast4:cf8316f6d7ba	0x13d10	100.0000	
-fieldmain	_LoadFieldImage	100.0000	100.0000	2	ast4:8a8ba8e62637	0x144c0	100.0000	
+fieldmain	_LoadFieldImage	100.0000	100.0000	3	ast4:8955f03e94d2	0x144c0	100.0000	
 fieldmain	_LoadFieldMemory	100.0000	100.0000	2	ast4:aec093adb5c5	0x13ca0	100.0000	
 fieldmain	_MarkFieldViewCells	100.0000	100.0000	1	ast4:4f0707083593	0x13d70	100.0000	
 fieldmain	_MarkLevelEvent	100.0000	100.0000	1	ast4:dc2cad1634dc	0x13b20	100.0000	
@@ -561,7 +561,7 @@ fieldmain	_QueueObjectEvent	100.0000	100.0000	1	ast4:ee754719cb8b	0x13bc0	100.00
 fieldmain	_RaiseObjectEvent	100.0000	100.0000	3	ast4:37d2bce22123	0x13b60	100.0000	
 fieldmain	_RecordWarpInLeader	100.0000	100.0000	4	ast4:d005b5413c00	0x12980	100.0000	
 fieldmain	_RedrawFieldAt	100.0000	100.0000	1	ast4:4d2ddeeada72	0x140a0	100.0000	
-fieldmain	_ReleaseFieldImage	100.0000	100.0000	1	ast4:3b51dcfad338	0x144a0	100.0000	
+fieldmain	_ReleaseFieldImage	100.0000	100.0000	2	ast4:5fdd46b77f36	0x144a0	100.0000	
 fieldmain	_RequestTalk	100.0000	100.0000	1	ast4:cf4f8ae0fd86	0x12870	100.0000	
 fieldmain	_ResetAutoMoves	100.0000	100.0000	1	ast4:a67c55dfa94d	0x12710	100.0000	
 fieldmain	_ResetFieldMemory	100.0000	100.0000	1	ast4:158dc70796b1	0x13ac0	100.0000	
@@ -758,10 +758,10 @@ fieldscreen	_ExchangeViewHold	100.0000	100.0000	1	ast4:ef69c5de658f	0x14730	100.
 fieldscreen	_FieldScreenNop	100.0000	100.0000	2	ast4:e8b258689a6a	0x15830	100.0000	
 fieldscreen	_FightCommand	100.0000	100.0000	3	ast4:b3319cfe84fc	0x15170	100.0000	
 fieldscreen	_FightRowHandler	100.0000	100.0000	3	ast4:69f1c5d7dcdd	0x14c20	100.0000	
-fieldscreen	_FreeCommandMenuImage	100.0000	100.0000	2	ast4:9e4ff431b415	0x15850	100.0000	
-fieldscreen	_FreeEffectBackdrop	100.0000	100.0000	2	ast4:3c72d8e9d44a	0x15c20	100.0000	
-fieldscreen	_FreeEffectFrames	100.0000	100.0000	2	ast4:7497fc658c1a	0x15c00	100.0000	
-fieldscreen	_FreeFieldImage	100.0000	100.0000	1	ast4:3b51dcfad338	0x14850	100.0000	
+fieldscreen	_FreeCommandMenuImage	100.0000	100.0000	3	ast4:e1667c01ad74	0x15850	100.0000	
+fieldscreen	_FreeEffectBackdrop	100.0000	100.0000	3	ast4:68af33ceda1f	0x15c20	100.0000	
+fieldscreen	_FreeEffectFrames	100.0000	100.0000	3	ast4:111e59f5aac6	0x15c00	100.0000	
+fieldscreen	_FreeFieldImage	100.0000	100.0000	2	ast4:5fdd46b77f36	0x14850	100.0000	
 fieldscreen	_FreeWorldMapScreenSave	100.0000	100.0000	1	ast4:6bdd6abaef26	0x167b0	100.0000	
 fieldscreen	_GetCenteredWorldMapViewOrigin	100.0000	100.0000	2	ast4:b92c3084e483	0x164a0	100.0000	
 fieldscreen	_GetEncounterPending	100.0000	100.0000	1	ast4:febf8a16f2f9	0x154c0	100.0000	
@@ -804,7 +804,7 @@ fieldscreen	_ReorderRowHandler	100.0000	100.0000	2	ast4:468fa86595c1	0x14a00	100
 fieldscreen	_RequestFieldRefresh	100.0000	100.0000	1	ast4:464de1c22714	0x14750	100.0000	
 fieldscreen	_ResetFieldCursors	100.0000	100.0000	2	ast4:28804dfdc3ee	0x15820	100.0000	
 fieldscreen	_ResetWorldCursorCell	100.0000	100.0000	1	ast4:7c64d1d6baae	0x14840	100.0000	
-fieldscreen	_ResetWorldMapBlocks	100.0000	100.0000	1	ast4:07738c067671	0x163e0	100.0000	
+fieldscreen	_ResetWorldMapBlocks	100.0000	100.0000	2	ast4:abc206af5a7d	0x163e0	100.0000	
 fieldscreen	_RestoreWorldMapCursor	100.0000	100.0000	1	ast4:2f55d9b78d55	0x167e0	100.0000	
 fieldscreen	_RestoreWorldMapScreenSave	100.0000	100.0000	1	ast4:a107235146e0	0x16800	100.0000	
 fieldscreen	_ReturnCommand	100.0000	100.0000	3	ast4:66b15a286ded	0x15410	100.0000	
@@ -1120,7 +1120,7 @@ fusion	_IsFusionDemonRestricted	100.0000	100.0000	2	ast4:b44ec53f24c5	0x28650	10
 fusion	_LoadFusionResultCharacter	100.0000	100.0000	1	ast4:27f661eb7e39	0x2a0b0	100.0000	
 fusion	_LoadFusionTables	100.0000	100.0000	1	ast4:aa768d81e00f	0x27d60	100.0000	
 fusion	_LoadScriptAnimation	100.0000	100.0000	1	ast4:ae47a0ffaf9a	0x28790	100.0000	
-fusion	_LoadScriptAnimationImage	100.0000	100.0000	1	ast4:a9397a1f6046	0x287d0	100.0000	
+fusion	_LoadScriptAnimationImage	100.0000	100.0000	2	ast4:2be352dee029	0x287d0	100.0000	
 fusion	_MarkRandomFusion	100.0000	100.0000	2	ast4:541fcde2e1ca	0x27c20	100.0000	
 fusion	_MatchFusionPair	100.0000	100.0000	2	ast4:6023f838110a	0x28470	100.0000	
 fusion	_MoveSpecialFusionCharacters	100.0000	100.0000	2	ast4:831efd5eeb4b	0x2a670	100.0000	
@@ -1131,7 +1131,7 @@ fusion	_OpenFusionPreviewOnClick	100.0000	100.0000	4	ast4:fac45eeca710	0x29a10	1
 fusion	_PreviewFusionCharacter	100.0000	100.0000	5	ast4:0ba852fd129a	0x29fe0	100.0000	
 fusion	_PushFusionMenu	100.0000	100.0000	1	ast4:4270845753dd	0x2a760	100.0000	
 fusion	_PushScriptAnimation	100.0000	100.0000	1	ast4:a35922947f87	0x286c0	100.0000	
-fusion	_ReleaseFusionSelectionResources	100.0000	100.0000	2	ast4:b0031977ba23	0x28860	100.0000	
+fusion	_ReleaseFusionSelectionResources	100.0000	100.0000	3	ast4:81d0ef3b2781	0x28860	100.0000	
 fusion	_ResetThirdFusionSlot	100.0000	100.0000	1	ast4:704c4bb2a088	0x28890	100.0000	
 fusion	_ResolveFusionDemonPair	100.0000	100.0000	1	ast4:fd96462cdacc	0x266e0	100.0000	
 fusion	_ResolveFusionFallbackPair	100.0000	100.0000	1	ast4:a0765e046977	0x26a00	100.0000	
@@ -1410,7 +1410,7 @@ motion	_GetLegacyImageSetStateValue	100.0000	100.0000	2	ast4:60811ee8c8df	0x4e50
 motion	_GetSceneFlags	100.0000	100.0000	1	ast4:19675e2d9989	0x49a0	100.0000	
 motion	_InitEffectImageSets	100.0000	100.0000	1	ast4:99efb23d3ab8	0x4e60	100.0000	
 motion	_InitEffectSlots	100.0000	100.0000	1	ast4:d6f4a9752773	0x5170	100.0000	
-motion	_LoadEffectImageSet	100.0000	100.0000	1	ast4:d5aa8ab5ea84	0x4ef0	100.0000	
+motion	_LoadEffectImageSet	100.0000	100.0000	2	ast4:c9a01ae51cd1	0x4ef0	100.0000	
 motion	_LoadEffectPalettes	100.0000	100.0000	3	ast4:46649da5c5fe	0x5390	100.0000	
 motion	_LoadEffectRecord	100.0000	100.0000	2	ast4:2781a4da33c5	0x51c0	100.0000	
 motion	_LoadMotionTable	100.0000	100.0000	1	ast4:d93398cb4184	0x4a00	100.0000	
@@ -2025,8 +2025,8 @@ scriptvars	_OpSetWindowIndent	100.0000	100.0000	1	ast4:6b601eecf092	0x3ae40	100.
 scriptvars	_OpSetWindowScrollStep	100.0000	100.0000	1	ast4:d2dfe5d372ec	0x3ae90	100.0000	
 scriptvars	_OpSetWindowScrollTop	100.0000	100.0000	1	ast4:8c41b0c5c877	0x3adf0	100.0000	
 scriptvars	_OpShowBackground	100.0000	100.0000	3	ast4:265f42a4aa25	0x3c3e0	100.0000	
-scriptvars	_OpShowEventPicture	100.0000	100.0000	3	ast4:43dc4f42a390	0x3c4e0	100.0000	
-scriptvars	_OpShowPicture	100.0000	100.0000	2	ast4:7e2fd8ea44ad	0x3c460	100.0000	
+scriptvars	_OpShowEventPicture	100.0000	100.0000	4	ast4:3f94dae36c96	0x3c4e0	100.0000	
+scriptvars	_OpShowPicture	100.0000	100.0000	3	ast4:9df90c6d2f01	0x3c460	100.0000	
 scriptvars	_OpSkipValueAndVar	100.0000	100.0000	1	ast4:59ca4ce99945	0x3a650	100.0000	
 scriptvars	_OpStartCountdown	100.0000	100.0000	1	ast4:ec4f9b08b7d8	0x3bba0	100.0000	
 scriptvars	_OpStartTickCounter	100.0000	100.0000	1	ast4:ca26d5ea49f3	0x3bb30	100.0000	
@@ -2190,7 +2190,7 @@ statestack	_LeaveStatusScreen	100.0000	100.0000	2	ast4:f2d27470af09	0x16ff0	100.
 statestack	_LevelUpNop	100.0000	100.0000	1	ast4:a600eb0f3418	0x18730	100.0000	
 statestack	_LoadMoonTable	100.0000	100.0000	2	ast4:fb660c92a0ec	0x179d0	100.0000	
 statestack	_LoadSceneSprites	100.0000	100.0000	1	ast4:4df5977596f9	0x18130	100.0000	
-statestack	_LoadSpriteImage	100.0000	100.0000	3	ast4:ef2b8da2d9e0	0x17d80	100.0000	
+statestack	_LoadSpriteImage	100.0000	100.0000	4	ast4:2d3d937c0f96	0x17d80	100.0000	
 statestack	_MarkRewardsPending	100.0000	100.0000	2	ast4:331b3f1f2af7	0x18b50	100.0000	
 statestack	_MarkSceneDirty	100.0000	100.0000	2	ast4:a588b1a83ccb	0x17ab0	100.0000	
 statestack	_NextCursorLevel0	100.0000	100.0000	1	ast4:82fa4b7e04f6	0x16cd0	100.0000	
@@ -2258,7 +2258,7 @@ statestack	_SetSubscreenActive	100.0000	100.0000	1	ast4:9637d98bca3a	0x1a1e0	100
 statestack	_SetUseMemberId	100.0000	100.0000	1	ast4:5e314853ad26	0x1a860	100.0000	
 statestack	_SetWorldMapSpot	100.0000	100.0000	1	ast4:61efbb0662b6	0x197b0	100.0000	
 statestack	_ShareExperience	100.0000	100.0000	2	ast4:83ea21ba03ca	0x18840	100.0000	
-statestack	_ShowBackground	100.0000	100.0000	2	ast4:a8adc5932e84	0x17b40	100.0000	
+statestack	_ShowBackground	100.0000	100.0000	3	ast4:781b0c139342	0x17b40	100.0000	
 statestack	_ShowStatPointPrompt	100.0000	100.0000	2	ast4:4ce4baf72a97	0x192e0	100.0000	
 statestack	_SwapSceneCellParams	100.0000	100.0000	1	ast4:0c2bd9a2e190	0x17ac0	100.0000	
 statestack	_TickStepCounter	100.0000	100.0000	1	ast4:59bba3a6950b	0x19e10	100.0000	
@@ -2292,7 +2292,7 @@ statuspanel	_DrawStatusExperience	100.0000	100.0000	3	ast4:19166a3cec51	0x41ad0	
 statuspanel	_DrawStatusLabel	100.0000	100.0000	1	ast4:b583b3c47fe5	0x41940	100.0000	
 statuspanel	_DrawStatusLevel	100.0000	100.0000	5	ast4:fc77b9938225	0x41c30	100.0000	
 statuspanel	_DrawStatusLine	100.0000	100.0000	1	ast4:21bdfccebb85	0x41910	100.0000	
-statuspanel	_DrawStatusMemberPortrait	100.0000	100.0000	5	ast4:9d24b9624183	0x41df0	100.0000	
+statuspanel	_DrawStatusMemberPortrait	100.0000	100.0000	6	ast4:9abe2a8fba69	0x41df0	100.0000	
 statuspanel	_DrawStatusName	100.0000	100.0000	5	ast4:cd3e3bad22eb	0x41f50	100.0000	
 statuspanel	_DrawStatusNumber	100.0000	100.0000	1	ast4:b262ac355005	0x429c0	100.0000	
 statuspanel	_DrawStatusPools	100.0000	100.0000	4	ast4:2af5dd46198c	0x41ba0	100.0000	
@@ -2437,7 +2437,7 @@ treasurebox	_LoadAutomapLevel	100.0000	100.0000	7	ast4:d228bcff9d38	0x1d050	100.
 treasurebox	_LoadItemMenuStock	100.0000	100.0000	1	ast4:881ed945e3af	0x1c160	100.0000	
 treasurebox	_LoadLearnableSkillTables	100.0000	100.0000	1	ast4:e455d2922b57	0x1c250	100.0000	
 treasurebox	_LoadNpcPalette	100.0000	100.0000	2	ast4:af848d15dd70	0x1f620	100.0000	
-treasurebox	_LoadNpcTexture	100.0000	100.0000	2	ast4:40eefec89d4b	0x1f550	100.0000	
+treasurebox	_LoadNpcTexture	100.0000	100.0000	3	ast4:300662341876	0x1f550	100.0000	
 treasurebox	_LoadWorldMapEvents	100.0000	100.0000	1	ast4:7d7c65636251	0x1b3b0	100.0000	
 treasurebox	_LookupCellObject	100.0000	100.0000	2	ast4:39a34e71ef6d	0x1ef60	100.0000	
 treasurebox	_MarkAreaNpcs	100.0000	100.0000	1	ast4:b3bc6f409034	0x1f4c0	100.0000	
@@ -2519,7 +2519,6 @@ vram	_ClearMaskView	100.0000	100.0000	1	ast4:a600eb0f3418	0x2c60	100.0000
 vram	_CopySpriteBitmap	100.0000	100.0000	2	ast4:40b07b84cc16	0x33f0	100.0000	
 vram	_FindPaletteEntry	100.0000	100.0000	1	ast4:fa997015da50	0x2f10	100.0000	
 vram	_FreeImageFile	100.0000	100.0000	1	ast4:0cbb1db10bfa	0x3330	100.0000	
-vram	_FreeImageHandle	100.0000	100.0000	1	ast4:df80a6151b39	0x3120	100.0000	
 vram	_GetAreaPaletteMode	100.0000	100.0000	1	ast4:b5bd266be580	0x3040	100.0000	
 vram	_GetLegacyImageBlockResult	100.0000	100.0000	3	ast4:eba47d2547b9	0x3350	100.0000	
 vram	_GetLegacyImageHandleResult	100.0000	100.0000	3	ast4:eba47d2547b9	0x3340	100.0000	
@@ -2530,19 +2529,20 @@ vram	_GetMaskColumn	100.0000	100.0000	3	ast4:923f72c2b4d4	0x2ce0	100.0000
 vram	_GetMaskPixelBit	100.0000	100.0000	6	ast4:1718d55524e1	0x2e50	100.0000	
 vram	_GetViewPaletteMode	100.0000	100.0000	1	ast4:ee12416276af	0x3060	100.0000	
 vram	_Grb12ToRgb12	100.0000	43.0909	2	ast4:ce8121b66b9d	0x2fb0	100.0000	
+vram	_LoadImageBitmap	100.0000	100.0000	3	ast4:e352ae48b6fb	0x31f0	100.0000	
 vram	_LoadImageData	100.0000	100.0000	2	ast4:6e880266c551	0x3130	100.0000	
+vram	_LoadImageDataWithSize	100.0000	100.0000	2	ast4:8718d8d0c193	0x3190	100.0000	
 vram	_LoadImageFile	100.0000	100.0000	2	ast4:a142db86779b	0x32d0	100.0000	
 vram	_LoadImageKind1	100.0000	100.0000	2	ast4:6ea0abaf9c20	0x3270	100.0000	
-vram	_LoadImageRequest	100.0000	100.0000	2	ast4:c609b5f30116	0x31f0	100.0000	
-vram	_LoadImageVariant	100.0000	100.0000	2	ast4:8718d8d0c193	0x3190	100.0000	
-vram	_LoadMask	100.0000	100.0000	1	ast4:6497273582e2	0x2bf0	100.0000	
+vram	_LoadMask	100.0000	100.0000	2	ast4:3e158a05367a	0x2bf0	100.0000	
 vram	_MarkPaletteDirty	100.0000	35.0000	2	ast4:88609a1ca299	0x3010	100.0000	
 vram	_QueuePaletteUpload	100.0000	41.6667	2	ast4:bb5c15aedd1c	0x3070	100.0000	
-vram	_ReadImageBlockHandle	100.0000	100.0000	2	ast4:33d8e9368b8c	0x3370	100.0000	
+vram	_ReadImageBlockHandle	100.0000	100.0000	3	ast4:b50544f5b684	0x3370	100.0000	
 vram	_ReadMaskColumn	100.0000	100.0000	1	ast4:9c738b290a31	0x2db0	100.0000	
 vram	_ReleaseImageBlockHandle	100.0000	100.0000	1	ast4:c722263b7fe1	0x33d0	100.0000	
 vram	_ReleaseImagePalette	100.0000	100.0000	1	ast4:b94f16d1f5e8	0x30d0	100.0000	
 vram	_ReleasePaletteEntry	100.0000	100.0000	1	ast4:0e32f82be1da	0x2fe0	100.0000	
+vram	_ResetCachedImageHandle	100.0000	100.0000	1	ast4:df80a6151b39	0x3120	100.0000	
 vram	_ResetMask	100.0000	99.9487	1	ast4:6535d81651bd	0x2b70	100.0000	
 vram	_ResetUpperPalette	74.0833	74.0833	3	ast4:ebc5312c2fa3	0x2ec0	76.5833	
 vram	_RestorePaletteState	100.0000	100.0000	2	ast4:5ce5615d7e29	0x2f00	100.0000	

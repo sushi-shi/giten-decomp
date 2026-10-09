@@ -1239,7 +1239,7 @@ static __inline Panel* InitPanelImage(Panel* panel, i16 image, i16 count) {
     }
     panel->count = count;
     if (panel->image) {
-        panel->image = FreeImageHandle(panel->image);
+        panel->image = ResetCachedImageHandle(panel->image);
     }
     panel->image = LoadMenuImage(image);
     panel->flags = 0;
@@ -1316,7 +1316,7 @@ Panel* ReleasePanel(Panel* panel, b16 freePanel) {
         return NULL;
     }
     ClearPanelChecks(panel);
-    panel->image = FreeImageHandle(panel->image);
+    panel->image = ResetCachedImageHandle(panel->image);
     if (freePanel) {
         panel = FreeBlock(panel);
     }

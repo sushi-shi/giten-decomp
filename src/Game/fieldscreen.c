@@ -272,7 +272,7 @@ void ResetWorldCursorCell(void) {
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00014850, 0x14)
 void FreeFieldImage(void) {
-    s_fieldImage = FreeImageHandle(s_fieldImage);
+    s_fieldImage = ResetCachedImageHandle(s_fieldImage);
 }
 
 // Tracks the world map cursor while the button is held: when the mouse moves
@@ -948,7 +948,7 @@ void LoadCommandMenuImage(void) {
 
 RVA(0x00015850, 0x14)
 void FreeCommandMenuImage(void) {
-    s_commandPanel.panel.image = FreeImageHandle(s_commandPanel.panel.image);
+    s_commandPanel.panel.image = ResetCachedImageHandle(s_commandPanel.panel.image);
 }
 
 RVA(0x00015870, 0x35)
@@ -1110,14 +1110,14 @@ void RedrawFieldViewAt(VideoPlane* header, i16 unused) {
 RVA(0x00015c00, 0x1d)
 void FreeEffectFrames(void) {
     s_effectFramesKey = -1;
-    s_effectFrames = FreeImageHandle(s_effectFrames);
+    s_effectFrames = ResetCachedImageHandle(s_effectFrames);
 }
 
 RVA(0x00015c20, 0x31)
 void FreeEffectBackdrop(void) {
     s_effectBackdropKey = -1;
     s_backdropBlock = FreeBlock(s_backdropBlock);
-    s_backdropImage = FreeImageHandle(s_backdropImage);
+    s_backdropImage = ResetCachedImageHandle(s_backdropImage);
 }
 
 // Selects the effect frames (key 0x1400 + `frames`) and, when they change,
@@ -1383,7 +1383,7 @@ void ResetWorldMapBlocks(i16 freeOverlay) {
         ClearWorldMapBlock(slot);
     }
     if (freeOverlay) {
-        s_overlayImage = FreeImageHandle(s_overlayImage);
+        s_overlayImage = ResetCachedImageHandle(s_overlayImage);
     }
 }
 

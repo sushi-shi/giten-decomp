@@ -1291,7 +1291,7 @@ void LoadSpriteImage(i16 slot, i16 image, i16 arg) {
         }
         data = LoadImageFile(&request, &size);
     } else {
-        data = LoadImageVariant(&request, &size);
+        data = LoadImageDataWithSize(&request, &size);
     }
     LoadSpriteFrames(data, slot, image, size);
     FreeImageFile(data);

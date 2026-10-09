@@ -1512,9 +1512,9 @@ RVA(0x00014410, 0x4b)
 void FreeFieldImageCache(void) {
     s_fieldImageCacheKey = -1;
     s_fieldImageCacheVariant = -1;
-    s_fieldImageCacheA = FreeImageHandle(s_fieldImageCacheA);
-    s_fieldImageCacheB = FreeImageHandle(s_fieldImageCacheB);
-    s_fieldImageCacheC = FreeImageHandle(s_fieldImageCacheC);
+    s_fieldImageCacheA = ResetCachedImageHandle(s_fieldImageCacheA);
+    s_fieldImageCacheB = ResetCachedImageHandle(s_fieldImageCacheB);
+    s_fieldImageCacheC = ResetCachedImageHandle(s_fieldImageCacheC);
 }
 
 // @dead-code
@@ -1531,7 +1531,7 @@ void SelectFieldImageCache(i16 id, i16 variant) {
 
 RVA(0x000144a0, 0x14)
 void ReleaseFieldImage(void) {
-    s_fieldImage = FreeImageHandle(s_fieldImage);
+    s_fieldImage = ResetCachedImageHandle(s_fieldImage);
 }
 
 RVA(0x000144c0, 0x70)

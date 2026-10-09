@@ -378,7 +378,7 @@ void DrawStatusMemberPortrait(i16 x, i16 y, CharacterCore* member) {
         request.file = file;
         request.variant = 0;
         request.flags = 0;
-        image = LoadImageRequest(&request, mode);
+        image = LoadImageBitmap(&request, mode);
     } else {
         request.file = picture.index * 16 + 0x2002;
         request.variant = picture.variant;

@@ -413,7 +413,7 @@ void LoadEffectImageSet(i16 slot, i16 id) {
         request.variant = 0;
         request.flags = 2;
         s_imageSets[slot].frames[frame].image =
-            LoadImageVariant(&request, &s_imageSets[slot].frames[frame].size);
+            LoadImageDataWithSize(&request, &s_imageSets[slot].frames[frame].size);
     }
 }
 

@@ -7,10 +7,9 @@
 
 struct ImageRequest;
 
-// vram's picture loader through SeekBitmap (kind 0 with the request variant,
-// `mode` as the skip count).
-// @identity-TODO: what `mode` selects is unrecovered.
-void* LoadImageRequest(struct ImageRequest* request, i16 mode);
+// Reads one selected BMP (kind 0 and the request variant); nonpositive
+// skips select the first bitmap. Caller resource-selection roles are unproved.
+void* LoadImageBitmap(struct ImageRequest* request, i16 skip);
 
 // Loads background picture `image` (record 0x5000 + image) and draws it.
 // @identity-TODO: the role of `arg` (the request variant and the loader's

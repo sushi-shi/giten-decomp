@@ -3350,7 +3350,7 @@ void LoadNpcTexture(i16 slot, i16 code, i16 mode) {
     request.file = code + 0x4000;
     request.variant = 0;
     request.flags = ((u32)(mode & 0x80) >> 7) + 3;
-    image = LoadImageRequest(&request, mode);
+    image = LoadImageBitmap(&request, mode);
     LoadObjectTexture(image, slot);
     FreeImageFile(image);
 }

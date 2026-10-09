@@ -43,7 +43,7 @@ static MaskGrid* s_mask = NULL;
 DATA(0x00075f08)
 static u8 s_paletteRgb[PALETTE_SIZE][3] = {0};
 
-// The 16 analog palette entries (0xGRB) and how many users hold each one.
+// The 16 stored palette colour words and how many users hold each one.
 // Nothing in this image reads the colours back.
 DATA(0x00075f38)
 static i16 s_paletteColors[PALETTE_SIZE] = {0};
@@ -88,7 +88,7 @@ RVA(0x00002bf0, 0x69)
 void LoadMask(void) {
     u16 size;
     FILE* fp = OpenDataFile(DATA_TABLE_MAP_MASK, DATA_FILE_TABLE, 0);
-    fread(&size, 2, 1, fp);
+    fread(&size, sizeof(size), 1, fp);
     s_savedMask = &s_savedMaskData;
     s_mask = &s_maskData;
     fread(s_savedMask, 1, size, fp);
@@ -368,10 +368,10 @@ b32 GetLegacyImagePaletteResult(void) {
     return false;
 }
 
-// @identity-TODO: callers drop a cached image with it (resetting the cache
-// key to -1) and store the NULL result back.
+// @identity-TODO: the original image API ownership is unknown. Windows
+// ignores the old slot value and returns zero; callers store it back.
 RVA(0x00003120, 0x3)
-u32 FreeImageHandle(u32 handle) {
+u32 ResetCachedImageHandle(u32 handle) {
     return 0;
 }
 
@@ -396,7 +396,7 @@ void* LoadImageData(ImageRequest* request) {
 }
 
 RVA(0x00003190, 0x5e)
-void* LoadImageVariant(ImageRequest* request, i32* size) {
+void* LoadImageDataWithSize(ImageRequest* request, i32* size) {
     void* block = NULL;
     FILE* fp = OpenDataFile(request->file, DATA_FILE_IMAGE, request->variant);
     if (fp != NULL) {
@@ -407,16 +407,17 @@ void* LoadImageVariant(ImageRequest* request, i32* size) {
     return block;
 }
 
-// Loads the picture `mode` bitmaps into the request's file (via SeekBitmap).
+// Read one selected BMP from the request file; nonpositive skips select
+// the first bitmap. A failed seek returns without closing the original file.
 RVA(0x000031f0, 0x79)
-void* LoadImageRequest(ImageRequest* request, i16 mode) {
+void* LoadImageBitmap(ImageRequest* request, i16 skip) {
     void* block = NULL;
     FILE* fp = OpenDataFile(request->file, DATA_FILE_IMAGE, request->variant);
     u32 size;
     i32 length;
     if (fp != NULL) {
         length = _filelength(_fileno(fp));
-        fp = SeekBitmap(fp, mode, length, &size);
+        fp = SeekBitmap(fp, skip, length, &size);
         if (fp == NULL) {
             return NULL;
         }
@@ -488,7 +489,7 @@ i32 ReadImageBlockHandle(FILE* file) {
     u16 size;
     i32 handle;
     void* data;
-    fread(&size, 2, 1, file);
+    fread(&size, sizeof(size), 1, file);
     handle = AllocHandle(size);
     data = HandleWritePtr(handle);
     fread(data, 1, size, file);
@@ -505,7 +506,7 @@ i32 ReleaseImageBlockHandle(i32 handle) {
 
 RVA(0x000033f0, 0x41)
 i32 CopySpriteBitmap(SpriteBitmap* image) {
-    i32 size = image->height * image->width * 2 + sizeof(SpriteBitmap);
+    i32 size = image->height * image->width * SPRITE_DATA_UNIT_BYTES + sizeof(SpriteBitmap);
     i32 handle = AllocHandle(size);
     void* copy = HandleWritePtr(handle);
     u16 copySize = size;

@@ -27,7 +27,7 @@ extern i16 g_pendingTalk;
 
 i16 GetFieldBusy(void);
 
-// Drops the cached field image (FreeImageHandle on it).
+// Drops the cached field image (ResetCachedImageHandle on it).
 void ReleaseFieldImage(void);
 
 void SetEncounterPending(void);

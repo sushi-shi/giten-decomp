@@ -20,7 +20,7 @@ void ClearScenePicture(void);
 
 #define LoadRequestedScenePicture(request, mode)                                                   \
     do {                                                                                           \
-        void* imageData = LoadImageRequest(&(request), (mode));                                    \
+        void* imageData = LoadImageBitmap(&(request), (mode));                                     \
         LoadScenePicture(imageData, (request).file);                                               \
         FreeImageFile(imageData);                                                                  \
     } while (0)

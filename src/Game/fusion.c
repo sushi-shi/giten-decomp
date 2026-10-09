@@ -1362,7 +1362,7 @@ void LoadScriptAnimationImage(i16 resource) {
     request.file = resource + 0x3000;
     request.variant = 0;
     request.flags = 2;
-    s_animationImage = LoadImageVariant(&request, &s_animationImageSize);
+    s_animationImage = LoadImageDataWithSize(&request, &s_animationImageSize);
 }
 
 RVA(0x00028810, 0x2a)
@@ -1382,7 +1382,7 @@ void AcquireFusionSelectionMode(void) {
 // Zero-ref: no retail call, jump, or relocated pointer reaches this helper.
 RVA(0x00028860, 0x2a)
 void ReleaseFusionSelectionResources(void) {
-    s_fusionSelectionImage = FreeImageHandle(s_fusionSelectionImage);
+    s_fusionSelectionImage = ResetCachedImageHandle(s_fusionSelectionImage);
     s_fusionSelectionPaletteState = RestorePaletteState(s_fusionSelectionPaletteState, true);
 }
 
