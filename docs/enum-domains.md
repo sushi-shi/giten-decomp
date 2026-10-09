@@ -871,3 +871,28 @@ target/self changes and action results after either damage branch. Both
 resolvers finally return the condition-roll outcome. Combat dispatch ignores
 that return and spends gun rounds afterward; delegated skill resolution
 forwards it. The return does not promise a successful complete attack.
+
+## Exceptional attack roll scales
+
+Both physical exceptional rollers use the same named scalar formula. Square
+the existing moon weight and divide by four before comparing strictly against
+the inclusive zero-through-255 draw. The draw occurs before immune/protected
+resistance checks; either resistance blocks further rolling without restoring
+the consumed draw. The weight spans one through fourteen, so its integer gate
+threshold spans zero through forty-nine. A zero threshold cannot pass.
+
+When mode is zero, scale the attacker's half-intuition-plus-fortune score by
+the inclusive 80..120 draw and double 0.01, then add the signed equipment
+modifier before rounding. Scale the target score by the separate 100..200 draw
+and 0.01 before rounding. Both request zero additional samples. Only a strict
+attacker advantage selects lethal; equality continues to the critical test.
+Nonzero mode skips these two draws, not the outer gate or the critical test.
+
+Critical rolling adds independent inclusive 0..7 and 0..31 draws to attacker
+and target protection-plus-intuition sums. Add the same modifier only to the
+attacker comparison; require strict superiority. On failure store missed and
+return the separate exceptional fallback. On a blocked outer gate return that
+fallback without changing the stored result. These are numerical scales and
+draw bounds, not percentages already normalized by the RNG or finite result
+parameter types. Preserve floating precision, signed native transports, draw
+order, modulo behavior, globals and the two distinct retail function copies.

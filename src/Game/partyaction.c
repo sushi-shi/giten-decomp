@@ -133,6 +133,19 @@ GZ_ENUM_CONST_BEGIN(ExceptionalAttackFallback)
     EXCEPTIONAL_ATTACK_NONE = 0
 GZ_ENUM_CONST_END(ExceptionalAttackFallback)
 
+#define EXCEPTIONAL_ATTACK_PERCENT_TO_FACTOR 0.01
+
+GZ_ENUM_CONST_BEGIN(ExceptionalAttackRollFormula)
+    EXCEPTIONAL_ATTACK_GATE_DIVISOR = 4,
+    EXCEPTIONAL_ATTACK_GATE_ROLL_MAX = 255,
+    EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MIN = 80,
+    EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MAX = 120,
+    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MIN = 100,
+    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MAX = 200,
+    EXCEPTIONAL_ATTACK_CRITICAL_ATTACK_ROLL_MAX = 7,
+    EXCEPTIONAL_ATTACK_CRITICAL_DEFENSE_ROLL_MAX = 31
+GZ_ENUM_CONST_END(ExceptionalAttackRollFormula)
+
 GZ_ENUM_CONST_BEGIN(PhysicalAttackTrainingAward)
     PHYSICAL_ATTACK_TRAINING_POINTS = 1
 GZ_ENUM_CONST_END(PhysicalAttackTrainingAward)
@@ -2014,25 +2027,39 @@ i16 RollExceptionalAttack(
     i32 attack;
     i32 defense;
     double value;
-    if (moonWeight * moonWeight / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
+    if (moonWeight * moonWeight / EXCEPTIONAL_ATTACK_GATE_DIVISOR
+            > RandomUpTo(EXCEPTIONAL_ATTACK_GATE_ROLL_MAX)
+        && resistance != ATTACK_RESIST_IMMUNE && resistance != ATTACK_RESIST_PROTECTED) {
         modifier = GetEquipmentHitModifier(attacker, target);
         if (!mode) {
             value = GetExceptionalAttackLuckScore(attacker);
-            value *= RandomAverage(80, 120, 0);
-            value *= 0.01;
+            value *= RandomAverage(
+                EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MIN,
+                EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MAX,
+                0
+            );
+            value *= EXCEPTIONAL_ATTACK_PERCENT_TO_FACTOR;
             value += modifier;
             attack = RoundToInt(value);
             value = GetExceptionalAttackLuckScore(target);
-            defense = RoundToInt(value * RandomAverage(100, 200, 0) * 0.01);
+            defense = RoundToInt(
+                value
+                * RandomAverage(
+                    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MIN,
+                    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MAX,
+                    0
+                )
+                * EXCEPTIONAL_ATTACK_PERCENT_TO_FACTOR
+            );
             if (attack > defense) {
                 SetActionResult(attacker, BATTLE_ACTION_LETHAL);
                 return BATTLE_ACTION_LETHAL;
             }
         }
         attack = GetExceptionalAttackStatSum(attacker);
-        attack += RandomUpTo(7);
+        attack += RandomUpTo(EXCEPTIONAL_ATTACK_CRITICAL_ATTACK_ROLL_MAX);
         defense = GetExceptionalAttackStatSum(target);
-        defense += RandomUpTo(31);
+        defense += RandomUpTo(EXCEPTIONAL_ATTACK_CRITICAL_DEFENSE_ROLL_MAX);
         if (modifier + attack > defense) {
             SetActionResult(attacker, BATTLE_ACTION_CRITICAL);
             return BATTLE_ACTION_CRITICAL;
@@ -3142,24 +3169,38 @@ i16 RollExceptionalWeaponAttack(
     i32 attack;
     i32 defense;
     double value;
-    if (moonWeight * moonWeight / 4 > RandomUpTo(255) && resistance != 0 && resistance != -6) {
+    if (moonWeight * moonWeight / EXCEPTIONAL_ATTACK_GATE_DIVISOR
+            > RandomUpTo(EXCEPTIONAL_ATTACK_GATE_ROLL_MAX)
+        && resistance != ATTACK_RESIST_IMMUNE && resistance != ATTACK_RESIST_PROTECTED) {
         modifier = GetEquipmentHitModifier(attacker, target);
         if (!mode) {
             value = GetExceptionalAttackLuckScore(attacker);
-            value *= RandomAverage(80, 120, 0);
-            value *= 0.01;
+            value *= RandomAverage(
+                EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MIN,
+                EXCEPTIONAL_ATTACK_LETHAL_ATTACK_ROLL_MAX,
+                0
+            );
+            value *= EXCEPTIONAL_ATTACK_PERCENT_TO_FACTOR;
             value += modifier;
             attack = RoundToInt(value);
             value = GetExceptionalAttackLuckScore(target);
-            defense = RoundToInt(value * RandomAverage(100, 200, 0) * 0.01);
+            defense = RoundToInt(
+                value
+                * RandomAverage(
+                    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MIN,
+                    EXCEPTIONAL_ATTACK_LETHAL_DEFENSE_ROLL_MAX,
+                    0
+                )
+                * EXCEPTIONAL_ATTACK_PERCENT_TO_FACTOR
+            );
             if (attack > defense) {
                 return SetActionResult(attacker, BATTLE_ACTION_LETHAL);
             }
         }
         attack = GetExceptionalAttackStatSum(attacker);
-        attack += RandomUpTo(7);
+        attack += RandomUpTo(EXCEPTIONAL_ATTACK_CRITICAL_ATTACK_ROLL_MAX);
         defense = GetExceptionalAttackStatSum(target);
-        defense += RandomUpTo(31);
+        defense += RandomUpTo(EXCEPTIONAL_ATTACK_CRITICAL_DEFENSE_ROLL_MAX);
         if (modifier + attack > defense) {
             return SetActionResult(attacker, BATTLE_ACTION_CRITICAL);
         }
