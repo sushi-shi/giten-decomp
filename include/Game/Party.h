@@ -34,8 +34,8 @@ GZ_ENUM_FLAGS_BEGIN(RosterMemberFilter, i16)
 GZ_ENUM_FLAGS_END(RosterMemberFilter)
 
 i16 FilterPartyMember(i16 slot, GZ_ENUM_PARAM(RosterMemberFilter, i16) mode);
-i16 DamageParty(i16 percent, b16 skipNewton);
-i16 HealParty(i16 percent);
+i16 DamageParty(i16 amountOrPercent, b16 skipNewton);
+i16 HealParty(i16 amountOrPercent);
 Character* CopyCharacter(Character* src, Character* dst);
 i32 AddMacca(CharacterCore* character, i32 amount);
 // Adds `amount` magnetite to `character`, clamped to 0..9999999.

@@ -285,3 +285,20 @@ conversion. For example, a growth quotient of minus one passes through the
 upper-only cap unchanged and becomes 255 when converted to the returned byte.
 Adding a zero floor or moving the cap after that conversion changes retail
 behavior. Missing roster IDs remain unchecked before the table access.
+
+## Party pool change units
+
+`DamageParty` and `HealParty` accept a native `i16 amountOrPercent`. A
+negative input encodes a flat point amount; a nonnegative input encodes a
+percentage of maximum HP. `ComputePoolMaxPercentAmount` uses the unsigned
+maximum word, signed promoted multiplication/division and a minimum change
+amount of one. Its result stays `i32` without the battle-stat clamp's word
+conversion. Zero-percent and zero-maximum inputs still calculate one point.
+The scale constants in [CharacterPools.h](../include/Game/CharacterPools.h)
+do not establish a minimum current HP or a finite percent input domain.
+
+Both party helpers count eligible processed members, even when saturation
+prevents an HP change. They call `ApplyEmptyPools` after each processed member;
+damage alone supports Newton exclusion. Preserve the actor reward caller's
+native ID-word argument to `HealParty`: the function interprets that word
+through this amount/percent protocol, without a replacement reward value.

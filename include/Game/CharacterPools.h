@@ -14,6 +14,11 @@ GZ_ENUM_FLAGS_BEGIN(CharacterPoolMask, u8)
 GZ_ENUM_END(CharacterPoolMask);
 // clang-format on
 
+GZ_ENUM_CONST_BEGIN(PoolPercentAmountScale)
+    POOL_PERCENT_AMOUNT_BASE = 100,
+    POOL_PERCENT_AMOUNT_MIN = 1
+GZ_ENUM_CONST_END(PoolPercentAmountScale)
+
 typedef struct CharacterPools {
     CurMax hp;
     CurMax mp;

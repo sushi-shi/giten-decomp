@@ -2185,18 +2185,15 @@ i16 TickPartyConditions(void) {
     return recovered;
 }
 
-static __inline i32 PoolPercentAmount(const CurMax* pool, i16 percent) {
-    i32 amount = pool->max * percent / 100;
-    amount = max(1, amount);
+static __inline i32 ComputePoolMaxPercentAmount(const CurMax* pool, i16 percent) {
+    i32 amount = pool->max * percent / POOL_PERCENT_AMOUNT_BASE;
+    amount = max(POOL_PERCENT_AMOUNT_MIN, amount);
     return amount;
 }
 
-// Takes `percent` of each living member's maximum HP (at least 1; a negative
-// `percent` takes that many points), then applies what an empty pool brings.
-// With `skipNewton`, Newton is spared. Returns how many were hit.
 RVA(0x0003f9f0, 0xa1)
-i16 DamageParty(i16 percent, b16 skipNewton) {
-    i16 hit = 0;
+i16 DamageParty(i16 amountOrPercent, b16 skipNewton) {
+    i16 affected = 0;
     i16 i;
     i32 amount;
     CharacterCore* character;
@@ -2206,41 +2203,41 @@ i16 DamageParty(i16 percent, b16 skipNewton) {
             if (skipNewton && character->id == HUMAN_NEWTON) {
                 continue;
             }
-            if (percent < 0) {
-                ChangePool(GetCharacterHpPool(character), percent);
+            if (amountOrPercent < 0) {
+                ChangePool(GetCharacterHpPool(character), amountOrPercent);
             } else {
-                amount = PoolPercentAmount(GetCharacterHpPool(character), percent);
+                amount =
+                    ComputePoolMaxPercentAmount(GetCharacterHpPool(character), amountOrPercent);
                 ChangePool(GetCharacterHpPool(character), -amount);
             }
             ApplyEmptyPools(character);
-            hit++;
+            affected++;
         }
     }
-    return hit;
+    return affected;
 }
 
-// Restores `percent` of each living member's maximum HP (at least 1; a
-// negative `percent` restores that many points). Returns how many were healed.
 RVA(0x0003faa0, 0x90)
-i16 HealParty(i16 percent) {
-    i16 healed = 0;
+i16 HealParty(i16 amountOrPercent) {
+    i16 affected = 0;
     i16 i;
     i32 amount;
     CharacterCore* character;
     for (i = 0; i < PARTY_SIZE; i++) {
         character = GetPartyCharacter(i);
         if (character && !GetFatalCondition(GetCharacterConditions(character))) {
-            if (percent < 0) {
-                ChangePool(GetCharacterHpPool(character), -percent);
+            if (amountOrPercent < 0) {
+                ChangePool(GetCharacterHpPool(character), -amountOrPercent);
             } else {
-                amount = PoolPercentAmount(GetCharacterHpPool(character), percent);
+                amount =
+                    ComputePoolMaxPercentAmount(GetCharacterHpPool(character), amountOrPercent);
                 ChangePool(GetCharacterHpPool(character), amount);
             }
             ApplyEmptyPools(character);
-            healed++;
+            affected++;
         }
     }
-    return healed;
+    return affected;
 }
 
 // Ends a battle for every roster member: clears its battle conditions and
