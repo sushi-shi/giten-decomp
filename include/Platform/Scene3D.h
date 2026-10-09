@@ -57,8 +57,6 @@ extern D3DMATRIX g_projectionMatrix;
 // The screen rectangle of the layer being dragged (HandleInput).
 extern RECT g_dragRect;
 
-// @identity-TODO: the colour StartScreenFade (0x449d60) fades through; owned
-// by that TU.
 extern D3DCOLOR g_fadeColor;
 
 void DrawDragOutline(void);

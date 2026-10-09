@@ -1239,13 +1239,10 @@ DATA(0x0008f5c8)
 i32 g_hotspotObject;
 
 DATA(0x0008f614)
-static i16 s_fadeSteps;
+static i16 s_fadeFramesPerAlphaStep;
 
-// Starts a fade of `steps` frames per alpha step: odd modes fade in from
-// opaque, even modes out to opaque; modes above 4 fade through white. Ignored
-// while a fade runs or, for fades out, while the screen is already covered.
 RVA(0x00049d60, 0x6a)
-void StartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 steps) {
+void StartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 framesPerAlphaStep) {
     if (g_fadeMode != SCREEN_FADE_NONE) {
         return;
     }
@@ -1253,13 +1250,23 @@ void StartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 steps) {
         return;
     }
     g_fadeMode = mode;
-    s_fadeSteps = steps;
-    s_fadeCountdown = steps;
-    s_fadeAlpha = IsScreenFadeIn(mode) ? 0xff : 0;
-    if (mode > 4) {
-        g_fadeColor = RGBA_MAKE(0xff, 0xff, 0xff, s_fadeAlpha);
+    s_fadeFramesPerAlphaStep = framesPerAlphaStep;
+    s_fadeCountdown = framesPerAlphaStep;
+    s_fadeAlpha = IsScreenFadeIn(mode) ? SCREEN_FADE_OPAQUE_ALPHA : SCREEN_FADE_TRANSPARENT_ALPHA;
+    if (mode > SCREEN_FADE_WHITE_MODE_THRESHOLD) {
+        g_fadeColor = RGBA_MAKE(
+            SCREEN_FADE_WHITE_COMPONENT,
+            SCREEN_FADE_WHITE_COMPONENT,
+            SCREEN_FADE_WHITE_COMPONENT,
+            s_fadeAlpha
+        );
     } else {
-        g_fadeColor = RGBA_MAKE(0, 0, 0, s_fadeAlpha);
+        g_fadeColor = RGBA_MAKE(
+            SCREEN_FADE_BLACK_COMPONENT,
+            SCREEN_FADE_BLACK_COMPONENT,
+            SCREEN_FADE_BLACK_COMPONENT,
+            s_fadeAlpha
+        );
     }
 }
 
@@ -1270,7 +1277,6 @@ void StartScreenFade(GZ_ENUM_PARAM(ScreenFadeMode, i16) mode, i16 steps) {
         g_fadeColor = RGBA_SETALPHA(color, (value));                                               \
     } while (0)
 
-// Advances the running fade by one frame.
 // @early-stop register residue: ecx/edx swap for the zero and the step
 // reload, and the colour's or-operands in the other order; the CFG, every
 // store and the `sub 17` step match.
@@ -1283,24 +1289,24 @@ void StepScreenFade(void) {
         return;
     }
     s_screenCovered = false;
-    s_fadeCountdown = s_fadeSteps;
+    s_fadeCountdown = s_fadeFramesPerAlphaStep;
     if (IsScreenFadeIn(g_fadeMode)) {
-        if (s_fadeAlpha <= 0) {
+        if (s_fadeAlpha <= SCREEN_FADE_TRANSPARENT_ALPHA) {
             g_fadeMode = SCREEN_FADE_NONE;
             return;
         }
-        s_fadeAlpha -= 17;
+        s_fadeAlpha -= SCREEN_FADE_ALPHA_STEP;
     } else {
-        if (s_fadeAlpha >= 0xff) {
+        if (s_fadeAlpha >= SCREEN_FADE_OPAQUE_ALPHA) {
             g_fadeMode = SCREEN_FADE_NONE;
             s_screenCovered = true;
-            SetScreenFadeAlpha(0xff);
+            SetScreenFadeAlpha(SCREEN_FADE_OPAQUE_ALPHA);
             if (g_renderMode == RENDER_MODE_VIEW && g_scenePicture.visible) {
                 ClearScenePicture();
             }
             return;
         }
-        s_fadeAlpha += 17;
+        s_fadeAlpha += SCREEN_FADE_ALPHA_STEP;
     }
     SetScreenFadeAlpha(s_fadeAlpha);
 }
@@ -1310,8 +1316,6 @@ GZ_ENUM_RETURN(ScreenFadeMode, i16) GetScreenFade(void) {
     return g_fadeMode;
 }
 
-// Runs frames until the fade ends, then clears the input and the render
-// target.
 RVA(0x00049ea0, 0x57)
 void FinishScreenFade(void) {
     while (g_fadeMode != SCREEN_FADE_NONE) {

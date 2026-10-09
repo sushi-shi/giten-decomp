@@ -639,6 +639,42 @@ early automatic-hit/protection exits. The skill callers use both true and
 false `sameSide` values; item callers currently use false. The shared scalar
 group introduces no new parameter enum or record identity.
 
+## Screen fade timing and raw modes
+
+`ScreenFadeMode` names the canonical idle, black reveal/cover and white
+reveal/cover codes. Its platform parameters, return value and storage remain
+signed words. Direction comes from bit zero; white RGB comes from the signed
+comparison against `SCREEN_FADE_WHITE_MODE_THRESHOLD`. Neither test validates
+the raw mode. In particular, negative odd modes reveal through black, and
+zero can update timing and color while leaving the fade idle. The game wait
+consumer accepts modes at or below zero as finished, while platform stepping
+and blocking completion test equality with zero. Preserve that difference.
+
+`framesPerAlphaStep` counts calls to the fade step, which `RenderFrame` makes
+only when DirectX is ready and the application is active. Drawing can be
+skipped while this countdown still advances. It is not a wall-clock duration
+or a total fade-frame count. Each timer expiry checks the alpha endpoint
+before applying `SCREEN_FADE_ALPHA_STEP`; with a positive interval, fifteen
+changes reach the endpoint and a sixteenth expiry completes the fade.
+Preserve the signed word countdown and unchecked zero/negative interval
+behavior. The script direction commands alone enforce their minimum interval.
+
+The alpha endpoints and increment belong to `ScreenFadeAlphaFormula`; the
+RGB components and signed mode threshold belong to `ScreenFadeColorSelection`.
+Equal alpha and RGB values do not establish one domain. The direction macro's
+one is a bit mask, not reuse of the black reveal mode. `SetScreenFadeAlpha`
+preserves RGB through the SDK packing macro and evaluates its argument twice;
+do not replace it with a single-evaluation helper or add a clamp.
+
+`OpFadeOutAndClear` consumes both script operands even though it discards their
+values, requests the fixed clear-command interval, and calls `FinishScreenFade`
+even if the request was ignored. Completion pumps frames until the raw mode
+is zero, then clears covered state, polls input, clears clicks, resets stored
+mouse buttons/coordinates and clears the render target. It does not guarantee
+progress while inactive or clear all keyboard state. The command's exact
+Hatsudai cell condition for resetting party/text sprites remains a deferred
+identity; its purpose does not justify naming it as a new-game location.
+
 ## Item hit and action-result boundaries
 
 `RollItemHit` computes resistance and the hit decision; it does not compute

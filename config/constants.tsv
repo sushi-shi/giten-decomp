@@ -1,3 +1,9 @@
+src/Platform/winmain.cpp	StepScreenFade	0	trivial-function-literal	0 equality s_fadeCountdown	The native signed-word countdown expires only when its predecrement result equals zero. Preserve this timer sentinel, reload order and wrap behavior for unchecked zero or negative intervals; it is not an alpha endpoint or input validation.
+src/Platform/winmain.cpp	FinishScreenFade	0	call-argument	SetMouseState(*argument 2	Reset the stored mouse x coordinate after waiting, polling input and clearing clicks. Preserve native call order and zero coordinate; no alpha, fade mode or universal screen-origin domain is established.
+src/Platform/winmain.cpp	FinishScreenFade	0	call-argument	SetMouseState(*argument 3	Reset the stored mouse y coordinate together with mouse buttons and x. Preserve native zero coordinate and full-target clear afterward; this does not claim keyboard or all input state is cleared.
+src/Script/scriptvars.c	OpFadeOutAndClear	8	comparison-or-bound	operator == level	@identity-TODO: Native Hatsudai level 8 at x 2, y 1 in scene render mode selects a party/text sprite reset after the blocking fade and target clear. The special cell purpose is unproven; inspect startup/map scripts or an independently matched PC-98 path before naming that tuple. Preserve the exact comparisons.
+src/Script/scriptvars.c	OpFadeOutAndClear	2	comparison-or-bound	operator == x	@identity-TODO: Native Hatsudai level 8 at x 2, y 1 in scene render mode selects a party/text sprite reset after the blocking fade and target clear. The special cell purpose is unproven; inspect startup/map scripts or an independently matched PC-98 path before naming that tuple. Preserve the exact comparisons.
+src/Script/scriptvars.c	OpFadeOutAndClear	1	trivial-function-literal	1 equality y	@identity-TODO: Native Hatsudai level 8 at x 2, y 1 in scene render mode selects a party/text sprite reset after the blocking fade and target clear. The special cell purpose is unproven; inspect startup/map scripts or an independently matched PC-98 path before naming that tuple. Preserve the exact comparisons.
 src/Game/statestack.c	SetSceneCell	0	trivial-function-literal	0 for-init	Start the native word cursor at byte zero and copy the complete fixed scene-cell record in increasing byte order. Keep this structural starting position and the original byte loop; it is not a script ID, cell kind or absent scene.
 src/Game/statestack.c	GetSceneCell	0	trivial-function-literal	0 for-init	Start the native word cursor at byte zero and copy the complete fixed scene-cell record in increasing byte order. Keep this structural starting position and the original byte loop; it is not a script ID, cell kind or absent scene.
 src/Game/treasurebox.c	PrepareNearbyWorldMapEvent	0	trivial-function-literal	0 for-init	Start the native signed-word event record index at the first record. Preserve table order, x-only termination and unchecked record traversal; zero is not a marked state, script entry or block/layer ID.
@@ -661,7 +667,6 @@ src/Platform/winmain.cpp	DrawSceneSprites	*	*	*	rendering: screen and world geom
 src/Platform/winmain.cpp	DrawScreenFade	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	DrawSprites	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	DrawStairs	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
-src/Platform/winmain.cpp	FinishScreenFade	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	GetWallCode	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	RenderBlankMode	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	RenderEnemy	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
@@ -680,8 +685,6 @@ src/Platform/winmain.cpp	ResetCamera	*	*	*	rendering: screen and world geometry,
 src/Platform/winmain.cpp	RestoreTextures	0	*	*	Zero starts each texture traversal counter and addresses the first enemy texture row; layer, frame and object-slot extents use their owner constants.
 src/Platform/winmain.cpp	RotateByDirection	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	ShadeMesh	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
-src/Platform/winmain.cpp	StartScreenFade	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
-src/Platform/winmain.cpp	StepScreenFade	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	TurnAroundStep	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	TurnLeftStep	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
 src/Platform/winmain.cpp	TurnRightStep	*	*	*	rendering: screen and world geometry, texture coordinates, colours, cell-word wall nibbles and blit parameters
@@ -949,7 +952,6 @@ src/Game/fieldscreen.c	GetLayerFrame	0	*	*	no frame
 src/Game/fieldscreen.c	InitWorldPanel	0x118	*	*	@identity-TODO: menu image 0x118
 src/Game/fieldview.c	*	*	*	*	the 3D view's geometry: the 4-row x 7-column cell grid around the party (column 3 ahead), the perspective wall slots 1..16 and their left/right wedges and edges, flood-fill steps, 2-bit directions and 4-bit wall nibbles per side of a cell word
 src/Script/scriptvars.c	OpRefreshFieldScreen	*	*	*	@identity-TODO: the refresh option bit 0x10, FieldScreenNop's 7 and the info bar's layout 1
-src/Script/scriptvars.c	OpFadeOutAndClear	*	*	*	@identity-TODO: the fade speed 1; the new game's start cell (level 8, 2, 1) and render mode 2 it tests
 src/Script/scriptvars.c	OpDrawImage	*	call-argument	*	@identity-TODO: the image's plane 0, its (40, 112) origin and flag 1
 src/Script/scriptvars.c	Op*ScreenCells	*	*	*	PC-98 screen cells: 8-pixel cells on the 80 x 400 byte screen, 8 rows each, a 4-bit colour
 src/Script/scriptvars.c	OpEnableBackground	7	*	*	@identity-TODO: scene flags 7

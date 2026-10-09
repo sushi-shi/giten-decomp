@@ -559,13 +559,9 @@ b16 OpPlaceSprite(i16 variant);
 RVA_DECL(0x0003a350)
 b16 OpHideSprite(void);
 
-// @identity-TODO: Fade direction of 0x49d60 modes 1/5 vs 2/6 is inferred only from
-// OpFadeOutAndClear (mode 2 then colour-fill); the fade renderer would confirm.
 RVA_DECL(0x0003a370)
 void OpFadeIn(void);
 
-// @identity-TODO: Fade direction of 0x49d60 modes 2/6 is inferred only from OpFadeOutAndClear;
-// the fade renderer would confirm.
 RVA_DECL(0x0003a3b0)
 void OpFadeOut(void);
 

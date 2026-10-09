@@ -69,6 +69,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(ScriptFadeTiming)
+    SCRIPT_FADE_MIN_FRAMES_PER_ALPHA_STEP = 1,
+    SCRIPT_FADE_CLEAR_FRAMES_PER_ALPHA_STEP = 1
+GZ_ENUM_CONST_END(ScriptFadeTiming)
+
 #define SCRIPT_MESSAGE_HOOK_NONE (-1)
 #define SCRIPT_MESSAGE_HOOK_DISABLE_BYTE 0xff
 
@@ -699,25 +704,25 @@ b16 OpHideSprite(void) {
 
 RVA(0x0003a370, 0x36)
 void OpFadeIn(void) {
-    i16 variant = ReadScriptValue();
-    i16 steps = ReadScriptValue();
-    steps = max(1, steps);
-    if (!variant) {
-        StartScreenFade(SCREEN_FADE_FROM_BLACK, steps);
+    i16 whiteVariant = ReadScriptValue();
+    i16 framesPerAlphaStep = ReadScriptValue();
+    framesPerAlphaStep = max(SCRIPT_FADE_MIN_FRAMES_PER_ALPHA_STEP, framesPerAlphaStep);
+    if (!whiteVariant) {
+        StartScreenFade(SCREEN_FADE_FROM_BLACK, framesPerAlphaStep);
     } else {
-        StartScreenFade(SCREEN_FADE_FROM_WHITE, steps);
+        StartScreenFade(SCREEN_FADE_FROM_WHITE, framesPerAlphaStep);
     }
 }
 
 RVA(0x0003a3b0, 0x36)
 void OpFadeOut(void) {
-    i16 variant = ReadScriptValue();
-    i16 steps = ReadScriptValue();
-    steps = max(1, steps);
-    if (!variant) {
-        StartScreenFade(SCREEN_FADE_TO_BLACK, steps);
+    i16 whiteVariant = ReadScriptValue();
+    i16 framesPerAlphaStep = ReadScriptValue();
+    framesPerAlphaStep = max(SCRIPT_FADE_MIN_FRAMES_PER_ALPHA_STEP, framesPerAlphaStep);
+    if (!whiteVariant) {
+        StartScreenFade(SCREEN_FADE_TO_BLACK, framesPerAlphaStep);
     } else {
-        StartScreenFade(SCREEN_FADE_TO_WHITE, steps);
+        StartScreenFade(SCREEN_FADE_TO_WHITE, framesPerAlphaStep);
     }
 }
 
@@ -739,7 +744,7 @@ RVA(0x0003a440, 0x57)
 void OpFadeOutAndClear(void) {
     ReadScriptValue();
     ReadScriptValue();
-    StartScreenFade(SCREEN_FADE_TO_BLACK, 1);
+    StartScreenFade(SCREEN_FADE_TO_BLACK, SCRIPT_FADE_CLEAR_FRAMES_PER_ALPHA_STEP);
     FinishScreenFade();
     if (g_party.field.pos.area == MAP_AREA_HATSUDAI && g_party.field.pos.level == 8
         && g_party.field.pos.x == 2 && g_party.field.pos.y == 1
