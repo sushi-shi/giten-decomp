@@ -1587,7 +1587,7 @@ i16 UseObjectSkill(FieldObject* object, i16 skill) {
     b16 picked;
     GZ_ENUM_LOCAL(SkillKind, i16) kind;
     picked = false;
-    if (CanUseSkill(skill, &object->actor.core) <= 0) {
+    if (CheckSkillAvailability(skill, &object->actor.core) <= 0) {
         return -1;
     }
     kind = GetSkillKind(skill);

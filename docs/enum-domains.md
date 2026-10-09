@@ -1488,3 +1488,38 @@ signed ID, and exhaustion returns `SKILL_ID_NONE`. Negative starting IDs remain
 unchecked and use the header getter's Agi fallback during the search; no clamp
 or selector validation is added. The skill-rank builder passes the character's
 three affiliations and level in both its counting and filling passes.
+
+## Skill affordability and composed availability
+
+`GetSkillCostMargin` evaluates the signed cost without spending anything.
+Negative costs select HP; nonnegative costs, including zero, select MP. An
+empty selected pool returns minus one before checking whole-pool codes. For
+a nonempty pool, whole-HP and whole-MP codes return zero. Ordinary HP returns
+current HP minus the negated cost minus one, reserving one point; ordinary MP
+returns current MP minus cost. The result is an affordability margin rather
+than the pool value that payment would leave. Native signed word loads and
+result truncation remain unchanged, and arbitrary word costs are not validated.
+`CannotPaySkill` tests this margin for negativity and returns a native dword
+Boolean. Actual payment remains the separate `PaySkillCost` operation.
+
+`CheckSkillArea` grants all skills except Traesto, Traport and Trafuri without
+reading area flags. For those three, any nonzero field marker returns zero
+first. Otherwise `AREA_SKILL_TRAVEL_ALLOWED` selects bit zero in the current
+area's byte and maps it to allowed one or forbidden minus one. Other flag bits
+are ignored; the area index and allocation remain unchecked.
+
+`CheckSkillAvailability` checks mode permission first, then cost margin,
+then forwards the area verdict. Its separate `SkillAvailability` domain keeps
+the composed meanings explicit: minus one forbids use by mode or area, zero
+blocks use through affordability or the field marker, and one allows use.
+Zero does not uniquely identify a resource failure. The numeric forwarding
+from `SkillAreaAvailability` is intentional at this native word boundary.
+Consumers require a positive/allowed result; neither negative nor zero means
+usable. The MAGIC and EXTRA command formatters retain calls whose results
+the original code discards.
+
+`CountUsableMemberSkills` retains a word Boolean `checkCostAndArea`: any nonzero
+value uses the composed check, while zero checks only mode permission through
+the shared skill view. It counts matching list entries rather than unique
+skills, performs no payment, and does not include the separate condition or
+character-lock checks. The party picker requests the composed check.

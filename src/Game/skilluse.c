@@ -1162,7 +1162,7 @@ void SetActionOutcome(GZ_ENUM_PARAM(ActionOutcome, i16) outcome) {
 // Nonzero when `character` cannot pay the skill's HP or MP cost.
 RVA(0x0002c2c0, 0x22)
 b32 CannotPaySkill(CharacterCore* character, SkillParameters* skill) {
-    return HpMpLeftAfterCost(GetSkillParameterCost(skill), character) < 0;
+    return GetSkillCostMargin(GetSkillParameterCost(skill), character) < 0;
 }
 
 // @dead-code
@@ -1335,12 +1335,13 @@ void MemberSkillMenuHandler(MenuBox* menu, i16 index, GZ_ENUM_PARAM(MenuEvent, i
 }
 
 RVA(0x0002c6c0, 0x7b)
-i16 CountUsableMemberSkills(CharacterCore* character, i16 checkCost) {
+i16 CountUsableMemberSkills(CharacterCore* character, b16 checkCostAndArea) {
     i16 index;
     i16 count = 0;
     for (index = 0; index < GetWordCount(GetCharacterSkills(character)); index++) {
-        if (checkCost) {
-            if (CanUseSkill(GetWord(GetCharacterSkills(character), index), character) < 1) {
+        if (checkCostAndArea) {
+            if (CheckSkillAvailability(GetWord(GetCharacterSkills(character), index), character)
+                < SKILL_AVAILABILITY_ALLOWED) {
                 continue;
             }
         } else {

@@ -38,6 +38,15 @@ GZ_ENUM_BEGIN_SPLIT(SkillAreaAvailability, i16)
 GZ_ENUM_END_SPLIT(SkillAreaAvailability);
 // clang-format on
 
+// Zero includes either insufficient resources or a marked field.
+// clang-format off
+GZ_ENUM_BEGIN_SPLIT(SkillAvailability, i16)
+    SKILL_AVAILABILITY_FORBIDDEN = -1,
+    SKILL_AVAILABILITY_BLOCKED = 0,
+    SKILL_AVAILABILITY_ALLOWED = 1
+GZ_ENUM_END_SPLIT(SkillAvailability);
+// clang-format on
+
 // The low six bits of a skill record's first byte select its effect family.
 // clang-format off
 GZ_ENUM_BEGIN_SPLIT(SkillKind, u8)
@@ -75,7 +84,7 @@ typedef struct SkillParameters {
     };
     GZ_ENUM_STORAGE(SkillFamily, u8) family;
     u8 level; // FindSkill takes skills up to a given level
-    i8 cost;  // negative: HP, positive: MP (see HpMpLeftAfterCost)
+    i8 cost;  // negative: HP, positive: MP (see GetSkillCostMargin)
     GZ_ENUM_STORAGE(SkillUseModes, u8) usable;
     GZ_ENUM_STORAGE(TargetArea, u8) targetArea;
     GZ_ENUM_STORAGE(TargetFlags, u8) targetFlags;
@@ -163,11 +172,12 @@ void CacheSkill(i16 id, i16 value);
 i32 WearSkillValue(i16 value);
 void ResetRecordCache(void);
 i16 GetRecordValue(void);
-i16 HpMpLeftAfterCost(i16 cost, struct CharacterCore* character);
+i16 GetSkillCostMargin(i16 cost, struct CharacterCore* character);
 SkillView* GetSkillView(i16 id);
 void LoadSkillTables(void);
 GZ_ENUM_RETURN(SkillAreaAvailability, i16) CheckSkillArea(i16 id);
-i16 CanUseSkill(i16 id, struct CharacterCore* character);
+GZ_ENUM_RETURN(SkillAvailability, i16)
+CheckSkillAvailability(i16 id, struct CharacterCore* character);
 GZ_ENUM_RETURN(SkillKind, i32) GetSkillKind(i16 id);
 GZ_ENUM_RETURN(AttackMode, u16) GetSkillMode(i16 id);
 GZ_ENUM_RETURN(SkillFamily, u16) GetSkillFamily(i16 id);

@@ -17,7 +17,7 @@
 // The member (negative id: party slot -1 - id) or field object `id` stands
 // for; NULL for an object that is gone.
 CharacterCore* GetCombatant(i16 id);
-i16 CountUsableMemberSkills(CharacterCore* character, i16 checkCost);
+i16 CountUsableMemberSkills(CharacterCore* character, b16 checkCostAndArea);
 
 // Makes field object `object` flash when `change` is not 0; 1 when it did.
 b16 FlashHitObject(i16 object, i32 change);

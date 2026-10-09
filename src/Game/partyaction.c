@@ -825,7 +825,7 @@ b16 FormatMagicCommand(CharacterCore* actor) {
     }
     for (index = 0; index < GetWordCount(GetCharacterSkills(actor)); index++) {
         if (GetSkillCost(GetWord(GetCharacterSkills(actor), index)) >= 0) {
-            CanUseSkill(GetWord(GetCharacterSkills(actor), index), actor);
+            CheckSkillAvailability(GetWord(GetCharacterSkills(actor), index), actor);
         }
     }
     return true;
@@ -858,7 +858,7 @@ b16 FormatExtraCommand(CharacterCore* actor) {
     }
     for (index = 0; index < GetWordCount(GetCharacterSkills(actor)); index++) {
         if (GetSkillCost(GetWord(GetCharacterSkills(actor), index)) <= 0) {
-            CanUseSkill(GetWord(GetCharacterSkills(actor), index), actor);
+            CheckSkillAvailability(GetWord(GetCharacterSkills(actor), index), actor);
         }
     }
     return false;

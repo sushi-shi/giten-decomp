@@ -24,6 +24,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(AreaSkillPermissionMask)
+    AREA_SKILL_TRAVEL_ALLOWED = 1
+GZ_ENUM_CONST_END(AreaSkillPermissionMask)
+
 GZ_ENUM_CONST_BEGIN(WordListScratchExtent)
     WORD_LIST_SCRATCH_COUNT = 64
 GZ_ENUM_CONST_END(WordListScratchExtent)
@@ -502,14 +506,13 @@ GZ_ENUM_RETURN(SkillAreaAvailability, i16) CheckSkillArea(i16 id) {
     if (GetFieldMarker()) {
         return SKILL_AREA_FIELD_MARKED;
     }
-    return (s_areaSkillFlags[g_party.field.pos.area] & 1) * 2 - 1;
+    return (s_areaSkillFlags[g_party.field.pos.area] & AREA_SKILL_TRAVEL_ALLOWED) * 2 - 1;
 }
 
-// A record's signed cost byte: negative costs HP (which must not reach 0),
-// positive costs MP; -128 and 127 spend the whole pool. Returns what would be left
-// (negative: not affordable), or -1 with the pool already empty.
+// Ordinary HP costs reserve one point; whole-pool codes return zero when nonempty.
+// Native signed word arithmetic and truncation are retained.
 RVA(0x0002e5d0, 0x51)
-i16 HpMpLeftAfterCost(i16 cost, CharacterCore* character) {
+i16 GetSkillCostMargin(i16 cost, CharacterCore* character) {
     i16 pool;
     if (cost < 0) {
         cost = -cost;
@@ -535,12 +538,13 @@ i16 HpMpLeftAfterCost(i16 cost, CharacterCore* character) {
 // -1 when the skill does not work in this mode, 0 when `character` cannot pay
 // its cost, else CheckSkillArea's verdict.
 RVA(0x0002e630, 0x53)
-i16 CanUseSkill(i16 id, CharacterCore* character) {
+GZ_ENUM_RETURN(SkillAvailability, i16)
+CheckSkillAvailability(i16 id, CharacterCore* character) {
     if (CheckSkillUseModes(GetSkillUseModes(GetSkillHeader(id))) < 0) {
-        return -1;
+        return SKILL_AVAILABILITY_FORBIDDEN;
     }
-    if (HpMpLeftAfterCost(GetSkillCost(id), character) < 0) {
-        return 0;
+    if (GetSkillCostMargin(GetSkillCost(id), character) < 0) {
+        return SKILL_AVAILABILITY_BLOCKED;
     }
     return CheckSkillArea(id);
 }

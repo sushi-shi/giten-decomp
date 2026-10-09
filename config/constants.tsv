@@ -908,9 +908,8 @@ src/Script/recordcache.c	RemoveLowestAffiliatedSkill	*	*	*	the lowest level star
 src/Script/recordcache.c	FindSkillAffiliation	*	*	*	a skill's three affiliation codes; -1 when none matches
 src/Script/recordcache.c	HighestAffiliatedSkillLevel	-1	*	*	below any level before a skill is found
 src/Script/recordcache.c	BuildLearnableSkillRanks	*	*	*	skill ids from 1; -1 ends the list; no learnable skills (0); rank 0
-src/Script/recordcache.c	CheckSkillArea	*	*	*	the area flag's bit 0 is converted arithmetically to the named allowed/forbidden results
-src/Script/recordcache.c	HpMpLeftAfterCost	*	*	*	-1 with the pool already empty, else what is left (0 when spent)
-src/Script/recordcache.c	CanUseSkill	*	*	*	-1 when unusable, else 0
+src/Script/recordcache.c	CheckSkillArea	*	*	*	travel permission mask maps bit 0 arithmetically with a two-way signed verdict bias; other area bits are ignored
+src/Script/recordcache.c	GetSkillCostMargin	*	*	*	signed native word affordability margin: empty pool -1, whole-pool code 0, ordinary HP current minus cost minus one and MP current minus cost; comparisons, reservation and zero are structural
 src/Game/worldtravel.c	StepWorldMapTravel	*	*	*	@identity-TODO: history index 1 and the no-step result 0
 src/Game/worldtravel.c	GetWorldTravelLateralDelta	0	*	*	no lateral offset
 src/Game/worldtravel.c	MarkReachableWorldTravelCells	1	call-argument	*	the neighbouring rows (row + 1, row - 1)
@@ -1027,7 +1026,6 @@ src/Game/skilluse.c	*BattleTall*	*	*	*	@identity-TODO: unidentified tally slots;
 src/Game/skilluse.c	ShowKnockoutMessage	*	*	*	@identity-TODO: battle-message script 221 (0xdd), entries 79 and 80; the knockout sentinel 0x7fff
 src/Game/skilluse.c	OpenMemberSkillMenu	0x1e	*	*	@identity-TODO: menu flags 0x1e
 src/Game/skilluse.c	MemberSkillMenuHandler	*	*	*	an empty skill word; the usable and blocked tests (1)
-src/Game/skilluse.c	CountUsableMemberSkills	1	*	*	usable skills (at least 1)
 src/Game/skilluse.c	CollectTargets	*	*	*	@identity-TODO: distinct meanings of target areas 1, 3..5, 6..7 and 17 beyond their shared geometry (6..7 use the visible grid)
 src/Game/skilluse.c	CollectTargetsAtCell	*	*	*	@identity-TODO: the target list buffer; the skill's packed target-count byte now has named nibble modes
 src/Game/skilluse.c	Add*TargetsAtCell	*	*	*	@identity-TODO: FindObjectAt's filters (0 or 1), no object (-1), party combatant ids -1..-6, the related flag 0
