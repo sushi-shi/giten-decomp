@@ -59,8 +59,8 @@ i16 IsConditionResisted(CharacterCore* target, i16 code);
 b16 ItemResistsCondition(i16 item, GZ_ENUM_PARAM(ConditionId, i16) condition);
 
 // Rolls whether the item attack hits, recording resistance and action result.
-b16 ResolveItemAttack(CharacterCore* user, CharacterCore* target, i16 sameSide);
-i32 ComputeItemDamage(CharacterCore* attacker, CharacterCore* target, i16 hit);
+b16 RollItemHit(CharacterCore* user, CharacterCore* target, b16 sameSide);
+i32 ComputeItemDamage(CharacterCore* attacker, CharacterCore* target, b16 hit);
 b16 RollItemCondition(
     CharacterCore* attacker,
     CharacterCore* target,
@@ -68,7 +68,6 @@ b16 RollItemCondition(
     i16 condition
 );
 
-// Resolves an attack item's damage and returns whether it inflicted a condition.
 b16 RunItemAttack(CharacterCore* user, CharacterCore* target);
 
 // The equipment's per-element damage ratios: ApplyItemDamageRatio scales a

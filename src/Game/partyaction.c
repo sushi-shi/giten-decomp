@@ -3346,7 +3346,7 @@ b16 ResolveSkillAttack(CharacterCore* attacker, CharacterCore* target) {
 }
 
 RVA(0x0000b0f0, 0x22c)
-b16 ResolveItemAttack(CharacterCore* attacker, CharacterCore* target, i16 sameSide) {
+b16 RollItemHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
     i16 attribute;
     i32 accuracy;
     i32 defense;
@@ -3356,12 +3356,12 @@ b16 ResolveItemAttack(CharacterCore* attacker, CharacterCore* target, i16 sameSi
     g_attackResistance =
         GetItemResistance(target, attacker->pickTarget, true, sameSide, &attribute);
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
-    if (g_attackResistance == -6) {
-        SetResistanceResult(attacker, -6, BATTLE_ACTION_PROTECTED);
+    if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
+        SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);
         return false;
     }
     SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
-    if (g_attackResistance <= -4) {
+    if (g_attackResistance <= ATTACK_RESIST_REFLECT) {
         return true;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
@@ -3401,7 +3401,7 @@ b16 ResolveItemAttack(CharacterCore* attacker, CharacterCore* target, i16 sameSi
 }
 
 RVA(0x0000b320, 0x1a7)
-i32 ComputeItemDamage(CharacterCore* attacker, CharacterCore* target, i16 hit) {
+i32 ComputeItemDamage(CharacterCore* attacker, CharacterCore* target, b16 hit) {
     i16 power;
     i16 defense;
     double amount;
@@ -3488,16 +3488,16 @@ b16 RollItemCondition(
 
 RVA(0x0000b620, 0xaa)
 b16 RunItemAttack(CharacterCore* attacker, CharacterCore* target) {
-    i16 hit;
+    b16 hit;
     i32 damage;
-    hit = ResolveItemAttack(attacker, target, 0);
+    hit = RollItemHit(attacker, target, false);
     if (hit) {
         AddTrainingPoints(attacker, BATTLE_GROUP_MAGIC, 3);
     }
     damage = ComputeItemDamage(attacker, target, hit);
     if (hit && !damage) {
-        g_actionResult = 0;
-        hit = 0;
+        g_actionResult = BATTLE_ACTION_MISSED;
+        hit = false;
     }
     attacker->resultFlag = hit;
     attacker->result = g_actionResult;

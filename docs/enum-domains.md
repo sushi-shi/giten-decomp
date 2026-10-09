@@ -471,6 +471,35 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Item hit and action-result boundaries
+
+`RollItemHit` computes resistance and the hit decision; it does not compute
+damage or inflict a condition. Its result and `sameSide` input use the native
+word-sized Boolean transport, independently of the signed resistance and
+`BattleActionResult` protocols. Both callers pass false for `sameSide`.
+The condition-only item path uses a positive hit result before calling
+`InflictCondition`; the damaging path delegates to `RunItemAttack`.
+Protection records `ATTACK_RESIST_PROTECTED` and returns false. After writing
+success, resistance at or below `ATTACK_RESIST_REFLECT` returns true without
+a random hit roll. Equipment scaling preserves these nonpositive codes;
+half-reflection also passes the ordered threshold, while protection exits
+earlier. Preserve the ordered comparison rather than testing only one value.
+
+`ComputeItemDamage` accepts the same Boolean hit. A false input returns zero
+before reading records or stats. Its existing floating-point formula, signed
+word power conversions and final damage helpers remain unchanged; this pass
+does not treat its remaining scalar coefficients as hit/result codes.
+
+`RunItemAttack` trains magic on a hit, computes damage and changes a hit with
+zero damage to `BATTLE_ACTION_MISSED` plus false. This deliberately overwrites
+the damage helper's no-effect result. It then copies the Boolean into the
+attacker's one-bit result flag and the action result into the signed result
+field before applying the resistance outcome. It ignores that outcome's
+return value, then returns `RollItemCondition`'s result. That return reports
+the condition-roll path reaching its infliction call, not whether the attack
+hit or dealt damage, and the sole item-use caller discards it. Preserve the
+global-result snapshot order, native fields and all existing early exits.
+
 ## Bag capacities and the standard stack limit
 
 `BAG_ENTRY_COUNT` covers the 64-entry physical bag. Its first

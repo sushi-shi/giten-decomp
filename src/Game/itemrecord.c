@@ -1422,7 +1422,7 @@ void UseAttackItem(CharacterCore* user, CharacterCore* target) {
                 return;
             }
         }
-        if (ResolveItemAttack(user, target, 0) > 0) {
+        if (RollItemHit(user, target, false) > 0) {
             g_statusCondition = GetItemInflictedCondition(&s_usedItem);
             if (g_statusCondition != INFLICT_NONE) {
                 InflictCondition(g_statusCondition, target);

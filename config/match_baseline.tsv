@@ -1315,7 +1315,7 @@ itemrecord	_TakeFromPool	100.0000	100.0000	5	ast4:0c2c888ce50f	0x23920	100.0000
 itemrecord	_TakeGemItems	100.0000	100.0000	4	ast4:4c3d96280e10	0x24720	100.0000	
 itemrecord	_TakeGemItemsAt	100.0000	100.0000	4	ast4:73b81132e363	0x24660	100.0000	
 itemrecord	_TakePooledItems	100.0000	100.0000	5	ast4:3bbbd7352a11	0x23a30	100.0000	
-itemrecord	_UseAttackItem	100.0000	100.0000	6	ast4:2f196b5bce76	0x24a50	100.0000	
+itemrecord	_UseAttackItem	100.0000	100.0000	7	ast4:54b67de1a8ce	0x24a50	100.0000	
 itemrecord	_UseInertItem	100.0000	100.0000	3	ast4:527e3b9dde98	0x24b60	100.0000	
 itemrecord	_UseKind5Item	100.0000	100.0000	3	ast4:527e3b9dde98	0x24b20	100.0000	
 itemrecord	_UseRestoreItem	100.0000	100.0000	6	ast4:e1c217f8c8b3	0x24950	100.0000	
@@ -1529,7 +1529,6 @@ partyaction	_ResetActionWaits	100.0000	100.0000	6	ast4:9067c769ea44	0x6060	100.0
 partyaction	_ResetPartyTurnState	100.0000	100.0000	6	ast4:af41e5dc39c0	0x6a00	100.0000	
 partyaction	_ResetRosterFieldMarks	100.0000	100.0000	4	ast4:f02ec9c1ab87	0x7a70	100.0000	
 partyaction	_ResolveGunAttack	100.0000	100.0000	9	ast4:86875ac62e62	0x8e60	100.0000	
-partyaction	_ResolveItemAttack	100.0000	100.0000	10	ast4:1bc7d5d9656a	0xb0f0	100.0000	
 partyaction	_ResolveSkillAttack	100.0000	100.0000	6	ast4:8799480c2a6c	0xafb0	100.0000	
 partyaction	_ResolveWeaponAttack	100.0000	100.0000	7	ast4:437a759f97b2	0xa8a0	100.0000	
 partyaction	_RestoreSwappedMember	100.0000	100.0000	1	ast4:1f8a2791a0b8	0x9dc0	100.0000	
@@ -1538,6 +1537,7 @@ partyaction	_RollExceptionalWeaponAttack	100.0000	99.9869	8	ast4:d324ae785132	0x
 partyaction	_RollGunCondition	100.0000	100.0000	12	ast4:c86f2aa46241	0x8d30	100.0000	
 partyaction	_RollGunHit	100.0000	100.0000	10	ast4:a023cab16310	0x8910	100.0000	
 partyaction	_RollItemCondition	100.0000	100.0000	9	ast4:420983c6677f	0xb4d0	100.0000	
+partyaction	_RollItemHit	100.0000	100.0000	10	ast4:1bc7d5d9656a	0xb0f0	100.0000	
 partyaction	_RollProximityEvent	100.0000	100.0000	6	ast4:90f76185bdc8	0x7f80	100.0000	
 partyaction	_RollSkillCondition	100.0000	100.0000	10	ast4:6e522798eaa5	0xae20	100.0000	
 partyaction	_RollSkillHit	100.0000	100.0000	12	ast4:412ab7e73695	0xaa20	100.0000	
@@ -1547,7 +1547,7 @@ partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	10
 partyaction	_RunConditionActionScript	100.0000	100.0000	7	ast4:7e4e7bebb171	0x5cd0	100.0000	
 partyaction	_RunFieldEncounter	100.0000	99.8723	14	ast4:5dc3afd8af89	0x7390	100.0000	
 partyaction	_RunFieldState	100.0000	100.0000	14	ast4:b85bdb738fe0	0x7aa0	100.0000	
-partyaction	_RunItemAttack	100.0000	100.0000	4	ast4:5d94b5820adb	0xb620	100.0000	
+partyaction	_RunItemAttack	100.0000	100.0000	5	ast4:f89a3386e47c	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
 partyaction	_RunPartyCommandInput	100.0000	100.0000	25	ast4:02a00c3d726b	0x9620	100.0000	
 partyaction	_RunPartyTurn	100.0000	100.0000	11	ast4:19e1f3755e3e	0x8330	100.0000	
