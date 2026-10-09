@@ -1645,3 +1645,38 @@ both lookups and their order. `ResolveItemResistance` writes the loaded item's
 attribute, then resolves with magic mode regardless of the item's kind. Both
 write the attribute before the resolver's null-actor return, and neither adds
 output-pointer, record-ID or attribute validation.
+
+## Equipment resistance multipliers
+
+`ScaleResistanceByEquipment` receives the resolved resistance rate. It returns
+that word unchanged for attributes outside the ten stored resistance columns,
+including the fixed-half attribute, and for zero or negative resistance
+outcomes. These early returns perform no item loads. Otherwise it initializes
+ten attribute multipliers to one hundred and applies head, body, arms, legs,
+accessory, weapon, gun, and ammunition in that order. Attachments and slot
+quantities do not enter this formula.
+
+`ApplyItemResistanceMultiplier` ignores item IDs below one. A positive ID
+first decodes into the shared loaded record, even if its equipment code or
+passive effect subsequently makes it inapplicable. A negative signed equipment
+code rejects the item. Passive-effect bytes from `0x40` through `0x67` encode
+ten attributes with four variants each. Subtract the first code, divide by
+four to select the attribute, and use the remainder to select multipliers
+zero, fifty, one hundred fifty, or two hundred percent. These packed codes
+are distinct from the directly named passive-effect selectors.
+
+Each item multiplies the selected signed-word multiplier, divides by one
+hundred with signed truncation toward zero, then saturates to the signed-word
+range. The calculated item percentage is itself a word before multiplication.
+After all eight calls, the scaler multiplies the chosen accumulated multiplier
+by the input resistance, divides by one hundred, and applies the same
+saturation. Preserve each intermediate division and clamp: combining item
+percentages or moving the clamp changes the result. The shared record after
+return belongs to the last positive-ID decode that was reached, regardless of
+whether its effect changed a multiplier. Neither function validates the
+character or multiplier pointers.
+
+The three local constant groups distinguish the ten-column extent, the
+packed-code family and variants, and multiplier percentages. Multiplier
+percentages act on the resistance rate; they are not additional special
+resistance outcomes or extra members of `AttackAttribute`.

@@ -1675,7 +1675,25 @@ i16 GetItemMagicPowerBonus(i16 item) {
     return GetItemRecordMagicPowerBonus(DecodeItemRecord(&g_loadedItem, item));
 }
 
-static __inline i16 ClampItemDamageValue(i32 value) {
+// clang-format off
+GZ_ENUM_CONST_BEGIN(EquipmentResistanceAttributeCount)
+    EQUIPMENT_RESISTANCE_ATTRIBUTE_COUNT = 10
+GZ_ENUM_CONST_END(EquipmentResistanceAttributeCount)
+
+GZ_ENUM_CONST_BEGIN(ItemResistanceMultiplierEncoding)
+    ITEM_RESISTANCE_MULTIPLIER_CODE_FIRST = 0x40,
+    ITEM_RESISTANCE_MULTIPLIER_CODE_COUNT = 40,
+    ITEM_RESISTANCE_MULTIPLIER_VARIANT_COUNT = 4,
+    ITEM_RESISTANCE_MULTIPLIER_FIRST_BOOST_VARIANT = 2
+GZ_ENUM_CONST_END(ItemResistanceMultiplierEncoding)
+
+GZ_ENUM_CONST_BEGIN(EquipmentResistanceMultiplier)
+    EQUIPMENT_RESISTANCE_MULTIPLIER_STEP = 50,
+    EQUIPMENT_RESISTANCE_MULTIPLIER_FULL = 100
+GZ_ENUM_CONST_END(EquipmentResistanceMultiplier)
+// clang-format on
+
+static __inline i16 ClampEquipmentResistanceRate(i32 value) {
     if (value < SHRT_MIN) {
         value = SHRT_MIN;
     } else if (value > SHRT_MAX) {
@@ -1685,10 +1703,11 @@ static __inline i16 ClampItemDamageValue(i32 value) {
 }
 
 RVA(0x00025100, 0xb5)
-void ApplyItemDamageRatio(i16 item, i16* ratios) {
-    i16 code;
-    i16 slot;
-    i16 step;
+void ApplyItemResistanceMultiplier(i16 item, i16* multipliers) {
+    i16 effectOffset;
+    i16 attributeIndex;
+    i16 multiplierStep;
+    i16 multiplier;
     i32 value;
 
     if (item < 1) {
@@ -1698,44 +1717,73 @@ void ApplyItemDamageRatio(i16 item, i16* ratios) {
     if (GetItemEquipCode(&g_loadedItem) < 0) {
         return;
     }
-    code = GetItemPassiveEffectCode(&g_loadedItem) - 0x40;
-    if (code < 0 || code >= 40) {
+    effectOffset = GetItemPassiveEffectCode(&g_loadedItem) - ITEM_RESISTANCE_MULTIPLIER_CODE_FIRST;
+    if (effectOffset < 0 || effectOffset >= ITEM_RESISTANCE_MULTIPLIER_CODE_COUNT) {
         return;
     }
-    step = code % 4;
-    slot = code / 4;
-    if (step >= 2) {
-        step++;
+    multiplierStep = effectOffset % ITEM_RESISTANCE_MULTIPLIER_VARIANT_COUNT;
+    attributeIndex = effectOffset / ITEM_RESISTANCE_MULTIPLIER_VARIANT_COUNT;
+    if (multiplierStep >= ITEM_RESISTANCE_MULTIPLIER_FIRST_BOOST_VARIANT) {
+        multiplierStep++;
     }
-    value = (i16)(step * 50) * ratios[slot] / 100;
-    ratios[slot] = ClampItemDamageValue(value);
+    multiplier = multiplierStep * EQUIPMENT_RESISTANCE_MULTIPLIER_STEP;
+    value = multiplier * multipliers[attributeIndex] / EQUIPMENT_RESISTANCE_MULTIPLIER_FULL;
+    multipliers[attributeIndex] = ClampEquipmentResistanceRate(value);
 }
 
 RVA(0x000251c0, 0x18b)
-i16 ScaleDamageByEquipment(CharacterCore* character, i16 damage, i16 element) {
-    i16 ratios[10];
+i16 ScaleResistanceByEquipment(
+    CharacterCore* character,
+    i16 resistance,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute
+) {
+    i16 multipliers[EQUIPMENT_RESISTANCE_ATTRIBUTE_COUNT];
     i32 value;
     i16 i;
 
-    if (element < 0 || element >= 10) {
-        return damage;
+    if (attribute < 0 || attribute >= EQUIPMENT_RESISTANCE_ATTRIBUTE_COUNT) {
+        return resistance;
     }
-    if (damage < 1) {
-        return damage;
+    if (resistance < 1) {
+        return resistance;
     }
-    for (i = 0; i < 10; i++) {
-        ratios[i] = 100;
+    for (i = 0; i < EQUIPMENT_RESISTANCE_ATTRIBUTE_COUNT; i++) {
+        multipliers[i] = EQUIPMENT_RESISTANCE_MULTIPLIER_FULL;
     }
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_HEAD].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_BODY].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_ARMS].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_LEGS].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_ACCESSORY].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_WEAPON].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_GUN].item, ratios);
-    ApplyItemDamageRatio(GetCharacterEquipment(character)[EQUIP_SLOT_AMMO].item, ratios);
-    value = ratios[element] * damage / 100;
-    return ClampItemDamageValue(value);
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_HEAD].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_BODY].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_ARMS].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_LEGS].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_ACCESSORY].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_WEAPON].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_GUN].item,
+        multipliers
+    );
+    ApplyItemResistanceMultiplier(
+        GetCharacterEquipment(character)[EQUIP_SLOT_AMMO].item,
+        multipliers
+    );
+    value = multipliers[attribute] * resistance / EQUIPMENT_RESISTANCE_MULTIPLIER_FULL;
+    return ClampEquipmentResistanceRate(value);
 }
 
 RVA(0x00025350, 0x48)

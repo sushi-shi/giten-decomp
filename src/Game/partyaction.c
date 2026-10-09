@@ -2268,7 +2268,8 @@ b16 ResolveGunAttack(CharacterCore* attacker, CharacterCore* target, i16 mode) {
         BATTLE_TALLY_REMEMBER_AND_READ,
         false
     );
-    g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
+    g_attackResistance =
+        ScaleResistanceByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalAttack(attacker, target, mode, g_attackResistance);
     if (result != EXCEPTIONAL_ATTACK_NONE) {
         AddTrainingPoints(attacker, BATTLE_GROUP_GUN, PHYSICAL_ATTACK_TRAINING_POINTS);
@@ -3248,7 +3249,8 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
         BATTLE_TALLY_REMEMBER_AND_READ,
         false
     );
-    g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
+    g_attackResistance =
+        ScaleResistanceByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalWeaponAttack(attacker, target, mode, g_attackResistance);
     if (result != EXCEPTIONAL_ATTACK_NONE) {
         AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, PHYSICAL_ATTACK_TRAINING_POINTS);
@@ -3290,7 +3292,7 @@ b16 RollSkillHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
         sameSide,
         &attribute
     );
-    g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
+    g_attackResistance = ScaleResistanceByEquipment(attacker, g_attackResistance, attribute);
     if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
         SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);
         return false;
@@ -3504,7 +3506,7 @@ b16 RollItemHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
         sameSide,
         &attribute
     );
-    g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
+    g_attackResistance = ScaleResistanceByEquipment(attacker, g_attackResistance, attribute);
     if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
         SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);
         return false;

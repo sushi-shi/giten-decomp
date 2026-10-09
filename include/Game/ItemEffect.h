@@ -70,13 +70,12 @@ b16 RollItemCondition(
 
 b16 RunItemAttack(CharacterCore* user, CharacterCore* target);
 
-// The equipment's per-element damage ratios: ApplyItemDamageRatio scales a
-// ratio (percent, ten elements) by an item's code 0x40..0x67 (element code/4,
-// step 0, 50, 150 or 200 percent by code%4), ScaleDamageByEquipment applies
-// all eight slots' items to `damage` of element `element`.
-// @identity-TODO: what the elements and codes name is unrecovered.
-void ApplyItemDamageRatio(i16 item, i16* ratios);
-i16 ScaleDamageByEquipment(CharacterCore* character, i16 damage, i16 element);
+void ApplyItemResistanceMultiplier(i16 item, i16* multipliers);
+i16 ScaleResistanceByEquipment(
+    CharacterCore* character,
+    i16 resistance,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute
+);
 
 // Whether item `item` guards element `element` (2..5, its record byte +0x28);
 // how many equipped items of `character` guard it.
