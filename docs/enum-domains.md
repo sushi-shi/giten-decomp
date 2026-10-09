@@ -711,6 +711,31 @@ counts: attachment, detail and attachment-presence bits survive. Returning
 from a snapshot does not reinitialize those fields or validate IDs against
 the item-record table.
 
+## Script character classification
+
+`ReadCodeChar` reads an unsigned byte and consults the CRT lead-byte table.
+A lead consumes a second byte and packs the first byte into the high half of
+the returned word. It does not validate the trail byte or check a block's
+length. A missing code handle returns zero without advancing the position.
+
+Retail `StepScript` calls `_ismbcprint` on the unsigned character word.
+The compatibility helper `IsScriptTextChar` preserves that query for single
+bytes; for larger words it checks only the low byte against
+`SCRIPT_TEXT_TRAIL_BYTE_MIN` through `SCRIPT_TEXT_TRAIL_BYTE_MAX`, excluding
+`SCRIPT_TEXT_TRAIL_BYTE_EXCLUDED`. `SCRIPT_TEXT_SINGLE_BYTE_MAX` separates
+the two branches; `SCRIPT_TEXT_TRAIL_BYTE_MASK` extracts the tested byte.
+Their equal numeric values describe different operations. These are bounds
+and masks, not an enum of allowed characters or script opcodes. In particular,
+the compatibility helper does not validate the high byte or prove that a
+character exists in a font. Preserve the fixed path's current behavior.
+
+Nontext words go to opcode dispatch. Text is first offered to capture; a
+captured character returns numeric zero without writing a window or advancing
+text delay. Otherwise window output supplies the signed word result, and
+delay advances unless that result is `SCRIPT_END`, including for a deferred
+character. `StepNextScriptChar` evaluates its window expression twice and
+keeps the existing function-argument evaluation order unspecified.
+
 ## Menu equipment requirements and prices
 
 `LacksItemRequiredStats` compares total vitality plus `statBonus` against the

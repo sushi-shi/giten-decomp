@@ -396,11 +396,12 @@ u16 NextScriptChar(i16 window) {
 static b32 IsScriptTextChar(u16 ch) {
     i32 trail;
 
-    if (ch <= 0xff) {
+    if (ch <= SCRIPT_TEXT_SINGLE_BYTE_MAX) {
         return _ismbcprint(ch) != 0;
     }
-    trail = ch & 0xff;
-    return trail >= 0x40 && trail <= 0xfc && trail != 0x7f;
+    trail = ch & SCRIPT_TEXT_TRAIL_BYTE_MASK;
+    return trail >= SCRIPT_TEXT_TRAIL_BYTE_MIN && trail <= SCRIPT_TEXT_TRAIL_BYTE_MAX
+           && trail != SCRIPT_TEXT_TRAIL_BYTE_EXCLUDED;
 }
 #endif
 

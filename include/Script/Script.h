@@ -81,6 +81,16 @@ void EndScript(ScriptContext* script);
 ScriptContext* NewScriptContext(i16 mode, FieldActor* actor);
 ScriptContext* FreeScriptContext(ScriptContext* script);
 u16 NextScriptChar(i16 window);
+#ifdef GITEN_COMPAT
+GZ_ENUM_CONST_BEGIN(ScriptTextByteBounds)
+    SCRIPT_TEXT_SINGLE_BYTE_MAX = 0xff,
+    SCRIPT_TEXT_TRAIL_BYTE_MASK = 0xff,
+    SCRIPT_TEXT_TRAIL_BYTE_MIN = 0x40,
+    SCRIPT_TEXT_TRAIL_BYTE_MAX = 0xfc,
+    SCRIPT_TEXT_TRAIL_BYTE_EXCLUDED = 0x7f
+GZ_ENUM_CONST_END(ScriptTextByteBounds)
+#endif
+
 i16 StepScript(i16 window, u16 ch);
 #define StepNextScriptChar(window) StepScript((window), NextScriptChar((window)))
 i16 RunScript(i16 file, i16 entry, i16 window);

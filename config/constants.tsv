@@ -1,3 +1,5 @@
+src/Script/scriptctx.c	IsScriptTextChar	0	trivial-function-literal	0 equality _ismbcprint()	The retained CRT call returns an int; compare it with numeric zero to normalize any nonzero result to the compatibility helper Boolean. This is not a script opcode, character bound or font identity.	fixed
+src/Script/scriptctx.c	StepScript	0	trivial-function-literal	0 return	Captured printable text returns numeric zero to continue script execution without window output or text-delay advancement. Preserve the native signed-word return contract; this is not a Boolean success result. SCRIPT_END already names the separate window-result sentinel.
 src/Game/treasurebox.c	PrepareViewedTreasureBox	0	call-argument	FindTreasureBoxAt(*argument 3	Look up the current cell without selecting/copying its record into scene-cell storage. Native zero controls that separate selection side effect, not whether an open box matches; preserve lookup and query order.
 src/Game/treasurebox.c	EvaluateHotspotTreasureFrame	0	call-argument	FindTreasureBoxAt(*argument 3	Look up the current cell without selecting/copying its record into scene-cell storage. Native zero controls that separate selection side effect, not whether an open box matches; preserve lookup and query order.
 src/Game/treasurebox.c	EvaluateHotspotTreasureFrame	1	trivial-function-literal	1 equality frame	The source frame local initially receives the normalized open-flag result; this equality skips the unused closed-frame calculation for an open box. Native Windows retains the query and normalized local store but eliminates this test/arithmetic. Keep source logic without claiming a returned predicate or a drawing effect.
@@ -864,7 +866,6 @@ src/Script/scriptctx.c	OpConvertCharacterRef	-15	store	*	@identity-TODO: -15 (sl
 src/Script/scriptctx.c	GetObject*	0	*	*	no such object: no macca or magnetite
 src/Script/scriptctx.c	NewScriptContext	0	*	*	a new context has no call stack
 src/Script/scriptctx.c	Read*	*	*	*	script code decoding: little-endian bytes and words; 0 at the end of the code
-src/Script/scriptctx.c	StepScript	*	*	*	@identity-TODO: StepScript's -1 result and 0 return
 src/Script/scriptctx.c	RunScript	0	call-argument	NewScriptContext(*	@identity-TODO: NewScriptContext's first argument, 0 for RunScript
 src/Script/scriptctx.c	TickScript	0	*	*	no delay skip; 0 while the script runs on
 src/Script/scriptctx.c	RetakeDeferredChar	*	*	*	PutTextChar's -2 (deferred) and no character
