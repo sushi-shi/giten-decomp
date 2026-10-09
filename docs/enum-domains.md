@@ -463,6 +463,39 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Weapon and gun hit comparison scales
+
+`RollWeaponHit` and `RollGunHit` return a native Boolean while storing a
+separate `BattleActionResult` in the attacker and action global. Blocking
+conditions on the target or a behind-facing relationship immediately succeed
+without drawing a random value. Their resistance parameter is unused; neither
+helper applies resistance or spends ammunition.
+
+Both use signed shown accuracy/evasion, with the existing blind adjustment
+applied only to accuracy. Gun evasion alone is doubled for a dancing target;
+`GUN_HIT_DANCE_EVASION_MULTIPLIER` is separate from the equal-valued distance
+multiplier. A negative `GetAttackRangeExcess` means distance minus attack range
+is negative. This **below-range** path multiplies accuracy by
+`PHYSICAL_HIT_BELOW_RANGE_ACCURACY_SCALE` (50); the other path uses
+`PHYSICAL_HIT_STAT_SCALE` (100). Preserve that direction of the comparison.
+Zero distance doubles attack. Nonfrontal facing scales evasion by 75 instead
+of 100; these factors establish comparison units, not bounded percentages or
+new parameter types.
+
+The full-hit test selects its random distribution before multiplying attack
+by `PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER` (8). Attack at least defense uses the
+mean of two draws from minus 2 through 12; lower attack uses one draw from
+zero through 15. `RandomAverage` divides the nonnegative offset sum before
+adding the lower bound: offsets zero and one in the two-draw path yield minus
+two, rather than truncating the mean of minus two and minus one toward zero.
+This is not a uniform draw from the same endpoints. A failed full-hit test keeps
+the multiplied attack for the subsequent defense-times-zero-through-seven
+graze test. Success and graze both return true, while a miss returns false.
+Keep the signed `i32` products, greater-or-equal comparisons, native random
+call order and zero/negative evasion behavior without clamping or probability
+normalization. The respective resolver consumes the Boolean separately from
+the stored action result.
+
 ## Gun round distribution and cached power
 
 `PrepareGunRoundDistribution` obtains the gun's available burst rounds. A

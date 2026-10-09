@@ -66,7 +66,7 @@ modeflags	4	2
 motion	43	42
 mouse	10	10
 nibble	4	3
-partyaction	117	113
+partyaction	117	111
 playtime	4	4
 pool	6	6
 recordcache	43	40
@@ -1479,7 +1479,7 @@ partyaction	_FormatItemCommand	100.0000	100.0000	4	ast4:9b7663965c4b	0x66e0	100.
 partyaction	_FormatMagicCommand	100.0000	100.0000	6	ast4:b71a6ee4f116	0x6660	100.0000	
 partyaction	_FormatReturnCommand	100.0000	100.0000	5	ast4:0f3289457d0e	0x67d0	100.0000	
 partyaction	_GetActionCondition	100.0000	100.0000	3	ast4:792303f9e8cd	0x5cb0	100.0000	
-partyaction	_GetActionResistance	100.0000	100.0000	4	ast4:1873802abdde	0x6ca0	100.0000	
+partyaction	_GetActionResistance	100.0000	99.8809	4	ast4:1873802abdde	0x6ca0	100.0000	
 partyaction	_GetAttackRangeExcess	100.0000	100.0000	1	ast4:a14fe7b5d9de	0x86d0	100.0000	
 partyaction	_GetCombatantAttackRange	100.0000	100.0000	5	ast4:7ec2c2061aa5	0x8670	100.0000	
 partyaction	_GetCombatantDistance	100.0000	100.0000	2	ast4:963059a63a9e	0x8610	100.0000	
@@ -1533,7 +1533,7 @@ partyaction	_ResolveItemAttack	100.0000	100.0000	10	ast4:1bc7d5d9656a	0xb0f0	100
 partyaction	_ResolveSkillAttack	100.0000	100.0000	6	ast4:8799480c2a6c	0xafb0	100.0000	
 partyaction	_ResolveWeaponAttack	100.0000	100.0000	7	ast4:437a759f97b2	0xa8a0	100.0000	
 partyaction	_RestoreSwappedMember	100.0000	100.0000	1	ast4:1f8a2791a0b8	0x9dc0	100.0000	
-partyaction	_RollExceptionalAttack	100.0000	100.0000	8	ast4:3a731dc00c58	0x8700	100.0000	
+partyaction	_RollExceptionalAttack	100.0000	99.9739	8	ast4:3a731dc00c58	0x8700	100.0000	
 partyaction	_RollExceptionalWeaponAttack	100.0000	99.9869	8	ast4:d324ae785132	0xa690	100.0000	
 partyaction	_RollGunCondition	100.0000	100.0000	12	ast4:c86f2aa46241	0x8d30	100.0000	
 partyaction	_RollGunHit	100.0000	100.0000	10	ast4:a023cab16310	0x8910	100.0000	

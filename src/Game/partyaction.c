@@ -87,6 +87,18 @@
 #define GUN_BURST_LIMIT_SHIFT 4
 #define GUN_BURST_LIMIT_MASK 0x0f
 
+GZ_ENUM_CONST_BEGIN(PhysicalHitRollScale)
+    PHYSICAL_HIT_BELOW_RANGE_ACCURACY_SCALE = 50,
+    PHYSICAL_HIT_STAT_SCALE = 100,
+    PHYSICAL_HIT_ZERO_DISTANCE_MULTIPLIER = 2,
+    PHYSICAL_HIT_NONFRONTAL_EVASION_SCALE = 75,
+    PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER = 8
+GZ_ENUM_CONST_END(PhysicalHitRollScale)
+
+GZ_ENUM_CONST_BEGIN(GunHitConditionScale)
+    GUN_HIT_DANCE_EVASION_MULTIPLIER = 2
+GZ_ENUM_CONST_END(GunHitConditionScale)
+
 GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
     GUN_REQUIREMENT_MIN = 1,
     GUN_REQUIREMENT_PENALTY_BASE = 5,
@@ -2003,31 +2015,31 @@ b16 RollGunHit(CharacterCore* attacker, CharacterCore* target, i16 resistance) {
     ApplyAttackAccuracyConditions(attacker, accuracy);
     evasion = GetBattleStatShown(target, BATTLE_STAT_GUN_EVASION);
     if (HasCondition(GetCharacterConditions(target), CONDITION_DANCE)) {
-        evasion *= 2;
+        evasion *= GUN_HIT_DANCE_EVASION_MULTIPLIER;
     }
     if (GetAttackRangeExcess(g_actorId, g_targetId) < 0) {
-        attack = accuracy * 50;
+        attack = accuracy * PHYSICAL_HIT_BELOW_RANGE_ACCURACY_SCALE;
     } else {
-        attack = accuracy * 100;
+        attack = accuracy * PHYSICAL_HIT_STAT_SCALE;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        attack *= 2;
+        attack *= PHYSICAL_HIT_ZERO_DISTANCE_MULTIPLIER;
     }
     if (GetCombatantFacingDifference(g_actorId, g_targetId) != FACING_FACE_TO_FACE) {
-        defense = evasion * 75;
+        defense = evasion * PHYSICAL_HIT_NONFRONTAL_EVASION_SCALE;
     } else {
-        defense = evasion * 100;
+        defense = evasion * PHYSICAL_HIT_STAT_SCALE;
     }
     if (attack >= defense) {
         roll = defense * RandomAverage(-2, 12, 1);
-        attack *= 8;
+        attack *= PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER;
         if (attack >= roll) {
             SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
             return true;
         }
     } else {
         roll = defense * RandomAverage(0, 15, 0);
-        attack *= 8;
+        attack *= PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER;
         if (attack >= roll) {
             SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
             return true;
@@ -3028,28 +3040,28 @@ b16 RollWeaponHit(CharacterCore* attacker, CharacterCore* target, i16 resistance
     ApplyAttackAccuracyConditions(attacker, accuracy);
     evasion = GetBattleStatShown(target, BATTLE_STAT_WEAPON_EVASION);
     if (GetAttackRangeExcess(g_actorId, g_targetId) < 0) {
-        attack = accuracy * 50;
+        attack = accuracy * PHYSICAL_HIT_BELOW_RANGE_ACCURACY_SCALE;
     } else {
-        attack = accuracy * 100;
+        attack = accuracy * PHYSICAL_HIT_STAT_SCALE;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
-        attack *= 2;
+        attack *= PHYSICAL_HIT_ZERO_DISTANCE_MULTIPLIER;
     }
     if (GetCombatantFacingDifference(g_actorId, g_targetId) != FACING_FACE_TO_FACE) {
-        defense = evasion * 75;
+        defense = evasion * PHYSICAL_HIT_NONFRONTAL_EVASION_SCALE;
     } else {
-        defense = evasion * 100;
+        defense = evasion * PHYSICAL_HIT_STAT_SCALE;
     }
     if (attack >= defense) {
         roll = defense * RandomAverage(-2, 12, 1);
-        attack *= 8;
+        attack *= PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER;
         if (attack >= roll) {
             SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
             return true;
         }
     } else {
         roll = defense * RandomAverage(0, 15, 0);
-        attack *= 8;
+        attack *= PHYSICAL_HIT_ROLL_ATTACK_MULTIPLIER;
         if (attack >= roll) {
             SetActionResult(attacker, BATTLE_ACTION_SUCCESS);
             return true;
