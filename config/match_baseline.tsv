@@ -37,7 +37,7 @@ abortflag	16	16
 bitmapio	50	45
 bitset	5	5
 blit	18	17
-character	171	167
+character	171	165
 clock	74	71
 d3dapp	41	37
 datafile	19	19
@@ -83,7 +83,7 @@ scriptvm	2	2
 shot	15	15
 skilluse	53	50
 statestack	127	125
-statuspanel	59	55
+statuspanel	59	56
 textapi	5	5
 textchar	1	0
 textstate	21	20
@@ -218,11 +218,11 @@ character	_CalcWeaponEvasionStat	100.0000	100.0000	4	ast4:85602e8f2f9d	0x3d470	1
 character	_CalcWeaponPowerStat	100.0000	100.0000	4	ast4:4052b1d4ed9e	0x3d3f0	100.0000	
 character	_CanEquipItem	100.0000	100.0000	8	ast4:698fc1b28f68	0x40620	100.0000	
 character	_CanGroupEquip	100.0000	100.0000	2	ast4:6670bbd9fbe0	0x40250	100.0000	
+character	_CapCharacterLevel	100.0000	100.0000	2	ast4:90b73b3c7f34	0x3dec0	100.0000	
 character	_ChangePool	100.0000	100.0000	2	ast4:f26bc8b2eb2c	0x3d130	100.0000	
 character	_ClampBattleStatValue	100.0000	100.0000	1	ast4:65c9c177c6fb	0x3d160	100.0000	
 character	_ClampCharacterStatSum	100.0000	100.0000	3	ast4:6f509a320594	0x3dc40	100.0000	
 character	_ClampCharacterStatValue	100.0000	100.0000	1	ast4:e8a91dd84d84	0x3dc10	100.0000	
-character	_ClampLevel	100.0000	100.0000	2	ast4:90b73b3c7f34	0x3dec0	100.0000	
 character	_ClearAllConditions	100.0000	100.0000	2	ast4:fa5e27cd3047	0x3ef40	100.0000	
 character	_ClearBattleConditions	100.0000	100.0000	2	ast4:8118646a2c4c	0x3ef00	100.0000	
 character	_ClearConditionList	100.0000	100.0000	4	ast4:49e7d3b93929	0x3ee40	100.0000	
@@ -318,7 +318,7 @@ character	_NormalizeItemSlot	100.0000	100.0000	4	ast4:395448c587cd	0x408b0	100.0
 character	_PartyAlignmentClass	100.0000	100.0000	3	ast4:12ce0a2411e9	0x3e100	100.0000	
 character	_PayStepUpkeep	100.0000	100.0000	7	ast4:bfd2a411ab94	0x40fa0	100.0000	
 character	_PollPartySlotSelection	100.0000	100.0000	4	ast4:09a8b29e7b87	0x3e590	100.0000	
-character	_PollTextPartySlotSelection	100.0000	100.0000	5	ast4:9cb7224434ef	0x3e3c0	100.0000	
+character	_PollTextPartySlotSelection	100.0000	96.7347	5	ast4:9cb7224434ef	0x3e3c0	100.0000	
 character	_PoolState	100.0000	100.0000	1	ast4:1af164f989da	0x3d030	100.0000	
 character	_ProcessPartyCasualties	100.0000	100.0000	4	ast4:b79a66fb17b0	0x3fce0	100.0000	
 character	_RecalcCharacterStats	100.0000	100.0000	9	ast4:070cd5805fef	0x3c8b0	100.0000	
@@ -335,7 +335,7 @@ character	_ResetRosterBattleState	100.0000	100.0000	6	ast4:2dd917e691c8	0x3fb30	
 character	_ResetRosterStatModifiers	100.0000	100.0000	7	ast4:4f793d4ddf50	0x3ce20	100.0000	
 character	_RosterSlotOfId	100.0000	100.0000	1	ast4:f1464c926f34	0x40020	100.0000	
 character	_RunStatusListPicker	100.0000	100.0000	1	ast4:db9a63108e05	0x409a0	100.0000	
-character	_ScaleBattleStatPercent	100.0000	100.0000	2	ast4:acc5d393a623	0x3dbe0	100.0000	
+character	_ScaleBattleStatPercent	100.0000	99.8461	2	ast4:acc5d393a623	0x3dbe0	100.0000	
 character	_SetEquipSlot	100.0000	100.0000	7	ast4:6ec0933379a1	0x403e0	100.0000	
 character	_SetPartySlot	100.0000	100.0000	5	ast4:7aa5e37748dd	0x3ff60	100.0000	
 character	_SetRosterEntry	100.0000	100.0000	2	ast4:08eca45bf323	0x3fed0	100.0000	
@@ -1074,7 +1074,7 @@ fusion	_CountUnrankedFusionSlots	100.0000	100.0000	1	ast4:f9c0b2e6674b	0x27600	1
 fusion	_CreateFusionInfoPlane	100.0000	100.0000	1	ast4:c3ef836891c1	0x28e70	100.0000	
 fusion	_CreateFusionList	100.0000	100.0000	3	ast4:9348b6fff535	0x29120	100.0000	
 fusion	_CreateFusionPreviewCard	100.0000	100.0000	2	ast4:56b226f02afe	0x29d90	100.0000	
-fusion	_CreatePairFusionCharacter	100.0000	100.0000	6	ast4:8bfe91b8ef37	0x28950	100.0000	
+fusion	_CreatePairFusionCharacter	100.0000	100.0000	7	ast4:9dd7aa4cdefc	0x28950	100.0000	
 fusion	_DrawFusionCharacterDetails	100.0000	100.0000	5	ast4:d59f33bc4ead	0x293f0	100.0000	
 fusion	_DrawFusionPreviewCard	100.0000	100.0000	6	ast4:1efdd651f646	0x29bf0	100.0000	
 fusion	_DrawFusionStatGroup	100.0000	100.0000	2	ast4:99e9a8420b38	0x29590	100.0000	
@@ -1092,8 +1092,8 @@ fusion	_GetFirstFusionSlot	100.0000	100.0000	1	ast4:dd959c41a184	0x288a0	100.000
 fusion	_GetFusionClassPair	100.0000	100.0000	4	ast4:1290fa55b9c7	0x282b0	100.0000	
 fusion	_GetFusionDemonPair	100.0000	100.0000	2	ast4:dc4a793a2b55	0x28060	100.0000	
 fusion	_GetFusionFallbackEntry	100.0000	100.0000	1	ast4:42c036b7f386	0x281a0	100.0000	
-fusion	_GetFusionGrowthBonus	100.0000	100.0000	3	ast4:6f1c1a6ca3a4	0x26da0	100.0000	
-fusion	_GetFusionLevel	100.0000	100.0000	2	ast4:59820d078013	0x26770	100.0000	
+fusion	_GetFusionGrowthBonus	100.0000	100.0000	4	ast4:633641e560bf	0x26da0	100.0000	
+fusion	_GetFusionLevel	100.0000	100.0000	3	ast4:075b3df88165	0x26770	100.0000	
 fusion	_GetFusionPairSide	100.0000	100.0000	1	ast4:5b32395efad3	0x28400	100.0000	
 fusion	_GetFusionPairSummaryCell	100.0000	100.0000	1	ast4:1981ef1ba475	0x290f0	100.0000	
 fusion	_GetFusionRaceEntry	100.0000	88.3674	4	ast4:53d92d86820f	0x28380	100.0000	
@@ -1103,7 +1103,7 @@ fusion	_GetFusionResult	100.0000	100.0000	2	ast4:43d93f8283a8	0x27090	100.0000
 fusion	_GetFusionResultKind	100.0000	100.0000	3	ast4:03b290335cff	0x288d0	100.0000	
 fusion	_GetFusionSpecialRace	100.0000	100.0000	2	ast4:1058fbd3b6a1	0x28230	100.0000	
 fusion	_GetFusionSpecialRaceChange	100.0000	100.0000	1	ast4:5b0f8934c26d	0x28110	100.0000	
-fusion	_GetPairFusionSummary	100.0000	100.0000	5	ast4:7cdba41f8074	0x26e10	100.0000	
+fusion	_GetPairFusionSummary	100.0000	100.0000	6	ast4:3189640aa7b2	0x26e10	100.0000	
 fusion	_GetRosterFusionRestrictedClass	100.0000	100.0000	1	ast4:9ec04f4a4f7a	0x28290	100.0000	
 fusion	_GetSameRaceFusionRace	100.0000	100.0000	2	ast4:9f9f3696b14a	0x28000	100.0000	
 fusion	_GetScreenEffectImage	100.0000	100.0000	2	ast4:6ad328519864	0x286a0	100.0000	
@@ -1111,9 +1111,9 @@ fusion	_GetScreenEffectImageSize	100.0000	100.0000	1	ast4:6d8b196e84a6	0x286b0	1
 fusion	_GetScriptAnimationPosition	100.0000	100.0000	1	ast4:92809ff064bb	0x28810	100.0000	
 fusion	_GetSecondFusionSlot	100.0000	100.0000	1	ast4:67da8a953772	0x288b0	100.0000	
 fusion	_GetThirdFusionSlot	100.0000	100.0000	1	ast4:66f45a359de5	0x288c0	100.0000	
-fusion	_GetTripleFusionLevel	100.0000	100.0000	2	ast4:16b10a472c5f	0x278d0	100.0000	
+fusion	_GetTripleFusionLevel	100.0000	100.0000	3	ast4:16431345edef	0x278d0	100.0000	
 fusion	_GetTripleFusionLevelBonus	100.0000	100.0000	1	ast4:82e2118ee61b	0x27880	100.0000	
-fusion	_GetTripleFusionSummary	100.0000	96.7188	7	ast4:ff72f9125291	0x27c30	100.0000	
+fusion	_GetTripleFusionSummary	96.7188	96.7188	8	ast4:233cf1226021	0x27c30	100.0000	
 fusion	_InheritFusionStat	100.0000	100.0000	5	ast4:b564ace0a3a4	0x27130	100.0000	
 fusion	_InheritFusionStats	100.0000	100.0000	3	ast4:f145db511944	0x270b0	100.0000	
 fusion	_IsFusionDemonRestricted	100.0000	100.0000	2	ast4:b44ec53f24c5	0x28650	100.0000	
@@ -2163,7 +2163,7 @@ statestack	_FindFirstAbleMemberPosition	100.0000	100.0000	4	ast4:3194ab013eac	0x
 statestack	_FindLevelUpSlot	100.0000	100.0000	1	ast4:3b3c019c3696	0x18940	100.0000	
 statestack	_FormatLevelUpMessage	100.0000	100.0000	3	ast4:4a1ea3f48beb	0x19760	100.0000	
 statestack	_FreeSceneSprites	100.0000	100.0000	1	ast4:8a4cc02c7a74	0x18110	100.0000	
-statestack	_GainLevels	100.0000	100.0000	5	ast4:baf52d8d8ef1	0x195c0	100.0000	
+statestack	_GainLevels	100.0000	100.0000	6	ast4:7bd3b5317cde	0x195c0	100.0000	
 statestack	_GetClockMinutes	100.0000	100.0000	1	ast4:b54dd2586969	0x179a0	100.0000	
 statestack	_GetCurrentRoomCode	100.0000	100.0000	1	ast4:7efca1009be7	0x1a180	100.0000	
 statestack	_GetCursorLevel0	100.0000	100.0000	2	ast4:f28c810e70e7	0x16d10	100.0000	
@@ -2284,7 +2284,7 @@ statuspanel	_DrawStatBarSegment	100.0000	99.5312	4	ast4:cea2da87aa3e	0x425c0	100
 statuspanel	_DrawStatColumn	100.0000	100.0000	1	ast4:c898612a2e45	0x43930	100.0000	
 statuspanel	_DrawStatCompare	100.0000	100.0000	3	ast4:b7bb6fc0b135	0x43a20	100.0000	
 statuspanel	_DrawStatLine	100.0000	100.0000	7	ast4:9288eb18d9ea	0x42830	100.0000	
-statuspanel	_DrawStatList	100.0000	99.8857	8	ast4:7e3c581e896c	0x42450	100.0000	
+statuspanel	_DrawStatList	100.0000	100.0000	8	ast4:7e3c581e896c	0x42450	100.0000	
 statuspanel	_DrawStatTotals	100.0000	100.0000	3	ast4:a300b3f936ea	0x42780	100.0000	
 statuspanel	_DrawStatusCapacity	100.0000	100.0000	6	ast4:63d723b801bc	0x41ee0	100.0000	
 statuspanel	_DrawStatusConditions	100.0000	100.0000	4	ast4:18696162348b	0x41d50	100.0000	

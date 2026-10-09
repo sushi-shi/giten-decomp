@@ -1167,7 +1167,7 @@ src/Game/statestack.c	ApplyLevelStatGrowth	*	*	*	@identity-TODO: a growth point 
 src/Game/statestack.c	BuildStatWeightRanges	*	*	*	stat weights in 1/10000: the ten stats before fortune, ten per base point, -1 for no range
 src/Game/statestack.c	RollWeightedStat	*	*	*	a weighted roll in 1/10000 over the ten stats before fortune; -1 when none
 src/Game/statestack.c	ResolveRaisableStat	-1	*	*	no raisable stat
-src/Game/statestack.c	GainLevels	*	*	*	@identity-TODO: level gains: four stat picks (-1 none, index 3 the last), levelBonus +2, ClampLevel's 1, LearnAllSkills' -1
+src/Game/statestack.c	GainLevels	*	*	*	@identity-TODO: level gains: four stat picks (-1 none, index 3 the last), levelBonus +2, CapCharacterLevel's 1, LearnAllSkills' -1
 src/Game/statestack.c	ShareExperience	*	*	*	twice the experience split among the able members (CountPartyMembers' 1)
 src/Game/statestack.c	FindLevelUpSlot	-1	*	*	no member to level up
 src/Game/statestack.c	FormatLevelUpMessage	64	*	*	the name buffer (64 bytes)

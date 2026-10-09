@@ -8,6 +8,10 @@
 #include <Ints.h>
 #include <Util/CurMax.h>
 
+GZ_ENUM_CONST_BEGIN(CharacterLevelLimit)
+    CHARACTER_LEVEL_MAX = 99
+GZ_ENUM_CONST_END(CharacterLevelLimit)
+
 GZ_ENUM_CONST_BEGIN(CharacterStatBounds)
     CHARACTER_STAT_MIN = 1,
     CHARACTER_STAT_MAX = 100
@@ -24,6 +28,7 @@ GZ_ENUM_CONST_BEGIN(BattleStatScale)
     BATTLE_STAT_SCALE_BOOST = 150
 GZ_ENUM_CONST_END(BattleStatScale)
 
+i32 CapCharacterLevel(i16 level);
 i32 ClampBattleStatValue(i16 value);
 i32 ClampCharacterStatValue(i16 value);
 i32 ClampCharacterStatSum(i16 a, i16 b, i16 c);

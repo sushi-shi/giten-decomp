@@ -11,11 +11,17 @@
 #include <Ints.h>
 #include <Mem/Handle.h>
 
+GZ_ENUM_CONST_BEGIN(FusionLevelFormula)
+    FUSION_LEVEL_PAIR_DIVISOR = 2,
+    FUSION_LEVEL_TRIPLE_DIVISOR = 3,
+    FUSION_LEVEL_BONUS = 5
+GZ_ENUM_CONST_END(FusionLevelFormula)
+
 #define GetFusionSlotClass(slot) GetDemonClass(GetRosterId(slot))
 
 #define GetFusionSlotRace(slot) GetDemonRace(GetRosterId(slot))
 
-#define GetFusionSlotLevel(slot) GetDemonLevel(GetRosterId(slot))
+#define GetFusionSlotDemonLevel(slot) GetDemonLevel(GetRosterId(slot))
 
 #define FUSION_SUMMARY_KIND_BITS 9
 

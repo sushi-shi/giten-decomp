@@ -268,3 +268,20 @@ branches, with each read, conversion, clamp and store preserved. When both
 flags are set, a shown value of three becomes one after halving and remains
 one after the boost. Combining the factors into a single 75-percent scale
 would produce two and change the original behavior.
+
+## Character level ceiling and fusion levels
+
+`CapCharacterLevel` in [Stats.h](../include/Game/Stats.h) applies only the
+upper ceiling `CHARACTER_LEVEL_MAX=99`. Its native signed word input and
+signed `i32` result preserve zero and negative values. It does not establish
+a lower bound or validate every stored character level.
+
+[Fusion.h](../include/Game/Fusion.h)'s `GetFusionSlotDemonLevel` obtains the
+roster ID and reads its original demon-table level. Current character levels
+are separate. Pair/triple base formulas average those table levels and add
+five; the growth formula instead averages current levels minus table levels.
+Keep their native word intermediates, signed truncation and cap-before-byte
+conversion. For example, a growth quotient of minus one passes through the
+upper-only cap unchanged and becomes 255 when converted to the returned byte.
+Adding a zero floor or moving the cap after that conversion changes retail
+behavior. Missing roster IDs remain unchecked before the table access.

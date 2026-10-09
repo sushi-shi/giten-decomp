@@ -69,7 +69,6 @@
 #include <Ui/PartySlotSelection.h>
 #include <Util/BitSet.h>
 #include <Util/CurMax.h>
-#include <Util/Level.h>
 #include <Util/Range.h>
 #include <Util/Scratch.h>
 #include <Util/WordList.h>
@@ -1008,8 +1007,8 @@ i16 GemItemId(i16 index) {
 }
 
 RVA(0x0003dec0, 0x14)
-i32 ClampLevel(i16 level) {
-    return min(level, 99);
+i32 CapCharacterLevel(i16 level) {
+    return min(level, CHARACTER_LEVEL_MAX);
 }
 
 RVA(0x0003dee0, 0x3b)

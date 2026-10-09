@@ -106,7 +106,6 @@
 #include <Ui/Message.h>
 #include <Ui/Panel.h>
 #include <Ui/PartySlotSelection.h>
-#include <Util/Level.h>
 #include <Util/Range.h>
 #include <Util/Scratch.h>
 
@@ -2169,7 +2168,7 @@ void GainLevels(CharacterCore* character, i16 count) {
     }
     if (!IsHumanCharacter(character)) {
         while (count > 0) {
-            level = ClampLevel(character->level + 1);
+            level = CapCharacterLevel(character->level + 1);
             if (level == character->level) {
                 break;
             }
@@ -2189,7 +2188,7 @@ void GainLevels(CharacterCore* character, i16 count) {
         }
     } else {
         while (count > 0) {
-            level = ClampLevel(character->level + 1);
+            level = CapCharacterLevel(character->level + 1);
             if (level == character->level || !CountRaisableStats(character)) {
                 break;
             }

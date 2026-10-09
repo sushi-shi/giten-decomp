@@ -42,7 +42,6 @@
 #include <Text/Font.h>
 #include <Text/TextWindow.h>
 #include <Ui/Panel.h>
-#include <Util/Level.h>
 #include <Util/Scratch.h>
 
 #include <stdio.h>
@@ -332,10 +331,10 @@ i16 ResolveFusionDemonPair(i16 first, i16 second) {
 
 RVA(0x00026770, 0x4b)
 i16 GetFusionLevel(i16 first, i16 second) {
-    i16 level = GetFusionSlotLevel(first);
+    i16 level = GetFusionSlotDemonLevel(first);
     u8 result;
-    level += GetFusionSlotLevel(second);
-    result = ClampLevel(level / 2 + 5);
+    level += GetFusionSlotDemonLevel(second);
+    result = CapCharacterLevel(level / FUSION_LEVEL_PAIR_DIVISOR + FUSION_LEVEL_BONUS);
     return result;
 }
 
@@ -549,9 +548,9 @@ i16 GetFusionGrowthBonus(i16 first, i16 second) {
     i16 growth = GetRosterCharacter(first)->level;
     u8 result;
     growth += GetRosterCharacter(second)->level;
-    growth -= GetFusionSlotLevel(first);
-    growth -= GetFusionSlotLevel(second);
-    result = ClampLevel(growth / 2);
+    growth -= GetFusionSlotDemonLevel(first);
+    growth -= GetFusionSlotDemonLevel(second);
+    result = CapCharacterLevel(growth / FUSION_LEVEL_PAIR_DIVISOR);
     return result;
 }
 
@@ -576,7 +575,7 @@ FusionSummary GetPairFusionSummary(i16 first, i16 second) {
     }
     resultLevel = GetDemonLevel(g_fusionResult);
     resultLevel += GetFusionGrowthBonus(first, second);
-    clampedLevel = ClampLevel(resultLevel);
+    clampedLevel = CapCharacterLevel(resultLevel);
     resultLevel = clampedLevel;
     result->fields.highFlag = GetDemonFlagHigh(g_fusionResult);
     result->fields.lowFlag = GetDemonFlagLow(g_fusionResult);
@@ -936,13 +935,13 @@ i16 GetTripleFusionLevelBonus(i16 first, i16 second, i16 third) {
 
 RVA(0x000278d0, 0x6c)
 i16 GetTripleFusionLevel(i16 first, i16 second, i16 third) {
-    i16 level = GetFusionSlotLevel(first);
+    i16 level = GetFusionSlotDemonLevel(first);
     u8 result;
-    level += GetFusionSlotLevel(second);
-    level += GetFusionSlotLevel(third);
-    level /= 3;
-    level += 5;
-    result = ClampLevel(level);
+    level += GetFusionSlotDemonLevel(second);
+    level += GetFusionSlotDemonLevel(third);
+    level /= FUSION_LEVEL_TRIPLE_DIVISOR;
+    level += FUSION_LEVEL_BONUS;
+    result = CapCharacterLevel(level);
     return result;
 }
 
@@ -1046,7 +1045,7 @@ FusionSummary GetTripleFusionSummary(i16 first, i16 second, i16 third) {
         summary.fields.kind = FUSION_SUMMARY_NO_RESULT;
         return summary;
     }
-    clampedLevel = ClampLevel(GetDemonLevel(demon));
+    clampedLevel = CapCharacterLevel(GetDemonLevel(demon));
     resultLevel = clampedLevel;
     output->fields.highFlag = GetDemonFlagHigh(demon);
     output->fields.lowFlag = GetDemonFlagLow(demon);
@@ -1472,7 +1471,7 @@ Character* CreatePairFusionCharacter(i16 first, i16 second, i16 rankChanges) {
             result = CopyCharacter(firstCharacter, NULL);
             GainLevels(GetCharacterCore(result), s_fusionSummary.fields.kind);
             result->core.level =
-                ClampLevel(result->core.level + GetFusionGrowthBonus(first, second));
+                CapCharacterLevel(result->core.level + GetFusionGrowthBonus(first, second));
             RaiseExperienceToLevel(GetCharacterCore(result));
             FullyRestoreCharacter(GetCharacterCore(result));
             return result;
@@ -1504,7 +1503,7 @@ Character* CreatePairFusionCharacter(i16 first, i16 second, i16 rankChanges) {
                 GetCharacterCore(result)
             );
             result->core.level =
-                ClampLevel(result->core.level + GetFusionGrowthBonus(first, second));
+                CapCharacterLevel(result->core.level + GetFusionGrowthBonus(first, second));
             RaiseExperienceToLevel(GetCharacterCore(result));
             FullyRestoreCharacter(GetCharacterCore(result));
             if (s_fusionSummary.fields.kind == FUSION_SUMMARY_RANK_UP_GAIN_LEVEL) {
