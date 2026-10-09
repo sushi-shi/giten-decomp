@@ -1586,7 +1586,7 @@ recordcache	_CompareSkillRanks	100.0000	95.5000	1	ast4:efce7d1b3642	0x2e380	100.
 recordcache	_CopySkillHeader	100.0000	100.0000	2	ast4:4116a8478461	0x2e540	100.0000	
 recordcache	_CopySkillList	100.0000	100.0000	7	ast4:3a4d9dceef85	0x2df60	100.0000	
 recordcache	_CopyWordArray	100.0000	100.0000	3	ast4:21df7697bec9	0x2dc60	100.0000	
-recordcache	_FindSkill	100.0000	100.0000	5	ast4:9d3e7f050f89	0x2e7a0	100.0000	
+recordcache	_FindSkill	100.0000	100.0000	6	ast4:f71b4edb8031	0x2e7a0	100.0000	
 recordcache	_FindSkillAffiliation	100.0000	100.0000	5	ast4:cee51ab76900	0x2e1a0	100.0000	
 recordcache	_FindWord	100.0000	100.0000	3	ast4:8558d2c20563	0x2dca0	100.0000	
 recordcache	_FreeWordList	100.0000	100.0000	1	ast4:e6067f6ab4d0	0x2dc20	100.0000	

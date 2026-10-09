@@ -575,10 +575,15 @@ u16 GetSkillLevel(i16 id) {
     return GetSkillHeader(id)->parameters.level;
 }
 
-// The first skill from `start` on of family `a`, `b` or `c` (0 never matches)
-// whose level is at most `maxLevel`; -1 when none is.
+// Searches inclusively from `start`; family NONE never matches.
 RVA(0x0002e7a0, 0x73)
-i16 FindSkill(i16 start, u16 a, u16 b, u16 c, i16 maxLevel) {
+i16 FindSkill(
+    i16 start,
+    GZ_ENUM_PARAM(SkillFamily, u16) familyA,
+    GZ_ENUM_PARAM(SkillFamily, u16) familyB,
+    GZ_ENUM_PARAM(SkillFamily, u16) familyC,
+    i16 maxLevel
+) {
     i16 id;
     SkillHeader* skill;
     GZ_ENUM_LOCAL(SkillFamily, u16) family;
@@ -586,7 +591,7 @@ i16 FindSkill(i16 start, u16 a, u16 b, u16 c, i16 maxLevel) {
         skill = GetSkillHeader(id);
         if (skill->parameters.family != SKILL_FAMILY_NONE) {
             family = skill->parameters.family;
-            if ((family == a || family == b || family == c)
+            if ((family == familyA || family == familyB || family == familyC)
                 && skill->parameters.level <= maxLevel) {
                 return id;
             }

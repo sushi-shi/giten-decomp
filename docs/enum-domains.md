@@ -1478,3 +1478,13 @@ unrecognized bits do not independently grant permission. The result domain
 zero result. Consumers compare these codes rather than treating both nonzero
 values as C Boolean truth. This check is separate from area restrictions and
 resource affordability.
+
+`FindSkill` searches inclusively from a signed word ID up to the separately
+loaded count snapshot. Its three `SkillFamily` selectors retain unsigned word
+transport; a record with family `NONE` never matches, even when a selector is
+zero. The byte level is compared against a signed word ceiling. A negative
+ceiling therefore rejects every record. The first match returns the current
+signed ID, and exhaustion returns `SKILL_ID_NONE`. Negative starting IDs remain
+unchecked and use the header getter's Agi fallback during the search; no clamp
+or selector validation is added. The skill-rank builder passes the character's
+three affiliations and level in both its counting and filling passes.
