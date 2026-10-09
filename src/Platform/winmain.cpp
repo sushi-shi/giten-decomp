@@ -428,10 +428,10 @@ static BOOL (*s_moveCommands[8])(i16 nextPhase) = {
 DATA(0x0006b9f8)
 static BOOL (*s_moveSteps[16])(D3DVALUE* progress) = {
     NoMoveStep,
-    SlideForward,
-    SlideBack,
-    SlideLeft,
-    SlideRight,
+    SlideForwardStep,
+    SlideBackStep,
+    SlideLeftStep,
+    SlideRightStep,
     TurnLeftStep,
     TurnRightStep,
     TurnAroundStep,
@@ -1589,19 +1589,20 @@ b32 InitDirectX(void) {
 }
 
 // The camera's slide per frame of a step, and the cell size it slides across.
-#define STEP_SLIDE DATA_COMPGEN(0x00064a38, 40.0f)
-#define CELL_UNITS 320.0f
+#define CAMERA_SLIDE_UNITS_PER_FRAME DATA_COMPGEN(0x00064a38, 40.0f)
+#define CAMERA_SLIDE_CELL_UNITS 320.0f
+#define CAMERA_SLIDE_REBASE_UNITS DATA_COMPGEN(0x00064a44, -320.0f)
 
 // Slides the camera one frame of a forward step; past a whole cell the party
 // moves into it and the camera jumps back. Returns whether the step ended.
 RVA(0x0004a530, 0x104)
-static b32 SlideForward(D3DVALUE* progress) {
-    D3DVALUE step = STEP_SLIDE;
+static b32 SlideForwardStep(D3DVALUE* progress) {
+    D3DVALUE step = CAMERA_SLIDE_UNITS_PER_FRAME;
     b32 done = false;
 
-    *progress += STEP_SLIDE;
-    if (*progress > CELL_UNITS) {
-        step = DATA_COMPGEN(0x00064a44, -320.0f);
+    *progress += CAMERA_SLIDE_UNITS_PER_FRAME;
+    if (*progress > CAMERA_SLIDE_CELL_UNITS) {
+        step = CAMERA_SLIDE_REBASE_UNITS;
         done = true;
         CommitPartyStep();
         BuildRoomGeometry();
@@ -1627,15 +1628,15 @@ static b32 SlideForward(D3DVALUE* progress) {
     return done;
 }
 
-// SlideForward for a step back.
+// SlideForwardStep for a step back.
 RVA(0x0004a640, 0x104)
-static b32 SlideBack(D3DVALUE* progress) {
-    D3DVALUE step = STEP_SLIDE;
+static b32 SlideBackStep(D3DVALUE* progress) {
+    D3DVALUE step = CAMERA_SLIDE_UNITS_PER_FRAME;
     b32 done = false;
 
-    *progress += STEP_SLIDE;
-    if (*progress > CELL_UNITS) {
-        step = -CELL_UNITS;
+    *progress += CAMERA_SLIDE_UNITS_PER_FRAME;
+    if (*progress > CAMERA_SLIDE_CELL_UNITS) {
+        step = CAMERA_SLIDE_REBASE_UNITS;
         done = true;
         CommitPartyStep();
         BuildRoomGeometry();
@@ -1661,15 +1662,15 @@ static b32 SlideBack(D3DVALUE* progress) {
     return done;
 }
 
-// SlideForward for a step to the left.
+// SlideForwardStep for a step to the left.
 RVA(0x0004a750, 0x104)
-static b32 SlideLeft(D3DVALUE* progress) {
-    D3DVALUE step = STEP_SLIDE;
+static b32 SlideLeftStep(D3DVALUE* progress) {
+    D3DVALUE step = CAMERA_SLIDE_UNITS_PER_FRAME;
     b32 done = false;
 
-    *progress += STEP_SLIDE;
-    if (*progress > CELL_UNITS) {
-        step = -CELL_UNITS;
+    *progress += CAMERA_SLIDE_UNITS_PER_FRAME;
+    if (*progress > CAMERA_SLIDE_CELL_UNITS) {
+        step = CAMERA_SLIDE_REBASE_UNITS;
         done = true;
         CommitPartyStep();
         BuildRoomGeometry();
@@ -1695,15 +1696,15 @@ static b32 SlideLeft(D3DVALUE* progress) {
     return done;
 }
 
-// SlideForward for a step to the right.
+// SlideForwardStep for a step to the right.
 RVA(0x0004a860, 0x104)
-static b32 SlideRight(D3DVALUE* progress) {
-    D3DVALUE step = STEP_SLIDE;
+static b32 SlideRightStep(D3DVALUE* progress) {
+    D3DVALUE step = CAMERA_SLIDE_UNITS_PER_FRAME;
     b32 done = false;
 
-    *progress += STEP_SLIDE;
-    if (*progress > CELL_UNITS) {
-        step = -CELL_UNITS;
+    *progress += CAMERA_SLIDE_UNITS_PER_FRAME;
+    if (*progress > CAMERA_SLIDE_CELL_UNITS) {
+        step = CAMERA_SLIDE_REBASE_UNITS;
         done = true;
         CommitPartyStep();
         BuildRoomGeometry();

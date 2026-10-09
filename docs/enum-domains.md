@@ -742,6 +742,34 @@ monotonic increase or decrease. The reset skill separately recalculates derived
 stats, copies all twenty-four base words to shown stats and clears fifteen
 tally bytes, without a hit query or condition application.
 
+## Camera translation steps
+
+`SlideForwardStep`, `SlideBackStep`, `SlideLeftStep` and `SlideRightStep` are
+one-frame callbacks, selected by the move state's low nibble. Each increments
+the supplied progress by `CAMERA_SLIDE_UNITS_PER_FRAME`. A strict comparison
+with `CAMERA_SLIDE_CELL_UNITS` selects completion: equality still uses the
+normal displacement. Completion instead uses `CAMERA_SLIDE_REBASE_UNITS`,
+commits the party step and rebuilds room geometry before translating both
+camera endpoints. Progress is not reset or clamped by a slide callback.
+
+Starting at zero, eight forty-unit increments reach the cell boundary and
+the ninth completes it, replacing that frame's displacement with minus one
+cell. Preserve the float literals, native x87 comparison/store behavior,
+operation order and strict boundary. These are camera/world units rather than
+map-cell indices, milliseconds or a variable based on elapsed time. The cell
+distance agrees with geometry's integer `CELL_SIZE`; the slide constants
+retain their separate floating representation and compiler-generated pool
+identities. The positive displacement and negative rebase pool slots have no
+native referrers, so their existing last-resort data pins remain necessary.
+
+For north/east/south/west respectively, forward uses positive z, positive x,
+negative z and negative x; back reverses those signs. Left uses negative x,
+positive z, positive x and negative z; right reverses them. Both endpoints
+move together and y stays unchanged. An unhandled raw view direction makes
+no endpoint change while retaining progress, completion and commit behavior.
+The return value means this callback completed; the animation dispatcher
+separately reports whether it ran a move and owns later state/reset/redraw work.
+
 ## Script context allocation and cleanup
 
 `AllocScriptContext` allocates one zero-filled context, stores the raw signed

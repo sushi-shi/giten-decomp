@@ -2672,10 +2672,10 @@ winmain	?RestoreCursorClip@@YAXPAUtagRECT@@@Z	100.0000	100.0000	1	ast4:7f528cb82
 winmain	?RestoreTextures@@YAXXZ	100.0000	100.0000	2	ast4:be22f1c0e01c	0x4fdf0	100.0000	
 winmain	?RunJoystickMove@@YAHXZ	100.0000	100.0000	2	ast4:60704f75dd0f	0x504c0	100.0000	
 winmain	?ShadeMesh@@YAXPAUMesh@@@Z	100.0000	98.4359	2	ast4:470ee4861236	0x4ae30	100.0000	
-winmain	?SlideBack@@YAHPAM@Z	100.0000	100.0000	2	ast4:12a3709f7430	0x4a640	100.0000	
-winmain	?SlideForward@@YAHPAM@Z	100.0000	100.0000	3	ast4:8b1c364b6320	0x4a530	100.0000	
-winmain	?SlideLeft@@YAHPAM@Z	100.0000	100.0000	2	ast4:3d1c05b8ac94	0x4a750	100.0000	
-winmain	?SlideRight@@YAHPAM@Z	100.0000	100.0000	2	ast4:ecfe20fc789c	0x4a860	100.0000	
+winmain	?SlideBackStep@@YAHPAM@Z	100.0000	100.0000	2	ast4:12a3709f7430	0x4a640	100.0000	
+winmain	?SlideForwardStep@@YAHPAM@Z	100.0000	100.0000	3	ast4:8b1c364b6320	0x4a530	100.0000	
+winmain	?SlideLeftStep@@YAHPAM@Z	100.0000	100.0000	2	ast4:3d1c05b8ac94	0x4a750	100.0000	
+winmain	?SlideRightStep@@YAHPAM@Z	100.0000	100.0000	2	ast4:ecfe20fc789c	0x4a860	100.0000	
 winmain	?TickFrameCount@@YAXXZ	100.0000	100.0000	1	ast4:7c9585d25800	0x49810	100.0000	
 winmain	?TurnAroundCommand@@YAHF@Z	100.0000	100.0000	2	ast4:ad8ea7c2dc2c	0x50280	100.0000	
 winmain	?TurnAroundStep@@YAHPAM@Z	100.0000	100.0000	4	ast4:48895191bdf3	0x4abd0	100.0000	
