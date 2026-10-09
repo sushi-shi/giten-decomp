@@ -1569,3 +1569,19 @@ change, action result, target's last change or the cached skill.
 Recovery: restore kind with magic mode. Retain the whole-byte store, which
 replaces both packed fields, and leave the table/cached header unchanged; the
 override applies only to the dispatcher’s copied effect header.
+
+## Battle-tally skill selector
+
+`UseBattleTallySkill` selects a target tally from the copied header's effect
+byte and writes its `valueA` byte into that slot. Values outside zero through
+`BATTLE_TALLY_SKILL_MAX_DIRECT_SELECTOR` fall back to `BATTLE_TALLY_ALL_BLOCK`.
+The maximum direct selector is a native guard boundary, not an additional
+`BattleTallyIndex` member or an array extent: selector fifteen passes the
+guard despite the fifteen-entry array. Retain the unchecked write.
+
+Fire blocking clears the ice-block tally; ice blocking clears the fire-block
+tally. Other selectors leave those slots unchanged. The skill does not query
+a hit, apply a condition or clear all tallies. It reports flagged success and
+sets the battle-tally action outcome after storing the header's condition as
+the reported condition. Preserve the repeated bookkeeping stores and initial
+`BATTLE_ACTION_MISSED` result before that success report.

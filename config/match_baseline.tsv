@@ -2127,7 +2127,7 @@ skilluse	_SetWorldMapActive	100.0000	100.0000	1	ast4:04d45992d885	0x2aa20	100.00
 skilluse	_ShowKnockoutMessage	100.0000	100.0000	2	ast4:f9b742643b0c	0x2c210	100.0000	
 skilluse	_UseAttackSkill	100.0000	100.0000	8	ast4:d194551872fa	0x2cd80	100.0000	
 skilluse	_UseBattleStatSkill	100.0000	100.0000	14	ast4:e75681f5eebe	0x2d060	100.0000	
-skilluse	_UseBattleTallySkill	100.0000	100.0000	10	ast4:4f4acc38c890	0x2cf90	100.0000	
+skilluse	_UseBattleTallySkill	100.0000	100.0000	11	ast4:c2fcc56ecc5c	0x2cf90	100.0000	
 skilluse	_UseClearBattleTallySkill	100.0000	100.0000	6	ast4:7de218caeb78	0x2d390	100.0000	
 skilluse	_UseFieldEffectSkill	100.0000	100.0000	5	ast4:c236600f1e68	0x2d700	100.0000	
 skilluse	_UseFieldEffectSkillAndReportSuccess	100.0000	100.0000	7	ast4:3f20373d8744	0x2d6a0	100.0000	

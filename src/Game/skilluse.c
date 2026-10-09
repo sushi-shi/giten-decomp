@@ -76,6 +76,10 @@ GZ_ENUM_CONST_BEGIN(SelfRecoverySkillType)
     SELF_RECOVERY_SKILL_TYPE = SKILL_KIND_RESTORE | (ATTACK_MAGIC << SKILL_KIND_BITS)
 GZ_ENUM_CONST_END(SelfRecoverySkillType)
 
+GZ_ENUM_CONST_BEGIN(BattleTallySkillSelectorRange)
+    BATTLE_TALLY_SKILL_MAX_DIRECT_SELECTOR = 15
+GZ_ENUM_CONST_END(BattleTallySkillSelectorRange)
+
 // The conditions that block a skill as they would a spell: severe poison and
 // sealed magic.
 DATA(0x00064678)
@@ -1664,26 +1668,28 @@ void UseRestoreSkill(CharacterCore* user, CharacterCore* target) {
 
 RVA(0x0002cf90, 0xd0)
 void UseBattleTallySkill(CharacterCore* user, CharacterCore* target) {
-    i16 tally;
+    GZ_ENUM_LOCAL(BattleTallyIndex, i16) tallyIndex;
     target->pickNoEffect = true;
     user->pickNoEffect = true;
     g_statusCondition = INFLICT_NONE;
     g_hpChange = 0;
-    g_actionResult = 0;
+    g_actionResult = BATTLE_ACTION_MISSED;
     user->lastChange = 0;
     target->pickNoEffect = true;
     SetFlaggedActionResult(user, BATTLE_ACTION_SUCCESS);
     g_hpChange = 0;
     user->lastChange = 0;
     g_statusCondition = GetSkillInflictedCondition(&s_effectSkill);
-    tally = GetSkillEffectCode(&s_effectSkill);
-    if (tally < 0 || tally > 15) {
-        tally = BATTLE_TALLY_ALL_BLOCK;
+    tallyIndex = GetSkillEffectCode(&s_effectSkill);
+    if (tallyIndex < BATTLE_TALLY_MAGIC_SEAL
+        || tallyIndex > BATTLE_TALLY_SKILL_MAX_DIRECT_SELECTOR) {
+        tallyIndex = BATTLE_TALLY_ALL_BLOCK;
     }
-    SetCharacterBattleTally(target, tally, GetSkillValueA(&s_effectSkill));
-    if (tally == BATTLE_TALLY_FIRE_BLOCK) {
+    // @identity-TODO: native selector fifteen passes this guard beyond the tally array.
+    SetCharacterBattleTally(target, tallyIndex, GetSkillValueA(&s_effectSkill));
+    if (tallyIndex == BATTLE_TALLY_FIRE_BLOCK) {
         SetCharacterBattleTally(target, BATTLE_TALLY_ICE_BLOCK, 0);
-    } else if (tally == BATTLE_TALLY_ICE_BLOCK) {
+    } else if (tallyIndex == BATTLE_TALLY_ICE_BLOCK) {
         SetCharacterBattleTally(target, BATTLE_TALLY_FIRE_BLOCK, 0);
     }
     SetActionOutcome(ACTION_OUTCOME_BATTLE_TALLY);
