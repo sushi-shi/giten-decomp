@@ -451,16 +451,16 @@ u16 GetItemStackLimit(i16 id) {
         case 6:
         case ITEM_KIND_SOFTWARE:
         case ITEM_KIND_KEYCARD:
-            return ITEM_STACK_MAX;
+            return ITEM_STACK_STANDARD_LIMIT;
         case ITEM_KIND_GEM:
-            return ITEM_STACK_MAX;
+            return ITEM_STACK_STANDARD_LIMIT;
         case ITEM_KIND_SCENARIO:
-            return ITEM_STACK_MAX;
+            return ITEM_STACK_STANDARD_LIMIT;
         case ITEM_KIND_WEAPON:
         case ITEM_KIND_GUN:
             return 1;
         case ITEM_KIND_AMMO:
-            return ITEM_STACK_MAX;
+            return ITEM_STACK_STANDARD_LIMIT;
         case ITEM_KIND_FULL_BODY_ARMOR:
         case ITEM_KIND_HEAD_ARMOR:
         case ITEM_KIND_BODY_ARMOR:
@@ -468,7 +468,7 @@ u16 GetItemStackLimit(i16 id) {
         case ITEM_KIND_LEG_ARMOR:
             return 1;
         case ITEM_KIND_ACCESSORY:
-            return ITEM_STACK_MAX;
+            return ITEM_STACK_STANDARD_LIMIT;
     }
     return 1;
 }
@@ -655,11 +655,11 @@ void AddToPool(i16 item, i16 amount) {
 
     for (i = 0; i < ITEM_POOL_SIZE; i++) {
         if (GetItemStackItem(GetItemPoolEntry(i)) == item) {
-            if (GetItemStackCount(GetItemPoolEntry(i)) + amount <= ITEM_STACK_MAX) {
+            if (GetItemStackCount(GetItemPoolEntry(i)) + amount <= ITEM_STACK_STANDARD_LIMIT) {
                 GetItemPoolEntry(i)->count += amount;
                 return;
             }
-            room = ITEM_STACK_MAX - GetItemStackCount(GetItemPoolEntry(i));
+            room = ITEM_STACK_STANDARD_LIMIT - GetItemStackCount(GetItemPoolEntry(i));
             GetItemPoolEntry(i)->count += room;
             amount -= room;
         }
@@ -932,7 +932,7 @@ void CompactBagCore(void) {
     // lose on the next compaction. Every scenario entry is kept: the scenario
     // range takes the first BAG_SCENARIO_ENTRY_COUNT again and the rest go to the free normal
     // entries, which the other entries' compaction leaves at its end.
-    ItemStack scenarioItems[64];
+    ItemStack scenarioItems[BAG_ENTRY_COUNT];
 #else
     ItemStack scenarioItems[BAG_SCENARIO_ENTRY_COUNT];
 #endif
@@ -941,7 +941,7 @@ void CompactBagCore(void) {
     i16 j;
 
 #ifdef GITEN_BUGFIX
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < BAG_ENTRY_COUNT; i++) {
 #else
     for (i = 0; i < BAG_SCENARIO_ENTRY_COUNT; i++) {
 #endif
@@ -1005,7 +1005,7 @@ void CompactBagCore(void) {
         }
     }
 #ifdef GITEN_BUGFIX
-    for (i = 0; i < 48; i++) {
+    for (i = 0; i < BAG_ORDINARY_ENTRY_COUNT; i++) {
         if (GetItemStackItem(&g_bagItems[i]) != ITEM_ID_EMPTY) {
             continue;
         }
@@ -1094,7 +1094,7 @@ i16 AddScenarioBagItems(i16 item, i16 count) {
     // every discard until nothing is left to list, and that last menu never
     // closes. The rest goes to empty normal entries instead; the scenario
     // item's readers find it by item, in any entry.
-    for (i = 0; i < 48 && count > 0; i++) {
+    for (i = 0; i < BAG_ORDINARY_ENTRY_COUNT && count > 0; i++) {
         if (GetItemStackItem(&g_bagItems[i]) == ITEM_ID_EMPTY) {
             SetBagEntry(i, item, GEM_ITEM_INDEX_NONE);
             count -= AddToBagEntry(i, count, limit);
@@ -2174,9 +2174,9 @@ static void DiscardMenuHandler(MenuBox* menu, i16 index, GZ_ENUM_PARAM(MenuEvent
                     menu->plane,
                     "\203\101\203\103\203\145\203\200\202\360\216\235"
                     "\202\277\202\253\202\352\202\334\202\271\202\361",
-                    0x400,
+                    TEXT_ATTR_DEFAULT,
                     -1,
-                    1
+                    MENU_LINE_DISABLED
                 );
             }
 #endif

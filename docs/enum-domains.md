@@ -104,6 +104,14 @@ numeric sites, including those whose reason still says `@identity-TODO`;
 records the matching reason for every kept site. Macro replacement lists
 have a [separate source-spelling census](todos/macro-literals.md).
 
+Keep rows contain file, owner, spelling, group, detail and reason fields.
+An optional seventh field restricts the compilation view to `retail` or
+`fixed`; an omitted field or `*` applies to both. A restricted row can keep
+only sites in that view and is checked for staleness when that view is audited.
+Rules still use the first matching row, so a shadowed applicable row remains
+stale. Use view qualifiers for actual conditional branches, not to suppress
+an unresolved site in the other build.
+
 Numeric arguments written at a macro call belong to the AST census at their
 spelling locations, including repeated arguments. Numbers from the macro's
 replacement list stay in the separate macro census. Newly recovered argument
@@ -462,6 +470,37 @@ the initial count gate passes even though fortune is excluded from both the
 count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
+
+## Bag capacities and the standard stack limit
+
+`BAG_ENTRY_COUNT` covers the 64-entry physical bag. Its first
+`BAG_ORDINARY_ENTRY_COUNT` entries (48) and final `BAG_SCENARIO_ENTRY_COUNT`
+entries (16) are separate allocation/search ranges. The fixed compaction
+temporary can hold one scenario stack per physical bag entry, then returns
+those stacks to empty scenario entries before using empty ordinary entries.
+The retail temporary holds only sixteen stacks; additional scenario stacks
+are cleared rather than retained. The fixed scenario insertion fallback scans
+only the ordinary range after the existing scenario-range insertion. These
+fixed bounds reuse the bag capacities without changing either algorithm.
+
+`ITEM_POOL_SIZE` also evaluates to 64, but bounds separate packed pool storage
+and its own readers/writers. It is not an alias for bag capacity. The pool's
+unresolved larger gameplay purpose remains independent of its proved extent.
+`ITEM_STACK_STANDARD_LIMIT` is 99: selected item kinds return it from
+`GetItemStackLimit`, pool insertion uses it when topping up matching entries,
+and the shop quantity selector uses it as a limit. It is not the packed count
+field's representable maximum or an invariant enforced on every store.
+`AddToPool` writes the remaining signed quantity into the first empty entry's
+eight-bit count without capping it at 99, and drops a remainder when no empty
+entry exists. Preserve that truncation, unchecked item input, metadata behavior
+and absence of an overflow result. Weapon, gun and armor kinds return a
+separate one-item limit; unknown kinds also default to one.
+
+The fixed discard menu's empty-page message uses `TEXT_ATTR_DEFAULT` and
+`MENU_LINE_DISABLED`, like its existing title. Its zero `itemCount` test is
+an empty collection check. Retail has no such message or empty-menu exit;
+the fixed menu enables cancellation and returns false when there is nothing
+to discard. The caller stops retrying insertion on that false result.
 
 ## Weapon and gun hit comparison scales
 

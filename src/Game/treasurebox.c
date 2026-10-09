@@ -932,7 +932,7 @@ i16 StepItemBuyMenu(i16* step) {
             if (result == TEXT_EVENT_CHOOSE_RIGHT) {
                 result = -1;
             }
-            AdjustItemMenuCount(s_itemMenu, g_hoveredObjectId, result, ITEM_STACK_MAX);
+            AdjustItemMenuCount(s_itemMenu, g_hoveredObjectId, result, ITEM_STACK_STANDARD_LIMIT);
             return SUBSTATE_RUNNING;
         }
         case ITEM_MENU_STEP_CLOSE:

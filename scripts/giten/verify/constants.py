@@ -1136,10 +1136,12 @@ class Keep:
     group: str
     detail: str
     reason: str
+    view: str = "*"
 
     def matches(self, site: Site) -> bool:
         from fnmatch import fnmatchcase
-        return (fnmatchcase(site.file, self.file)
+        return (fnmatchcase(site.view, self.view)
+                and fnmatchcase(site.file, self.file)
                 and fnmatchcase(site.function, self.owner)
                 and fnmatchcase(site.spelling, self.spelling)
                 and fnmatchcase(site.review_group, self.group)
@@ -1162,11 +1164,16 @@ def load_worklist(path: Path = WORKLIST) -> tuple[list[Keep], int | None, list[s
                 floor = int(parts[1])
             continue
         parts = text.split("\t")
-        if len(parts) != len(_WORKLIST_FIELDS):
+        if len(parts) not in (len(_WORKLIST_FIELDS), len(_WORKLIST_FIELDS) + 1):
             errors.append(f"{path.name}:{number}: expected "
-                          f"{len(_WORKLIST_FIELDS)} tab-separated fields")
+                          f"{len(_WORKLIST_FIELDS)} tab-separated fields "
+                          "with an optional compilation view")
             continue
         keep = Keep(number, *parts)
+        if keep.view not in ("*", "retail", "fixed"):
+            errors.append(f"{path.name}:{number}: compilation view must be "
+                          "retail, fixed, or *")
+            continue
         if not keep.reason.strip() or keep.reason.strip() == "*":
             errors.append(f"{path.name}:{number}: a kept constant needs a reason")
             continue
@@ -1185,7 +1192,7 @@ def open_sites(sites: list[Site], keeps: list[Keep]) -> tuple[list[Site], list[K
     return out, stale
 
 
-def classify_sites(sites: list[Site], keeps: list[Keep]
+def classify_sites(sites: list[Site], keeps: list[Keep], *, view: str | None = None
                    ) -> tuple[list[Site], list[Keep], list[tuple[Site, Keep]]]:
     """Partition numeric sites into open and ledger-kept, retaining the reason."""
     used: set[int] = set()
@@ -1200,7 +1207,11 @@ def classify_sites(sites: list[Site], keeps: list[Keep]
         else:
             used.add(keep.line)
             retained.append((site, keep))
-    return out, [k for k in keeps if k.line not in used], retained
+    views = {view} if view is not None else {site.view for site in sites}
+    if not views:
+        views = {"retail", "fixed"}
+    return out, [k for k in keeps if k.line not in used
+                 and (k.view == "*" or k.view in views)], retained
 
 
 def write_kept_report(path: Path, retained: list[tuple[Site, Keep]]) -> None:
@@ -1389,7 +1400,7 @@ def main(argv=None) -> int:
         # Fixed-only source is reviewed without changing the established
         # retail floor. Its explicit gate requires every site accounted for.
         floor = 0
-    remaining, stale, retained = classify_sites(sites, keeps)
+    remaining, stale, retained = classify_sites(sites, keeps, view=args.view)
     try:
         macro_sites = macro_body_literals()
     except RuntimeError as exc:

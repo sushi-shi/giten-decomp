@@ -19,8 +19,7 @@
 #define BAG_ENTRY_COUNT 64
 #define BAG_ORDINARY_ENTRY_COUNT 48
 #define BAG_SCENARIO_ENTRY_COUNT (BAG_ENTRY_COUNT - BAG_ORDINARY_ENTRY_COUNT)
-// The most items a stack holds.
-#define ITEM_STACK_MAX 99
+#define ITEM_STACK_STANDARD_LIMIT 99
 
 // Which way the script's temporary item-list transfer copies the bag.
 GZ_ENUM_BEGIN_SPLIT(ItemStashAction, i16)
@@ -97,8 +96,6 @@ ItemStack* GetPoolEntries(void);
 i16 CountPoolEntries(void);
 void ClearPool(void);
 
-// Adds `amount` of `item` to the pool, topping up its entries to 99 before
-// starting a new one.
 void AddToPool(i16 item, i16 amount);
 
 // Takes `amount` of `item` from its first pool entry, emptying it when none
