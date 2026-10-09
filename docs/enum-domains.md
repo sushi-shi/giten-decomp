@@ -167,6 +167,42 @@ flag-bank serialization instead returns missing bytes. These two variable
 families do not share storage or set-mark semantics. Original TU ownership
 remains deferred where the source marks it unproved.
 
+## Condition-action script and flag encodings
+
+`RunConditionActionScript` evaluates the actor's action conditions through the
+condition-action script. With no active action condition it resets that actor's
+condition-action tick count and returns native word minus one without running
+the VM. Otherwise it clears per-character flags 17 through 22 in order, clears
+scratch bank 12, starts file `0xdb` at entry zero with an unbound ordinary script
+context, clears script long variables, and steps until the VM returns a negative
+word. It performs the existing deferred-character/context cleanup before reading
+the result. Callers establish the global actor ID and separately adjust/apply
+the returned action. The helper does not bind the supplied actor to the context;
+additional VM side effects depend on the script and remain unproved here.
+
+`ReadConditionActionFlags` reads system bank 15, without clearing it. Descending
+source bits 31, 30, 29 and 28 become result bits 3, 2, 1 and 0 respectively.
+Source bit 27 adds mask 16 and source bit 26 adds mask 32. The script runner
+then separately tests per-character flag 31 and adds mask 64. These source flag
+indices, result masks, scratch-bank selector and system-bank selector are
+different representations. Preserve the ordered packing and native signed-word
+return; the complete disc script protocol is still needed to name its modifiers.
+
+The runner's six clear operations and the party scheduler's set/clear operations
+use `BitChangeMode`. Their operation words are proven independently of their
+flag indices. `ChangeCharacterFlag` forwards the character's owned flag buffer,
+index and operation once to `ChangeBit`, returning the previous bit state. It
+retains unchecked native index/word transport and sign dispatch for noncanonical
+operation words. The reviewed callers discard that previous-state result.
+
+Party scheduling sets per-character flag 32 after adjusting a condition action,
+before marking it ready. The ready-turn path tests it to suppress a second script
+evaluation, then clears it before prompt/action setup. Field-object movement
+also uses index 32 in the shared storage. Do not assign one domain identity to
+these uses from their equal index alone: recover the context-specific script
+readers/writers first. Flags 17 through 22 and 31 likewise remain explicit
+deferrals pending that evidence.
+
 ## Numeric helper contracts
 
 `RandomAverage(lo, hi, samples)` increments the signed-word `samples` input

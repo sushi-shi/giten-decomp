@@ -709,7 +709,7 @@ fieldobj	_RollCharacterMagnetite	100.0000	100.0000	4	ast4:d41504586918	0x10d50	1
 fieldobj	_RollEncounterSlot	100.0000	100.0000	2	ast4:081aba232f4f	0xf1e0	100.0000	
 fieldobj	_RollWorldMapEncounter	100.0000	100.0000	8	ast4:1a87a7555cad	0x11030	100.0000	
 fieldobj	_RunFieldIdle	100.0000	100.0000	3	ast4:c199606c9393	0xe250	100.0000	
-fieldobj	_RunObjectStep	100.0000	100.0000	16	ast4:e9056bd643c8	0xf890	100.0000	
+fieldobj	_RunObjectStep	100.0000	100.0000	17	ast4:4a4bc1f0e95e	0xf890	100.0000	
 fieldobj	_SaveAnalyzed	100.0000	100.0000	1	ast4:48cf41b5c229	0x10f10	100.0000	
 fieldobj	_SaveFamiliarityCounts	100.0000	100.0000	1	ast4:36244021f409	0x10eb0	100.0000	
 fieldobj	_SaveFieldLayer	100.0000	100.0000	1	ast4:8de56bf2d466	0xe760	100.0000	
@@ -1512,7 +1512,6 @@ partyaction	_MarkActorActionReady	100.0000	100.0000	6	ast4:1cbb605cfd5d	0x82c0	1
 partyaction	_MarkFieldRefresh	100.0000	100.0000	2	ast4:73da3347be3c	0x70d0	100.0000	
 partyaction	_MarkPickDone	100.0000	100.0000	2	ast4:05d428061153	0x94b0	100.0000	
 partyaction	_OpenActorCommandMenu	100.0000	100.0000	4	ast4:bf267b4dac68	0x6340	100.0000	
-partyaction	_PickActorAction	100.0000	100.0000	6	ast4:9b3f6b7e7199	0x5cd0	100.0000	
 partyaction	_PickActorDialogue	100.0000	100.0000	3	ast4:137cc10598c0	0x5fc0	100.0000	
 partyaction	_PickFieldObjectTarget	100.0000	100.0000	3	ast4:d64d8ac3d5bb	0xa050	100.0000	
 partyaction	_PickPartyMember	100.0000	100.0000	11	ast4:c4069aeb9698	0x5a80	100.0000	
@@ -1525,7 +1524,7 @@ partyaction	_PollActorCommandMenu	100.0000	100.0000	1	ast4:d817a5ee15aa	0x6440	1
 partyaction	_PrepareGunBurst	100.0000	100.0000	10	ast4:a9741274d1e8	0x90c0	100.0000	
 partyaction	_PrepareMemberPickTarget	100.0000	100.0000	5	ast4:1735b0b3db9d	0x6840	100.0000	
 partyaction	_QueryPickMode	100.0000	100.0000	1	ast4:3564721fc679	0x9cf0	100.0000	
-partyaction	_ReadActionResultFlags	100.0000	100.0000	1	ast4:ca384ea6822e	0x5c60	100.0000	
+partyaction	_ReadConditionActionFlags	100.0000	100.0000	1	ast4:ca384ea6822e	0x5c60	100.0000	
 partyaction	_ResetActionWaits	100.0000	100.0000	6	ast4:9067c769ea44	0x6060	100.0000	
 partyaction	_ResetPartyTurnState	100.0000	100.0000	6	ast4:af41e5dc39c0	0x6a00	100.0000	
 partyaction	_ResetRosterFieldMarks	100.0000	100.0000	4	ast4:f02ec9c1ab87	0x7a70	100.0000	
@@ -1545,12 +1544,13 @@ partyaction	_RollSkillHit	100.0000	100.0000	12	ast4:412ab7e73695	0xaa20	100.0000
 partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	100.0000	
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
+partyaction	_RunConditionActionScript	100.0000	100.0000	7	ast4:7e4e7bebb171	0x5cd0	100.0000	
 partyaction	_RunFieldEncounter	100.0000	100.0000	14	ast4:5dc3afd8af89	0x7390	100.0000	
 partyaction	_RunFieldState	100.0000	100.0000	14	ast4:b85bdb738fe0	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	4	ast4:5d94b5820adb	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
 partyaction	_RunPartyCommandInput	100.0000	100.0000	25	ast4:02a00c3d726b	0x9620	100.0000	
-partyaction	_RunPartyTurn	100.0000	100.0000	10	ast4:c3ff99887e48	0x8330	100.0000	
+partyaction	_RunPartyTurn	100.0000	100.0000	11	ast4:19e1f3755e3e	0x8330	100.0000	
 partyaction	_RunPickTargetWindow	100.0000	100.0000	9	ast4:97dc2ab18702	0x9e30	100.0000	
 partyaction	_ScaleActionValue	100.0000	100.0000	1	ast4:9dbda73b5e56	0x6a40	100.0000	
 partyaction	_ScaleByFieldRate	100.0000	100.0000	1	ast4:6acb14ed2703	0x72a0	100.0000	
@@ -1564,7 +1564,7 @@ partyaction	_SpendGunRounds	100.0000	100.0000	5	ast4:09c1d781e379	0x9320	100.000
 partyaction	_SwapInForPick	100.0000	100.0000	3	ast4:b762a780977a	0x9d10	100.0000	
 partyaction	_SwapPartyRows	100.0000	100.0000	4	ast4:1e9c916873e1	0x6140	100.0000	
 partyaction	_TickFieldCount	100.0000	100.0000	2	ast4:97267d6e5eac	0x7230	100.0000	
-partyaction	_TickPartyConditionActions	100.0000	100.0000	10	ast4:9485a144b4f6	0x8200	100.0000	
+partyaction	_TickPartyConditionActions	100.0000	100.0000	11	ast4:5fca79c1fa75	0x8200	100.0000	
 partyaction	_UpdatePartyActionWaits	100.0000	100.0000	1	ast4:50e43e368bee	0x8050	100.0000	
 playtime	_AdvancePlayTime	100.0000	100.0000	1	ast4:2fbd8463a961	0x35e0	100.0000	
 playtime	_LoadPlayTime	100.0000	100.0000	1	ast4:9585d7684ca8	0x37c0	100.0000	

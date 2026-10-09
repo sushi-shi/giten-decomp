@@ -1705,7 +1705,7 @@ b16 RunObjectStep(FieldObject* object, i16 index) {
     RetakeDeferredChar(0, result, "\223G\215s\223\256\203t\203\215\201[");
     FreeScriptContext(GetCurrentScript());
     g_actorId = index;
-    action = PickActorAction(GetFieldActorCore(actor));
+    action = RunConditionActionScript(GetFieldActorCore(actor));
     if (action > 0) {
         if ((action & CONDITION_ACTION_MASK) == CONDITION_ACTION_NONE) {
             action = (action & CONDITION_ACTION_FLAGS_MASK) | CONDITION_ACTION_ATTACK_OPPONENT;

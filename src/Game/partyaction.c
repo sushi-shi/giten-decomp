@@ -310,19 +310,19 @@ GZ_ENUM_RETURN(MemberPanelState, i16) GetMemberPanelState(i16 index) {
 }
 
 RVA(0x00005c60, 0x50)
-i16 ReadActionResultFlags(void) {
+i16 ReadConditionActionFlags(void) {
     i16 result = 0;
     i16 bit;
     for (bit = 31; bit >= 28; bit--) {
         result <<= 1;
-        if (IsEventFlagSet(15, bit)) {
+        if (IsEventFlagSet(EVENT_FLAG_BANK_SYSTEM, bit)) {
             result |= 1;
         }
     }
-    if (IsEventFlagSet(15, 27)) {
+    if (IsEventFlagSet(EVENT_FLAG_BANK_SYSTEM, 27)) {
         result |= 16;
     }
-    if (IsEventFlagSet(15, 26)) {
+    if (IsEventFlagSet(EVENT_FLAG_BANK_SYSTEM, 26)) {
         result |= 32;
     }
     return result;
@@ -334,18 +334,18 @@ GZ_ENUM_RETURN(ConditionId, i16) GetActionCondition(CharacterCore* actor) {
 }
 
 RVA(0x00005cd0, 0xe9)
-i16 PickActorAction(CharacterCore* actor) {
+i16 RunConditionActionScript(CharacterCore* actor) {
     i16 result;
     if (!GetActionCondition(actor)) {
         actor->conditionActionTicks = 0;
         return -1;
     }
-    ChangeCharacterFlag(actor, 17, 0);
-    ChangeCharacterFlag(actor, 18, 0);
-    ChangeCharacterFlag(actor, 19, 0);
-    ChangeCharacterFlag(actor, 20, 0);
-    ChangeCharacterFlag(actor, 21, 0);
-    ChangeCharacterFlag(actor, 22, 0);
+    ChangeCharacterFlag(actor, 17, BIT_CHANGE_CLEAR);
+    ChangeCharacterFlag(actor, 18, BIT_CHANGE_CLEAR);
+    ChangeCharacterFlag(actor, 19, BIT_CHANGE_CLEAR);
+    ChangeCharacterFlag(actor, 20, BIT_CHANGE_CLEAR);
+    ChangeCharacterFlag(actor, 21, BIT_CHANGE_CLEAR);
+    ChangeCharacterFlag(actor, 22, BIT_CHANGE_CLEAR);
     ClearFlagBank(EVENT_FLAG_BANK_SCRATCH);
     StartScript(0xdb, 0, NewScriptContext(0, NULL));
     ClearScriptLongVars();
@@ -358,7 +358,7 @@ i16 PickActorAction(CharacterCore* actor) {
         "\203R\203\223\203f\203B\203V\203\207\203\223\211e\213\277\203t\203\215\201["
     );
     FreeScriptContext(GetCurrentScript());
-    result = ReadActionResultFlags();
+    result = ReadConditionActionFlags();
     if (TestCharacterFlag(actor, 31)) {
         result |= 64;
     }
@@ -1766,7 +1766,7 @@ void TickPartyConditionActions(void) {
                 if (actor->conditionActionTicks >= 36) {
                     actor->conditionActionTicks = 0;
                     g_actorId = PartyCombatantId(index);
-                    action = PickActorAction(actor);
+                    action = RunConditionActionScript(actor);
                     if (action >= 1) {
                         if ((action & CONDITION_ACTION_MASK) == CONDITION_ACTION_NONE) {
                             action = (action & CONDITION_ACTION_FLAGS_MASK)
@@ -1774,7 +1774,7 @@ void TickPartyConditionActions(void) {
                         }
                         action = AdjustActorAction(PartyCombatantId(index), action);
                         if (action != ACTOR_ACTION_NONE) {
-                            ChangeCharacterFlag(actor, 32, 1);
+                            ChangeCharacterFlag(actor, 32, BIT_CHANGE_SET);
                             MarkActorActionReady(actor);
                         }
                         return;
@@ -1834,12 +1834,12 @@ i16 RunPartyTurn(i16 ticks) {
     g_actorId = id;
     ApplyEquipmentEffects(actor, EQUIP_EFFECT_ACTION);
     if (!TestCharacterFlag(actor, 32)) {
-        action = PickActorAction(actor);
+        action = RunConditionActionScript(actor);
         if (action > 0 && AdjustActorAction(id, action) > 0) {
             MarkActorActionReady(actor);
         }
     }
-    ChangeCharacterFlag(actor, 32, 0);
+    ChangeCharacterFlag(actor, 32, BIT_CHANGE_CLEAR);
     if (PushPromptState(0, 0, 200, 450, 0)) {
         return 0;
     }

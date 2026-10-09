@@ -31,9 +31,9 @@ GZ_ENUM_BEGIN_SPLIT(MemberPanelState, i16)
 GZ_ENUM_END_SPLIT(MemberPanelState)
 
 GZ_ENUM_RETURN(MemberPanelState, i16) GetMemberPanelState(i16 member);
-i16 ReadActionResultFlags(void);
+i16 ReadConditionActionFlags(void);
 GZ_ENUM_RETURN(ConditionId, i16) GetActionCondition(CharacterCore* actor);
-i16 PickActorAction(CharacterCore* actor);
+i16 RunConditionActionScript(CharacterCore* actor);
 
 // The random-target picker searches living party members, visible field
 // objects, or both. -100 means neither side supplied a candidate.
