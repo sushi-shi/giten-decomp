@@ -83,6 +83,9 @@ CLAIMS = {
     "GZ_ENUM_LOCAL": (2, lambda a: a[1]),
 }
 OBJECT_MACROS = {"OVERRIDE": ""}
+ENUM_DECLARATIONS = frozenset({
+    "GZ_ENUM_END", "GZ_ENUM_END_SPLIT", "GZ_ENUM_FLAGS_END", "GZ_ENUM_CONST_END",
+})
 SCAFFOLD_WORDS = set(CLAIMS) | set(OBJECT_MACROS) | {"GITEN_EMIT_META", "GZ_STRICT_ENUMS"}
 
 #: link.exe settings of the matching tree's candidate and play links
@@ -123,7 +126,7 @@ def clean_source(text: str, resolved: dict[str, bool]) -> str:
     text = strip_comments(text)
     if resolved:
         text = resolve_conditionals(text, resolved)
-    text = rewrite_macros(text, CLAIMS, OBJECT_MACROS)
+    text = rewrite_macros(text, CLAIMS, OBJECT_MACROS, declarations=ENUM_DECLARATIONS)
     residue = words(text) & (SCAFFOLD_WORDS | (set(resolved) if resolved else set()))
     residue.update(word for word in words(text) if word.startswith("GZ_ENUM_"))
     if residue:

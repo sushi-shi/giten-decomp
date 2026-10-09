@@ -39,7 +39,8 @@ In every source and header the generator:
   `DATA_COMPGEN(rva, value)` by `value`;
 - expands the enum-domain macros to MSVC 5.0's spelling: `typedef enum X {`,
   `} X;`, anonymous constant groups, and the retail scalar type for storage,
-  parameter, return, and local annotations;
+  parameter, return, and local annotations; an optional semicolon after an
+  enum-ending macro is consumed so each declaration has one terminator;
 - formats the result with the tree's clang-format style.
 
 `include/rva.h`, `include/Enums.h` and `include/EnumDomain.h` stay as

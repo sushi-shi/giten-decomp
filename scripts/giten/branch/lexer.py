@@ -84,9 +84,14 @@ def strip_comments(text: str) -> str:
     return "".join(out)
 
 
-def rewrite_macros(text: str, calls: dict, objects: dict[str, str] | None = None) -> str:
+def rewrite_macros(text: str, calls: dict, objects: dict[str, str] | None = None,
+                   *, declarations: frozenset[str] = frozenset()) -> str:
     """Expand function-like macros `calls` {name: (arity, transform(args))} and
-    object-like macros `objects` {name: replacement} outside literals."""
+    object-like macros `objects` {name: replacement} outside literals.
+
+    Declaration endings already supply their semicolon. Consume one optional
+    following semicolon for `declarations`, preserving intervening whitespace
+    and comments; never collapse unrelated empty statements."""
     objects = objects or {}
     parts = list(tokens(text))
 
@@ -133,6 +138,17 @@ def rewrite_macros(text: str, calls: dict, objects: dict[str, str] | None = None
                 raise ValueError(f"{word}: expected {arity} argument(s), got {len(args)}")
             output.append(transform(args))
             i = cursor + 1
+            if word in declarations:
+                following = i
+                while following < len(parts) and (
+                        parts[following][0] == "comment"
+                        or parts[following][1].isspace()
+                        or parts[following][1] == REMOVED):
+                    following += 1
+                if following < len(parts) and parts[following][1] == ";":
+                    output.extend(spelling for _, spelling in parts[i:following])
+                    output.append(REMOVED)
+                    i = following + 1
         return "".join(output)
 
     return rewrite(parts)
