@@ -24,7 +24,7 @@
 #include <Game/ItemUse.h>
 #include <Game/ObjectRecordId.h>
 #include <Game/PartyPick.h>
-#include <Game/SceneHotspotKind.h>
+#include <Game/SceneHotspot.h>
 #include <Game/StateStack.h>
 #include <Game/TreasureBox.h>
 #include <Game/WorldMap.h>
@@ -243,7 +243,7 @@ b16 PrepareFieldRedraw(i16 force) {
         RebuildFieldView();
         return true;
     }
-    FlushPlaneUpdates();
+    ClearSceneHotspots();
     g_viewX = g_party.field.pos.x;
     g_viewY = g_party.field.pos.y;
     g_viewFacing = g_party.field.pos.direction;
@@ -1095,7 +1095,7 @@ RVA(0x00015b90, 0x44)
 b16 RebuildFieldView(void) {
     RevealAreaMapAt(g_party.field.pos.x, g_party.field.pos.y);
     ClearDrawTable();
-    FlushPlaneUpdates();
+    ClearSceneHotspots();
     RedrawFieldViewAt(GetPlaneHeader(0), 0);
     s_objectsHidden = false;
     return true;
@@ -1151,7 +1151,7 @@ void PlayWallEffect(void) {
     RunPartyPicker(PARTY_PICKER_COMMAND_CLOSE);
     PlaySoundEffect(6);
     for (i = 0; i < 10; i += 2) {
-        DrawImageFrame(GetPlaneData(0), s_effectFrames, i, 0, 0, 0, 0, 0, 1);
+        DrawImageFrame(GetPlaneViewport(0), s_effectFrames, i, 0, 0, 0, 0, 0, 1);
     }
 }
 

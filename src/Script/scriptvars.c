@@ -765,7 +765,7 @@ void OpDrawImage(void) {
     i16 option = ReadScriptValue();
     u32 image = GetSceneEntry(index);
     if (image) {
-        BlitScriptImage(GetPlaneData(0), image, frame, x - 40, y - 112, mode, 1, option);
+        BlitScriptImage(GetPlaneViewport(0), image, frame, x - 40, y - 112, mode, 1, option);
     }
 }
 

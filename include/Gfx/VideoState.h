@@ -7,7 +7,8 @@
 
 #include <stddef.h>
 
-// Placement and source clipping in byte columns and pixel lines.
+// @identity-TODO: the disabled wrapper reads six placement/clip words.
+// Windows has no producer proving the coordinate units or remaining fields.
 typedef struct VideoViewport {
     i16 x;
     i16 y;
@@ -30,14 +31,14 @@ typedef struct VideoPlane {
     VideoViewport viewport;
 } VideoPlane;
 
-// @identity-TODO: Empty on Windows (bare ret) amid PC-98 stubs (0x45b40/0x45b60 plane
-// pointers); what the PC-98 original saved into the 16-byte blocks is unknown.
+// @identity-TODO: the empty Windows save/restore bodies do not prove the
+// original state layout or the extent of the caller-provided storage.
 void SaveVideoState(void* state);
 
 // @identity-TODO: Same as SaveVideoState: empty stub, PC-98 role unknown.
 void RestoreVideoState(void* state);
 
-VideoViewport* GetPlaneData(i16 plane);
+VideoViewport* GetPlaneViewport(i16 plane);
 
 VideoPlane* GetPlaneHeader(i16 plane);
 

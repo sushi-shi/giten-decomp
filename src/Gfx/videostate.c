@@ -12,7 +12,7 @@ VideoPlane* g_planeBuffer;
 
 // The viewport of planes 0..2; the Windows stub shares one backing plane.
 RVA(0x00045b40, 0x1a)
-VideoViewport* GetPlaneData(i16 plane) {
+VideoViewport* GetPlaneViewport(i16 plane) {
     switch (plane) {
         case 0:
         case 1:

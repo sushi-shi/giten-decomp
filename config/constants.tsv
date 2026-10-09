@@ -1,3 +1,25 @@
+src/Gfx/blit.c	DrawImageFrame	0	*	*	Return the empty native i32 frame-save handle value in the disabled Windows body. The legacy caller stores this result for HandleReadPtr/FreeHandle; zero is not a success Boolean.
+src/Gfx/blit.c	PrepareFullSceneSprite	0	call-argument	CopySceneSpritePrefix(*	Pass zero origin/leading clip words unchanged through the fixed-prefix-copy API; Windows ignores them and no interpreted reader proves their original coordinate units.
+src/Gfx/blit.c	PrepareFullSceneSprite	79	call-argument	CopySceneSpritePrefix(*	@identity-TODO: fixed horizontal trailing clip argument, also used as the offset reflection origin; no Windows interpreted blitter proves a general view dimension or coordinate units.
+src/Gfx/blit.c	PrepareFullSceneSprite	399	call-argument	CopySceneSpritePrefix(*	@identity-TODO: fixed vertical trailing clip argument; it is ignored on Windows and cannot be merged with unrelated view dimensions from the number alone.
+src/Gfx/blit.c	s_quadCellSprite	*	data-or-extent	table entry	@identity-TODO: retain eight native word initializer values in their existing order; no Windows reader proves the quad-cell label, record roles or original table identity.
+src/Gfx/blit.c	s_vramPlaneSegments	*	data-or-extent	table entry	@identity-TODO: retain four native dword initializer words and their order; no Windows reader proves original target/plane ownership, segment-use semantics or table API identity.
+src/Gfx/videostate.c	GetPlaneViewport	[012]	*	*	@identity-TODO: signed selectors zero through two all return the viewport address in one shared backing pointer, with no null/initialization guard; other selectors return null. Windows callers only use zero and do not identify the three original plane roles.
+src/Gfx/videostate.c	GetPlaneHeader	[012]	*	*	@identity-TODO: signed selectors zero through two all return the same shared backing plane pointer; other selectors return null. No Windows writer or interpreted reader establishes original plane roles.
+src/Game/abortflag.c	s_hotspotCount	0	data-or-extent	*	Initialize the native hotspot record count to zero; this scalar initializer is not an array extent.
+src/Game/abortflag.c	s_hotspots	32	data-or-extent	array extent	@identity-TODO: preserve the existing table storage extent; the append guard admits only 31 records and no Windows access proves a role for the final stored row. Native record stride and whole sprite copies are established separately.
+src/Game/abortflag.c	ClearSceneHotspots	0	*	*	Clear the native list count before freeing each copied-image handle from its old prefix; zero also initializes the traversal index. Do not clear the record fields or free the sprite original handle.
+src/Game/abortflag.c	CountHotspotsOfKind	*	*	*	Count matching native kind words from zero, or report -1 only for object kind with a pending abort and nonzero consume control; every path clears the abort latch. The negative result is distinct from no hotspot slot.
+src/Game/abortflag.c	PickSceneHotspot	[01]	*	*	Reverse traversal begins at count minus one; zero bounds the signed pointer result/index/kind and positive hit test, and initializes a skipped hit. Preserve propagation of every negative pointer result and do not normalize the open button payload.
+src/Game/abortflag.c	GetHotspotScript	0	*	*	Initialize an empty script/entry pair and index the first treasure destination byte as script; a failed box lookup keeps the empty result.
+src/Game/abortflag.c	GetHotspotScript	1	call-argument	FindTreasureBoxAt* argument 3	Select the found treasure box as the scene cell through FindTreasureBoxAt before returning its destination; this nonzero control does not filter open/live boxes.
+src/Game/abortflag.c	DrawSceneSprite	0	*	*	Native mode zero selects the disabled object blitter; every nonzero mode follows the scene-placement branch. This is a dispatch threshold, not a recovered mode enum.
+src/Game/abortflag.c	DrawSceneSprite	-1	*	*	In centered mode, reflect a coordinate as negative one minus the coordinate before adding its fixed translation; this arithmetic origin is not the absent-hotspot or abort sentinel.
+src/Game/abortflag.c	DrawSceneSprite	40	*	*	@identity-TODO: fixed horizontal translation after centered reflection; Windows drawing bodies do not establish original coordinate units or view width.
+src/Game/abortflag.c	DrawSceneSprite	112	*	*	@identity-TODO: fixed vertical translation after centered reflection; Windows drawing bodies do not establish original coordinate units or view height.
+src/Game/abortflag.c	DrawSceneSprite	79	*	*	@identity-TODO: fixed origin for noncentered horizontal reflection; do not merge its legacy placement units with text columns or rendered view pixels.
+src/Game/abortflag.c	DrawSceneSprite	399	*	*	@identity-TODO: fixed origin for noncentered vertical reflection; no interpreted Windows blitter proves the original coordinate system.
+src/Game/abortflag.c	PollScenePointer	0	*	*	The disabled Windows query returns native i16 zero without changing output coordinates. Its caller transports negative results and packs a nonnegative button payload; zero alone does not prove a Boolean domain.
 src/Gfx/vramaccess.c	InitCheckerPatterns	0	*	*	Zero-initialize loop indices and clear the orphan native word after two pattern fills; no Windows reader establishes a nonzero state domain.
 src/Gfx/vramaccess.c	SaveCellState	0	*	*	Empty Windows native i16 token result; callers transport it to the restore side without Boolean interpretation. Original saved-state meaning is unproved.
 src/Gfx/vramaccess.c	SaveScreenState	0	*	*	Empty Windows native i16 token result; callers transport it to the restore side without Boolean interpretation. Original saved-state meaning is unproved.
@@ -581,18 +603,12 @@ src/File/datafile.c	ReadCryptWord	8	*	*	a little-endian word from two crypt byte
 src/File/datafile.c	Read*Handle	1	call-argument	AllocArrayHandle(*argument 2	a byte array (element size 1)
 src/File/datafile.c	SkipBytes	0	trivial-function-literal	0 equality count	no bytes left to skip
 src/File/datafile.c	OpenDataFile	*	*	*	file-id ranges (0x2000..0x3fff, 0x4000.., 0x5000.., 0x6000.., scripts up to 0xdf) and the fallback file each range opens when a file is missing; the name buffer size and the retry loop's passes
-src/Game/abortflag.c	AddSceneHotspot	31	comparison-or-bound	*	the last usable slot of s_hotspots[32]
 src/Game/abortflag.c	*	*	*	*[0145] case	dead scene-hotspot code: kinds 0, 1, 4 and 5 have no recovered caller, so their identity is unrecovered
 src/Game/abortflag.c	AddSceneHotspot	[45]	case-label	*	dead scene-hotspot code: kinds 0, 1, 4 and 5 have no recovered caller, so their identity is unrecovered
-src/Game/abortflag.c	CountHotspotsOfKind	*	*	*	-1 reports a pending abort in place of a count; the count starts at 0 and the pending abort is cleared
-src/Game/abortflag.c	PickSceneHotspot	*	*	*	dead: a hit is the button in bits 5 and up over the hotspot index; -1 is no hit
 src/Game/abortflag.c	*	[01]	*	*dest	a treasure box's destination script and entry
-src/Game/abortflag.c	GetHotspotScript	*	*	*	dead: an empty scene script {0, 0}; FindTreasureBoxAt's `1` is its live-box filter
-src/Game/abortflag.c	DrawSceneSprite	*	*	*	dead: sprite mode 0 draws into the scene; flips mirror inside the 80x400 sprite cell, and centered sprites sit at (40, 112); -1 is no sprite
 src/Game/playtime.c	*	*	*	*	play-time units: 7232/10000 of a 17 ms tick, milliseconds, seconds, minutes, hours, days and hundreds of days
 src/Game/gamestate.c	GetMapValue	0	trivial-function-literal	0 return	an invalid map-value selector returns zero
 src/Game/gamestate.c	InitNewGame	*	*	*	a new game starts at level 8, cell (2, 1) with the movement words cleared, the hero's character slot 0 in party position 0
-src/Game/abortflag.c	AddSceneHotspot	-1	trivial-function-literal	-1 return	no free hotspot slot
 src/Game/debugmenu.c	RunDebugMenu	*	*	*s_shotRise	the magic test's shot distance: starts at 3 and wraps from 3 to 0
 src/Game/debugmenu.c	RunDebugMenu	*	call-argument	SetMenuItems(*argument 4	the row counts of s_debugEntries (15) and s_magicEntries (8)
 src/Game/debugmenu.c	RunDebugMenu	0	call-argument	HideTextPlane(*	@identity-TODO: text plane 0, which the debug scenes print on
@@ -620,8 +636,6 @@ src/Gfx/shot.c	RunClosingEffectState	0	call-argument	*	the effect's image set an
 src/Text/windowtext.c	PrintWindowText	0	*	*inputWait	printed text waits for no input
 src/Text/windowtext.c	PutTextChar	*	*	*	a character's cell width (1 or 2, 8 pixels per cell), the slack its punctuation may use at the line end (0, -2 or -4), and -2 when the character is deferred to the next line
 src/Gfx/vram.c	FindPaletteEntry	2	return	*	@identity-TODO: the unused Windows entry returns byte value two and ignores its input; an independent original or PC-98 consumer must establish the original lookup/fallback identity and signature.
-src/Gfx/blit.c	PrepareFullSceneSprite	*	call-argument	PrepareSceneSprite(*	the full 80x400 sprite cell with no origin or offset
-src/Gfx/videostate.c	GetPlane*	*	*	*	@identity-TODO: video planes 0..2 map to their data and headers; which screen layer each is is unrecovered
 src/Gfx/displayconfig.c	*	*	*	*	registry value sizes, key-open options and the display-config version (4) Win32 reads and writes
 src/Game/gameloop.c	InitGameData	0xc000	*	*	@identity-TODO: the feature bits set at start-up (TestFeatureMask); their meaning is unrecovered
 src/Game/gameloop.c	StepGame	*	*	*	-1 from the state dispatch or at the quit point asks to quit; the clock ticks with no extra time; a long frame advances play time 31 ms, a short one 24 ms

@@ -23,9 +23,9 @@ static SceneHotspot s_hotspots[32] = {0};
 DATA(0x000840e0)
 static i16 s_hotspotCount = 0;
 
-// @identity-TODO: a pending-abort flag: the next query of the list count
-// (0x45680) returns -1 instead and clears it; callers set it around nested
-// work.
+// @identity-TODO: the original abort-latch API is unproved. Hotspot count
+// reports -1 only for object kind with consume set, and clears the latch
+// on every path; the separate field-object count consumes it unconditionally.
 DATA(0x000840e4)
 static b16 s_abortPending = false;
 
@@ -76,7 +76,7 @@ void SetAbortPending(b16 pending) {
 }
 
 RVA(0x00045570, 0x31)
-void FlushPlaneUpdates(void) {
+void ClearSceneHotspots(void) {
     i16 count = s_hotspotCount;
     i16 i;
     s_hotspotCount = 0;
@@ -87,8 +87,8 @@ void FlushPlaneUpdates(void) {
 
 RVA(0x000455b0, 0xa7)
 i16 AddSceneHotspot(void* object, GZ_ENUM_PARAM(SceneHotspotKind, i16) kind, SceneSprite* sprite) {
-    if (s_hotspotCount >= 31) {
-        return -1;
+    if (s_hotspotCount >= SCENE_HOTSPOT_MAX_COUNT) {
+        return SCENE_HOTSPOT_NONE;
     }
     s_hotspots[s_hotspotCount].object = object;
     s_hotspots[s_hotspotCount].kind = kind;
@@ -139,7 +139,7 @@ i16 CountHotspotsOfKind(GZ_ENUM_PARAM(SceneHotspotKind, i16) kind, b16 consume) 
 RVA(0x000456e0, 0xf3)
 i16 PickSceneHotspot(i16 x, i16 y) {
     SceneSprite sprite;
-    b16 button = PollScenePointer(x, y, &x, &y);
+    i16 button = PollScenePointer(x, y, &x, &y);
     i16 index;
     if (button < 0) {
         return button;
@@ -166,11 +166,11 @@ i16 PickSceneHotspot(i16 x, i16 y) {
                 hit = 0;
             }
             if (hit > 0) {
-                return (button << 5) + index;
+                return (button << SCENE_HOTSPOT_INDEX_BITS) + index;
             }
         }
     }
-    return -1;
+    return SCENE_HOTSPOT_NONE;
 }
 
 // @dead-code
@@ -249,7 +249,7 @@ i16 DrawSceneSprite(
     i16 x;
     i16 y;
     if (sprite == NULL || object == NULL) {
-        return -1;
+        return SCENE_HOTSPOT_NONE;
     }
     x = sprite->x;
     y = sprite->y;
@@ -326,6 +326,6 @@ SceneSprite* GetHotspotSprite(i16 index) {
 // @identity-TODO: the two input words are unread on Windows; this legacy
 // pointer query returns zero and leaves its output coordinates unchanged.
 RVA(0x00045b30, 0x4)
-b16 PollScenePointer(i16 x, i16 y, i16* pointX, i16* pointY) {
-    return false;
+i16 PollScenePointer(i16 x, i16 y, i16* pointX, i16* pointY) {
+    return 0;
 }

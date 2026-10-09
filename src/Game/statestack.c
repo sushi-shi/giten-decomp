@@ -1310,7 +1310,7 @@ void DrawSceneFrame(i16 image, i16 slot, i16 frame, i16 x, i16 y, i16 mode) {
         g_sceneFramePositions[slot][0] = x - 40;
         g_sceneFramePositions[slot][1] = y - 112;
         g_sceneFrameSaves[slot] =
-            DrawImageFrame(GetPlaneData(0), handle, frame, x - 40, y - 112, 0, 1, mode, 0);
+            DrawImageFrame(GetPlaneViewport(0), handle, frame, x - 40, y - 112, 0, 1, mode, 0);
     }
 }
 

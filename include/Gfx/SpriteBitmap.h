@@ -5,7 +5,8 @@
 
 #define SPRITE_DATA_UNIT_BYTES 2
 
-// The legacy sprite image header, followed by width * height words.
+// @identity-TODO: the copy helper sizes the payload as width * height * two
+// bytes after this eight-byte header; its encoding and units remain unproved.
 typedef struct SpriteBitmap {
     i16 offsetX;
     i16 offsetY;

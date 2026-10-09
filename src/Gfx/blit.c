@@ -17,13 +17,13 @@ static i16 s_quadCellSprite[] = {0, 0, 2, 2, 1, 2, 3, 4};
 DATA(0x00068160)
 static u32 s_vramPlaneSegments[] = {0xa800, 0xb000, 0xb800, 0xe000};
 
-// @identity-TODO: only the whole legacy image header is copied on Windows;
-// no interpreted reader of these bytes survives in this build.
+// @identity-TODO: a fixed prefix of the handle payload is copied on Windows;
+// no interpreted reader establishes its original format.
 DATA(0x00071190)
-static u8 s_blitImageHeader[0x110];
+static u8 s_sceneSpritePrefix[SCENE_SPRITE_PREFIX_BYTES];
 
 RVA(0x00001620, 0x20)
-void PrepareSceneSprite(
+void CopySceneSpritePrefix(
     SpriteBitmap* image,
     i32 imageHandle,
     i16 x,
@@ -36,12 +36,12 @@ void PrepareSceneSprite(
     i16 clipBottom,
     u32 flags
 ) {
-    memcpy(s_blitImageHeader, HandleReadPtr(imageHandle), sizeof(s_blitImageHeader));
+    memcpy(s_sceneSpritePrefix, HandleReadPtr(imageHandle), sizeof(s_sceneSpritePrefix));
 }
 
 RVA(0x00001640, 0x31)
 void PrepareFullSceneSprite(SpriteBitmap* image, i32 imageHandle, i16 x, i16 y, u32 flags) {
-    PrepareSceneSprite(image, imageHandle, x, y, 0, 0, 0, 0, 79, 399, flags);
+    CopySceneSpritePrefix(image, imageHandle, x, y, 0, 0, 0, 0, 79, 399, flags);
 }
 
 // @dead-code
@@ -80,7 +80,7 @@ void PrepareViewportSceneSprite(
     u32 flags,
     VideoViewport* viewport
 ) {
-    PrepareSceneSprite(
+    CopySceneSpritePrefix(
         image,
         imageHandle,
         x + GetSceneSpriteOffsetX(image, flags),
@@ -109,7 +109,7 @@ void BlitSceneSprite(
     i16 clipBottom,
     u32 flags
 ) {
-    PrepareSceneSprite(
+    CopySceneSpritePrefix(
         image,
         imageHandle,
         x,
@@ -163,7 +163,7 @@ b16 TestSceneSpritePixel(
 }
 
 RVA(0x000017d0, 0x3)
-b32 DrawImageFrame(
+i32 DrawImageFrame(
     VideoViewport* dest,
     u32 image,
     i16 frame,
@@ -174,7 +174,7 @@ b32 DrawImageFrame(
     i16 e,
     i16 f
 ) {
-    return false;
+    return 0;
 }
 
 // @dead-code

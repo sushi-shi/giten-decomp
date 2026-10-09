@@ -5,14 +5,16 @@
 #include <Gfx/VideoState.h>
 #include <Ints.h>
 
+#define SCENE_SPRITE_PREFIX_BYTES 0x110
+
 #define GetSceneSpriteOffsetX(image, flags) (!(flags) ? (image)->offsetX : 79 - (image)->offsetX)
 
 #define GetSceneSpriteOffsetY(image) ((image)->offsetY << 3)
 
-// @identity-TODO: the Windows build retains only the image-header copy.
-// Placement and flags are recovered from SceneSprite; the six global
-// origin/clip words are never written in this build.
-void PrepareSceneSprite(
+// @identity-TODO: Windows copies a fixed prefix from the numbered handle
+// and ignores the image pointer, placement, clipping and flags. The prefix
+// format and original drawing API remain unproved.
+void CopySceneSpritePrefix(
     SpriteBitmap* image,
     i32 imageHandle,
     i16 x,
@@ -82,9 +84,10 @@ void BlitScriptImage(
     i16 option
 );
 
-// @identity-TODO: returns zero on Windows; the placement and mode words
-// after frame are unrecovered.
-b32 DrawImageFrame(
+// @identity-TODO: the legacy caller stores the result as a numbered save
+// handle; Windows returns zero without drawing or allocating. The argument
+// roles after frame and original drawing API remain unproved.
+i32 DrawImageFrame(
     VideoViewport* dest,
     u32 image,
     i16 frame,
