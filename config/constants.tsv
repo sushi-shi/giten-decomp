@@ -1,3 +1,9 @@
+src/Gfx/bitmapio.cpp	CopySurfaceSquare	0	call-argument	StretchBlt(*	Zero source and destination pixel origins in the native StretchBlt call; size supplies both extents. Preserve the four origin arguments and unchecked API result.
+include/Game/CharacterCore.h	ClearItemSlot	0	*	*quantity	Empty quantity after ClearItemSlot resets item and attachment; preserve the native word zero rather than a quantity minimum or an absent-item identity.
+include/Game/CharacterCore.h	SetCharacterPickTarget	0	*	*pickTargetHigh	The setter writes the supplied pickTarget word and clears the separate pickTargetHigh word. Zero here is that explicit high-word clear, not sign extension or validation of the supplied target.
+src/Game/treasurebox.c	s_npcDirectionMasks	7	data-or-extent	array extent	Seven ordered direction-mask records indexed by code minus CELL_AREA_NPC_MASK_ALL. This is the original table extent, separate from four cardinal directions; the reader retains unchecked indexing.
+src/Script/scriptvars.c	OpSaveRestoreScreen	0	trivial-function-literal	0 initializer	Initial local draw-state token before the optional SaveDrawState/RestoreDrawState pair. Both calls are skipped together when requested; zero is not an allocation result or screen-handle state.
+src/Game/partyaction.c	PrepareMemberPickTarget	0	call-argument	SetCharacterPickTarget*argument 2	Zero is the explicit low target word for RETURN and DEFENCE pick roles; SetCharacterPickTarget separately clears the high word. Preserve the subsequent native command-phase advance and distinction from the negative high-word marker used by other roles.
 src/Platform/winmain.cpp	RenderFieldView	7	*	*	The native backdrop alone substitutes frame seven when its raw object-zero vanish frame exceeds eight. Preserve this fallback without a lower clamp; it is not the last visible frame or the renderer table extent.
 src/Game/fieldmain.c	FindExitDirection	0	*	*	Zero begins each independent ordered cardinal-side search. Door sides are searched before open sides; the count is VIEW_DIRECTION_COUNT. This loop origin is not a returned no-exit value, which is VIEW_NONE.
 src/Gfx/bitmapio.cpp	LoadRoomWallTexture	1	*	*	Unsigned current-party map level must be greater than one for the Chiyoda Line wall-file override. This is a strict level threshold, independent of set and variant masks and the level being selected by the caller.
@@ -164,12 +170,10 @@ src/Gfx/bitmapio.cpp	LoadObjectTexture	1	trivial-function-literal	1 arithmetic	C
 *	*	*	call-argument	MoveMenuBox(*argument 3	menu box y offset in pixels
 *	*	*	call-argument	ReadSurfacePixel16*argument 2	surface x in pixels; native reader leaves coordinates unchecked
 *	*	*	call-argument	ReadSurfacePixel16*argument 3	surface y in pixels; native reader leaves coordinates unchecked
-*	*	*	call-argument	ReadSurfacePixel16*argument 4	caller-supplied row width in sixteen-bit pixels; native reader ignores locked byte pitch
 *	*	*	call-argument	ShowMessage(const char *, i16) argument 2	how many ticks the message stays (-1 until dismissed)
 *	*	*	call-argument	PushWaitState(*argument 3	how many frames to wait
 *	*	*	call-argument	SetMenuItems(*argument 2	rows per menu page
 *	*	*	call-argument	CreateMenuBox(MenuBox *, i16, i16) argument 3	rows of the menu box panel
-*	*	*	call-argument	ScalePercent999(*argument 2	a percentage
 *	*	*	call-argument	AddTrainingPoints(*argument 3	training points to add
 *	*	*	call-argument	ScaleActionValue(*argument 3	a multiplier
 *	*	*	call-argument	ResetTextPlaneLineStep(*argument 2	the text line step in rows
@@ -352,13 +356,11 @@ src/Game/fieldobj.c	FindNextOfRace	0x8000	*	*	@identity-TODO: the i16 best id wr
 src/Game/fieldobj.c	FindNextOfRace	-1	*	*	no demon found; levels from 0 count
 src/Game/fieldobj.c	FindNextOfRace	0	*	*	no wrap-around search
 src/Game/fieldobj.c	ScaleLevelGap	*	*	*	@identity-TODO: (a - b) * 42 / 20 clamped to a signed byte
-src/Game/fieldobj.c	StepObjectTowardParty	1	trivial-function-literal	1 for-init	@identity-TODO: word21d is cleared when an object slot is reset and set after a successful step; its reader and authored role are unrecovered
 src/Game/fieldobj.c	InitObjectFromRecord	0	existing-symbol	enum	The object uses the Character title byte, but a demon has no human title; zeroing it does not assert HUMAN_TITLE_GUSHA
 src/Game/fieldobj.c	InitObjectFromRecord	0	trivial-function-literal	0 store *	a new object starts with these fields clear
 src/Game/fieldobj.c	InitObjectFromRecord	0	trivial-function-literal	0 store	a new object starts with its conditions and flags clear
 src/Game/fieldobj.c	InitObjectFromRecord	*	call-argument	ScaleLevelGap*	the record's two alignment bytes
 src/Game/fieldobj.c	InitObjectFromRecord	1	trivial-function-literal	1 bound item	item 0 is no item
-src/Game/fieldobj.c	InitObjectFromRecord	1	trivial-function-literal	1 store byte096	@identity-TODO: byte096 starts at 1
 src/Game/fieldobj.c	InitObjectFromRecord	0x11	*	*	@identity-TODO: word098 starts at 0x11
 src/Game/fieldobj.c	ReadObjectRecordField	*	*	*	a field of one, two or four bytes
 src/Game/fieldobj.c	SetFamiliarityCount	0	*	*	counts start at zero
@@ -466,7 +468,6 @@ src/Game/treasurebox.c	UpdateCurrentRoom	*	*	*	@identity-TODO: alternate Tocho l
 src/Game/treasurebox.c	LoadNpcTexture	*	*	*	@identity-TODO: two spots swap NPC pictures (Hatsudai level 8 cells (11, 7) and (12, 6): 0x2b to 0x24; alternate Tocho level 3 below row 4: 0x53 to 0x4c); pictures are image files from 0x4000, mode bit 7 selects the request flags 3/4
 src/Game/treasurebox.c	LoadAreaNpcImages	*	*	*	@identity-TODO: the NPC record's palette follows 3 header bytes; then (code, mode) pairs, mode 0xff for an empty slot
 src/Game/treasurebox.c	AddAreaNpc	1	*	*	the texture slot follows the entry byte
-src/Game/treasurebox.c	GetNpcImageOfCode	4	*	*	retail's physical-recovery index lands on the adjacent direction-mask table at codes 0x48..0x4e; the out-of-bounds source referent remains to preserve its matched code shape
 src/Game/treasurebox.c	GetNpcTexture	0	*	*	no texture
 src/Game/treasurebox.c	DrawNpcAt	*	*	*	only depths 0 and -1 draw an NPC
 src/Game/treasurebox.c	ShieldTarget	10	*	*	a shield of a tenth of the maximum HP
@@ -475,7 +476,6 @@ src/Game/treasurebox.c	SpawnActorGroup	-1	*	*	@identity-TODO: the second group s
 src/Game/treasurebox.c	RunAnalyzeWindow	0	call-argument	SetTextPlaneCursor*	the plane's top left
 src/Game/treasurebox.c	RunAnalyzeWindow	2	*	*	the yes/no menu's two rows
 src/Game/treasurebox.c	RunAnalyzeWindow	0	call-argument	InitWordList*	an empty word list
-src/Game/character.c	AgeConditions	0	existing-symbol	enum	a loop over every condition starts at condition 0
 *	*	0	trivial-function-literal	0 store [xy]	a coordinate reset to the origin
 *	*	0	trivial-function-literal	0 store p[xy]	a coordinate reset to the origin
 *	*	0	trivial-function-literal	0 store s[xyz]	a coordinate reset to the origin
@@ -702,18 +702,13 @@ src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0
 src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0 store consumed	Zero restarts the packed BMP byte count separately for the five retained texture copies and six fallback surface copies.
 src/Gfx/bitmapio.cpp	*	*	*	*	BMP reading: 256-entry colour tables, 2 bytes per 16-bit pixel, fread/fseek results, the 640x328 view rectangle, six world-map tile slots (0..5), the diffuse material colour, and API arguments left 0
 src/Platform/joystick.cpp	*	*	*	*	joystick ranges: the axis centre (half the range) and a quarter-range dead zone; GetAsyncKeyState's down bit (0x8000); joystick 1 (id 0)
-src/Gfx/bitmapio.cpp	*	*	*	*	sprite placement: 8 pixels per column, one-slot shifts of the placement list, and demon images (0x2000..0x2fff) whose low nibble selects the half-size variant
-src/Gfx/bitmapio.cpp	*	*	*	*	effect sprite geometry: 8-pixel columns, the 640x328 view and 640x480 screen, frame 0xfff (none), per-shot lateral and height offsets, and the 11/10 screen aspect
 src/Text/font.cpp	*	*	*	*	the Windows text-plane renderer: accessors answer 0 (lookups -1) for a missing plane, line or cell; 4-bit colour fields of text attributes; 8-pixel cells, 80 columns and glyph buffers; -1 for no highlight or no hit; hook values, header rows and line steps
-src/Gfx/bitmapio.cpp	CopySurfaceSquare	0	call-argument	StretchBlt(*	the source and destination origins (0, 0)
 src/Script/scriptswitch.c	SwitchOnValue	0	call-argument	PushCallFrame(*argument 2	@identity-TODO: PushCallFrame's second argument, 0 for a switch call
 src/Gfx/screensave.c	RedrawScreen	*	call-argument	*	@identity-TODO: FieldScreenNop's 0 and RefreshInfoBar's 1 on a full redraw
 include/Util/Text.h	AppendTextChar	*	*	*	a two-byte Shift-JIS character (above 0xff) stores its high byte first and advances two bytes
 include/Script/Script.h	ClearScriptPosition	0	*	*	a cleared script position (no code, pc 0)
 include/Script/ScriptBlock.h	ClearScriptEntry	0	*	*	a cleared script entry (no code, pc 0)
 include/Game/Clock.h	ResetClockPhaseAndTime	0	*	*	the clock restarts at moon phase 0, 00:00
-include/Game/Character.h	ClearItemSlot	0	*	*quantity	an empty item slot holds none
-include/Game/Character.h	SetCharacterPickTarget	0	*	*pickTargetHigh	a pick target fits in its low word
 include/Game/FieldObject.h	SetFieldObjectPickTarget	0	*	*pickTargetHigh	a pick target fits in its low word
 src/Game/statuspanel.c	DrawStatusLine	2	*	*	two pixels below the line top
 include/Ui/Panel.h	InitPanelRow	0	*	*word04	@identity-TODO: panel row word +4 starts at 0
@@ -765,23 +760,9 @@ src/Script/scriptctx.c	RetakeDeferredChar	*	*	*	PutTextChar's -2 (deferred) and 
 src/Game/*.c	*	*	call-argument	Set*Result(*	@identity-TODO: mixed action-result codes outside the base combat outcomes; they are sent through GetActionValue to the message scripts
 src/Game/*.c	*	*	*	*g_actionResult*	@identity-TODO: the shared result word also holds restoration and field-effect codes and drain tags
 src/Game/*.c	*	*	*	*g_attackResistance*	@identity-TODO: GetActionResistance also holds ordinary damage rates alongside its named special results
-src/Game/*attack.c	*	*	*	*resistance	@identity-TODO: the attack formulas also use positive resistance rates and named special results
-src/Game/*attack.c	*	*	arithmetic	*	attack formula coefficients: percentages, accuracy and defence scales, facing and adjacency multipliers, and level offsets
-src/Game/*attack.c	*	*	comparison-or-bound	*amount	a damage amount below zero is none
-src/Game/*attack.c	*	*	store	*amount	a damage amount below zero is none; 0x7fff for an overkill
-src/Game/*attack.c	*	*	call-argument	RoundToInt(*	percent scaling (100 or 1/100)
-src/Game/*attack.c	*	*	call-argument	ScaleActionValue(*argument 1	value scales (4 for the hit roll, 10 for the condition roll)
-src/Game/*attack.c	*	0	trivial-function-literal	0 equality GetCombatantDistance()	adjacent combatants (distance 0)
-src/Game/*attack.c	*	0	trivial-function-literal	0 return	no damage
-src/Game/*attack.c	*	0	trivial-function-literal	0 equality damage	no damage
-src/Game/*attack.c	*	0	trivial-function-literal	0 store hit	no hit
-src/Game/*attack.c	*	0	trivial-function-literal	0 equality result	the hit roll's result 0 (a miss)
-src/Game/*attack.c	*	*	comparison-or-bound	*< result	the exceptional-attack roll's results (2, 4, 5)
-src/Game/*attack.c	Run*Attack	0	call-argument	Resolve*Attack(*argument 3	a plain attack (mode 0)
 src/Game/partyaction.c	ResolveSkillAttack	0	call-argument	*argument 3	@identity-TODO: the weapon and gun attacks' mode, and RollSkillHit's sameSide, 0 against the enemy side
 src/Game/*.c	*	0	call-argument	SetCharacterChanges(*	no change to that side (target or self)
 src/Game/treasurebox.c	s_swappedPairOrder	*	data-or-extent	*	@identity-TODO: an unread table of the order 0..3 with the middle pair swapped (see its comment)
-src/Game/treasurebox.c	s_npcDirectionMasks	*	data-or-extent	*	NPC direction masks selected by CELL_AREA_NPC_MASK_ALL through CELL_AREA_NPC_MASK_EAST_WEST
 src/Game/treasurebox.c	ComputeRestoreAmount	*	*	*	the zero and fixed-share amount codes are named; the magic roll is clamped at 0 and scaled by a percent
 src/Game/treasurebox.c	ApplyRestoreEffect	0	*	*g_effectCondition	no condition to report
 src/Game/treasurebox.c	ApplyRestoreEffect	*	*	*	@identity-TODO: pool fractions (a quarter, an eighth); RestoreResult names the return codes
@@ -903,7 +884,6 @@ src/Script/scriptvars.c	*ScriptLongVar*	0	*	*	a cleared variable reads 0
 src/Script/scriptvars.c	OpWaitMessage	*	*	*	@identity-TODO: wait kinds: frames from 0, input mask 0xffff or 2, PollIdle's (1, 0x18)
 src/Script/scriptvars.c	*CallFrame*	*	*	*	call frames: one element, unlinked (0), an empty stack, discard 0/1
 src/Script/scriptvars.c	OpShowBackground	*	*	*	@identity-TODO: background image 0x31 with arg 4 by default; images 0x4c and 7 unplace sprites 0x1f and 0
-src/Script/scriptvars.c	OpSaveRestoreScreen	*	*	*	the saved screen's 80-byte rows, empty draw-state token and handle initialization; the operation flags are named
 src/Script/scriptvars.c	ClearSystemVars	0	*	*	a cleared variable reads 0
 src/Script/scriptvars.c	Call*Name	*	call-argument	GetTextToken(*	the second member is slot 1's ref (SCRIPT_REF_SLOT_BASE - 1)
 src/Game/fieldmain.c	AdvancePartyMove	*	*	*	@identity-TODO: turn commands less 3 give quarter turns (3 = one left); door kinds and the named solid stop block a step that is not forward; a step takes 3..6 minutes; movement results are named
@@ -1003,7 +983,6 @@ src/Game/character.c	GemItemId	-1	*	*	no gem attached
 src/Game/character.c	UpdateStatTotals	2	*	*	@identity-TODO: ClampTo100's argument 2
 src/Game/character.c	*Alignment*	*	*	*	alignment: levels within -127..127 and classes split at -42 and 42 (-1, 0, 1); the affinity's sides and sums
 src/Game/character.c	*PartySlotSelection	*	*	*	@identity-TODO: party-slot polls: 1 picked, -1 cancelled, 0 still open; the text plane's highlight mode 0, columns 0 and 39, three columns per slot
-src/Game/character.c	*SelectedPartySlot	-1	*	*	no selected party slot
 src/Game/character.c	RedrawPartyStatus	*	*	*	@identity-TODO: no swap (-1) or a swap (-2) pending; no selected slot
 src/Game/character.c	DrawPartyStatusSlot	*	*	*	the name buffer (36 bytes) and the HP/MP gauges (1, 0)
 src/Game/character.c	AddCondition	0	call-argument	*	a new condition's age starts at 0
@@ -1114,7 +1093,6 @@ src/Script/scriptactor.c	OpSetObjectField	*	*	*	@identity-TODO: object field 3 a
 src/Script/scriptactor.c	OpSetObjectPresence	1	*	*	@identity-TODO: SetAnalyzed's 1
 src/Script/scriptactor.c	OpShiftPlayerAlignment*	*	*	*	@identity-TODO: alignment shift modes
 src/Script/scriptactor.c	PickEquipmentReward	*	*	*	@identity-TODO: the eight equipment slots picked from, item ids from 1, at most three candidates; 0 when none
-src/Script/scriptactor.c	ReadLongOperand	0	*	*	not in place
 src/Script/scriptactor.c	ResolveScriptEntry	*	*	*	script files 0xe0..0xff are the layer scripts; @identity-TODO: FindLayerScriptEntry's 1
 src/Script/scriptactor.c	ReturnFromCall	*	*	*	@identity-TODO: PopCallFrame's 0; 0 after a return, -1 with no frame
 src/Script/scriptactor.c	RequestQuit	1	*	*	ask StepGame to end
@@ -1154,13 +1132,12 @@ src/Game/fusion.c	CompareFusion*	*	*	*	sort order: -1 before, 0 equal
 src/Game/fusion.c	CountSpecialRaceFusionSlots	0	*	*	no special race
 src/Game/fusion.c	MatchFusionPair	*	*	*	-1 no match, 1 a match
 src/Game/fusion.c	CheckFusionRestrictedPair	*	*	*	restricted (1) or not (0)
-src/Game/fusion.c	ClassifyFusionSlot	*	*	*	@identity-TODO: slot classes 0 and 1
 src/Game/fusion.c	CommitTripleFusion	*	*	*	@identity-TODO: the scratch slot 13; no third slot; commit flag 1
 src/Game/fusion.c	CommitPairFusion	0	*	*	@identity-TODO: the first slot and flag 0
 src/Game/fusion.c	RunTripleFusion	*	*	*	@identity-TODO: the scratch slot 13; no third slot
 src/Game/fusion.c	RunPairFusion	*	*	*	@identity-TODO: no third slot; flag 0
 src/Game/fusion.c	SortFusionSlots	0	*	*	the first slot
-src/Game/fusion.c	InheritFusionStat	4	*	*	@identity-TODO: a quarter of the parent stat
+src/Game/fusion.c	InheritFusionStat	4	*	*	One quarter of the nonnegative native word difference between source and result base stats, added to the result before ClampTo100. Preserve word narrowing, the negative-difference guard and integer truncation; this is not one quarter of the whole parent stat.
 src/Game/fusion.c	AcquireFusionSelectionMode	1	*	*	@identity-TODO: SavePaletteState's mode 1
 src/Game/fusion.c	ApplyFusionRankChange	*	*	*	@identity-TODO: rank-change kinds 3 and 4; FindNextOfRace's wrap flag 1
 src/Game/fusion.c	CloseFusionPreview	1	*	*	a nested status screen
@@ -1226,7 +1203,6 @@ src/Game/partyaction.c	GetMemberPanelState	1	trivial-function-literal	1 bound Ti
 src/Game/partyaction.c	DelayActionSide	50	call-argument	DelayActionWait(ActionWait *, u16) argument 2	50 action-wait ticks are imposed on every member of the selected side
 src/Game/partyaction.c	AdjustActorAction	0xdb	call-argument	StartScript(i16, i16, ScriptContext *) argument 1	@identity-TODO: condition-action script file/entry, script-step status, context selector and message lifetime; these are protocol values, not action kinds
 src/Game/partyaction.c	AdjustActorAction	1	call-argument	StartScript(i16, i16, ScriptContext *) argument 2	@identity-TODO: condition-action script file/entry, script-step status, context selector and message lifetime; these are protocol values, not action kinds
-src/Game/partyaction.c	AdjustActorAction	0	call-argument	NewScriptContext(i16, Character *) argument 1	@identity-TODO: condition-action script file/entry, script-step status, context selector and message lifetime; these are protocol values, not action kinds
 src/Game/partyaction.c	AdjustActorAction	-1	trivial-function-literal	-1 equality result	@identity-TODO: condition-action script file/entry, script-step status, context selector and message lifetime; these are protocol values, not action kinds
 src/Game/partyaction.c	AdjustActorAction	60	call-argument	SetMessageLifetime(i16) argument 1	@identity-TODO: condition-action script file/entry, script-step status, context selector and message lifetime; these are protocol values, not action kinds
 src/Game/partyaction.c	FormatAttackCommand	1	trivial-function-literal	1 bound item	an item id below 1 has no decodable equipped weapon record
@@ -1239,7 +1215,6 @@ src/Game/partyaction.c	PrepareMemberPickTarget	1	trivial-function-literal	1 retu
 src/Game/partyaction.c	PrepareMemberPickTarget	-1	trivial-function-literal	-1 store pickTargetHigh	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
 src/Game/partyaction.c	PrepareMemberPickTarget	0	trivial-function-literal	0 return	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
 src/Game/partyaction.c	PrepareMemberPickTarget	0	trivial-function-literal	0 store pickTargetHigh	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
-src/Game/partyaction.c	PrepareMemberPickTarget	0	call-argument	SetCharacterPickTarget(Character *, i16) argument 2	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
 src/Game/partyaction.c	PrepareMemberPickTarget	4	return	return value	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
 src/Game/partyaction.c	PrepareMemberPickTarget	-1	trivial-function-literal	-1 return	@identity-TODO: signed pickTargetHigh marker and command-phase step advances (0, 1, 4, -1); zero target for roles needing none
 src/Game/partyaction.c	ScaleActionValue	50	store	store to resistance	resistance is clamped at 50 then scaled as a percentage over 100
@@ -1352,7 +1327,6 @@ src/Game/partyaction.c	GetGunRequirementPenalty	1	trivial-function-literal	1 sto
 src/Game/partyaction.c	GetGunRequirementPenalty	5	call-argument	ClampShort(i16, i16, i16) argument 1	stat requirement is at least one, with a five-point clamp input and signed-short upper bound
 src/Game/partyaction.c	GetGunRequirementPenalty	1	call-argument	ClampShort(i16, i16, i16) argument 2	stat requirement is at least one, with a five-point clamp input and signed-short upper bound
 src/Game/partyaction.c	GetGunRequirementPenalty	0x7fff	call-argument	ClampShort(i16, i16, i16) argument 3	stat requirement is at least one, with a five-point clamp input and signed-short upper bound
-src/Game/partyaction.c	DistributeGunRounds	0	trivial-function-literal	0 equality	round distribution uses a percentage of 100, assigns at least one round per live target and stops when none remain
 src/Game/partyaction.c	DistributeGunRounds	1	trivial-function-literal	1 bound remaining	round distribution uses a percentage of 100, assigns at least one round per live target and stops when none remain
 src/Game/partyaction.c	DistributeGunRounds	100	arithmetic	compound assignment to share	round distribution uses a percentage of 100, assigns at least one round per live target and stops when none remain
 src/Game/partyaction.c	DistributeGunRounds	1	trivial-function-literal	1 bound share	round distribution uses a percentage of 100, assigns at least one round per live target and stops when none remain

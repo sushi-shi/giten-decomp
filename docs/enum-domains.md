@@ -104,6 +104,12 @@ numeric sites, including those whose reason still says `@identity-TODO`;
 records the matching reason for every kept site. Macro replacement lists
 have a [separate source-spelling census](todos/macro-literals.md).
 
+Numeric arguments written at a macro call belong to the AST census at their
+spelling locations, including repeated arguments. Numbers from the macro's
+replacement list stay in the separate macro census. Newly recovered argument
+sites require review of every expansion before a semantic substitution;
+`--fix` does not automatically replace them from one destination's type.
+
 Each AST site also records a `context_key` and readable `context_label` for
 the declaration receiving its value. `build/gen/constant_contexts.tsv` groups
 sites by that identity. Arithmetic, bounds, and bitwise operations remain in

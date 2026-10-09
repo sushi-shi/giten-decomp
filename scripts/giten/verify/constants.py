@@ -137,6 +137,33 @@ def _raw_number(path: Path, offset: int, cache: dict[Path, bytes],
     return spelling, value
 
 
+def _argument_number(cidx, literal, cache, *, floating=False):
+    """Recover a written macro argument without counting replacement text."""
+    from ctypes import byref, c_uint
+
+    file_pointer = cidx.c_object_p()
+    line, column, offset = c_uint(), c_uint(), c_uint()
+    cidx.conf.lib.clang_getSpellingLocation(
+        literal.location, byref(file_pointer), byref(line), byref(column), byref(offset))
+    if not file_pointer:
+        return None
+    source = Path(str(cidx.File(file_pointer))).resolve()
+    number = _raw_number(source, offset.value, cache, floating=floating)
+    if number is None:
+        return None
+    data = cache[source]
+    start = data.rfind(b"\n", 0, offset.value) + 1
+    while start:
+        previous_end = start - 1
+        previous_start = data.rfind(b"\n", 0, previous_end) + 1
+        if not data[previous_start:previous_end].rstrip().endswith(b"\\"):
+            break
+        start = previous_start
+    if _MACRO_DEFINE.match(data[start:]):
+        return None
+    return source, line.value, column.value, offset.value, number
+
+
 def macro_body_literals(*, repo: Path = REPO) -> list[Site]:
     """Written numbers in #define bodies, including unexpanded macros.
     Work on latin-1-decoded bytes so spelling offsets remain exact."""
@@ -886,6 +913,22 @@ def _scan_entry(payload):
                 raw = _raw_number(
                     source, node.location.offset, cache,
                     floating=node.kind == cidx.CursorKind.FLOATING_LITERAL)
+                line, column, offset = (node.location.line, node.location.column,
+                                        node.location.offset)
+                recovered_argument = False
+                if raw is None:
+                    argument = _argument_number(
+                        cidx, node, cache,
+                        floating=node.kind == cidx.CursorKind.FLOATING_LITERAL)
+                    if argument is not None:
+                        recovered_argument = True
+                        source, line, column, offset, raw = argument
+                        try:
+                            rel = source.relative_to(repo)
+                        except ValueError:
+                            rel = None
+                        if rel is None or rel.parts[0] not in ("src", "include"):
+                            raw = None
                 if raw is not None:
                     spelling, value = raw
                     site_null_available = null_available
@@ -902,12 +945,15 @@ def _scan_entry(payload):
                     cls, repl, context, reason = _classify(
                         cidx, node, stack, value, enum_values,
                         site_null_available)
+                    if recovered_argument and cls in {"null-pointer", "boolean", "enum"}:
+                        cls, repl = "numeric", ""
+                        reason = ("written macro argument: review every expansion "
+                                  "before choosing a semantic replacement")
                     review_group, review_context = _review_group(
                         cidx, node, stack, scope, value, cls)
                     context_key, context_label = semantic_context(cidx, node, stack)
                     sites.append(Site(
-                        str(rel), node.location.line, node.location.column,
-                        node.location.offset, function, scope, spelling, value,
+                        str(rel), line, column, offset, function, scope, spelling, value,
                         cls, repl, context, review_group, review_context, reason,
                         context_key, context_label, view=view))
         for child in node.get_children():
