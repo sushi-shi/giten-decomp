@@ -851,10 +851,6 @@ src/Platform/winmain.cpp	TURN_END	dc412a5dd2a02e7634b60068e16e82cd313339aa429c94
 src/Platform/winmain.cpp	CAMERA_DISTANCE	421c8ed84358bc139aeb54c34d20e4d4147b5a0635a27097536b3b7c446262bd		1	160.0f	pending			
 src/Platform/winmain.cpp	SHADE_NEAR	686b52d8c75062bffb2d183f9d734a843ace233f1679e38539dd28e9aac3d397		1	1120.0	pending			
 src/Platform/winmain.cpp	FRAME_INTERVAL	d7f2237479e60d30dcf97f3d3d30e48c462acb9923e1de0b82915080edcbcabc		1	50	pending			
-src/Platform/winmain.cpp	REFRESH_RATE	bb3bb174ef9fc90560f974a96ac6537094a98468de244a06d86ae2f0fa2aafbe	ifdef GITEN_COMPAT	1	60	pending			
-src/Platform/winmain.cpp	FRAME_PERIOD	2ee251573b6c18acbd47c073b89181e50f41b7d9844c9edae782424713d0dbe1	ifdef GITEN_COMPAT	1	1000	pending			
-src/Platform/winmain.cpp	FRAME_PERIOD	2ee251573b6c18acbd47c073b89181e50f41b7d9844c9edae782424713d0dbe1	ifdef GITEN_COMPAT	2	1	pending			
-src/Platform/winmain.cpp	FRAME_MAX_LAG	41d934ba6555f9b8326685401a6e8a0839944b6f342c2fce89f74442b0386d39	ifdef GITEN_COMPAT	1	100	pending			
 src/Platform/winmain.cpp	INPUT_DELAY_FRAMES	69415a9bb541719ca4d84137fbbb86e54cc49395c36dac3dfea156beb1e9f621		1	60	name	INPUT_DELAY_FRAMES	RenderEventMode advances the same native signed frame counter while it is below sixty, then arms the cursor; the message and button handlers compare that getter against the same threshold. Reuse the existing shared cutoff without treating it as refresh rate or milliseconds.	
 src/Platform/winmain.cpp	MENU_BAR_HIDE_Y	d4b67784b50e4701e55e7cbdc2cffffc9c24e5643849a97c8bfecae4b8fbdf16		1	32	pending			
 src/Script/scriptactor.c	SCRIPT_CHOICE_NONE	75058a1a283d9e2a8b6c5d2f4298c75e1ff556d053eb49e22172fbbd88a8969f		1	-1	pending			

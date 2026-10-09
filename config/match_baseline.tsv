@@ -96,7 +96,7 @@ vramcell	14	14
 waitstate	7	7
 windowcolor	13	13
 windowtext	2	2
-winmain	128	119
+winmain	128	120
 worldtravel	24	24
 # [functions]	unit	function	best_pct	cur_pct	tries	src_hash	rva	hist_pct	state
 abortflag	_AddSceneHotspot	100.0000	100.0000	2	ast4:b2b717a6f4ee	0x455b0	100.0000	
@@ -2684,7 +2684,7 @@ winmain	?TurnLeftStep@@YAHPAM@Z	100.0000	100.0000	4	ast4:e84795e26501	0x4a970	10
 winmain	?TurnRightCommand@@YAHF@Z	100.0000	100.0000	2	ast4:7359e5947730	0x50400	100.0000	
 winmain	?TurnRightStep@@YAHPAM@Z	100.0000	100.0000	4	ast4:f38433e0120b	0x4aaa0	100.0000	
 winmain	?WaitMilliseconds@@YAXK@Z	100.0000	100.0000	1	ast4:ae7636073db1	0x497a0	100.0000	
-winmain	_AllocCleared	100.0000	99.9200	1	ast4:e76a2c7be95f	0x49640	100.0000	
+winmain	_AllocCleared	100.0000	100.0000	1	ast4:e76a2c7be95f	0x49640	100.0000	
 winmain	_AllocClearedLong	100.0000	92.7826	1	ast4:353a5b795032	0x49680	100.0000	
 winmain	_AllowImmediateInput	100.0000	100.0000	2	ast4:62c8a85be6f8	0x49b80	100.0000	
 winmain	_CancelLayerDrag	100.0000	100.0000	2	ast4:1e623f29ec84	0x49780	100.0000	

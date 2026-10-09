@@ -10,8 +10,8 @@ scaffold; these are absent from the header's AST constant rows. The
 needs a source-level review, including uses that the current compile database
 does not expand. Object-like expressions also contain source-written values:
 `WORLD_TRAVEL_SPAN` in `src/Game/worldtravel.c` uses `2` and `1` around its
-named radius, while `FRAME_PERIOD` in `src/Platform/winmain.cpp` uses `1000`
-and `1` around its named refresh rate.
+named radius. Expression macros need review even when their expansions
+currently leave no open AST findings.
 
 `giten verify constants --macro-list [FILTER]` scans both function-like and
 object-like `#define` replacement lists under `src/` and `include/`. It

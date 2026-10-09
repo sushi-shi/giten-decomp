@@ -76,7 +76,7 @@ per pass, and `RenderFrame` paces the pass only with
 machine a pass also outlasts the vertical blank, so the speed depends on the
 CPU as well [DDS414].
 
-**Fix:** `WaitForFrame`, called from `RenderFrame` before the vertical-blank
+**Fix:** `WaitForFrameDeadline`, called from `RenderFrame` before the vertical-blank
 wait, holds the loop to 60 passes a second on `timeGetTime`, the rate of the
 60 Hz displays of the time. The frame is still flipped or copied right after
 the vertical-blank wait, so pacing adds no delay between the blank and the

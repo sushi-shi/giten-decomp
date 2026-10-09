@@ -7,6 +7,7 @@
 #include <Gfx/Texture.h>
 #include <Giten/Resource.h>
 #include <Platform/Com.h>
+#include <Platform/CompatFrameTiming.h>
 #include <Platform/GameApi.h>
 #include <Platform/Ime.h>
 #include <Platform/InputSound.h>
@@ -1364,7 +1365,7 @@ static void PumpMessages(void) {
     for (;;) {
         if (PeekMessage(&message, NULL, 0, 0, PM_REMOVE)) {
             if (message.message == WM_QUIT) {
-                exit(0);
+                exit(EXIT_SUCCESS);
             }
             TranslateMessage(&message);
             DispatchMessage(&message);
@@ -3822,13 +3823,6 @@ static DWORD s_lastDrawTime;
 #define FRAME_INTERVAL 50
 
 #ifdef GITEN_COMPAT
-// The display refresh the game was paced for, in passes of the main loop a second.
-#define REFRESH_RATE 60
-// One pass at REFRESH_RATE, in ms, rounded up.
-#define FRAME_PERIOD ((1000 + REFRESH_RATE - 1) / REFRESH_RATE)
-// A frame later than this restarts the clock instead of running to catch up.
-#define FRAME_MAX_LAG 100
-
 static BOOL s_frameClockStarted;
 static DWORD s_frameClockStart;
 static DWORD s_frameClockCount;
@@ -3838,25 +3832,29 @@ static DWORD s_frameClockCount;
 // display runs it twice as fast, and under Wine, whose WaitForVerticalBlank
 // returns at once, it runs as fast as the host allows. Called before that
 // wait, so the frame is still shown on the vertical blank, this holds the loop
-// to REFRESH_RATE passes a second on its own clock. A deadline more than a
-// frame ahead or FRAME_MAX_LAG behind (the first call, a timeGetTime wrap, a
-// stall) restarts the clock at now.
-static void WaitForFrame(void) {
+// to COMPAT_FRAME_PASSES_PER_SECOND passes a second on its own clock. A deadline
+// more than a frame ahead or COMPAT_FRAME_MAX_LAG_MS behind (the first call,
+// a timeGetTime wrap, a stall) restarts the clock at now.
+static void WaitForFrameDeadline(void) {
     DWORD now;
     LONG ahead;
 
     if (!s_frameClockStarted) {
         // Sleep otherwise rounds up to the system tick, about 15.6 ms.
-        timeBeginPeriod(1);
+        timeBeginPeriod(COMPAT_TIMER_RESOLUTION_MS);
         s_frameClockStarted = true;
     }
     now = timeGetTime();
-    if (s_frameClockCount == REFRESH_RATE) {
-        s_frameClockStart += 1000;
+    if (s_frameClockCount == COMPAT_FRAME_PASSES_PER_SECOND) {
+        s_frameClockStart += COMPAT_FRAME_MILLISECONDS_PER_SECOND;
         s_frameClockCount = 0;
     }
-    ahead = static_cast<LONG>(s_frameClockStart + s_frameClockCount * 1000 / REFRESH_RATE - now);
-    if (ahead > FRAME_PERIOD || ahead < -FRAME_MAX_LAG) {
+    ahead = static_cast<LONG>(
+        s_frameClockStart
+        + s_frameClockCount * COMPAT_FRAME_MILLISECONDS_PER_SECOND / COMPAT_FRAME_PASSES_PER_SECOND
+        - now
+    );
+    if (ahead > COMPAT_FRAME_PERIOD_MS || ahead < -COMPAT_FRAME_MAX_LAG_MS) {
         s_frameClockStart = now;
         s_frameClockCount = 0;
     } else if (ahead > 0) {
@@ -3894,7 +3892,7 @@ void RenderFrame(void) {
         s_viewChanged = false;
         DrawMouseCursor();
 #ifdef GITEN_COMPAT
-        WaitForFrame();
+        WaitForFrameDeadline();
 #endif
         g_ddraw->WaitForVerticalBlank(DDWAITVB_BLOCKBEGIN, NULL);
         if (draw) {

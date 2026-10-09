@@ -742,6 +742,34 @@ monotonic increase or decrease. The reset skill separately recalculates derived
 stats, copies all twenty-four base words to shown stats and clears fifteen
 tally bytes, without a hit query or condition application.
 
+## Compatibility frame timing and message pumping
+
+`CompatFrameTiming` names quantities in the existing compatibility clock:
+sixty passes per second, one thousand milliseconds per second, a rounded-up
+seventeen-millisecond period, a hundred-millisecond maximum lag and a
+one-millisecond timer-resolution request. These are formula units and bounds,
+not a closed frame-state domain or reconstructed retail constants.
+
+`WaitForFrameDeadline` requests the timer resolution once, ignoring the
+result and preserving the absence of a paired resolution release. It samples
+the clock, advances its base by one second when the pass count equals the
+rate, and computes a DWORD deadline before converting its difference to LONG.
+Only a lead greater than the rounded period or lag greater than the bound
+restarts the clock. A positive accepted lead sleeps; equality at either bound
+does not restart. Each call then increments the pass count. Preserve integer
+division, unsigned wrap, conversion and ordering; do not substitute floating
+time, a new clock API or a different catch-up policy. `RenderFrame` calls it
+before the vertical-blank wait, including passes that skip drawing.
+
+`PumpMessages` removes and dispatches all pending thread messages. Its zero
+minimum and maximum filters mean no message-range filter; they remain SDK
+boundary literals with precise fixed-view dispositions. `WM_QUIT` uses the
+CRT's `EXIT_SUCCESS`, preserving immediate process exit. An empty queue
+returns only while the application is active; otherwise it waits and polls
+again, ignoring the wait result. The main loop and nested frame runner share
+this helper. Neither helper has a retail identity; their names describe the
+existing fixes rather than recovered original spellings.
+
 ## Retained text-plane slot
 
 `TEXT_PLANE_RETAINED_SLOT` names allocation slot zero. Ordinary
