@@ -711,6 +711,32 @@ counts: attachment, detail and attachment-presence bits survive. Returning
 from a snapshot does not reinitialize those fields or validate IDs against
 the item-record table.
 
+## Menu equipment requirements and prices
+
+`LacksItemRequiredStats` compares total vitality plus `statBonus` against the
+record's vitality requirement, then checks dexterity only if the first test
+passes. Equality meets a requirement. Both menu callers supply positive
+displayed gun level for their positive-level gun branch and
+`ITEM_REQUIREMENT_NO_STAT_BONUS` otherwise. The zero is an additive identity,
+not an equipment selector or a false result. Keep repeated expression
+evaluation and short-circuit order. This predicate does not include group
+eligibility or curses; those decisions remain caller-owned.
+
+`FormatItemMenuEntry` writes the shared scratch line and returns a scaled
+unit price. Its markers distinguish eligible group/accessory handling from
+stat deficiency; it does not equip an item or disable a menu row. The
+equipment callback separately marks curse failures red/disabled and stat
+failures yellow/disabled, while passing rows are white/normal. Preserve the
+shared-record reloads around helper calls and the existing member guards.
+
+`ScaleItemPrice` computes signed dword `numerator * price / denominator`,
+then multiplies by the sign-extended word quantity. `GetItemMenuTotal` sums
+that result per packed entry. Division therefore truncates each unit price
+before quantity: price three at a one-half ratio for quantity two returns
+two, not three. Preserve native multiplication widths, signed division and
+accumulation without widening or saturation. Zero price or quantity does not
+bypass division, and an invalid denominator has no error-handling branch.
+
 ## Item hit and action-result boundaries
 
 `RollItemHit` computes resistance and the hit decision; it does not compute

@@ -1306,7 +1306,7 @@ static void EquipMenuHandler(MenuBox* menu, i16 index, GZ_ENUM_PARAM(MenuEvent, 
                     );
                     return;
                 }
-                if (LacksItemRequiredStats(member, record, 0)) {
+                if (LacksItemRequiredStats(member, record, ITEM_REQUIREMENT_NO_STAT_BONUS)) {
                     AddMenuLine(
                         menu->plane,
                         g_scratchBuffer,

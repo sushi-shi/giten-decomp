@@ -1084,7 +1084,7 @@ i32 FormatItemMenuEntry(ItemStack entry, i32 numerator, i32 denominator) {
                     )) {
                     marker = 'e';
                 }
-            } else if (LacksItemRequiredStats(member, record, 0)) {
+            } else if (LacksItemRequiredStats(member, record, ITEM_REQUIREMENT_NO_STAT_BONUS)) {
                 marker = 'e';
             }
         }
