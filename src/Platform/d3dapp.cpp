@@ -1118,9 +1118,9 @@ b32 RestoreSurfaces(BOOL restore) {
     return ok;
 }
 
-// Reads the 16-bit pixel (x, y) of a surface `pitch` pixels wide.
+// Native readback uses the caller's row width, ignoring the locked byte pitch.
 RVA(0x00047e70, 0x75)
-u16 ReadSurfaceWord(LPDIRECTDRAWSURFACE surface, i32 x, i32 pitch, i32 y) {
+u16 ReadSurfacePixel16(LPDIRECTDRAWSURFACE surface, i32 x, i32 y, i32 rowWidth) {
     DDSURFACEDESC desc;
     u16 value;
 
@@ -1129,7 +1129,7 @@ u16 ReadSurfaceWord(LPDIRECTDRAWSURFACE surface, i32 x, i32 pitch, i32 y) {
     desc.dwFlags = DDSD_CAPS;
     desc.ddsCaps.dwCaps = DDSCAPS_SYSTEMMEMORY;
     surface->Lock(NULL, &desc, DDLOCK_WAIT | DDLOCK_READONLY | DDLOCK_NOSYSLOCK, NULL);
-    value = static_cast<u16*>(desc.lpSurface)[y * pitch + x];
+    value = static_cast<u16*>(desc.lpSurface)[rowWidth * y + x];
     surface->Unlock(desc.lpSurface);
     return value;
 }

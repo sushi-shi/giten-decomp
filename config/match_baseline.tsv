@@ -137,7 +137,7 @@ bitmapio	_FreeSpriteImages	100.0000	100.0000	3	ast4:09ce38ffca6f	0x58820	100.000
 bitmapio	_GetSelectedHotspotObject	100.0000	100.0000	3	ast4:3ab46a153be7	0x585c0	100.0000	
 bitmapio	_GetSelectedHotspotValue	100.0000	100.0000	3	ast4:5f9755d83db7	0x585a0	100.0000	
 bitmapio	_HasHotspotTo	100.0000	100.0000	5	ast4:c89b13acd3ed	0x585f0	100.0000	
-bitmapio	_HitTestWorldMap	100.0000	100.0000	2	ast4:26f2ea1ad531	0x581b0	100.0000	
+bitmapio	_HitTestWorldMap	100.0000	100.0000	3	ast4:e121d2474cc6	0x581b0	100.0000	
 bitmapio	_IsSpriteFrameLoaded	100.0000	100.0000	5	ast4:fe345ccb9ead	0x58870	100.0000	
 bitmapio	_IsSpritePlaced	100.0000	100.0000	4	ast4:b9d2fbd214d4	0x58800	100.0000	
 bitmapio	_IsWorldMapMarkerNearEdge	100.0000	100.0000	3	ast4:4e4f1681ff08	0x582c0	100.0000	
@@ -155,7 +155,7 @@ bitmapio	_LoadWorldMapOverlay	100.0000	100.0000	5	ast4:66d55aba1af4	0x57d80	100.
 bitmapio	_LoadWorldMapTile	100.0000	100.0000	5	ast4:e49be368c73e	0x57c70	100.0000	
 bitmapio	_PlaceSprite	100.0000	100.0000	3	ast4:13894aae6bb4	0x58780	100.0000	
 bitmapio	_ReadBitmapFile	100.0000	100.0000	1	ast4:ae8dc3ce4d81	0x56a70	100.0000	
-bitmapio	_ReadWorldMapTileCode	100.0000	100.0000	3	ast4:2c9d827e9d21	0x58330	100.0000	
+bitmapio	_ReadWorldMapTileCode	100.0000	100.0000	4	ast4:ec24a3dd08ab	0x58330	100.0000	
 bitmapio	_ReleaseObjectTextures	100.0000	100.0000	2	ast4:d689cbf34592	0x58190	100.0000	
 bitmapio	_ReleaseTexture	100.0000	100.0000	3	ast4:cb365032531e	0x576d0	100.0000	
 bitmapio	_RestoreTexture	100.0000	100.0000	1	ast4:de83e9ebb959	0x57b30	100.0000	
@@ -454,7 +454,7 @@ d3dapp	?Normalize@@YA?AU_D3DVECTOR@@ABU1@@Z	100.0000	100.0000	1	header:9f72dd33a
 d3dapp	?PollMouseButtons@@YAEXZ	98.0986	98.0986	10	ast4:6a5b5372d855	0x48e60	98.0986	
 d3dapp	?ProjectVector@@YAXPAU_D3DMATRIX@@PAU_D3DVECTOR@@1@Z	96.7546	94.5460	7	ast4:7aba9abf6d3b	0x46060	96.7546	
 d3dapp	?QueryD3DDevices@@YAXXZ	100.0000	100.0000	4	ast4:55b16a9ac1b4	0x47c00	100.0000	
-d3dapp	?ReadSurfaceWord@@YAGPAUIDirectDrawSurface@@HHH@Z	100.0000	100.0000	2	ast4:8648ad348174	0x47e70	100.0000	
+d3dapp	?ReadSurfacePixel16@@YAGPAUIDirectDrawSurface@@HHH@Z	100.0000	100.0000	3	ast4:2004937d20b3	0x47e70	100.0000	
 d3dapp	?ReleaseDirectInput@@YAXXZ	100.0000	100.0000	3	ast4:5c20735f7b73	0x48db0	100.0000	
 d3dapp	?ReleaseDirectX@@YAXXZ	100.0000	100.0000	2	ast4:2a2474c74f40	0x47870	100.0000	
 d3dapp	?RestoreSurfaces@@YAHH@Z	100.0000	100.0000	2	ast4:408360d3f5cf	0x47de0	100.0000	
@@ -2637,7 +2637,7 @@ winmain	?FreeMesh@@YAXPAUMesh@@@Z	100.0000	100.0000	1	ast4:56d31141aa4a	0x4f3b0	
 winmain	?GetFrameCount@@YAFXZ	100.0000	100.0000	1	ast4:c947c1e8cbd3	0x49820	100.0000	
 winmain	?HandleInput@@YAXE@Z	100.0000	100.0000	11	ast4:483df0d246aa	0x50540	100.0000	
 winmain	?InitDirectX@@YAHXZ	100.0000	100.0000	2	ast4:d61185f181a1	0x4a4f0	100.0000	
-winmain	?LoadGraphics@@YAHXZ	100.0000	100.0000	9	ast4:775726dedcb6	0x50ac0	100.0000	
+winmain	?LoadGraphics@@YAHXZ	100.0000	100.0000	10	ast4:2392b2c98855	0x50ac0	100.0000	
 winmain	?MainWindowProc@@YGJPAXIIJ@Z	100.0000	100.0000	2	ast4:414fb634283c	0x4fe90	100.0000	
 winmain	?MoveBackCommand@@YAHF@Z	100.0000	100.0000	3	ast4:067e7b13c4b9	0x502d0	100.0000	
 winmain	?MoveForwardCommand@@YAHF@Z	100.0000	100.0000	3	ast4:bd072c4d50c3	0x50220	100.0000	

@@ -883,15 +883,15 @@ i16 HitTestWorldMap(i16 x, i16 y, i16 layer) {
     result = WORLD_MAP_HIT_NONE;
     if (index < 0) {
         if (layer & 1) {
-            color = ReadSurfaceWord(g_viewCachePicture.surface, x, y, 640);
+            color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, 640);
         } else {
-            color = ReadSurfaceWord(g_scenePicture.surface, x, y, 640);
+            color = ReadSurfacePixel16(g_scenePicture.surface, x, y, 640);
         }
     } else {
         x -= g_layerStack[index]->x;
         y -= g_layerStack[index]->y;
         result = WORLD_MAP_HIT_AUTOMAP_LAYER;
-        color = ReadSurfaceWord(g_layerStack[index]->canvas, x, y, 128);
+        color = ReadSurfacePixel16(g_layerStack[index]->canvas, x, y, 128);
     }
     if (color == g_markerColors[0].color) {
         result |= WORLD_MAP_HIT_MARKER_COLOR;
@@ -947,9 +947,9 @@ u8 ReadWorldMapTileCode(i16 x, i16 y, i16 slot, i16 layer) {
         y = MAP_MARKER_MAX_Y;
     }
     if (layer & 1) {
-        color = ReadSurfaceWord(g_viewCachePicture.surface, x, y, 640);
+        color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, 640);
     } else {
-        color = ReadSurfaceWord(g_scenePicture.surface, x, y, 640);
+        color = ReadSurfacePixel16(g_scenePicture.surface, x, y, 640);
     }
     if (color == g_markerColors[0].color) {
         return 15;

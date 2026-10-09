@@ -5101,13 +5101,13 @@ b32 LoadGraphics(void) {
     LoadPictureFile(&g_whitePicture, "w\\white.bmp");
     EnsurePictureSurface(&g_mapMarkerPicture, 6, 6, 6, 6, 0);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST);
-    g_markerColors[0].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[0].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 1);
-    g_markerColors[2].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[2].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 2);
-    g_markerColors[3].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[3].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 3);
-    g_markerColors[1].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[1].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_PARTY);
     EnsurePictureSurface(&g_cursorPicture, 32, 32, 32, 32, 0);
     BlitImage(g_cursorPicture.surface, CURSOR_IMAGE, 0, 0);

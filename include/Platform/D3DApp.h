@@ -51,7 +51,7 @@ GZ_ENUM_RETURN(MouseButtonBits, u8) PollMouseButtons(void);
 void ClearScreenSurfaces(void);
 void ReleaseDirectX(void);
 b32 RestoreSurfaces(BOOL restore);
-u16 ReadSurfaceWord(LPDIRECTDRAWSURFACE surface, i32 x, i32 pitch, i32 y);
+u16 ReadSurfacePixel16(LPDIRECTDRAWSURFACE surface, i32 x, i32 y, i32 rowWidth);
 
 // D3DCaps.blendMode: the device alpha-blends (otherwise it stipples).
 #define BLEND_MODE_ALPHA 2

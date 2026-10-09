@@ -147,8 +147,9 @@ src/Gfx/bitmapio.cpp	LoadObjectTexture	1	trivial-function-literal	1 arithmetic	C
 *	*	*	call-argument	DrawLayerText*argument 3	text y in pixels
 *	*	*	call-argument	MoveMenuBox(*argument 2	menu box x offset in pixels
 *	*	*	call-argument	MoveMenuBox(*argument 3	menu box y offset in pixels
-*	*	*	call-argument	ReadSurfaceWord*argument 3	surface x in pixels
-*	*	*	call-argument	ReadSurfaceWord*argument 4	surface y in pixels
+*	*	*	call-argument	ReadSurfacePixel16*argument 2	surface x in pixels; native reader leaves coordinates unchecked
+*	*	*	call-argument	ReadSurfacePixel16*argument 3	surface y in pixels; native reader leaves coordinates unchecked
+*	*	*	call-argument	ReadSurfacePixel16*argument 4	caller-supplied row width in sixteen-bit pixels; native reader ignores locked byte pitch
 *	*	*	call-argument	ShowMessage(const char *, i16) argument 2	how many ticks the message stays (-1 until dismissed)
 *	*	*	call-argument	PushWaitState(*argument 3	how many frames to wait
 *	*	*	call-argument	SetMenuItems(*argument 2	rows per menu page
