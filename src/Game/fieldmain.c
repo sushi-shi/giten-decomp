@@ -744,7 +744,10 @@ b16 RunFieldExploration(void) {
                 CloseMessageWindow();
                 SaveFieldPosition();
                 SetGamePhase(FIELD_PHASE_ENTER_CELL);
-                SetSceneScriptByIndex(7, 8);
+                SetSceneScriptFromCell(
+                    SCENE_CELL_EVENT_SCRIPT_OFFSET,
+                    SCENE_CELL_EVENT_ENTRY_OFFSET
+                );
                 PushGameState(GAME_STATE_CELL_SCENE);
                 RevealAutomapRoom(g_party.field.pos.x, g_party.field.pos.y);
                 CancelFieldMap();
@@ -1028,7 +1031,7 @@ void RunCellEvent(void) {
     switch (kind) {
         case CELL_EVENT_SCRIPT:
             SetGamePhase(FIELD_PHASE_ENTER_CELL);
-            SetSceneScriptByIndex(7, 8);
+            SetSceneScriptFromCell(SCENE_CELL_EVENT_SCRIPT_OFFSET, SCENE_CELL_EVENT_ENTRY_OFFSET);
             PushGameState(GAME_STATE_CELL_SCENE);
             RevealAutomapRoom(g_party.field.pos.x, g_party.field.pos.y);
             CancelFieldMap();
@@ -1144,7 +1147,7 @@ void RunCellEvent(void) {
             break;
         case CELL_EVENT_FADE_SCENE:
             SetGamePhase(FIELD_PHASE_ENTER_CELL);
-            SetSceneScriptByIndex(5, 6);
+            SetSceneScriptFromCell(SCENE_CELL_FADE_SCRIPT_OFFSET, SCENE_CELL_FADE_ENTRY_OFFSET);
             PushGameState(GAME_STATE_CELL_SCENE);
             CancelFieldMap();
             StartScreenFadeAndWait(SCREEN_FADE_TO_BLACK, 1);

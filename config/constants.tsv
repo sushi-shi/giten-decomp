@@ -1,3 +1,5 @@
+src/Game/statestack.c	SetSceneCell	0	trivial-function-literal	0 for-init	Start the native word cursor at byte zero and copy the complete fixed scene-cell record in increasing byte order. Keep this structural starting position and the original byte loop; it is not a script ID, cell kind or absent scene.
+src/Game/statestack.c	GetSceneCell	0	trivial-function-literal	0 for-init	Start the native word cursor at byte zero and copy the complete fixed scene-cell record in increasing byte order. Keep this structural starting position and the original byte loop; it is not a script ID, cell kind or absent scene.
 src/Game/treasurebox.c	PrepareNearbyWorldMapEvent	0	trivial-function-literal	0 for-init	Start the native signed-word event record index at the first record. Preserve table order, x-only termination and unchecked record traversal; zero is not a marked state, script entry or block/layer ID.
 src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 initializer	Initialize the native word cumulative weight accumulator to numerical zero before the first stat; bounds remain word stores.
 src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 equality baseStat	An eligible stored base stat of exactly zero receives one weight unit through total increment; other eligible values use the named ten-per-point multiplier. Preserve equality and original branch/store order.
@@ -831,7 +833,6 @@ src/Script/scripttext.c	OpSetMenuScroll	-1	*	*	-1 keeps the menu's scroll step o
 src/Script/scripttext.c	WriteFormattedTextLine	0	*	*	an empty text line
 src/Script/scripttext.c	ReadSizedDataInt	*	*	*	little-endian bytes, sign-extended from the top byte (0x80)
 src/Script/scripttext.c	Op*Int	*	*	*	the operand's sign (1 or -1)
-src/Script/scripttext.c	OpSaveSceneCell	*	call-argument	CreateArrayHandle(*	a 16-byte scene-cell record
 src/Script/scripttext.c	OpCallTextScript	0	*	*	@identity-TODO: text source 0
 src/Script/scripttext.c	OpenScriptWindow	2	call-argument	SetTextWindowScrollTop(*	@identity-TODO: a script window's scroll-top row 2
 src/Script/scripttext.c	OpPushScriptWindow	*	*	*	@identity-TODO: window kind 5 is remapped to 0xe (see the function comment); OpenScriptWindow's second argument 0
@@ -911,7 +912,7 @@ src/Game/clock.c	PlayLevelMusic	5	*	*	@identity-TODO: the five level-music slots
 src/Game/clock.c	GetLevelFloor	0	*	*	no floor number (ground level)
 src/Game/clock.c	GetMapSize	0	*	*	no level loaded: size 0
 src/Game/clock.c	IsCellFlagSet	0	*	*	a clear cell flag byte
-src/Game/clock.c	CheckCellEvent	*	*	*	@identity-TODO: cell event parameters: the field pair (0, 1), layer 0xff (the world map), the world-map request 1, a facing mask of 0, scene script 7/8
+src/Game/clock.c	CheckCellEvent	*	*	*	@identity-TODO: cell event parameters: the field pair (0, 1), layer 0xff (the world map), the world-map request 1, a facing mask of 0
 src/Game/clock.c	IsCellBlocked	*	*	*	@identity-TODO: the blocking-cell kinds 3, 6 and 0xb CheckBlockingCell tests, by mode (0 the party); 0 open, 1 blocked
 src/Game/clock.c	CheckBlockingCell	*	*	*	mode 0 is the party; -1 when the cell blocks
 src/Game/clock.c	IsStepBarred	*	*	*	@identity-TODO: a cell code's low nibble 0xb bars the step in the direction of its high nibble; 0 when not barred
@@ -995,8 +996,8 @@ src/Game/fieldmain.c	*FieldImageCache	-1	*	*	no cached field image
 src/Game/fieldmain.c	SelectFieldImageCache	*	*	*	@identity-TODO: the cache key packs 0x100 | id with the variant in bits 4 and up
 src/Game/fieldmain.c	VisitVisibleCellWalls	*	*	*	the 3D view's occlusion nibbles (0x0f, 0xf0), 0xffff for no cell, the sides (-1, 0, 1) and the cell ahead
 src/Game/fieldmain.c	MarkVisibleFieldCells	*	*	*	the 3D view's occlusion: 4-cell rows from -3, 0xff for unoccluded, the centre column 0
-src/Game/fieldmain.c	RunFieldExploration	*	*	*	@identity-TODO: exploration's special cases and parameters: the world-map request 1, scene scripts (7, 8), field text scenes (0x1a/6, 0x59/6, 0x16/0xd, 0x2a/0), battle-message scene 0xdd/0x59, script register 1, Chiyoda Line level 3 (5, 0), Hatsudai levels 0xc..0xe, fade speeds 1 and the room rebuild 1
-src/Game/fieldmain.c	RunCellEvent	*	*	*	@identity-TODO: cell event parameters: scene scripts (7, 8) and (5, 6), the stairs' script 0x7f04/7 and sound 4, forced-move steps and turns, traps (1), field maps entered at rates 100 and a map id packed as y << 8 | x
+src/Game/fieldmain.c	RunFieldExploration	*	*	*	@identity-TODO: exploration's special cases and parameters: the world-map request 1, field text scenes (0x1a/6, 0x59/6, 0x16/0xd, 0x2a/0), battle-message scene 0xdd/0x59, script register 1, Chiyoda Line level 3 (5, 0), Hatsudai levels 0xc..0xe, fade speeds 1 and the room rebuild 1
+src/Game/fieldmain.c	RunCellEvent	*	*	*	@identity-TODO: cell event parameters: the stairs' script 0x7f04/7 and sound 4, forced-move steps and turns, traps (1), field maps entered at rates 100 and a map id packed as y << 8 | x
 src/Game/treasurebox.c	DrawMoneyCounter	0xffffb*	store	*attr	a half-width, flag-1, opaque attribute (white or red text) held sign-extended in an i32
 src/Game/skilluse.c	AddCombatTarget	270	*	*	@identity-TODO: the target list's 270 slots
 src/Game/skilluse.c	NextTarget	*	*	*	the first target of a non-empty list
@@ -1280,7 +1281,7 @@ src/Game/statestack.c	TickStepCounter	*	*	*	idle after 50 ticks; the counter res
 src/Game/statestack.c	CancelItemTargetMenu	-1	*	*	no command picked
 src/Game/statestack.c	GrantBattleRewards	*	*	*	the rewards cleared once granted; the info bar's layout 0; 0 when none
 src/Game/statestack.c	*Experience*	*	*	*	experience: the level cap (99, 100), the cube formula (4, 6, 5) and demon ids from 0x20; ExperienceToLevel's 1; 0 or -1 when no level is gained
-src/Game/statestack.c	*Scene*	*	*	*	@identity-TODO: scene cells and sprites: the sixteen cells, cell kind at index 5, the 32 entries and sprite slots (31 the last), streams ending at 0xff and packed 16 at a time, frames (-1 none) at (40, 112)
+src/Game/statestack.c	*Scene*	*	*	*	@identity-TODO: scene cells and sprites: cell kind at index 5, the 32 entries and sprite slots (31 the last), streams ending at 0xff and packed 16 at a time, frames (-1 none) at (40, 112)
 src/Game/statestack.c	*Dds*	*	*	*	@identity-TODO: the party slot poll's mode 1, the summon's training (group 3), menu geometry, and sound effects
 src/Game/partyaction.c	PickPartyMember	1	trivial-function-literal	1 bound TickFieldCount()	one remaining field tick is the minimum for a member to be ready
 src/Game/partyaction.c	CountPickablePartyMembers	0	call-argument	FindPickablePartyMember(i16) argument 1	zero-based party positions: start at position 0 and advance one after each found member

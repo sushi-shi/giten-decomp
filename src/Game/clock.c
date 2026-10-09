@@ -762,7 +762,7 @@ GZ_ENUM_RETURN(CellEventKind, i16) CheckCellEvent(i16 x, i16 y, i16 level) {
             continue;
         }
         if (kind->code == CELL_FROZEN_SCENE) {
-            SetSceneScriptByIndex(7, 8);
+            SetSceneScriptFromCell(SCENE_CELL_EVENT_SCRIPT_OFFSET, SCENE_CELL_EVENT_ENTRY_OFFSET);
         }
         return kind->kind;
     }

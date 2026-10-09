@@ -614,7 +614,7 @@ void OpReadDataInt(void) {
 RVA(0x0002f9f0, 0x36)
 void OpSaveSceneCell(void) {
     i16 index = ReadLongVarIndex();
-    i32 handle = CreateArrayHandle(0x10, 1);
+    i32 handle = CreateArrayHandle(SCENE_CELL_BYTE_COUNT, sizeof(u8));
     GetSceneCell(HandleWritePtr(handle));
     SetScriptLongVar(index, handle);
 }

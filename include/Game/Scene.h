@@ -7,6 +7,17 @@
 #include <Game/StateStack.h>
 #include <Ints.h>
 
+GZ_ENUM_CONST_BEGIN(SceneCellRecordExtent)
+    SCENE_CELL_BYTE_COUNT = 16
+GZ_ENUM_CONST_END(SceneCellRecordExtent)
+
+GZ_ENUM_CONST_BEGIN(SceneCellScriptOffsets)
+    SCENE_CELL_EVENT_SCRIPT_OFFSET = 7,
+    SCENE_CELL_EVENT_ENTRY_OFFSET = 8,
+    SCENE_CELL_FADE_SCRIPT_OFFSET = 5,
+    SCENE_CELL_FADE_ENTRY_OFFSET = 6
+GZ_ENUM_CONST_END(SceneCellScriptOffsets)
+
 // @identity-TODO: the Windows video-state stubs do not prove its saved extent.
 extern u8 g_sceneVideoState[16];
 GZ_ENUM_BEGIN_SPLIT(CellScenePhase, i16)
@@ -57,9 +68,7 @@ static __inline void PushFieldTextScene(i16 script, i16 entry) {
     PushGameState(GAME_STATE_FIELD_TEXT_SCENE);
 }
 
-// @identity-TODO: What the byte table 0x47bb50 lists (also read at 0x17cb0 for indices 11/15)
-// is unrecovered.
-void SetSceneScriptByIndex(i16 scriptIndex, i16 entryIndex);
+void SetSceneScriptFromCell(i16 scriptOffset, i16 entryOffset);
 
 struct CellHead;
 

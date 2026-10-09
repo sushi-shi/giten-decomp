@@ -471,6 +471,40 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Scene-cell copies and script selection
+
+`SetSceneCell` and `GetSceneCell` copy `SCENE_CELL_BYTE_COUNT` bytes in
+increasing byte order. The setter copies into the shared scene-cell buffer;
+the getter copies out and returns the caller's pointer. `OpSaveSceneCell`
+allocates that many byte elements, copies the current record into the handle,
+and stores the handle in a script long variable. Preserve the fixed width,
+byte loops and unchecked pointers. The source can be any of the native cell
+record forms; using the size of one reconstructed cell type would change
+the copy. The equally sized video-state buffers have a separate unresolved
+layout and do not share this record-width constant.
+
+The save command allocates and copies before passing the handle to the
+long-variable setter. That setter validates the index and marks a valid
+variable's system-bank flag. An invalid index suppresses the store but does
+not undo the earlier allocation; the save command ignores the setter's
+return and adds no handle cleanup.
+
+`SetSceneScriptFromCell` accepts two native signed word byte offsets into
+that buffer. It reads unsigned bytes, promotes them to the native word
+arguments, and calls `SetSceneScript`. Ordinary and frozen cell-event paths
+use the event offset pair 7/8; fading cell scenes use the separate pair 5/6.
+The world-event caller uses its proven record member offsets. These scalar
+offsets are distinct from the script and entry identifiers stored at them,
+and from other scene-cell fields with equal numeric offsets. Preserve open
+offset inputs, unchecked indexing and the original argument expressions.
+
+`SetSceneScript` stores both word identifiers without validating them or
+starting execution. Its direct callers can supply values wider than a byte,
+so the stored identifiers remain native words. `PushFieldTextScene` sets
+those identifiers and then pushes the field-text-scene game state. It does
+not execute the script synchronously; the scene state handlers start it
+later. Neither setter changes the copied record or owns script storage.
+
 ## World-map event preparation
 
 `MarkWorldMapEventSpot` converts absolute world coordinates into a block

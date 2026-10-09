@@ -38,7 +38,7 @@ bitmapio	50	45
 bitset	5	5
 blit	18	17
 character	171	166
-clock	74	71
+clock	74	70
 d3dapp	41	37
 datafile	19	19
 debugmenu	3	3
@@ -46,7 +46,7 @@ devicesettings	2	2
 displayconfig	2	2
 equipeffect	2	2
 eventflags	28	28
-fieldmain	59	56
+fieldmain	59	55
 fieldobj	141	138
 fieldscreen	103	103
 fieldview	69	68
@@ -78,7 +78,7 @@ scriptfield	9	9
 scriptop	3	3
 scriptswitch	10	10
 scripttext	59	56
-scriptvars	110	109
+scriptvars	110	108
 scriptvm	2	2
 shot	15	15
 skilluse	53	50
@@ -87,7 +87,7 @@ statuspanel	59	57
 textapi	5	5
 textchar	1	0
 textstate	21	20
-treasurebox	150	147
+treasurebox	150	146
 vec3	10	8
 videostate	5	5
 vram	44	37
@@ -362,8 +362,8 @@ character	_WriteFieldState	100.0000	100.0000	3	ast4:2cef46513cdc	0x414b0	100.000
 clock	_AdvanceClock	100.0000	100.0000	3	ast4:413abb03ef07	0x20b80	100.0000	
 clock	_ApplyClockChanges	100.0000	100.0000	5	ast4:eb4a0381f83a	0x20cf0	100.0000	
 clock	_BuildRoomMap	100.0000	100.0000	1	ast4:4192335696d9	0x211b0	100.0000	
-clock	_CheckBlockingCell	100.0000	100.0000	2	ast4:8e8d0f72b071	0x220b0	100.0000	
-clock	_CheckCellEvent	100.0000	100.0000	10	ast4:0b44dc005fb5	0x21880	100.0000	
+clock	_CheckBlockingCell	100.0000	80.4865	2	ast4:8e8d0f72b071	0x220b0	100.0000	
+clock	_CheckCellEvent	100.0000	100.0000	11	ast4:a3085749a924	0x21880	100.0000	
 clock	_ClampMapCoord	100.0000	100.0000	1	ast4:5f090cd11df4	0x222c0	100.0000	
 clock	_ClampMapPosition	100.0000	100.0000	1	ast4:d287e944217e	0x223a0	100.0000	
 clock	_ClearFlagBits	100.0000	100.0000	2	ast4:044ba22390b7	0x22ab0	100.0000	
@@ -547,7 +547,7 @@ fieldmain	_HasAutoMoves	100.0000	100.0000	2	ast4:8c3f457d419d	0x127a0	100.0000
 fieldmain	_HasQueuedObjectEvents	100.0000	100.0000	1	ast4:a4d2903e9995	0x13c00	100.0000	
 fieldmain	_LoadFieldEventTable	100.0000	100.0000	2	ast4:cf8316f6d7ba	0x13d10	100.0000	
 fieldmain	_LoadFieldImage	100.0000	100.0000	3	ast4:8955f03e94d2	0x144c0	100.0000	
-fieldmain	_LoadFieldMemory	100.0000	100.0000	2	ast4:aec093adb5c5	0x13ca0	100.0000	
+fieldmain	_LoadFieldMemory	100.0000	87.0270	2	ast4:aec093adb5c5	0x13ca0	100.0000	
 fieldmain	_MarkFieldViewCells	100.0000	100.0000	1	ast4:4f0707083593	0x13d70	100.0000	
 fieldmain	_MarkLevelEvent	100.0000	100.0000	1	ast4:dc2cad1634dc	0x13b20	100.0000	
 fieldmain	_MarkVisibleFieldCells	100.0000	100.0000	4	ast4:58c9fb00253c	0x13d90	100.0000	
@@ -568,8 +568,8 @@ fieldmain	_ResetAutoMoves	100.0000	100.0000	1	ast4:a67c55dfa94d	0x12710	100.0000
 fieldmain	_ResetFieldMemory	100.0000	100.0000	1	ast4:158dc70796b1	0x13ac0	100.0000	
 fieldmain	_ResetLevelEvents	100.0000	100.0000	1	ast4:d57599297dbb	0x13b00	100.0000	
 fieldmain	_RestoreSavedPoint	100.0000	100.0000	2	ast4:b28a2986363a	0x125d0	100.0000	
-fieldmain	_RunCellEvent	100.0000	100.0000	8	ast4:8cb2078bca18	0x13640	100.0000	
-fieldmain	_RunFieldExploration	100.0000	100.0000	20	ast4:a7ec133b7403	0x12d20	100.0000	
+fieldmain	_RunCellEvent	100.0000	100.0000	9	ast4:97fe346342dd	0x13640	100.0000	
+fieldmain	_RunFieldExploration	100.0000	100.0000	21	ast4:c552dc93fcd1	0x12d20	100.0000	
 fieldmain	_RunPendingTalk	100.0000	100.0000	2	ast4:962f741b00e3	0x12be0	100.0000	
 fieldmain	_SampleViewWalls	100.0000	100.0000	3	ast4:0430e400fb1b	0x140d0	100.0000	
 fieldmain	_SaveExitAdjacentPoint	100.0000	100.0000	2	ast4:fff4dfb1ea8a	0x129c0	100.0000	
@@ -1935,7 +1935,7 @@ scripttext	_OpReadDataInt	100.0000	96.2281	2	ast4:34e463e8b9ee	0x2f950	100.0000
 scripttext	_OpReadRecordInt	100.0000	100.0000	2	ast4:742fae0c705b	0x2f8a0	100.0000	
 scripttext	_OpRedrawScriptMenu	100.0000	100.0000	1	ast4:e403440c2f77	0x2f4a0	100.0000	
 scripttext	_OpRunScriptMenu	100.0000	100.0000	1	ast4:e82360455421	0x2f340	100.0000	
-scripttext	_OpSaveSceneCell	100.0000	100.0000	1	ast4:5997ffa56b07	0x2f9f0	100.0000	
+scripttext	_OpSaveSceneCell	100.0000	100.0000	2	ast4:7f0cb6e8cc08	0x2f9f0	100.0000	
 scripttext	_OpSetLastPanelFlag	100.0000	100.0000	2	ast4:1d185df83733	0x2f180	100.0000	
 scripttext	_OpSetLongArrayItem	100.0000	100.0000	1	ast4:ebaa7049cca2	0x2f7b0	100.0000	
 scripttext	_OpSetMenuCharacter	100.0000	100.0000	1	ast4:24ab78a0f27e	0x2fcf0	100.0000	
@@ -2038,7 +2038,7 @@ scriptvars	_PreloadScriptFiles	100.0000	100.0000	1	ast4:86fb5758afa7	0x3b6c0	100
 scriptvars	_PurgeScriptFiles	100.0000	100.0000	2	ast4:f8b500cc117c	0x3b840	100.0000	
 scriptvars	_PushCallFrame	100.0000	100.0000	2	ast4:c6fd648e4cb2	0x3c1f0	100.0000	
 scriptvars	_ReadScriptBlock	100.0000	100.0000	1	ast4:5222408bafab	0x3aa90	100.0000	
-scriptvars	_ReadScriptEntry	100.0000	100.0000	2	ast4:2fc3129e391a	0x3ab10	100.0000	
+scriptvars	_ReadScriptEntry	100.0000	99.8551	2	ast4:2fc3129e391a	0x3ab10	100.0000	
 scriptvars	_ReleaseScriptFiles	100.0000	100.0000	2	ast4:dc83edef2b1d	0x3b810	100.0000	
 scriptvars	_ResizeScriptEntry	100.0000	98.0000	3	ast4:ed41dca651ba	0x3abc0	100.0000	
 scriptvars	_RestoreSystemVars	100.0000	100.0000	2	ast4:1702bc79cc7c	0x3bf30	100.0000	
@@ -2252,7 +2252,7 @@ statestack	_SetGamePhaseKeepStep	100.0000	100.0000	1	ast4:e5728d31a2af	0x16b10	1
 statestack	_SetPartyPickerMode	100.0000	100.0000	1	ast4:cd5716561f53	0x19f40	100.0000	
 statestack	_SetSceneCell	100.0000	100.0000	2	ast4:09560b82af21	0x17ce0	100.0000	
 statestack	_SetSceneScript	100.0000	100.0000	1	ast4:fe7e044ff5f0	0x181e0	100.0000	
-statestack	_SetSceneScriptByIndex	100.0000	100.0000	1	ast4:72b255345f84	0x18200	100.0000	
+statestack	_SetSceneScriptFromCell	100.0000	100.0000	2	ast4:68df63e809b3	0x18200	100.0000	
 statestack	_SetStatusAnalyzeMode	100.0000	100.0000	1	ast4:5b6dfae67f9c	0x16e50	100.0000	
 statestack	_SetSubscreenActive	100.0000	100.0000	1	ast4:9637d98bca3a	0x1a1e0	100.0000	
 statestack	_SetUseMemberId	100.0000	100.0000	1	ast4:5e314853ad26	0x1a860	100.0000	
@@ -2442,7 +2442,7 @@ treasurebox	_LookupCellObject	100.0000	100.0000	2	ast4:39a34e71ef6d	0x1ef60	100.
 treasurebox	_MarkAreaNpcs	100.0000	100.0000	1	ast4:b3bc6f409034	0x1f4c0	100.0000	
 treasurebox	_MarkAutomapCell	100.0000	100.0000	2	ast4:04ef26caf169	0x1d0e0	100.0000	
 treasurebox	_MarkMapCell	100.0000	100.0000	3	ast4:492cb8acd180	0x1d440	100.0000	
-treasurebox	_MarkRegionList	100.0000	100.0000	3	ast4:222ea11501ad	0x1ec10	100.0000	
+treasurebox	_MarkRegionList	100.0000	99.6923	3	ast4:222ea11501ad	0x1ec10	100.0000	
 treasurebox	_MarkRoomRegions	100.0000	100.0000	1	ast4:375ee17b4522	0x1ed20	100.0000	
 treasurebox	_MarkWorldMapEventSpot	100.0000	100.0000	3	ast4:73498cfcf8b3	0x1b3e0	100.0000	
 treasurebox	_NextNpcSlot	100.0000	100.0000	1	ast4:6f1d829d642f	0x1f250	100.0000	
@@ -2454,7 +2454,7 @@ treasurebox	_PickGrowthStats	100.0000	100.0000	6	ast4:6f75b0739435	0x1c460	100.0
 treasurebox	_PickReorderSlot	100.0000	100.0000	1	ast4:7269d4f0da2d	0x1ad00	100.0000	
 treasurebox	_PollPanel	100.0000	100.0000	1	ast4:683406837bb7	0x1cd30	100.0000	
 treasurebox	_PollScriptItemMenu	100.0000	100.0000	1	ast4:37cf94119e06	0x1c0e0	100.0000	
-treasurebox	_PrepareNearbyWorldMapEvent	100.0000	100.0000	8	ast4:d7374351b86e	0x1b430	100.0000	
+treasurebox	_PrepareNearbyWorldMapEvent	100.0000	100.0000	9	ast4:adbe75e78c33	0x1b430	100.0000	
 treasurebox	_PrepareViewedTreasureBox	100.0000	100.0000	6	ast4:34dada939d7f	0x1aaa0	100.0000	
 treasurebox	_RaiseAffiliationLevels	100.0000	100.0000	3	ast4:e714403669c8	0x1c8d0	100.0000	
 treasurebox	_RaiseTargetFlag23	100.0000	100.0000	5	ast4:ecf4351e51d8	0x1fc70	100.0000	
@@ -2495,7 +2495,7 @@ treasurebox	_StoreAutomapLevel	100.0000	100.0000	8	ast4:663343ab5c5e	0x1cfc0	100
 treasurebox	_TakeLearnableSkill	100.0000	100.0000	6	ast4:d25f397c32cd	0x1c330	100.0000	
 treasurebox	_TrainingThreshold	100.0000	100.0000	1	ast4:ef653e6fe1ad	0x1c650	100.0000	
 treasurebox	_TransformAutomapPoint	100.0000	100.0000	1	ast4:52170a1be960	0x1d380	100.0000	
-treasurebox	_UpdateAutomapScrollPanel	100.0000	98.9510	3	ast4:0d20708e69ab	0x1d890	100.0000	
+treasurebox	_UpdateAutomapScrollPanel	100.0000	96.9930	3	ast4:0d20708e69ab	0x1d890	100.0000	
 treasurebox	_UpdateCurrentRoom	100.0000	100.0000	2	ast4:e1d142da7cf8	0x1f070	100.0000	
 treasurebox	_UpdateInfoBar	100.0000	100.0000	3	ast4:da7f1c8a2bf9	0x1ea50	100.0000	
 treasurebox	_WriteAutomapAreas	100.0000	100.0000	8	ast4:991d721f9276	0x1e3c0	100.0000	

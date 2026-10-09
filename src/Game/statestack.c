@@ -219,7 +219,7 @@ u8 g_sceneVideoState[16] = {0};
 
 // The 16-byte record of the cell whose event runs.
 DATA(0x0007bb50)
-static u8 s_sceneCell[16] = {0};
+static u8 s_sceneCell[SCENE_CELL_BYTE_COUNT] = {0};
 
 // @identity-TODO: the video state saved while the world map is shown; the
 // Windows build's save/restore bodies are empty, so its layout is unknown.
@@ -1245,7 +1245,7 @@ void RestoreBackgroundParameter(void) {
 RVA(0x00017ce0, 0x1c)
 void SetSceneCell(const void* cell) {
     i16 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < SCENE_CELL_BYTE_COUNT; i++) {
         s_sceneCell[i] = ((const u8*)cell)[i];
     }
 }
@@ -1253,7 +1253,7 @@ void SetSceneCell(const void* cell) {
 RVA(0x00017d00, 0x22)
 u8* GetSceneCell(u8* out) {
     i16 i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < SCENE_CELL_BYTE_COUNT; i++) {
         out[i] = s_sceneCell[i];
     }
     return out;
@@ -1433,8 +1433,8 @@ void SetSceneScript(i16 script, i16 entry) {
 }
 
 RVA(0x00018200, 0x25)
-void SetSceneScriptByIndex(i16 scriptIndex, i16 entryIndex) {
-    SetSceneScript(s_sceneCell[scriptIndex], s_sceneCell[entryIndex]);
+void SetSceneScriptFromCell(i16 scriptOffset, i16 entryOffset) {
+    SetSceneScript(s_sceneCell[scriptOffset], s_sceneCell[entryOffset]);
 }
 
 RVA(0x00018230, 0x10e)

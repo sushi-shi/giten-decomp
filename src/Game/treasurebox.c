@@ -891,7 +891,7 @@ b16 PrepareNearbyWorldMapEvent(i16 x, i16 y) {
             } else {
                 SetMarkedWorldMapEvent(block, events[index].x, events[index].y);
                 SetSceneCell(&events[index]);
-                SetSceneScriptByIndex(
+                SetSceneScriptFromCell(
                     offsetof(WorldMapEvent, script),
                     offsetof(WorldMapEvent, entry)
                 );
