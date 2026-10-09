@@ -583,7 +583,7 @@ BmpFile* CacheTextureBitmap(Texture* texture, const char* bitmapOrPath, b32 from
 }
 
 DATA(0x0006dc10)
-static WorldMapBlitRegion s_worldMapRegions[6] = {
+static WorldMapBlitRegion s_worldMapRegions[MAP_SCREEN_COUNT] = {
     {0, 0, 112, 36, 176, 164},
     {176, 0, 0, 36, 288, 164},
     {464, 0, 0, 36, 176, 164},
@@ -645,7 +645,7 @@ static __inline void GetWorldMapBlitRects(i16 slot, RECT* dest, RECT* source) {
 
 RVA(0x00057c70, 0x106)
 void LoadWorldMapTile(BmpFile* bmp, i16 slot) {
-    if (bmp != NULL && slot <= 5) {
+    if (bmp != NULL && slot <= MAP_SCREEN_COUNT - 1) {
         Picture tile;
         RECT source;
         RECT dest;
@@ -670,15 +670,15 @@ void LoadWorldMapTile(BmpFile* bmp, i16 slot) {
         );
         g_scenePicture.rect.left = 0;
         g_scenePicture.rect.top = 0;
-        g_scenePicture.rect.right = 640;
-        g_scenePicture.rect.bottom = 328;
+        g_scenePicture.rect.right = SCREEN_WIDTH;
+        g_scenePicture.rect.bottom = VIEW_HEIGHT;
         g_scenePicture.visible = false;
     }
 }
 
 RVA(0x00057d80, 0xfc)
 void LoadWorldMapOverlay(BmpFile* bmp, i16 slot) {
-    if (bmp != NULL && slot <= 5) {
+    if (bmp != NULL && slot <= MAP_SCREEN_COUNT - 1) {
         Picture tile;
         RECT source;
         RECT dest;
@@ -703,8 +703,8 @@ void LoadWorldMapOverlay(BmpFile* bmp, i16 slot) {
         );
         g_viewCachePicture.rect.left = 0;
         g_viewCachePicture.rect.top = 0;
-        g_viewCachePicture.rect.right = 640;
-        g_viewCachePicture.rect.bottom = 328;
+        g_viewCachePicture.rect.right = SCREEN_WIDTH;
+        g_viewCachePicture.rect.bottom = VIEW_HEIGHT;
     }
 }
 
@@ -870,10 +870,11 @@ void ReleaseObjectTextures(void) {
 }
 
 DATA(0x0006dca0)
-static RECT s_cursorPreviewRect = {8, 8, 119, 119};
+static RECT s_mapPreviewRect =
+    {AUTOMAP_CONTENT_MARGIN, AUTOMAP_CONTENT_MARGIN, AUTOMAP_PREVIEW_END, AUTOMAP_PREVIEW_END};
 
 RVA(0x000581b0, 0x10c)
-i16 HitTestWorldMap(i16 x, i16 y, i16 layer) {
+GZ_ENUM_RETURN(WorldMapHitFlags, i16) HitTestWorldMap(i16 x, i16 y, i16 layer) {
     i32 index = LayerIndexAtPoint(x, y);
     u16 color;
     i32 result;
@@ -883,41 +884,42 @@ i16 HitTestWorldMap(i16 x, i16 y, i16 layer) {
     result = WORLD_MAP_HIT_NONE;
     if (index < 0) {
         if (layer & 1) {
-            color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, 640);
+            color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, SCREEN_WIDTH);
         } else {
-            color = ReadSurfacePixel16(g_scenePicture.surface, x, y, 640);
+            color = ReadSurfacePixel16(g_scenePicture.surface, x, y, SCREEN_WIDTH);
         }
     } else {
         x -= g_layerStack[index]->x;
         y -= g_layerStack[index]->y;
         result = WORLD_MAP_HIT_AUTOMAP_LAYER;
-        color = ReadSurfacePixel16(g_layerStack[index]->canvas, x, y, 128);
+        color = ReadSurfacePixel16(g_layerStack[index]->canvas, x, y, AUTOMAP_CANVAS_SIZE);
     }
-    if (color == g_markerColors[0].color) {
+    if (color == g_markerColors[WORLD_MAP_MARKER_LIGHT_GREEN].color) {
         result |= WORLD_MAP_HIT_MARKER_COLOR;
-    } else if (color == g_markerColors[2].color) {
+    } else if (color == g_markerColors[WORLD_MAP_MARKER_WHITE].color) {
         result |= WORLD_MAP_HIT_MARKER_COLOR;
-    } else if (color == g_markerColors[3].color) {
+    } else if (color == g_markerColors[WORLD_MAP_MARKER_RED].color) {
         result |= WORLD_MAP_HIT_MARKER_COLOR;
-    } else if (color == g_markerColors[1].color) {
+    } else if (color == g_markerColors[WORLD_MAP_MARKER_DARK_GREEN].color) {
         result |= WORLD_MAP_HIT_MARKER_COLOR;
     } else {
         result = WORLD_MAP_HIT_NONE;
     }
-    return result;
+    // Flags boundary: the native builder is a DWORD and the result a word.
+    return static_cast<GZ_ENUM_RETURN(WorldMapHitFlags, i16)>(result);
 }
 
 // The incoming position is replaced with the current party marker.
 RVA(0x000582c0, 0x64)
-b16 IsWorldMapMarkerNearEdge(i16 x, i16 y) {
+b16 IsPartyMapMarkerNearEdge(i16 x, i16 y) {
     i16 slot = GetWorldMapMarker(&x, &y);
     if (slot >= 0 && slot < MAP_SCREEN_COUNT) {
         x += g_mapScreenOffsets[slot].x;
         y += g_mapScreenOffsets[slot].y;
-        if (x < 16 || x > 624) {
+        if (x < WORLD_MAP_EDGE_MARGIN || x > SCREEN_WIDTH - WORLD_MAP_EDGE_MARGIN) {
             return true;
         }
-        if (y < 16 || y > 312) {
+        if (y < WORLD_MAP_EDGE_MARGIN || y > VIEW_HEIGHT - WORLD_MAP_EDGE_MARGIN) {
             return true;
         }
     }
@@ -926,13 +928,13 @@ b16 IsWorldMapMarkerNearEdge(i16 x, i16 y) {
 
 // @identity-TODO: the returned map codes are known by their marker colours.
 RVA(0x00058330, 0xbd)
-u8 ReadWorldMapTileCode(i16 x, i16 y, i16 slot, i16 layer) {
+GZ_ENUM_RETURN(WorldMapColorCode, u8) ReadWorldMapColorCode(i16 x, i16 y, i16 slot, i16 layer) {
     u16 color;
     if (slot < 0) {
-        return 0;
+        return WORLD_MAP_CODE_UNRECOGNIZED;
     }
-    if (slot > 5) {
-        return 0;
+    if (slot > MAP_SCREEN_COUNT - 1) {
+        return WORLD_MAP_CODE_UNRECOGNIZED;
     }
     x += g_mapScreenOffsets[slot].x;
     y += g_mapScreenOffsets[slot].y;
@@ -947,90 +949,83 @@ u8 ReadWorldMapTileCode(i16 x, i16 y, i16 slot, i16 layer) {
         y = MAP_MARKER_MAX_Y;
     }
     if (layer & 1) {
-        color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, 640);
+        color = ReadSurfacePixel16(g_viewCachePicture.surface, x, y, SCREEN_WIDTH);
     } else {
-        color = ReadSurfacePixel16(g_scenePicture.surface, x, y, 640);
+        color = ReadSurfacePixel16(g_scenePicture.surface, x, y, SCREEN_WIDTH);
     }
-    if (color == g_markerColors[0].color) {
-        return 15;
+    if (color == g_markerColors[WORLD_MAP_MARKER_LIGHT_GREEN].color) {
+        return WORLD_MAP_CODE_LIGHT_GREEN;
     }
-    if (color == g_markerColors[2].color) {
-        return 4;
+    if (color == g_markerColors[WORLD_MAP_MARKER_WHITE].color) {
+        return WORLD_MAP_CODE_WHITE;
     }
-    if (color == g_markerColors[3].color) {
-        return 5;
+    if (color == g_markerColors[WORLD_MAP_MARKER_RED].color) {
+        return WORLD_MAP_CODE_RED;
     }
-    if (color == g_markerColors[1].color) {
-        return 2;
+    if (color == g_markerColors[WORLD_MAP_MARKER_DARK_GREEN].color) {
+        return WORLD_MAP_CODE_DARK_GREEN;
     }
-    return 0;
+    return WORLD_MAP_CODE_UNRECOGNIZED;
 }
 
 RVA(0x000583f0, 0x10c)
-void DrawWorldMapCursor(i16 x, i16 y, i16 layer) {
+void DrawWorldMapPreview(i16 x, i16 y, i16 layer) {
     RECT source;
     if (LayerIndexAtPoint(x, y) >= 0) {
         return;
     }
-    source.left = x - 7;
-    source.top = y - 7;
-    source.right = source.left + 13;
-    source.bottom = source.top + 13;
+    source.left = x - WORLD_MAP_PREVIEW_OFFSET;
+    source.top = y - WORLD_MAP_PREVIEW_OFFSET;
+    source.right = source.left + WORLD_MAP_PREVIEW_SIZE;
+    source.bottom = source.top + WORLD_MAP_PREVIEW_SIZE;
     if (source.left < 0) {
         source.left = 0;
-        source.right = 13;
-    } else if (source.right >= 640) {
-        source.right = 639;
-        source.left = 626;
+        source.right = WORLD_MAP_PREVIEW_SIZE;
+    } else if (source.right >= SCREEN_WIDTH) {
+        source.right = SCREEN_WIDTH - 1;
+        source.left = SCREEN_WIDTH - 1 - WORLD_MAP_PREVIEW_SIZE;
     }
     if (source.top < 0) {
         source.top = 0;
-        source.bottom = 13;
-    } else if (source.bottom >= 328) {
-        source.bottom = 327;
-        source.top = 314;
+        source.bottom = WORLD_MAP_PREVIEW_SIZE;
+    } else if (source.bottom >= VIEW_HEIGHT) {
+        source.bottom = VIEW_HEIGHT - 1;
+        source.top = VIEW_HEIGHT - 1 - WORLD_MAP_PREVIEW_SIZE;
     }
     g_screenLayers[SCREEN_LAYER_AUTOMAP]
         ->canvas->Blt(NULL, NULL, NULL, DDBLT_COLORFILL, &g_clearBltFx);
     if (layer & 1) {
         g_screenLayers[SCREEN_LAYER_AUTOMAP]->canvas->Blt(
-            &s_cursorPreviewRect,
+            &s_mapPreviewRect,
             g_viewCachePicture.surface,
             &source,
             DDBLT_KEYSRC,
             NULL
         );
     } else {
-        g_screenLayers[SCREEN_LAYER_AUTOMAP]->canvas->Blt(
-            &s_cursorPreviewRect,
-            g_scenePicture.surface,
-            &source,
-            DDBLT_KEYSRC,
-            NULL
-        );
+        g_screenLayers[SCREEN_LAYER_AUTOMAP]
+            ->canvas->Blt(&s_mapPreviewRect, g_scenePicture.surface, &source, DDBLT_KEYSRC, NULL);
     }
 }
 
-// Converts a screen point to an automap cell offset from the map centre
-// (8-pixel cells, 14 x 14 cells).
 RVA(0x00058500, 0x7c)
 void ScreenToAutomapCell(i16* x, i16* y) {
-    *x += -8 - g_screenLayers[SCREEN_LAYER_AUTOMAP]->x;
-    *y += -8 - g_screenLayers[SCREEN_LAYER_AUTOMAP]->y;
+    *x += -AUTOMAP_CONTENT_MARGIN - g_screenLayers[SCREEN_LAYER_AUTOMAP]->x;
+    *y += -AUTOMAP_CONTENT_MARGIN - g_screenLayers[SCREEN_LAYER_AUTOMAP]->y;
     if (*x < 0) {
         *x = 0;
     }
-    if (*x >= 0x70) {
-        *x = 0x6f;
+    if (*x >= AUTOMAP_CONTENT_PIXELS) {
+        *x = AUTOMAP_CONTENT_PIXELS - 1;
     }
     if (*y < 0) {
         *y = 0;
     }
-    if (*y >= 0x70) {
-        *y = 0x6f;
+    if (*y >= AUTOMAP_CONTENT_PIXELS) {
+        *y = AUTOMAP_CONTENT_PIXELS - 1;
     }
-    *x = *x / 8 - 7;
-    *y = *y / 8 - 7;
+    *x = *x / AUTOMAP_CELL_PIXELS - AUTOMAP_CENTER_CELL;
+    *y = *y / AUTOMAP_CELL_PIXELS - AUTOMAP_CENTER_CELL;
 }
 
 RVA(0x00058580, 0xb)

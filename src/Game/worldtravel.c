@@ -98,7 +98,7 @@ static __inline void SetWorldTravelDestination(MapCoord destination) {
 RVA(0x00011660, 0xe2)
 b16 PickWorldMapDestination(i16 layer) {
     MapCoord destination = PopRoutePoint();
-    i16 hit;
+    GZ_ENUM_LOCAL(WorldMapHitFlags, i16) hit;
     if (destination.x != MAP_COORD_NONE && destination.y != MAP_COORD_NONE) {
         SetWorldTravelDestination(destination);
         return true;
@@ -142,7 +142,7 @@ i16 StepWorldMapTravel(i16 layer, i16 speed) {
     g_worldMapX += step.x;
     g_worldMapY += step.y;
     distance = abs(step.x) >= abs(step.y) ? abs(step.x) : abs(step.y);
-    if (IsWorldMapMarkerNearEdge(g_worldMapX, g_worldMapY)) {
+    if (IsPartyMapMarkerNearEdge(g_worldMapX, g_worldMapY)) {
         origin = GetWorldMapViewOrigin(g_worldMapX, g_worldMapY);
         ScrollWorldMapView(origin.x, origin.y);
     }

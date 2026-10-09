@@ -12,6 +12,7 @@
 #include <Game/PartyStep.h>
 #include <Game/ViewDirection.h>
 #include <Gfx/Palette.h>
+#include <Gfx/WorldMap.h>
 #include <Ints.h>
 
 // Game functions and data the platform layer uses that their owners' headers
@@ -122,13 +123,13 @@ void DrawLayerText(i16 layer, i16 x, i16 y, const char* text, i32 attr);
 
 // The colours of the four world-map marker bitmaps, read back from the marker
 // picture.
-// @identity-TODO: read by the automap code (0x458258); 16-bit colours in
-// dword slots.
+// @identity-TODO: native word access at four-byte stride leaves the second
+// word's original role unproved.
 struct MarkerColor {
     u16 color;
     u16 reserved;
 };
-extern struct MarkerColor g_markerColors[4];
+extern struct MarkerColor g_markerColors[WORLD_MAP_MARKER_COLOR_COUNT];
 
 // Open the field menu and the automap (fieldscreen).
 void OpenFieldMenu(void);

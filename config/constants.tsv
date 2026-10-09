@@ -1,3 +1,14 @@
+src/Gfx/bitmapio.cpp	LoadWorldMapTile	1	*	*	Count minus one is the upper slot bound; the native loader deliberately has no lower slot check.
+src/Gfx/bitmapio.cpp	LoadWorldMapOverlay	1	*	*	Count minus one is the upper slot bound; retain negative-slot admission and keyed overlay behavior.
+src/Gfx/bitmapio.cpp	HitTestWorldMap	0	*	*	Signed layer-stack index zero is the valid lower bound; absent layers are negative.
+src/Gfx/bitmapio.cpp	HitTestWorldMap	1	*	*	Only layer bit zero selects the overlay surface; preserve open signed word input rather than a closed two-state layer domain.
+src/Gfx/bitmapio.cpp	IsPartyMapMarkerNearEdge	0	*	*	Zero is the inclusive valid viewport slot lower bound; the marker helper can return an uncached absolute block index.
+src/Gfx/bitmapio.cpp	ReadWorldMapColorCode	0	*	*	Zero is the lower bound for slot and translated sample coordinates, independent of the named unrecognized return code.
+src/Gfx/bitmapio.cpp	ReadWorldMapColorCode	1	*	*	Count minus one gives the last valid viewport slot; separately bit zero of the open layer input selects the overlay surface.
+src/Gfx/bitmapio.cpp	DrawWorldMapPreview	0	*	*	Zero is the valid layer-stack index lower bound and clipped pixel origin; SDK clear flags are named independently.
+src/Gfx/bitmapio.cpp	DrawWorldMapPreview	1	*	*	Subtract one preserves native right/bottom clip endpoints; separately bit zero of the open layer input selects the overlay surface.
+src/Gfx/bitmapio.cpp	ScreenToAutomapCell	0	*	*	Zero is the inclusive lower clipped pixel coordinate after subtracting layer origin and content margin.
+src/Gfx/bitmapio.cpp	ScreenToAutomapCell	1	*	*	Content extent minus one supplies the inclusive maximum pixel before cell division; it is not a cell-center or color code.
 src/Script/scriptvars.c	OpShowPicture	0x505c	*	*	@identity-TODO: this scene file ID suppresses the otherwise ten-iteration WaitFrames call; recover the actual image or script witness before assigning a picture identity.
 src/Script/scriptvars.c	OpShowPicture	10	call-argument	WaitFrames(*argument 1	Run ten poll-input/render iterations after loading other pictures. WaitFrames resets render mode and hides text first; this is a native render-iteration count, not milliseconds.
 src/Script/scriptvars.c	OpShow*Picture	1	trivial-function-literal	1 store flags	@identity-TODO: set the existing ImageRequest flags word to one; LoadImageBitmap reads only file and variant plus the separate signed BMP skip. No compression, visibility or ownership flag meaning is proved.
@@ -82,7 +93,7 @@ src/Platform/winmain.cpp	s_boxUV	*	data-or-extent	*	texture coordinates of the t
 src/Platform/winmain.cpp	s_doorCorners	*	data-or-extent	*	door-frame corner offsets in world units and texture u per animation step
 src/Platform/winmain.cpp	s_turnSine	*	data-or-extent	*	sine table: sin(3 * i degrees) per turn step
 src/Game/skilluse.c	s_targetCellDistance	*	data-or-extent	*	grid distance of each cell of the 7x7 target area from its centre
-src/Gfx/bitmapio.cpp	s_worldMapRegions	*	data-or-extent	*	world-map blit rectangles: source and destination pixel coordinates and sizes
+src/Gfx/bitmapio.cpp	s_worldMapRegions	*	data-or-extent	*	Six native records each store destination origin, source origin and size in pixels. Preserve the complete rectangle table and its row/column crop policy; MAP_SCREEN_COUNT owns the extent, equal coordinate values are table payload rather than interchangeable dimension constants.
 src/Platform/d3dapp.cpp	s_soundResources	0	data-or-extent	*	sound slot with no WAVE resource (0 = none)
 src/Platform/winmain.cpp	g_mapTileImages	0	data-or-extent	*	entry with no bitmap resource (0 = none)
 src/Platform/winmain.cpp	g_textPlaneImages	0	data-or-extent	*	entry with no bitmap resource (0 = none)
@@ -187,7 +198,7 @@ src/Platform/winmain.cpp	s_doorEdgeU	*	data-or-extent	*	door texture edge u per 
 src/Script/scriptactor.c	s_rewardLevelThresholds	*	data-or-extent	*	reward roll thresholds
 src/Platform/d3dapp.cpp	g_identityMatrix	*	data-or-extent	*	the identity matrix
 src/Text/font.cpp	s_glyphRowOffset	*	data-or-extent	*	glyph-buffer offset of a glyph's first row by origin y
-src/Game/fieldscreen.c	s_worldBlocks	*	data-or-extent	*	world-map block origins (-1 unset)
+src/Game/fieldscreen.c	s_worldBlocks	*	data-or-extent	*	@identity-TODO: six cached viewport records begin with zero reserved dword and signed index minus one. The extent is MAP_SCREEN_COUNT; the original reserved-field role and cache record declaration require independent evidence.
 src/Game/statuspanel.c	s_statusCommandHotspots	*	data-or-extent	*	hotspot of each status command (-1 none)
 src/Platform/winmain.cpp	g_mapScreenOffsets	*	data-or-extent	*	world-map screen offsets in pixels
 src/Game/character.c	s_itemCountSlots	*	data-or-extent	*	ammoCounts entry of each equipment kind (-1 ammunition)
@@ -666,7 +677,6 @@ src/Game/waitstate.c	PushMessageBox	0	call-argument	PrintWindowText(*argument 3	
 src/Text/textchar.c	*	*	*	*	Shift-JIS decoding: a trail byte forms the low byte; codes 0xfe and up are two-byte escapes; a lead byte at the end reads as '※' (0x81a6)
 src/Script/scriptfield.c	OpIfBattleResult	*	*	*g_targetCount	target counts: exactly one, or two or more
 src/Script/scriptfield.c	OpCountObjectsAt	1	call-argument	*	@identity-TODO: CountObjectsAt's third argument, 1 for the script count
-src/Gfx/bitmapio.cpp	ScreenToAutomapCell	*	*	*	automap screen geometry: an 8-pixel margin, 8 pixels per cell, 0x70 pixels (14 cells) across, and cell 7 at the centre
 src/Game/equipeffect.c	ApplyItemCurse	*	*	*	curse effects: HP and MP drained per step and chances of 0x40 or 0x20 in RandomUpTo(0xff); items below 1 are none
 include/Game/WorldMap.h	ClampWorldMapViewOrigin	*	*	*	world-map view origin limits in pixels (1664 x 1872), aligned down to 8 pixels
 include/Game/FieldSight.h	PushFieldUsePrompt	*	call-argument	*	@identity-TODO: the use prompt's position (the named center subcell of cell (0, 0), height 0xba) and its sub-state and mode 0
@@ -694,7 +704,6 @@ src/Platform/joystick.cpp	*	*	*	*	joystick ranges: the axis centre (half the ran
 src/Gfx/bitmapio.cpp	*	*	*	*	sprite placement: 8 pixels per column, one-slot shifts of the placement list, and demon images (0x2000..0x2fff) whose low nibble selects the half-size variant
 src/Gfx/bitmapio.cpp	LoadWallTextures	*	*	*	wall sets: the low nibble selects the set, levels 1..3 its variant
 src/Gfx/bitmapio.cpp	*	*	*	*	effect sprite geometry: 8-pixel columns, the 640x328 view and 640x480 screen, frame 0xfff (none), per-shot lateral and height offsets, and the 11/10 screen aspect
-src/Gfx/bitmapio.cpp	*	*	*	*	world-map screens: the 640x328 view, 16-pixel edge margins, a 13-pixel cursor, six tile slots, and marker colours 0..3 mapping to codes 15, 2, 4 and 5 (@identity-TODO)
 src/Text/font.cpp	*	*	*	*	the Windows text-plane renderer: accessors answer 0 (lookups -1) for a missing plane, line or cell; 4-bit colour fields of text attributes; 8-pixel cells, 80 columns and glyph buffers; -1 for no highlight or no hit; hook values, header rows and line steps
 src/Gfx/bitmapio.cpp	CopySurfaceSquare	0	call-argument	StretchBlt(*	the source and destination origins (0, 0)
 src/Script/scriptswitch.c	SwitchOnValue	0	call-argument	PushCallFrame(*argument 2	@identity-TODO: PushCallFrame's second argument, 0 for a switch call
@@ -860,8 +869,7 @@ src/Game/fieldscreen.c	LoadWorldMapBlock*	*	*	*	@identity-TODO: world-map block 
 src/Game/fieldscreen.c	*WorldMapBlock*	*	*	*	@identity-TODO: an unused block slot (-1) and its reserved word
 src/Game/fieldscreen.c	*WorldMapViewOrigin	*	*	*	the view centre (320, 164) and the half-block row test (200 / 100)
 src/Game/fieldscreen.c	GetWorldViewBlockDelta	*	*	*	block columns and rows (8 per row); a zero delta
-src/Game/fieldscreen.c	GetWorldMapCellCode	0	*	*	outside the map: no code
-src/Game/fieldscreen.c	GetWorldMapMarker	*	*	*	-1 outside the map; the marker's 3-pixel offset
+src/Game/fieldscreen.c	GetWorldMapMarker	-1	*	*	Invalid current party world position returns a signed absent result and leaves both output coordinates untouched. A successful uncached block still returns its absolute index, so this result protocol is not a closed six-slot enum.
 src/Game/fieldscreen.c	GetWorldBlock	0	*	*	@identity-TODO: world block slot 0
 src/Game/fieldscreen.c	*LayerImage*	*	*	*	@identity-TODO: layer image bands (7), the band scale 281/225 and the last band 6; a new image's count 1
 src/Game/fieldscreen.c	GetLayerFrame	0	*	*	no frame

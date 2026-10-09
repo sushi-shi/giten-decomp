@@ -8,6 +8,7 @@
 #include <Game/FieldObject.h>
 #include <Game/FieldView.h>
 #include <Game/ViewDirection.h>
+#include <Gfx/WorldMap.h>
 #include <Ints.h>
 
 // A world-map transition request consumed and cleared by its state machine.
@@ -221,7 +222,7 @@ static __inline void ClampWorldMapViewOrigin(MapCoord* origin) {
 MapCoord GetWorldMapViewOrigin(i16 x, i16 y);
 MapCoord GetCenteredWorldMapViewOrigin(i16 x, i16 y);
 MapCoord GetWorldViewBlockDelta(i16 x, i16 y);
-u8 GetWorldMapCellCode(i16 layer, i16 x, i16 y);
+GZ_ENUM_RETURN(WorldMapColorCode, u8) GetWorldMapCellCode(i16 layer, i16 x, i16 y);
 
 // @identity-TODO: What area handle 0x47b810 saves is unrecovered (no writer in this build;
 // 0x167e0 restores it through 0x3900 before freeing).

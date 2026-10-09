@@ -14,6 +14,7 @@
 #include <Gfx/ScreenDimensions.h>
 #include <Gfx/ScreenLayer.h>
 #include <Gfx/Sprite.h>
+#include <Gfx/WorldMap.h>
 #include <Input/Mouse.h>
 #include <Platform/D3DApp.h>
 #include <Platform/D3DMath.h>
@@ -138,12 +139,6 @@ RVA_DECL(0x0004e910)
 void RenderEventMode(BOOL draw);
 void RenderViewMode(BOOL draw);
 void RenderPanelMode(BOOL draw);
-
-// The world map's six screens, where each shows its part of the map, and the
-// party marker's clamp.
-#define MAP_SCREEN_COUNT 6
-#define MAP_MARKER_MAX_X 636
-#define MAP_MARKER_MAX_Y 324
 
 struct MapScreenOffset {
     i16 x;

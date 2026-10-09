@@ -3659,7 +3659,7 @@ void RenderPictureMode(BOOL draw) {
 // takes whether the frame is drawn.
 
 DATA(0x0008f570)
-MarkerColor g_markerColors[4];
+MarkerColor g_markerColors[WORLD_MAP_MARKER_COLOR_COUNT];
 
 // The party marker on the world map.
 DATA(0x0008fd80)
@@ -5099,15 +5099,26 @@ b32 LoadGraphics(void) {
     );
     EnsurePictureSurface(&g_whitePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, 0);
     LoadPictureFile(&g_whitePicture, "w\\white.bmp");
-    EnsurePictureSurface(&g_mapMarkerPicture, 6, 6, 6, 6, 0);
+    EnsurePictureSurface(
+        &g_mapMarkerPicture,
+        WORLD_MAP_MARKER_SIZE,
+        WORLD_MAP_MARKER_SIZE,
+        WORLD_MAP_MARKER_SIZE,
+        WORLD_MAP_MARKER_SIZE,
+        0
+    );
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST);
-    g_markerColors[0].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[WORLD_MAP_MARKER_LIGHT_GREEN].color =
+        ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, WORLD_MAP_MARKER_SIZE);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 1);
-    g_markerColors[2].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[WORLD_MAP_MARKER_WHITE].color =
+        ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, WORLD_MAP_MARKER_SIZE);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 2);
-    g_markerColors[3].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[WORLD_MAP_MARKER_RED].color =
+        ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, WORLD_MAP_MARKER_SIZE);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 3);
-    g_markerColors[1].color = ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, 6);
+    g_markerColors[WORLD_MAP_MARKER_DARK_GREEN].color =
+        ReadSurfacePixel16(g_mapMarkerPicture.surface, 0, 0, WORLD_MAP_MARKER_SIZE);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_PARTY);
     EnsurePictureSurface(&g_cursorPicture, 32, 32, 32, 32, 0);
     BlitImage(g_cursorPicture.surface, CURSOR_IMAGE, 0, 0);

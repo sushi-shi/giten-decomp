@@ -156,7 +156,7 @@ DATA(0x00064528)
 static const i16 s_panelValues[9] = {6, 2, 4, 3, 5, 1, 6, 0, 4};
 
 DATA(0x00068708)
-static WorldMapBlock s_worldBlocks[6] = {
+static WorldMapBlock s_worldBlocks[MAP_SCREEN_COUNT] = {
     {0, -1},
     {0, -1},
     {0, -1},
@@ -293,7 +293,7 @@ void TrackWorldMapCursor(i16 layer) {
     g_mouseRightClick = MOUSE_CLICK_NONE;
     if (g_mousePosition.x >= 0 && g_mousePosition.x < SCREEN_WIDTH && g_mousePosition.y >= 0
         && g_mousePosition.y < VIEW_HEIGHT) {
-        DrawWorldMapCursor(g_mousePosition.x, g_mousePosition.y, layer);
+        DrawWorldMapPreview(g_mousePosition.x, g_mousePosition.y, layer);
         s_cursorCellX = cell.x;
         s_cursorCellY = cell.y;
     }
@@ -1500,7 +1500,7 @@ MapCoord GetWorldViewOrigin(void) {
 #define ResolveWorldMapBlockSlot(block)                                                            \
     do {                                                                                           \
         i16 slot;                                                                                  \
-        for (slot = 0; slot < 6; slot++) {                                                         \
+        for (slot = 0; slot < MAP_SCREEN_COUNT; slot++) {                                          \
             if (s_worldBlocks[slot].index == (block)) {                                            \
                 (block) = slot;                                                                    \
                 break;                                                                             \
@@ -1509,18 +1509,18 @@ MapCoord GetWorldViewOrigin(void) {
     } while (0)
 
 RVA(0x00016710, 0x92)
-u8 GetWorldMapCellCode(i16 layer, i16 x, i16 y) {
+GZ_ENUM_RETURN(WorldMapColorCode, u8) GetWorldMapCellCode(i16 layer, i16 x, i16 y) {
     i16 column;
     i16 row;
     i16 block;
     if (!IsWorldCellInMap(x, y)) {
-        return 0;
+        return WORLD_MAP_CODE_UNRECOGNIZED;
     }
     column = x / WORLD_BLOCK_WIDTH;
     row = y / WORLD_BLOCK_HEIGHT;
     block = column + row * WORLD_BLOCK_COLUMNS;
     ResolveWorldMapBlockSlot(block);
-    return ReadWorldMapTileCode(
+    return ReadWorldMapColorCode(
         x - column * WORLD_BLOCK_WIDTH,
         y - row * WORLD_BLOCK_HEIGHT,
         block,
@@ -1563,8 +1563,8 @@ i16 GetWorldMapMarker(i16* x, i16* y) {
     column = g_worldMapX / WORLD_BLOCK_WIDTH;
     row = g_worldMapY / WORLD_BLOCK_HEIGHT;
     block = column + row * WORLD_BLOCK_COLUMNS;
-    *x = g_worldMapX - column * WORLD_BLOCK_WIDTH - 3;
-    *y = g_worldMapY - row * WORLD_BLOCK_HEIGHT - 3;
+    *x = g_worldMapX - column * WORLD_BLOCK_WIDTH - WORLD_MAP_MARKER_ANCHOR;
+    *y = g_worldMapY - row * WORLD_BLOCK_HEIGHT - WORLD_MAP_MARKER_ANCHOR;
     ResolveWorldMapBlockSlot(block);
     return block;
 }

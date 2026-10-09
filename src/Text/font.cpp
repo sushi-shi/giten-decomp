@@ -3125,7 +3125,7 @@ s_layerSize[SCREEN_LAYER_COUNT] = {
     {64, 32},
     {216, 32},
     {104, 56},
-    {128, 128},
+    {AUTOMAP_CANVAS_SIZE, AUTOMAP_CANVAS_SIZE},
     {96, 96},
     {192, 64},
     {192, 64},

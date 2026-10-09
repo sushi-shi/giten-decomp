@@ -7,6 +7,7 @@
 #include <Gfx/Bitmap.h>
 #include <Gfx/Picture.h>
 #include <Gfx/ScreenLayer.h>
+#include <Gfx/WorldMap.h>
 
 #define SCENE_PICTURE_FILE_BASE 0x5000
 
@@ -38,7 +39,7 @@ typedef struct WorldMapBlitRegion {
 
 void LoadWorldMapTile(BmpFile* bmp, i16 slot);
 void LoadWorldMapOverlay(BmpFile* bmp, i16 slot);
-u8 ReadWorldMapTileCode(i16 x, i16 y, i16 slot, i16 layer);
+GZ_ENUM_RETURN(WorldMapColorCode, u8) ReadWorldMapColorCode(i16 x, i16 y, i16 slot, i16 layer);
 // A marker-colour hit on the map surface, optionally through the automap
 // preview layer. The encoded results are 0, 2 and 3.
 GZ_ENUM_FLAGS_BEGIN(WorldMapHitFlags, i16)
@@ -47,9 +48,9 @@ GZ_ENUM_FLAGS_BEGIN(WorldMapHitFlags, i16)
     WORLD_MAP_HIT_MARKER_COLOR = 2
 GZ_ENUM_FLAGS_END(WorldMapHitFlags)
 
-i16 HitTestWorldMap(i16 x, i16 y, i16 layer);
-b16 IsWorldMapMarkerNearEdge(i16 x, i16 y);
+GZ_ENUM_RETURN(WorldMapHitFlags, i16) HitTestWorldMap(i16 x, i16 y, i16 layer);
+b16 IsPartyMapMarkerNearEdge(i16 x, i16 y);
 // Magnifies the map around the mouse into the automap canvas.
-void DrawWorldMapCursor(i16 x, i16 y, i16 layer);
+void DrawWorldMapPreview(i16 x, i16 y, i16 layer);
 
 #endif // GITEN_GFX_SCENE_H
