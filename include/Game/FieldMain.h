@@ -144,7 +144,7 @@ u8 PopAutoMove(void);
 i16 NextAutoMove(void);
 i16 GetFieldExplorationActive(void);
 i16 SetPendingSound(i16 sound);
-void SetRebuildRoom(i16 rebuild);
+void SetRoomRebuildRequest(i16 rebuild);
 // The return point as GetReturnPoint copies it out.
 typedef struct ReturnPoint {
     GZ_ENUM_STORAGE(MapAreaId, i16) area;

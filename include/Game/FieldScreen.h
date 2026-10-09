@@ -53,9 +53,9 @@ void SetFieldMenuMode(GZ_ENUM_PARAM(FieldMenuMode, i16) mode);
 // inferred from its only reader pair.
 void SaveReturnPoint(void);
 
-void RecordWarpInLeader(void);
+void StoreReturnPointInLeader(void);
 
-void SetReturnPointAhead(void);
+void SaveExitAdjacentPoint(void);
 
 // @identity-TODO: That wall kind 1 (preferred over 0 = open) is a door is inferred; confirm
 // from the wall renderer.

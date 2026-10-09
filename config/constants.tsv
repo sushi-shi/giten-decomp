@@ -1,3 +1,4 @@
+src/Game/fieldmain.c	FindExitDirection	0	*	*	Zero begins each independent ordered cardinal-side search. Door sides are searched before open sides; the count is VIEW_DIRECTION_COUNT. This loop origin is not a returned no-exit value, which is VIEW_NONE.
 src/Gfx/bitmapio.cpp	LoadRoomWallTexture	1	*	*	Unsigned current-party map level must be greater than one for the Chiyoda Line wall-file override. This is a strict level threshold, independent of set and variant masks and the level being selected by the caller.
 src/Gfx/bitmapio.cpp	LoadRoomWallTexture	4	*	*	Unsigned current-party map level must be below four for the Hibiya Line wall-file override. Preserve the strict endpoint; this is not the four-variant table count or a closed level domain.
 src/Gfx/bitmapio.cpp	LoadWorldMapTile	1	*	*	Count minus one is the upper slot bound; the native loader deliberately has no lower slot check.
@@ -462,7 +463,7 @@ src/Game/treasurebox.c	EnterRoom	-1	*	*	no region
 src/Game/treasurebox.c	*	*	call-argument	LookupCellObject*	layers 0 and 1
 src/Game/treasurebox.c	FindCellObject	*	*	*	-1 no door or not its object; else layer 0 or 1
 src/Game/treasurebox.c	FinishDoorStep	*	*	*	the cell one step behind the party
-src/Game/treasurebox.c	ReturnToLeaderMark	*	*	*	the cell one step behind
+src/Game/treasurebox.c	RequestReturnToLeaderMark	*	*	*	Zero lateral offset and minus-one forward displacement relative to the opposite of the stored marked direction select the adjacent cell. Preserve the coordinate helper and byte-to-word widening; these are cell distances, not movement-command selectors or direction enum members.
 src/Game/treasurebox.c	UpdateCurrentRoom	*	*	*	@identity-TODO: alternate Tocho level 3 swaps NPC texture 0 to picture 0x53 at (3, 4) and 0x4c at (3, 5)
 src/Game/treasurebox.c	LoadNpcTexture	*	*	*	@identity-TODO: two spots swap NPC pictures (Hatsudai level 8 cells (11, 7) and (12, 6): 0x2b to 0x24; alternate Tocho level 3 below row 4: 0x53 to 0x4c); pictures are image files from 0x4000, mode bit 7 selects the request flags 3/4
 src/Game/treasurebox.c	LoadAreaNpcImages	*	*	*	@identity-TODO: the NPC record's palette follows 3 header bytes; then (code, mode) pairs, mode 0xff for an empty slot
@@ -910,9 +911,6 @@ src/Script/scriptvars.c	Call*Name	*	call-argument	GetTextToken(*	the second memb
 src/Game/fieldmain.c	AdvancePartyMove	*	*	*	@identity-TODO: turn commands less 3 give quarter turns (3 = one left); door kinds and the named solid stop block a step that is not forward; a step takes 3..6 minutes; movement results are named
 src/Game/fieldmain.c	CommitPartyStep	3	*	*	a step takes 3 minutes
 src/Game/fieldmain.c	*AutoMove*	*	*	*	the auto-move queue: read position and capacity reset to 0, grown by one; 0xff ends it; -1 once it is empty
-src/Game/fieldmain.c	MovePartyTo	1	*	*	@identity-TODO: SetRebuildRoom's 1
-src/Game/fieldmain.c	SetReturnPointAhead	3	*	*	@identity-TODO: a three-quarter turn of the facing
-src/Game/fieldmain.c	FindExitDirection	*	*	*	the four sides; WALL_KIND_DOOR marks an exit, WALL_KIND_NONE an open side
 src/Game/fieldmain.c	RunPendingTalk	*	*	*	@identity-TODO: talk: the pick window's (3, 1, 0), actor scene script 0xe0 entry 0 with 1, the fourth group's training; -1 when no talk starts
 src/Game/fieldmain.c	TickStepDamage	*	*	*	damage every third step: one point (-1) to each member
 src/Game/fieldmain.c	TickFieldSteps	*	*	*	three steps between field ticks

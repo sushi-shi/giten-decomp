@@ -156,7 +156,7 @@ typedef struct CharacterCore {
     // their meaning is unrecovered. The ammunition writer is disabled by
     // the -1 count slot of ammunition. No consumer reads these entries directly.
     u8 ammoCounts[7];
-    // The return point (area, level, x, y, direction) RecordWarpInLeader
+    // The return point (area, level, x, y, direction) StoreReturnPointInLeader
     // copies into the roster leader and 0x41fa30 restores.
     SavedMapPosition returnPosition;
     // The marked position (area, level, x, y, direction) 0x403bf0 stores in

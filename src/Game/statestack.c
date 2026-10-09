@@ -1359,7 +1359,7 @@ b16 RunCellScene(void) {
             ReturnFromGameState();
             PlayLevelMusic();
             LockStatusRedraw(false);
-            SetRebuildRoom(1);
+            SetRoomRebuildRequest(true);
             if (g_worldMapRequest < WORLD_MAP_REQUEST_NONE) {
                 SetGameState(GAME_STATE_FIELD_EXPLORATION);
             } else if (g_worldMapRequest > WORLD_MAP_REQUEST_NONE) {
@@ -2410,7 +2410,7 @@ b16 RunWorldMap(void) {
             SetGameState(GAME_STATE_FIELD_EXPLORATION);
             ClearModeFlags(MODE_WORLD_MAP);
             SetFieldMenuMode(FIELD_MENU_ALL);
-            RecordWarpInLeader();
+            StoreReturnPointInLeader();
             return false;
         case WORLD_MAP_PHASE_LEAVE_FOR_STATE:
             ClearLayerSurface(SCREEN_LAYER_AUTOMAP);

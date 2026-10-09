@@ -3423,9 +3423,9 @@ GZ_ENUM_RETURN(FieldEffectResult, i16) RunFieldEffect(GZ_ENUM_PARAM(FieldEffectC
         case FIELD_EFFECT_CODE_ESTOMA:
             return ScatterObjects();
         case FIELD_EFFECT_CODE_TRAESTO:
-            return ReturnToLeaderWarp();
+            return RequestReturnToLeaderPoint();
         case FIELD_EFFECT_CODE_TRAPORT:
-            return ReturnToLeaderMark();
+            return RequestReturnToLeaderMark();
         case FIELD_EFFECT_CODE_TRAFURI:
             return KnockBackActor();
         case FIELD_EFFECT_CODE_SABATOMA:
@@ -3536,7 +3536,7 @@ b16 ScatterObjects(void) {
 
 // Sends the party to the return point recorded in the roster leader.
 RVA(0x0001fa30, 0x35)
-b16 ReturnToLeaderWarp(void) {
+b16 RequestReturnToLeaderPoint(void) {
     CharacterCore* leader = GetRosterCharacter(ROSTER_LEADER);
     SetReturnPoint(
         leader->returnPosition.area,
@@ -3550,7 +3550,7 @@ b16 ReturnToLeaderWarp(void) {
 
 // Sends the party to the cell in front of the leader's marked position.
 RVA(0x0001fa70, 0x6d)
-b16 ReturnToLeaderMark(void) {
+b16 RequestReturnToLeaderMark(void) {
     CharacterCore* leader = GetRosterCharacter(ROSTER_LEADER);
     i16 area = leader->markPosition.area;
     i16 level = leader->markPosition.level;

@@ -486,7 +486,7 @@ void SetReturnPoint(
 }
 
 RVA(0x000128e0, 0xc)
-void SetRebuildRoom(i16 rebuild) {
+void SetRoomRebuildRequest(i16 rebuild) {
     s_rebuildRoom = rebuild;
 }
 
@@ -495,7 +495,7 @@ void MovePartyTo(i16 x, i16 y, GZ_ENUM_PARAM(ViewDirection, i16) direction) {
     g_party.field.pos.x = x;
     g_party.field.pos.y = y;
     g_party.field.pos.direction = direction;
-    SetRebuildRoom(1);
+    SetRoomRebuildRequest(true);
     RebuildViewScene();
 }
 
@@ -512,7 +512,7 @@ GZ_ENUM_RETURN(WorldMapRequest, i16) GetReturnPoint(ReturnPoint* out) {
 
 // Records the return point in the roster leader (see Character.returnPosition).
 RVA(0x00012980, 0x38)
-void RecordWarpInLeader(void) {
+void StoreReturnPointInLeader(void) {
     CharacterCore* leader = GetRosterCharacter(ROSTER_LEADER);
     SetSavedMapPosition(
         &leader->returnPosition,
@@ -527,11 +527,11 @@ void RecordWarpInLeader(void) {
 // Saves the cell one step out of the exit the party stands on (and that
 // direction) as the saved point.
 RVA(0x000129c0, 0x59)
-void SetReturnPointAhead(void) {
+void SaveExitAdjacentPoint(void) {
     i16 x = g_party.field.pos.x;
     i16 y = g_party.field.pos.y;
     i16 direction = FindExitDirection(x, y);
-    direction &= 3;
+    direction &= VIEW_DIRECTION_MASK;
     StepMapCoord(&x, &y, direction, MOVE_FORWARD);
     SetSavedPoint(x, y, direction);
 }
@@ -542,12 +542,12 @@ RVA(0x00012a20, 0x58)
 GZ_ENUM_RETURN(ViewDirection, i16) FindExitDirection(i16 x, i16 y) {
     i16 cell = RevealAreaMapAt(x, y);
     i16 side;
-    for (side = 0; side < 4; side++) {
+    for (side = 0; side < VIEW_DIRECTION_COUNT; side++) {
         if (GetCellWall(VIEW_NORTH, side, cell) == WALL_KIND_DOOR) {
             return side;
         }
     }
-    for (side = 0; side < 4; side++) {
+    for (side = 0; side < VIEW_DIRECTION_COUNT; side++) {
         if (GetCellWall(VIEW_NORTH, side, cell) == WALL_KIND_NONE) {
             return side;
         }
@@ -748,7 +748,7 @@ b16 RunFieldExploration(void) {
                 RevealAutomapRoom(g_party.field.pos.x, g_party.field.pos.y);
                 CancelFieldMap();
                 ExchangeObjectsHidden(true);
-                SetReturnPointAhead();
+                SaveExitAdjacentPoint();
                 return FlushFieldScreen();
             }
             if (s_rebuildRoom) {

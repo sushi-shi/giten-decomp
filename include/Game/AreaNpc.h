@@ -153,8 +153,8 @@ extern "C" {
     GZ_ENUM_RETURN(FieldEffectResult, i16) ShieldTarget(void);
     GZ_ENUM_RETURN(FieldEffectResult, i16) SetTargetFlag21(void);
     b16 ScatterObjects(void);
-    b16 ReturnToLeaderWarp(void);
-    b16 ReturnToLeaderMark(void);
+    b16 RequestReturnToLeaderPoint(void);
+    b16 RequestReturnToLeaderMark(void);
     GZ_ENUM_RETURN(FieldEffectResult, i16) KnockBackActor(void);
     GZ_ENUM_RETURN(FieldEffectResult, i16) SpawnActorGroup(void);
     GZ_ENUM_RETURN(FieldEffectResult, i16) SealTarget(void);

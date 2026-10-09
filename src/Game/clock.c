@@ -468,7 +468,7 @@ void RespawnAreaActors(void) {
     SpawnMapObjects(GetPartyCellCode());
     SpawnLevelObjects();
     UpdateCurrentRoom();
-    SetRebuildRoom(0);
+    SetRoomRebuildRequest(false);
 }
 
 // Native selection checks only the upper level bound; negative inputs persist.
