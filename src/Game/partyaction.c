@@ -970,138 +970,157 @@ i32 ScaleActionValue(i32 value, i16 resistance, i16 multiplier) {
 RVA(0x00006a80, 0x21a)
 GZ_ENUM_RETURN(BattleProtectionResult, i16) CheckBattleProtection(
     CharacterCore* actor,
-    i16 attribute,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute,
     GZ_ENUM_PARAM(AttackMode, i16) mode,
-    b16 report
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode
 ) {
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_ALL_BLOCK]) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ALL_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ALL_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_MAGIC_GUN_BLOCK]
         && (mode == ATTACK_MAGIC || mode == ATTACK_GUN)) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_GUN_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_GUN_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_MAGIC_SEAL] && mode == ATTACK_MAGIC) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_SEAL, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_SEAL, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_GUN_BLOCK] && mode == ATTACK_GUN) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_GUN_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_GUN_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_FIRE_BLOCK]
         && attribute == ATTACK_ATTRIBUTE_FIRE) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_FIRE_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_FIRE_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_ICE_BLOCK]
         && attribute == ATTACK_ATTRIBUTE_ICE) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ICE_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ICE_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_ELECTRIC_BLOCK]
         && attribute == ATTACK_ATTRIBUTE_ELECTRIC) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ELECTRIC_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_ELECTRIC_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_EXPEL_BLOCK]
         && attribute == ATTACK_ATTRIBUTE_EXPEL) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_EXPEL_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_EXPEL_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_DARK_BLOCK]
         && attribute == ATTACK_ATTRIBUTE_DARK) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_DARK_BLOCK, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_DARK_BLOCK, tallyReadMode);
         return BATTLE_PROTECTION_BLOCKED;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_MAGIC_REFLECT] && mode == ATTACK_MAGIC) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_REFLECT, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_REFLECT, tallyReadMode);
         return BATTLE_PROTECTION_REFLECT;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_MAGIC_REFLECT_HALF] && mode == ATTACK_MAGIC) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_REFLECT_HALF, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_REFLECT_HALF, tallyReadMode);
         return BATTLE_PROTECTION_REFLECT_HALF;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_TETRAKARN]
         && attribute == ATTACK_ATTRIBUTE_SWORD) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_TETRAKARN, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_TETRAKARN, tallyReadMode);
         return BATTLE_PROTECTION_REFLECT;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_PHYSICAL_REFLECT]
         && attribute == ATTACK_ATTRIBUTE_PHYSICAL) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_PHYSICAL_REFLECT, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_PHYSICAL_REFLECT, tallyReadMode);
         return BATTLE_PROTECTION_REFLECT;
     }
     if (GetCharacterBattleTallies(actor)[BATTLE_TALLY_MAGIC_MP_ABSORB] && mode == ATTACK_MAGIC) {
-        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_MP_ABSORB, report);
+        ReadOrExpireBattleTally(actor, BATTLE_TALLY_MAGIC_MP_ABSORB, tallyReadMode);
         return BATTLE_PROTECTION_ABSORB_MP;
     }
     return BATTLE_PROTECTION_NORMAL;
 }
 
 RVA(0x00006ca0, 0xcd)
-i16 GetActionResistance(
+i16 ResolveActionResistance(
     CharacterCore* actor,
-    i16 attribute,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute,
     GZ_ENUM_PARAM(AttackMode, i16) mode,
-    b16 report,
-    b16 sameSide
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide
 ) {
-    i16 result;
+    i16 resistance;
     if (!actor) {
         return ATTACK_RESIST_IMMUNE;
     }
-    if (sameSide && GetCombatantSideRelation()) {
-        return 50;
+    if (halfRateForSameSide && GetCombatantSideRelation()) {
+        return ATTACK_RESIST_RATE_HALF;
     }
-    result = CheckBattleProtection(actor, attribute, mode, report);
-    if (!result) {
+    resistance = CheckBattleProtection(actor, attribute, mode, tallyReadMode);
+    if (resistance == BATTLE_PROTECTION_BLOCKED) {
         return ATTACK_RESIST_PROTECTED;
     }
-    if (result >= 1) {
+    if (resistance >= BATTLE_PROTECTION_NORMAL) {
         if (HasCondition(GetCharacterConditions(actor), CONDITION_ZOMBIE)
             && attribute == ATTACK_ATTRIBUTE_EXPEL) {
-            return 100;
+            return ATTACK_RESIST_RATE_FULL;
         }
-        result =
-            attribute == ATTACK_ATTRIBUTE_FIXED_HALF_RESISTANCE ? 50 : actor->resistance[attribute];
-        if (result == ATTACK_RESIST_BYTE_REFLECT_HALF) {
+        resistance = attribute == ATTACK_ATTRIBUTE_FIXED_HALF_RESISTANCE
+                         ? ATTACK_RESIST_RATE_HALF
+                         : actor->resistance[attribute];
+        if (resistance == ATTACK_RESIST_BYTE_REFLECT_HALF) {
             return ATTACK_RESIST_REFLECT_HALF;
         }
-        if (result == ATTACK_RESIST_BYTE_REFLECT) {
+        if (resistance == ATTACK_RESIST_BYTE_REFLECT) {
             return ATTACK_RESIST_REFLECT;
         }
-        if (result == ATTACK_RESIST_BYTE_ABSORB_MP) {
+        if (resistance == ATTACK_RESIST_BYTE_ABSORB_MP) {
             return ATTACK_RESIST_ABSORB_MP;
         }
-        if (result == ATTACK_RESIST_BYTE_ABSORB_HP_HALF) {
+        if (resistance == ATTACK_RESIST_BYTE_ABSORB_HP_HALF) {
             return ATTACK_RESIST_ABSORB_HP_HALF;
         }
-        if (result == ATTACK_RESIST_BYTE_ABSORB_HP) {
+        if (resistance == ATTACK_RESIST_BYTE_ABSORB_HP) {
             return ATTACK_RESIST_ABSORB_HP;
         }
     }
-    return result;
+    return resistance;
 }
 
 RVA(0x00006d70, 0x4d)
-i16 GetSkillResistance(CharacterCore* actor, i16 skill, b16 report, b16 sameSide, i16* attribute) {
+i16 ResolveSkillResistance(
+    CharacterCore* actor,
+    i16 skill,
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide,
+    GZ_ENUM_PARAM(AttackAttribute, i16) * attribute
+) {
     *attribute = GetSkillAttackAttribute(GetSkillHeader(skill));
-    return GetActionResistance(
+    return ResolveActionResistance(
         actor,
         *attribute,
         GetSkillHeader(skill)->parameters.mode,
-        report,
-        sameSide
+        tallyReadMode,
+        halfRateForSameSide
     );
 }
 
 RVA(0x00006dc0, 0x34)
-i16 GetItemResistance(CharacterCore* actor, i16 item, b16 report, b16 sameSide, i16* attribute) {
+i16 ResolveItemResistance(
+    CharacterCore* actor,
+    i16 item,
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide,
+    GZ_ENUM_PARAM(AttackAttribute, i16) * attribute
+) {
     *attribute = GetItemAttackAttribute(GetLoadedRecord(item));
-    return GetActionResistance(actor, *attribute, ATTACK_MAGIC, report, sameSide);
+    return ResolveActionResistance(
+        actor,
+        *attribute,
+        ATTACK_MAGIC,
+        tallyReadMode,
+        halfRateForSameSide
+    );
 }
 
 RVA(0x00006e00, 0x114)
@@ -2242,7 +2261,13 @@ b16 ResolveGunAttack(CharacterCore* attacker, CharacterCore* target, i16 mode) {
     ResetActionOutcome();
     g_hpChange = 0;
     g_attackAttribute = GetPickedAttackAttribute(attacker, &g_attackCondition);
-    g_attackResistance = GetActionResistance(target, g_attackAttribute, ATTACK_GUN, true, false);
+    g_attackResistance = ResolveActionResistance(
+        target,
+        g_attackAttribute,
+        ATTACK_GUN,
+        BATTLE_TALLY_REMEMBER_AND_READ,
+        false
+    );
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalAttack(attacker, target, mode, g_attackResistance);
     if (result != EXCEPTIONAL_ATTACK_NONE) {
@@ -3216,7 +3241,13 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
     ResetActionOutcome();
     g_hpChange = 0;
     g_attackAttribute = GetPickedAttackAttribute(attacker, &g_attackCondition);
-    g_attackResistance = GetActionResistance(target, g_attackAttribute, ATTACK_WEAPON, true, false);
+    g_attackResistance = ResolveActionResistance(
+        target,
+        g_attackAttribute,
+        ATTACK_WEAPON,
+        BATTLE_TALLY_REMEMBER_AND_READ,
+        false
+    );
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, g_attackAttribute);
     result = RollExceptionalWeaponAttack(attacker, target, mode, g_attackResistance);
     if (result != EXCEPTIONAL_ATTACK_NONE) {
@@ -3246,14 +3277,19 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
 
 RVA(0x0000aa20, 0x22c)
 b16 RollSkillHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
-    i16 attribute;
+    GZ_ENUM_LOCAL(AttackAttribute, i16) attribute;
     i32 accuracy;
     i32 defense;
     i32 skillValue;
     i16 value;
     i32 roll;
-    g_attackResistance =
-        GetSkillResistance(target, attacker->pickTarget, true, sameSide, &attribute);
+    g_attackResistance = ResolveSkillResistance(
+        target,
+        attacker->pickTarget,
+        BATTLE_TALLY_REMEMBER_AND_READ,
+        sameSide,
+        &attribute
+    );
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
     if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
         SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);
@@ -3455,14 +3491,19 @@ b16 ResolveSkillAttack(CharacterCore* attacker, CharacterCore* target) {
 
 RVA(0x0000b0f0, 0x22c)
 b16 RollItemHit(CharacterCore* attacker, CharacterCore* target, b16 sameSide) {
-    i16 attribute;
+    GZ_ENUM_LOCAL(AttackAttribute, i16) attribute;
     i32 accuracy;
     i32 defense;
     i32 itemValue;
     i16 value;
     i32 roll;
-    g_attackResistance =
-        GetItemResistance(target, attacker->pickTarget, true, sameSide, &attribute);
+    g_attackResistance = ResolveItemResistance(
+        target,
+        attacker->pickTarget,
+        BATTLE_TALLY_REMEMBER_AND_READ,
+        sameSide,
+        &attribute
+    );
     g_attackResistance = ScaleDamageByEquipment(attacker, g_attackResistance, attribute);
     if (g_attackResistance == ATTACK_RESIST_PROTECTED) {
         SetResistanceResult(attacker, ATTACK_RESIST_PROTECTED, BATTLE_ACTION_PROTECTED);

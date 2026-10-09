@@ -5,6 +5,7 @@
 #include <Enums.h>
 #include <Game/AttackAttribute.h>
 #include <Game/AttackMode.h>
+#include <Game/BattleTallyReadMode.h>
 #include <Game/Character.h>
 #include <Ui/MenuBox.h>
 
@@ -159,24 +160,41 @@ GZ_ENUM_CONST_BEGIN(AttackResistanceEncoding)
     ATTACK_RESIST_BYTE_REFLECT = 254,
     ATTACK_RESIST_BYTE_REFLECT_HALF = 255
 GZ_ENUM_CONST_END(AttackResistanceEncoding)
+
+GZ_ENUM_CONST_BEGIN(AttackResistanceRate)
+    ATTACK_RESIST_RATE_HALF = 50,
+    ATTACK_RESIST_RATE_FULL = 100
+GZ_ENUM_CONST_END(AttackResistanceRate)
 // clang-format on
 
 GZ_ENUM_RETURN(BattleProtectionResult, i16) CheckBattleProtection(
     CharacterCore* actor,
-    i16 attribute,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute,
     GZ_ENUM_PARAM(AttackMode, i16) mode,
-    b16 report
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode
 );
-i16 GetActionResistance(
+i16 ResolveActionResistance(
     CharacterCore* actor,
-    i16 attribute,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute,
     GZ_ENUM_PARAM(AttackMode, i16) mode,
-    b16 report,
-    b16 sameSide
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide
 );
 
-i16 GetSkillResistance(CharacterCore* actor, i16 skill, b16 report, b16 sameSide, i16* attribute);
-i16 GetItemResistance(CharacterCore* actor, i16 item, b16 report, b16 sameSide, i16* attribute);
+i16 ResolveSkillResistance(
+    CharacterCore* actor,
+    i16 skill,
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide,
+    GZ_ENUM_PARAM(AttackAttribute, i16) * attribute
+);
+i16 ResolveItemResistance(
+    CharacterCore* actor,
+    i16 item,
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) tallyReadMode,
+    b16 halfRateForSameSide,
+    GZ_ENUM_PARAM(AttackAttribute, i16) * attribute
+);
 GZ_ENUM_RETURN(AttackAttribute, i16) GetPickedAttackAttribute(CharacterCore* actor, i16* condition);
 void ApplyResistanceOutcome(CharacterCore* actor, i16 resistance, i32 amount);
 

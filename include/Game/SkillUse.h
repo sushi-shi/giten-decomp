@@ -6,6 +6,7 @@
 #include <EnumDomain.h>
 #include <Enums.h>
 #include <Game/ActionOutcome.h>
+#include <Game/BattleTallyReadMode.h>
 #include <Game/Character.h>
 #include <Game/GameState.h>
 #include <Game/Skill.h>
@@ -173,14 +174,6 @@ GZ_ENUM_BEGIN_SPLIT(BattleTallyIndex, i16)
     BATTLE_TALLY_MAGIC_GUN_BLOCK = 14
 GZ_ENUM_END_SPLIT(BattleTallyIndex)
 // clang-format on
-
-// Remember an index and read its byte, or roll to expire a selected tally.
-// Remembered expiry uses the index from the previous remember/read call.
-GZ_ENUM_BEGIN_SPLIT(BattleTallyReadMode, i16)
-    BATTLE_TALLY_EXPIRE_REMEMBERED = -1,
-    BATTLE_TALLY_EXPIRE_SELECTED = 0,
-    BATTLE_TALLY_REMEMBER_AND_READ = 1
-GZ_ENUM_END_SPLIT(BattleTallyReadMode)
 
 i16 ReadOrExpireBattleTally(
     CharacterCore* combatant,

@@ -739,10 +739,6 @@ src/Platform/winmain.cpp	HandleInput	0	call-argument	PostQuitMessage(*argument 1
 src/Script/scriptvm.c	ExecScriptOpcode	[01]	call-argument	OpPlaceSprite(*argument 1	an argument the body never reads; what the two opcodes differ in is unrecovered (@identity-TODO in ScriptOps.h)
 src/Script/scriptvm.c	ExecScriptOpcode	1	call-argument	OpSkipJumpTarget(*argument 1	an argument the body never reads (@identity-TODO in ScriptOps.h)
 src/Script/scriptvm.c	ExecScriptOpcode	[12]	call-argument	OpIfDemonCount(*argument 2	the demon count the opcode tests against
-src/Game/partyaction.c	GetActionResistance	50	return	*	a same-side attack takes half resistance
-src/Game/partyaction.c	GetActionResistance	50	store	*	ATTACK_ATTRIBUTE_FIXED_HALF_RESISTANCE takes a 50-percent resistance value
-src/Game/partyaction.c	GetActionResistance	100	return	*	zombie resistance to attribute 6 is 100 percent
-src/Game/partyaction.c	GetActionResistance	1	trivial-function-literal	1 bound result	positive protection-check results proceed to the resistance byte
 src/Game/partyaction.c	ApplyResistanceOutcome	2	call-argument	SetCharacterChanges*	half the amount is assigned to each of the HP and MP changes
 src/Game/partyaction.c	RunConditionActionScript	-1	trivial-function-literal	*return	no condition is active, so no condition action was picked
 src/Game/partyaction.c	RunConditionActionScript	0xdb	call-argument	StartScript*	@identity-TODO: Native script file 0xdb entry zero supplies the condition-action flow; the original call and Shift-JIS flow diagnostic establish this use, but its disc resource identity and complete script flag protocol require extraction/decoding before assigning a resource-ID name.

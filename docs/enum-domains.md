@@ -1613,3 +1613,35 @@ the fifteenth. `ClearBattleTallyPrefixAndShield` performs that reset and then
 clears the shield, retaining its repeated combatant-expression evaluation.
 `ClearAllBattleTallies` separately clears all fifteen bytes. These reset
 lengths are distinct from the tally skill's inclusive selector guard.
+
+## Resistance queries and tally modes
+
+`BattleTallyReadMode` is shared by skill-use and resistance declarations.
+`CheckBattleProtection` and the three `Resolve*Resistance` functions forward
+the native word without Boolean normalization. Current attack/hit callers
+request `BATTLE_TALLY_REMEMBER_AND_READ`; remembered expiry remains a separate
+action-report operation. A protection branch first observes a nonzero tally,
+then invokes the reader and returns its protection verdict even if an expiry
+mode clears the byte. The reader's return is discarded.
+
+`ResolveActionResistance` returns immunity for a null actor. A nonzero
+`halfRateForSameSide` together with a nonzero side relation returns the half
+rate before checking protection or zombie state. Blocked protection becomes
+`ATTACK_RESIST_PROTECTED`; negative reflect/absorb protection results pass
+through unchanged. Normal protection selects a full rate for zombie plus
+expel, a half rate for the fixed-half attribute, or the actor's stored
+resistance byte. Five reserved byte encodings become signed special outcomes;
+other byte values remain unchanged, including zero immunity. Attribute
+indices remain unchecked.
+
+`AttackResistanceRate` names the positive half/full rates, distinct from the
+reserved record-byte encodings and signed special outcomes. The open native
+word result carries ordinary rates and special outcomes; it is not a closed
+result enum or Boolean.
+
+`ResolveSkillResistance` writes the first effective header's attribute to its
+word output, then fetches the header again for mode before resolving. Preserve
+both lookups and their order. `ResolveItemResistance` writes the loaded item's
+attribute, then resolves with magic mode regardless of the item's kind. Both
+write the attribute before the resolver's null-actor return, and neither adds
+output-pointer, record-ID or attribute validation.

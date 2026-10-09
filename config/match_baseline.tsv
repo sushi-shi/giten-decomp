@@ -37,7 +37,7 @@ abortflag	16	16
 bitmapio	50	45
 bitset	5	5
 blit	18	17
-character	171	163
+character	171	162
 clock	74	69
 d3dapp	41	37
 datafile	19	19
@@ -50,7 +50,7 @@ fieldmain	59	55
 fieldobj	141	138
 fieldscreen	103	102
 fieldview	69	68
-font	150	144
+font	150	142
 fusion	114	110
 gameloop	7	7
 gamestate	7	7
@@ -66,7 +66,7 @@ modeflags	4	2
 motion	43	42
 mouse	10	10
 nibble	4	3
-partyaction	117	109
+partyaction	117	111
 playtime	4	4
 pool	6	6
 recordcache	43	41
@@ -87,7 +87,7 @@ statuspanel	59	56
 textapi	5	5
 textchar	1	0
 textstate	21	20
-treasurebox	150	146
+treasurebox	150	145
 vec3	10	8
 videostate	5	5
 vram	44	37
@@ -97,7 +97,7 @@ waitstate	7	7
 windowcolor	13	13
 windowtext	2	2
 winmain	128	119
-worldtravel	24	24
+worldtravel	24	23
 # [functions]	unit	function	best_pct	cur_pct	tries	src_hash	rva	hist_pct	state
 abortflag	_AddSceneHotspot	100.0000	100.0000	2	ast4:b2b717a6f4ee	0x455b0	100.0000	
 abortflag	_BeginBoxScene	100.0000	100.0000	1	ast4:d9bad84e3a3a	0x45820	100.0000	
@@ -141,7 +141,7 @@ bitmapio	_HitTestWorldMap	100.0000	100.0000	4	ast4:38b404546cc7	0x581b0	100.0000
 bitmapio	_IsPartyMapMarkerNearEdge	100.0000	100.0000	3	ast4:4e4f1681ff08	0x582c0	100.0000	
 bitmapio	_IsSpriteFrameLoaded	100.0000	100.0000	5	ast4:fe345ccb9ead	0x58870	100.0000	
 bitmapio	_IsSpritePlaced	100.0000	100.0000	4	ast4:b9d2fbd214d4	0x58800	100.0000	
-bitmapio	_LoadBitmapToSurface16	100.0000	93.4046	11	ast4:bf8ea529123d	0x56bd0	100.0000	
+bitmapio	_LoadBitmapToSurface16	100.0000	99.8728	11	ast4:bf8ea529123d	0x56bd0	100.0000	
 bitmapio	_LoadBitmapToSurface8	100.0000	100.0000	9	ast4:bc383ff02996	0x56de0	100.0000	
 bitmapio	_LoadEnemyLayerFallbackPictures	100.0000	100.0000	3	ast4:07e61a8b1956	0x58040	100.0000	
 bitmapio	_LoadEnemyLayerTextures	100.0000	100.0000	5	ast4:4592e43e7e5b	0x57f20	100.0000	
@@ -207,11 +207,11 @@ character	_BuildStatusSlots	100.0000	100.0000	3	ast4:d5ef212a60ff	0x40f40	100.00
 character	_CalcGunAccuracyStat	100.0000	100.0000	4	ast4:3c6ec06b7aac	0x3d2c0	100.0000	
 character	_CalcGunEvasionStat	100.0000	100.0000	4	ast4:9fcf287110a3	0x3d340	100.0000	
 character	_CalcMagicAccuracyStat	100.0000	100.0000	5	ast4:f01d421d3174	0x3d4d0	100.0000	
-character	_CalcMagicDefenseStat	100.0000	100.0000	5	ast4:cf4ca412f82f	0x3d530	100.0000	
+character	_CalcMagicDefenseStat	100.0000	99.8461	5	ast4:cf4ca412f82f	0x3d530	100.0000	
 character	_CalcMagicEvasionStat	100.0000	99.8182	4	ast4:d49950f9d32b	0x3d510	100.0000	
 character	_CalcMagicPowerStat	100.0000	100.0000	4	ast4:eedd0456fcde	0x3d4f0	100.0000	
 character	_CalcMaxHp	100.0000	89.6667	3	ast4:6956e0955c43	0x3cec0	100.0000	
-character	_CalcMaxMp	100.0000	99.9487	6	ast4:3d497b4e0976	0x3cf70	100.0000	
+character	_CalcMaxMp	100.0000	100.0000	6	ast4:3d497b4e0976	0x3cf70	100.0000	
 character	_CalcPhysicalDefenseStat	100.0000	100.0000	4	ast4:1863c673c964	0x3d240	100.0000	
 character	_CalcWeaponAccuracyStat	100.0000	100.0000	4	ast4:457b2429e8c0	0x3d390	100.0000	
 character	_CalcWeaponEvasionStat	100.0000	100.0000	4	ast4:85602e8f2f9d	0x3d470	100.0000	
@@ -355,7 +355,7 @@ character	_TickPartyConditions	100.0000	100.0000	3	ast4:3512e968263a	0x3f9b0	100
 character	_TickPartySteps	100.0000	100.0000	9	ast4:bbdd3df7d4cb	0x3fd70	100.0000	
 character	_TickPartyTimers	100.0000	100.0000	12	ast4:2706f09796cd	0x412a0	100.0000	
 character	_UnequipPart	100.0000	100.0000	7	ast4:073aae06cfe5	0x404f0	100.0000	
-character	_UpdateStatTotals	100.0000	100.0000	3	ast4:f5b065bfe76c	0x3dee0	100.0000	
+character	_UpdateStatTotals	100.0000	99.6957	3	ast4:f5b065bfe76c	0x3dee0	100.0000	
 character	_WriteCharacter	100.0000	100.0000	6	ast4:2b71f2ee43fa	0x415b0	100.0000	
 character	_WriteCharacters	100.0000	100.0000	1	ast4:a2ab5e47ce82	0x41610	100.0000	
 character	_WriteFieldState	100.0000	100.0000	3	ast4:2cef46513cdc	0x414b0	100.0000	
@@ -740,7 +740,7 @@ fieldscreen	_CanRevealAutomapNorth	100.0000	100.0000	5	ast4:52af4b7cb5d3	0x157b0
 fieldscreen	_CanRevealAutomapSouth	100.0000	100.0000	5	ast4:dadc54e450bd	0x15730	100.0000	
 fieldscreen	_ClearEncounterPending	100.0000	100.0000	2	ast4:cb70c19ac0f3	0x154b0	100.0000	
 fieldscreen	_ClearFieldPanelSelection	100.0000	100.0000	3	ast4:7da848677d65	0x169c0	100.0000	
-fieldscreen	_ClearPanel	100.0000	99.8750	5	ast4:cd7b284a60f2	0x159e0	100.0000	
+fieldscreen	_ClearPanel	100.0000	100.0000	5	ast4:cd7b284a60f2	0x159e0	100.0000	
 fieldscreen	_ClearPanelRow	100.0000	100.0000	4	ast4:d62e0f5de08d	0x15a40	100.0000	
 fieldscreen	_ClearWorldMapBlock	100.0000	100.0000	1	ast4:99cd42d365ec	0x163c0	100.0000	
 fieldscreen	_CommandRowHandler	100.0000	100.0000	1	ast4:bfbb829eeb12	0x158e0	100.0000	
@@ -749,7 +749,7 @@ fieldscreen	_DdsRowHandler	100.0000	100.0000	2	ast4:597ed93fea0b	0x14b90	100.000
 fieldscreen	_DefenceCommand	100.0000	100.0000	3	ast4:fcd0e329927b	0x153b0	100.0000	
 fieldscreen	_DiscardWorldMapScreenSave	100.0000	100.0000	1	ast4:c68232b36509	0x167d0	100.0000	
 fieldscreen	_DrawFieldMessage	100.0000	100.0000	7	ast4:b5463de1fb97	0x160c0	100.0000	
-fieldscreen	_DrawPanel	100.0000	100.0000	5	ast4:bca9378a0ab8	0x15940	100.0000	
+fieldscreen	_DrawPanel	100.0000	99.8947	5	ast4:bca9378a0ab8	0x15940	100.0000	
 fieldscreen	_DrawPanelRow	100.0000	100.0000	4	ast4:f3695090acbf	0x159a0	100.0000	
 fieldscreen	_DrawWorldMapBlock	100.0000	100.0000	1	ast4:a2faa92a1a36	0x16460	100.0000	
 fieldscreen	_DropLayerImage	100.0000	100.0000	1	ast4:99e83718a6f9	0x16910	100.0000	
@@ -1000,7 +1000,7 @@ font	_RedrawTextPlane	100.0000	100.0000	4	ast4:f6c83dbe0b89	0x51d80	100.0000
 font	_RedrawTextRun	81.7167	81.7167	5	ast4:90442ef9e68f	0x51e40	81.7167	
 font	_RenderGlyph	100.0000	100.0000	3	ast4:622e0b765eb1	0x51230	100.0000	
 font	_RepaintTextPlane	100.0000	100.0000	7	ast4:5f7bd3aa4ec9	0x51b20	100.0000	
-font	_ReserveTextPlaneCells	100.0000	100.0000	1	ast4:1a9df777ef97	0x53c50	100.0000	
+font	_ReserveTextPlaneCells	100.0000	63.1613	1	ast4:1a9df777ef97	0x53c50	100.0000	
 font	_ResetTextPlaneAccentAttr	100.0000	100.0000	3	ast4:9fe9b79bbd1f	0x525c0	100.0000	
 font	_ResetTextPlaneAttr	100.0000	100.0000	3	ast4:bc2cb4b6aae4	0x527b0	100.0000	
 font	_ResetTextPlaneHighlight	100.0000	100.0000	2	ast4:7b3e2e4b953f	0x52eb0	100.0000	
@@ -1021,7 +1021,7 @@ font	_ScrollPlaneMapLeft	100.0000	100.0000	3	ast4:f4c554f84df4	0x54dd0	100.0000
 font	_ScrollPlaneMapRight	100.0000	100.0000	3	ast4:830c82b2ae13	0x54f30	100.0000	
 font	_ScrollPlaneMapUp	100.0000	100.0000	3	ast4:b3a76b3a3cb3	0x54e80	100.0000	
 font	_ScrollTextPlaneSurface	100.0000	100.0000	5	ast4:91a67c6d0d28	0x532b0	100.0000	
-font	_ScrollTextPlaneText	100.0000	100.0000	4	ast4:ad819ffa3742	0x53190	100.0000	
+font	_ScrollTextPlaneText	100.0000	97.6111	4	ast4:ad819ffa3742	0x53190	100.0000	
 font	_ScrollTextWindowLine	100.0000	100.0000	1	ast4:9e3676402126	0x53370	100.0000	
 font	_SetMenuLineAttr	100.0000	100.0000	2	ast4:35950b0ec058	0x53550	100.0000	
 font	_SetMenuLineText	100.0000	100.0000	2	ast4:29963dd170c9	0x535a0	100.0000	
@@ -1453,7 +1453,7 @@ partyaction	_ActorCommandMenuHandler	100.0000	100.0000	4	ast4:e5bdc2efc097	0x639
 partyaction	_AdjustActorAction	100.0000	100.0000	3	ast4:2212cb54fafa	0x6180	100.0000	
 partyaction	_ApplyResistanceOutcome	100.0000	100.0000	5	ast4:1840a2dc2ec7	0x6f20	100.0000	
 partyaction	_ApplySkillResistanceOutcome	100.0000	100.0000	2	ast4:3d09b2eb6856	0xaf70	100.0000	
-partyaction	_CheckBattleProtection	100.0000	100.0000	4	ast4:076cd1462d39	0x6a80	100.0000	
+partyaction	_CheckBattleProtection	100.0000	100.0000	5	ast4:665ac2372526	0x6a80	100.0000	
 partyaction	_CheckPickTarget	100.0000	100.0000	5	ast4:3d535502d16a	0x9420	100.0000	
 partyaction	_CloseFieldWindows	100.0000	100.0000	3	ast4:ba29f6114a50	0x93e0	100.0000	
 partyaction	_ComputeGunBurstPower	100.0000	100.0000	3	ast4:ecf94d1343d5	0x92e0	100.0000	
@@ -1479,7 +1479,6 @@ partyaction	_FormatItemCommand	100.0000	100.0000	4	ast4:9b7663965c4b	0x66e0	100.
 partyaction	_FormatMagicCommand	100.0000	100.0000	7	ast4:d25916ab13dc	0x6660	100.0000	
 partyaction	_FormatReturnCommand	100.0000	100.0000	5	ast4:0f3289457d0e	0x67d0	100.0000	
 partyaction	_GetActionCondition	100.0000	100.0000	3	ast4:792303f9e8cd	0x5cb0	100.0000	
-partyaction	_GetActionResistance	100.0000	99.8809	4	ast4:1873802abdde	0x6ca0	100.0000	
 partyaction	_GetAttackRangeExcess	100.0000	100.0000	1	ast4:a14fe7b5d9de	0x86d0	100.0000	
 partyaction	_GetCombatantAttackRange	100.0000	100.0000	6	ast4:b3a81f129990	0x8670	100.0000	
 partyaction	_GetCombatantDistance	100.0000	100.0000	2	ast4:963059a63a9e	0x8610	100.0000	
@@ -1493,12 +1492,10 @@ partyaction	_GetFieldMarker	100.0000	100.0000	1	ast4:bb9d140b938d	0x7160	100.000
 partyaction	_GetGunAttackPower	100.0000	100.0000	5	ast4:3e51f1438965	0x8b20	100.0000	
 partyaction	_GetGunBurstRounds	100.0000	100.0000	6	ast4:6ece7560b142	0x9050	100.0000	
 partyaction	_GetGunRequirementPenalty	100.0000	100.0000	1	ast4:cc93ce01754a	0x91b0	100.0000	
-partyaction	_GetItemResistance	100.0000	100.0000	2	ast4:ccc455e552f2	0x6dc0	100.0000	
 partyaction	_GetMemberPanelState	100.0000	88.9610	11	ast4:05ed9b9c46b3	0x5b80	100.0000	
 partyaction	_GetMemberPickRange	100.0000	100.0000	9	ast4:6c35be39734b	0x9c20	100.0000	
 partyaction	_GetPickMode	100.0000	100.0000	1	ast4:3564721fc679	0x94c0	100.0000	
 partyaction	_GetPickedAttackAttribute	100.0000	100.0000	9	ast4:ada9b457f3ea	0x6e00	100.0000	
-partyaction	_GetSkillResistance	100.0000	100.0000	6	ast4:8b90ffe52706	0x6d70	100.0000	
 partyaction	_GetSwappedMember	100.0000	100.0000	1	ast4:4f998f977ce1	0x9df0	100.0000	
 partyaction	_GetTickElapsed	100.0000	100.0000	1	ast4:28ac9fe51071	0x9d00	100.0000	
 partyaction	_HasObjectInReach	100.0000	100.0000	3	ast4:ce867c291b24	0x8060	100.0000	
@@ -1528,24 +1525,27 @@ partyaction	_ReadConditionActionFlags	100.0000	100.0000	1	ast4:ca384ea6822e	0x5c
 partyaction	_ResetActionWaits	100.0000	100.0000	6	ast4:9067c769ea44	0x6060	100.0000	
 partyaction	_ResetPartyTurnState	100.0000	100.0000	6	ast4:af41e5dc39c0	0x6a00	100.0000	
 partyaction	_ResetRosterFieldMarks	100.0000	100.0000	4	ast4:f02ec9c1ab87	0x7a70	100.0000	
-partyaction	_ResolveGunAttack	100.0000	100.0000	9	ast4:86875ac62e62	0x8e60	100.0000	
+partyaction	_ResolveActionResistance	100.0000	99.8809	5	ast4:5942196698e9	0x6ca0	100.0000	
+partyaction	_ResolveGunAttack	100.0000	100.0000	10	ast4:3840b32558be	0x8e60	100.0000	
+partyaction	_ResolveItemResistance	100.0000	100.0000	3	ast4:86156908d4c1	0x6dc0	100.0000	
 partyaction	_ResolveSkillAttack	100.0000	100.0000	7	ast4:7e5670601236	0xafb0	100.0000	
-partyaction	_ResolveWeaponAttack	100.0000	100.0000	7	ast4:437a759f97b2	0xa8a0	100.0000	
+partyaction	_ResolveSkillResistance	100.0000	100.0000	7	ast4:aa79f11c2b12	0x6d70	100.0000	
+partyaction	_ResolveWeaponAttack	100.0000	100.0000	8	ast4:315f5a9806de	0xa8a0	100.0000	
 partyaction	_RestoreSwappedMember	100.0000	100.0000	1	ast4:1f8a2791a0b8	0x9dc0	100.0000	
-partyaction	_RollExceptionalAttack	100.0000	99.9739	8	ast4:3a731dc00c58	0x8700	100.0000	
-partyaction	_RollExceptionalWeaponAttack	100.0000	99.9869	8	ast4:d324ae785132	0xa690	100.0000	
+partyaction	_RollExceptionalAttack	100.0000	100.0000	8	ast4:3a731dc00c58	0x8700	100.0000	
+partyaction	_RollExceptionalWeaponAttack	100.0000	99.9739	8	ast4:d324ae785132	0xa690	100.0000	
 partyaction	_RollGunCondition	100.0000	100.0000	12	ast4:c86f2aa46241	0x8d30	100.0000	
 partyaction	_RollGunHit	100.0000	100.0000	10	ast4:a023cab16310	0x8910	100.0000	
 partyaction	_RollItemCondition	100.0000	100.0000	9	ast4:420983c6677f	0xb4d0	100.0000	
-partyaction	_RollItemHit	100.0000	100.0000	10	ast4:1bc7d5d9656a	0xb0f0	100.0000	
+partyaction	_RollItemHit	100.0000	100.0000	11	ast4:19b904dd727f	0xb0f0	100.0000	
 partyaction	_RollProximityEvent	100.0000	100.0000	6	ast4:90f76185bdc8	0x7f80	100.0000	
 partyaction	_RollSkillCondition	100.0000	100.0000	11	ast4:f648427e8d8c	0xae20	100.0000	
-partyaction	_RollSkillHit	100.0000	100.0000	13	ast4:fd45066a44aa	0xaa20	100.0000	
+partyaction	_RollSkillHit	100.0000	100.0000	14	ast4:d878e2c74057	0xaa20	100.0000	
 partyaction	_RollWeaponCondition	100.0000	100.0000	11	ast4:cf8c24730e0e	0xa120	100.0000	
 partyaction	_RollWeaponHit	100.0000	100.0000	10	ast4:6b1c35f34fed	0xa490	100.0000	
 partyaction	_RunActorCommandMenu	100.0000	100.0000	6	ast4:ffb160627811	0x6460	100.0000	
 partyaction	_RunConditionActionScript	100.0000	100.0000	8	ast4:3fe9bc05dd98	0x5cd0	100.0000	
-partyaction	_RunFieldEncounter	100.0000	99.8723	15	ast4:d90a72c0bf98	0x7390	100.0000	
+partyaction	_RunFieldEncounter	100.0000	100.0000	15	ast4:d90a72c0bf98	0x7390	100.0000	
 partyaction	_RunFieldState	100.0000	100.0000	15	ast4:5086fe0efdd4	0x7aa0	100.0000	
 partyaction	_RunItemAttack	100.0000	100.0000	5	ast4:f89a3386e47c	0xb620	100.0000	
 partyaction	_RunMemberPickMenu	100.0000	100.0000	4	ast4:b7394ca2acf7	0x94d0	100.0000	
@@ -2495,7 +2495,7 @@ treasurebox	_StoreAutomapLevel	100.0000	100.0000	8	ast4:663343ab5c5e	0x1cfc0	100
 treasurebox	_TakeLearnableSkill	100.0000	100.0000	6	ast4:d25f397c32cd	0x1c330	100.0000	
 treasurebox	_TrainingThreshold	100.0000	100.0000	1	ast4:ef653e6fe1ad	0x1c650	100.0000	
 treasurebox	_TransformAutomapPoint	100.0000	100.0000	1	ast4:52170a1be960	0x1d380	100.0000	
-treasurebox	_UpdateAutomapScrollPanel	100.0000	100.0000	3	ast4:0d20708e69ab	0x1d890	100.0000	
+treasurebox	_UpdateAutomapScrollPanel	100.0000	98.2168	3	ast4:0d20708e69ab	0x1d890	100.0000	
 treasurebox	_UpdateCurrentRoom	100.0000	100.0000	2	ast4:e1d142da7cf8	0x1f070	100.0000	
 treasurebox	_UpdateInfoBar	100.0000	100.0000	3	ast4:da7f1c8a2bf9	0x1ea50	100.0000	
 treasurebox	_WriteAutomapAreas	100.0000	100.0000	8	ast4:991d721f9276	0x1e3c0	100.0000	
@@ -2744,7 +2744,7 @@ worldtravel	_FormatWorldMapPlaceAt	100.0000	100.0000	4	ast4:8778da9433b0	0x120b0
 worldtravel	_FreeRoute	100.0000	100.0000	1	ast4:9e7441965f3e	0x11f20	100.0000	
 worldtravel	_FreeWorldMapPlaces	100.0000	100.0000	1	ast4:ee8a5b43bc79	0x12070	100.0000	
 worldtravel	_GetBestWorldTravelStep	100.0000	100.0000	2	ast4:937497bbd084	0x11d80	100.0000	
-worldtravel	_GetWorldTravelDirection	100.0000	100.0000	1	ast4:b0bc46272440	0x11980	100.0000	
+worldtravel	_GetWorldTravelDirection	100.0000	99.0303	1	ast4:b0bc46272440	0x11980	100.0000	
 worldtravel	_GetWorldTravelLateralDelta	100.0000	100.0000	1	ast4:524653425a26	0x119d0	100.0000	
 worldtravel	_GrowRoute	100.0000	100.0000	3	ast4:332d5c98c688	0x11ed0	100.0000	
 worldtravel	_IsRouteActive	100.0000	100.0000	1	ast4:8648d5acf8d7	0x12010	100.0000	
