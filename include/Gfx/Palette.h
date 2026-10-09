@@ -9,6 +9,13 @@
 // does not retain.
 #define PALETTE_SIZE 16
 #define PALETTE_ENTRY_NONE 0xff
+#define PALETTE_UPPER_FIRST (PALETTE_SIZE / 2)
+#define NPC_PALETTE_FIRST PALETTE_UPPER_FIRST
+#define NPC_PALETTE_COUNT 6
+#define EFFECT_PALETTE_COUNT 2
+#define EFFECT_PALETTE_FIRST (PALETTE_SIZE - EFFECT_PALETTE_COUNT)
+#define PALETTE_COMPONENT_BITS 4
+#define PALETTE_COMPONENT_MASK 0x0f
 
 // clang-format off
 GZ_ENUM_FLAGS_BEGIN(PaletteUpdateFlags, u8)
@@ -23,12 +30,15 @@ GZ_ENUM_BEGIN_SPLIT(CellPaletteMode, i16)
     CELL_PALETTE_DARK = 1
 GZ_ENUM_END_SPLIT(CellPaletteMode)
 
+// @identity-TODO: Windows save/restore only transport the pointer; no
+// whole-object use proves these state fields or their original layout.
 typedef struct PaletteState {
     i16 references[PALETTE_SIZE];
     i16 colors[PALETTE_SIZE];
 } PaletteState;
 
-// A selected 16-colour palette and the hardware entries it retains.
+// @identity-TODO: Windows only reads the sixteen entry bytes after the
+// leading 36 bytes. The leading field identities need an independent witness.
 typedef struct ImagePalette {
     i16 variant;
     u16 colorMask;

@@ -576,8 +576,8 @@ void LoadEffectPalettes(FILE* fp) {
 RVA(0x000053e0, 0x26)
 void ReleaseEffectPalette(void) {
     if (s_paletteRefs > 0) {
-        ReleasePaletteEntry(14);
-        ReleasePaletteEntry(15);
+        ReleasePaletteEntry(EFFECT_PALETTE_FIRST);
+        ReleasePaletteEntry(EFFECT_PALETTE_FIRST + 1);
         s_paletteRefs--;
     }
 }

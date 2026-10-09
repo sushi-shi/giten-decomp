@@ -389,7 +389,6 @@ src/Game/treasurebox.c	FinishDoorStep	*	*	*	the cell one step behind the party
 src/Game/treasurebox.c	ReturnToLeaderMark	*	*	*	the cell one step behind
 src/Game/treasurebox.c	UpdateCurrentRoom	*	*	*	@identity-TODO: alternate Tocho level 3 swaps NPC texture 0 to picture 0x53 at (3, 4) and 0x4c at (3, 5)
 src/Game/treasurebox.c	LoadNpcTexture	*	*	*	@identity-TODO: two spots swap NPC pictures (Hatsudai level 8 cells (11, 7) and (12, 6): 0x2b to 0x24; alternate Tocho level 3 below row 4: 0x53 to 0x4c); pictures are image files from 0x4000, mode bit 7 selects the request flags 3/4
-src/Game/treasurebox.c	LoadNpcPalette	*	*	*	NPC_TEXTURE_SLOTS palette colours from entry 8
 src/Game/treasurebox.c	LoadAreaNpcImages	*	*	*	@identity-TODO: the NPC record's palette follows 3 header bytes; then (code, mode) pairs, mode 0xff for an empty slot
 src/Game/treasurebox.c	AddAreaNpc	1	*	*	the texture slot follows the entry byte
 src/Game/treasurebox.c	GetNpcImageOfCode	4	*	*	retail's physical-recovery index lands on the adjacent direction-mask table at codes 0x48..0x4e; the out-of-bounds source referent remains to preserve its matched code shape
@@ -612,8 +611,7 @@ src/Text/windowtext.c	PutTextChar	*	*	*	a character's cell width (1 or 2, 8 pixe
 src/Gfx/vram.c	ClearMaskSeam	*	*	*	the seam's edge pixels: bit 0 of the left byte and bit 7 of the right
 src/Gfx/vram.c	*Mask*	*	*	*	mask geometry: 8 pixels per mask byte; 0 outside the mask
 src/Gfx/vram.c	ResetUpperPalette	*	*	*	dead: the upper eight palette entries (8..15) cleared to colour 0
-src/Gfx/vram.c	FindPaletteEntry	2	return	*	dead: the legacy colour lookup always answers entry 2
-src/Gfx/vram.c	GrbToRgb	*	*	*	PC-98 0xGRB palette words: swap the G and R nibbles
+src/Gfx/vram.c	FindPaletteEntry	2	return	*	@identity-TODO: the unused Windows entry returns byte value two and ignores its input; an independent original or PC-98 consumer must establish the original lookup/fallback identity and signature.
 src/Gfx/vram.c	FreeImageHandle	0	*	*	a freed image handle is none (0)
 src/Gfx/vram.c	CopySpriteBitmap	2	arithmetic	*	two bytes per 16-bit pixel
 src/Gfx/vramaccess.c	*	*	*	*	screen-save buffers of 4 planes x 128 bytes and 640-pixel rows (8 lines per band); the 0x55aa checkerboard dither patterns and their inverse
@@ -758,7 +756,6 @@ src/Gfx/motion.c	InitEffectImageSets	0	*	*	no image loaded
 src/Gfx/motion.c	ProjectEffectFrame	*	*	*	the depth frame from the shot depth (z - 56) / 450, doubled and clamped to frames 2..6
 src/Gfx/motion.c	GetEffectImageBase	4	*	*	16 pictures per image set
 src/Gfx/motion.c	CloseEffect	0	call-argument	StartMotion(*	the motion stops at the origin
-src/Gfx/motion.c	ReleaseEffectPalette	*	call-argument	*	the effect palette's entries 14 and 15
 src/Script/recordcache.c	AllocWordArray	1	*	*	at least one word
 src/Script/recordcache.c	StripZeroWords	0	call-argument	*	word 0 (no skill)
 src/Script/recordcache.c	KeepFirstSixWords	*	*	*	six skills kept; -1 when the list is missing or already short
@@ -1363,3 +1360,4 @@ src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, 
 src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, i16, i16) argument 3	@identity-TODO: fixed scene script call argument three is zero
 src/Game/statestack.c	RunPictureTransition	0	trivial-function-literal	0 store s_sceneHold	clears the scene hold before returning to field exploration
 src/Gfx/vramcell.c	BuildCellMask	0	trivial-function-literal	0 store mask[]	Clear the current output row mask before ORing its four source bytes; preserve this per-row store order and alias behavior.
+src/Gfx/motion.c	ReleaseEffectPalette	1	call-argument	*	The second member of the contiguous effect-palette pair is one entry after EFFECT_PALETTE_FIRST; preserve release order and native byte argument conversion.

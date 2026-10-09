@@ -3358,14 +3358,14 @@ void LoadNpcTexture(i16 slot, i16 code, i16 mode) {
 // ABI constraint: this caller sees a WORD argument; vram defines the C
 // converter with a DWORD argument. Retail pushes the palette word unextended.
 // See docs/todos/rule-exceptions.tsv.
-u32 GrbToRgb(u16 grb);
+u32 Grb12ToRgb12(u16 grb);
 
 // Sets palette colours 8..13 from six GRB words; returns the data after them.
 RVA(0x0001f620, 0x32)
 u16* LoadNpcPalette(u16* colors) {
     i16 i;
-    for (i = 0; i < 6; i++) {
-        SetPaletteColor(i + 8, GrbToRgb(*colors));
+    for (i = 0; i < NPC_PALETTE_COUNT; i++) {
+        SetPaletteColor(i + NPC_PALETTE_FIRST, Grb12ToRgb12(*colors));
         colors++;
     }
     return colors;

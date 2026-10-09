@@ -197,8 +197,8 @@ i16 GetMaskPixelBit(i16 x, i16 line) {
 RVA(0x00002ec0, 0x2b)
 void ResetUpperPalette(void) {
     i16 i;
-    memset(&s_paletteRefs[PALETTE_SIZE / 2], 0, sizeof s_paletteRefs / 2);
-    for (i = PALETTE_SIZE / 2; i < PALETTE_SIZE; i++) {
+    memset(&s_paletteRefs[PALETTE_UPPER_FIRST], 0, sizeof s_paletteRefs / 2);
+    for (i = PALETTE_UPPER_FIRST; i < PALETTE_SIZE; i++) {
         StorePaletteColor(i, 0);
     }
 }
@@ -248,18 +248,20 @@ RVA(0x00002f70, 0x1)
 void UnusedPaletteUpdateHook(void) {}
 
 RVA(0x00002f80, 0x23)
-void SetPaletteEntry(u8 index, i16 color) {
+void SetAndRetainPaletteEntry(u8 index, i16 color) {
     if (SetPaletteColor(index, color)) {
         RetainPaletteEntry(index);
     }
 }
 
-// PC-98 analog palette words are 0xGRB; swap the G and R nibbles.
+// Convert packed 0xGRB to packed 0xRGB; each component stays four bits.
 RVA(0x00002fb0, 0x21)
-u32 GrbToRgb(u32 grb) {
-    u32 green = (grb >> 4) & 0xf0;
-    u32 red = ((u8)grb & 0xf0) << 4;
-    u32 blue = grb & 0x0f;
+u32 Grb12ToRgb12(u32 grb) {
+    u32 green =
+        (grb >> PALETTE_COMPONENT_BITS) & (PALETTE_COMPONENT_MASK << PALETTE_COMPONENT_BITS);
+    u32 red = ((u8)grb & (PALETTE_COMPONENT_MASK << PALETTE_COMPONENT_BITS))
+              << PALETTE_COMPONENT_BITS;
+    u32 blue = grb & PALETTE_COMPONENT_MASK;
     return red | green | blue;
 }
 

@@ -142,13 +142,13 @@ typedef struct EffectImageSet {
 
 // The palette entries 14 and 15 an effect uses.
 typedef struct EffectPalette {
-    i16 colors[2];
+    i16 colors[EFFECT_PALETTE_COUNT];
 } EffectPalette;
 
 // Re-evaluate the palette pointer after updating the first entry.
 #define ApplyEffectPalette(palette)                                                                \
-    (SetPaletteEntry(PALETTE_SIZE - 2, (palette)->colors[0]),                                      \
-     SetPaletteEntry(PALETTE_SIZE - 1, (palette)->colors[1]))
+    (SetAndRetainPaletteEntry(EFFECT_PALETTE_FIRST, (palette)->colors[0]),                         \
+     SetAndRetainPaletteEntry(EFFECT_PALETTE_FIRST + 1, (palette)->colors[1]))
 
 void SetSceneFlags(i32 bits);
 i16 GetSceneFlags(void);
