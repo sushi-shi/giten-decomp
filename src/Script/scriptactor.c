@@ -942,7 +942,7 @@ ScriptEntry ResolveScriptEntry(i16 file, i16 entry) {
     if (result.code) {
         return result;
     }
-    return MakeScriptEntry(CacheScriptFile(file), entry);
+    return MakeScriptEntry(AppendScriptFileToCache(file), entry);
 }
 
 // Continues the current script at `entry` of script file `file`, passing both
@@ -1054,19 +1054,16 @@ void RestartScript(i16 file, i16 entry) {
     GotoScript(file, entry);
 }
 
-// Loads script file `file` entry `entry` (skipping files 0xe0..0xff); a shop
-// entry of file 0x7f first shows its keeper, and traces which shop it should
-// be.
 RVA(0x00034000, 0x599)
-void OpLoadRecord(void) {
-    i16 file = ReadScriptValue() & 0xff;
-    i16 entry = ReadScriptValue();
+void OpLoadScriptFileAsCachedId(void) {
+    i16 cacheId = ReadScriptValue() & 0xff;
+    i16 sourceFile = ReadScriptValue();
 
-    if (file >= 0xe0 && file <= 0xff) {
+    if (cacheId >= 0xe0 && cacheId <= 0xff) {
         return;
     }
-    if (file == 0x7f && entry >= 0xb0) {
-        if (entry < 0xb7) {
+    if (cacheId == 0x7f && sourceFile >= 0xb0) {
+        if (sourceFile < 0xb7) {
             LoadSpriteImage(0x1f, 0x74, 0);
             PlaceSprite(0x1f, 0x1f, 0, 0x28, 0xf0);
             // マイシティ・シャンシャンシティ２・神田地下街・御茶ノ水・秋葉原・銀座地下街・恵比寿ガーデンプレイスの酒場でない場合は連絡して下さい。Takubo
@@ -1080,7 +1077,7 @@ void OpLoadRecord(void) {
                 "\242\217\352\215\207\202\315\230A\227\215\202\265\202\304\211\272\202\263\202\242"
                 "\201BTakubo\012"
             );
-        } else if (entry == 0xb7) {
+        } else if (sourceFile == 0xb7) {
             LoadSpriteImage(0x1f, 0xc7, 0);
             PlaceSprite(0x1f, 0x1f, 0, 0x28, 0xd5);
             // 大歓楽街の酒場でない場合は連絡して下さい。Takubo
@@ -1089,7 +1086,7 @@ void OpLoadRecord(void) {
                 "\352\215\207\202\315\230A\227\215\202\265\202\304\211\272\202\263\202\242\201BTaku"
                 "bo\012"
             );
-        } else if (entry == 0xb8) {
+        } else if (sourceFile == 0xb8) {
             LoadSpriteImage(0x1f, 0x56, 0);
             PlaceSprite(0x1f, 0x1f, 0, 0x28, 0xf0);
             // 六本木の酒場でない場合は連絡して下さい。Takubo
@@ -1098,8 +1095,8 @@ void OpLoadRecord(void) {
                 "\226\330\202\314\216\360\217\352\202\305\202\310\202\242\217\352\215\207\202\315"
                 "\230A\227\215\202\265\202\304\211\272\202\263\202\242\201BTakubo\012"
             );
-        } else if (entry == 0x100
-                   || (entry == 0x101
+        } else if (sourceFile == 0x100
+                   || (sourceFile == 0x101
                        && g_party.field.pos.area == MAP_AREA_RESISTANCE_FRONTLINE_BASE)) {
             LoadSpriteImage(0x1f, 0x79, 0);
             PlaceSprite(0x1f, 0x1f, 0, 0x28, 0xd3);
@@ -1111,7 +1108,7 @@ void OpLoadRecord(void) {
                 "\202\242\217\352\215\207\202\315\230A\227\215\202\265\202\304\211\272\202\263\202"
                 "\242\201BTakubo\012"
             );
-        } else if (entry == 0x101 && g_party.field.pos.area == MAP_AREA_ROPPONGI
+        } else if (sourceFile == 0x101 && g_party.field.pos.area == MAP_AREA_ROPPONGI
                    && g_party.field.pos.x == 7) {
             LoadSpriteImage(0x1f, 0xc7, 1);
             PlaceSprite(0x1f, 0x1f, 1, 0x28, 0xe1);
@@ -1121,7 +1118,7 @@ void OpLoadRecord(void) {
                 "\226\330\202\314\226h\213\357\211\256\202\305\202\310\202\242\217\352\215\207\202"
                 "\315\230A\227\215\202\265\202\304\211\272\202\263\202\242\201BTakubo\012"
             );
-        } else if (entry == 0x101) {
+        } else if (sourceFile == 0x101) {
             LoadSpriteImage(0x1f, 0x79, 1);
             if ((g_party.field.pos.area == MAP_AREA_SHINJUKU_UNDERGROUND
                  && g_party.field.pos.y == 0x12)
@@ -1157,7 +1154,7 @@ void OpLoadRecord(void) {
                     "Takubo\012"
                 );
             }
-        } else if (entry == 0x102 || entry == 0x104) {
+        } else if (sourceFile == 0x102 || sourceFile == 0x104) {
             if (g_party.field.pos.area == MAP_AREA_GINZA_UNDERGROUND
                 && g_party.field.pos.level == 3) {
                 LoadSpriteImage(0x1f, 0x4f, 1);
@@ -1207,7 +1204,7 @@ void OpLoadRecord(void) {
                     "\263\202\242\201BTakubo\012"
                 );
             }
-        } else if (entry == 0x103) {
+        } else if (sourceFile == 0x103) {
             LoadSpriteImage(0x1f, 0x25, 3);
             PlaceSprite(0x1f, 0x1f, 3, 0x28, 0xd5);
             // 初台の道具屋でない場合は連絡して下さい。Takubo
@@ -1216,7 +1213,7 @@ void OpLoadRecord(void) {
                 "\352\215\207\202\315\230A\227\215\202\265\202\304\211\272\202\263\202\242\201BTaku"
                 "bo\012"
             );
-        } else if (entry == 0x10a || entry == 0x10b) {
+        } else if (sourceFile == 0x10a || sourceFile == 0x10b) {
             LoadSpriteImage(0x1f, 0x2c, 4);
             PlaceSprite(0x1f, 0x1f, 4, 0x28, 0xd5);
             // コンピュータショップでない場合は連絡して下さい。Takubo
@@ -1225,7 +1222,7 @@ void OpLoadRecord(void) {
                 "\203V\203\207\203b\203v\202\305\202\310\202\242\217\352\215\207\202\315\230A\227"
                 "\215\202\265\202\304\211\272\202\263\202\242\201BTakubo\012"
             );
-        } else if (entry == 0x105) {
+        } else if (sourceFile == 0x105) {
             if (g_party.field.pos.area == MAP_AREA_AMEYA_PLAZA) {
                 LoadSpriteImage(0x1f, 0x79, 2);
                 PlaceSprite(0x1f, 0x1f, 2, 0x28, 0xda);
@@ -1245,7 +1242,7 @@ void OpLoadRecord(void) {
                     "\263\202\242\201BTakubo\012"
                 );
             }
-        } else if (entry == 0x106) {
+        } else if (sourceFile == 0x106) {
             if (g_party.field.pos.x == 1 && g_party.field.pos.y == 5) {
                 LoadSpriteImage(0x1f, 0x7f, 3);
                 PlaceSprite(0x1f, 0x1f, 3, 0x28, 0xd5);
@@ -1275,7 +1272,7 @@ void OpLoadRecord(void) {
                     );
                 }
             }
-        } else if (entry == 0x110 || entry == 0x111) {
+        } else if (sourceFile == 0x110 || sourceFile == 0x111) {
             LoadSpriteImage(0x1f, 0x2b, 2);
             PlaceSprite(0x1f, 0x1f, 2, 0x28, 0xd4);
             // 初台・マイシティ・御茶ノ水・ミレニアム病院の病院でない場合は連絡して下さい。Takubo
@@ -1286,7 +1283,7 @@ void OpLoadRecord(void) {
                 "\202\305\202\310\202\242\217\352\215\207\202\315\230A\227\215\202\265\202\304\211"
                 "\272\202\263\202\242\201BTakubo\012"
             );
-        } else if (entry == 0x115) {
+        } else if (sourceFile == 0x115) {
             if (g_party.field.pos.area == MAP_AREA_AMEYA_PLAZA) {
                 LoadSpriteImage(0x1f, 0x2c, 1);
                 PlaceSprite(0x1f, 0x1f, 1, 0x28, 0xf0);
@@ -1319,7 +1316,7 @@ void OpLoadRecord(void) {
             }
         }
     }
-    LoadCachedScriptFile(file, entry);
+    LoadScriptFileAsCachedId(cacheId, sourceFile);
 }
 
 RVA(0x000345a0, 0x10)

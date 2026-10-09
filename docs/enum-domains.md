@@ -904,6 +904,43 @@ Other callers preserve their existing behavior, including `RunScript` ending
 without freeing its allocated context. These ownership differences are part
 of the native contract, not fixes to apply during naming cleanup.
 
+## Script file cache
+
+`AppendScriptFileToCache` always allocates and links a new cache entry before
+loading its block. It does not search for duplicates or inherit the existing
+entries' hold counts. Allocation and load failures retain their unchecked
+native boundaries. `ScriptFileListTail` requires a non-null list head.
+
+`FindCachedScriptEntry` searches by the block's current ID and returns the first
+match's code handle and entry-table offset; a miss returns both fields zero.
+`LoadScriptFileAsCachedId` searches that same ID, reloads the first matching
+block or appends a new one, then overwrites the loaded block's ID with the
+requested cache ID. Disk file identity and cache identity are separate words.
+It neither clears all previous entries nor guarantees unique IDs.
+
+`OpLoadScriptFileAsCachedId` reads the cache ID first and masks it to a byte,
+then reads the signed source-file word. It consumes both operands before
+rejecting actor-file IDs. The shop portrait and diagnostic branches select
+by source file, with the cache-ID guard; they do not select a script entry.
+The opcode's serialized value remains 624. Dispatch continues the script
+after this operation; it does not jump into the loaded block.
+
+`PreloadScriptFiles` appends the eight bank files and five system files in
+their native order. `SCRIPT_CACHE_RESIDENT_TAIL_ID` identifies the last
+preloaded file and the equality boundary used by `TrimScriptFileCache`.
+It names a cache-lifetime role, not that script file's unrecovered gameplay
+purpose. Other uses of the same script ID need their own contract review.
+
+`HoldScriptFiles` increments each currently cached entry's signed word.
+`ReleaseScriptFiles` decrements positive counts and clears nonpositive counts;
+it frees nothing. Preserve the native word wrap and signed comparisons.
+Trimming finds the first resident boundary, then advances through the
+contiguous nonzero-held run only while the current boundary is held. It
+detaches and frees the entire remaining suffix, including any later held
+entry beyond a zero-held entry. Missing boundaries, null blocks during the
+boundary search, or a held run reaching the list end cause an early return.
+These rules do not implement an independent reference-count check per file.
+
 ## Script character classification
 
 `ReadCodeChar` reads an unsigned byte and consults the CRT lead-byte table.

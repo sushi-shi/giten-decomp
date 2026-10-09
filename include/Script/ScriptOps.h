@@ -263,10 +263,10 @@ i16 ReturnFromCall(void);
 
 void RestartScript(i16 file, i16 entry);
 
-// @identity-TODO: Content of data-file 9 records beyond the shop slot 0x7f is unproven; decode
-// 0x3aa90 / the record users.
+// @identity-TODO: gameplay purposes of the cache IDs and loaded script files
+// beyond the shop presentation are unproven.
 RVA_DECL(0x00034000)
-void OpLoadRecord(void);
+void OpLoadScriptFileAsCachedId(void);
 
 // Ends the game: sets g_quitRequest, which StepGame returns (the system
 // menu's quit confirmation sets it too).

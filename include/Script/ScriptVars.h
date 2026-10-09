@@ -18,6 +18,12 @@ typedef struct ScriptFileEntry {
     i16 holds;
 } ScriptFileEntry;
 
+// clang-format off
+GZ_ENUM_CONST_BEGIN(ScriptCacheBoundary)
+    SCRIPT_CACHE_RESIDENT_TAIL_ID = 0xdf
+GZ_ENUM_CONST_END(ScriptCacheBoundary);
+// clang-format on
+
 // Scratch storage whose byte and word writes preserve the remaining bytes.
 typedef union ScriptScratchValue {
     u32 value;
@@ -39,15 +45,15 @@ void ClearScriptLongVars(void);
 extern ScriptFileEntry* g_scriptFiles;
 
 ScriptFileEntry* ScriptFileListTail(ScriptFileEntry* entry);
-ScriptBlock* CacheScriptFile(i16 file);
+ScriptBlock* AppendScriptFileToCache(i16 file);
 void PreloadScriptFiles(void);
 ScriptEntry FindCachedScriptEntry(i16 file, i16 entry);
-void LoadCachedScriptFile(i16 id, i16 file);
+void LoadScriptFileAsCachedId(i16 cacheId, i16 sourceFile);
 void HoldScriptFiles(void);
 void ThawObjectsForScript(void);
 i16 FindFavouredMember(void);
 void ReleaseScriptFiles(void);
-void PurgeScriptFiles(void);
+void TrimScriptFileCache(void);
 void OpShowBackground(void);
 void OpRestoreBackground(void);
 

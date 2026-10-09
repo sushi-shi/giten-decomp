@@ -392,7 +392,7 @@ src/Platform/winmain.cpp	s_*Indices	*	data-or-extent	*	triangle vertex indices o
 src/Platform/winmain.cpp	g_menuButtonX	*	data-or-extent	*	menu bar button left edges in pixels
 src/Platform/winmain.cpp	s_layerOrder	*	data-or-extent	*	the party panel number after SCREEN_LAYER_FIRST_PANEL
 src/Platform/winmain.cpp	HandleInput	*	arithmetic	*SCREEN_LAYER_FIRST_PANEL	the party panel number after SCREEN_LAYER_FIRST_PANEL
-src/Script/scriptactor.c	OpLoadRecord	*	*	*	a shop script (file 0x7f) entry and its keeper sprite (slot 0x1f, image number and position) or map location, as the developer trace beside each names; files 0xe0..0xff are skipped
+src/Script/scriptactor.c	OpLoadScriptFileAsCachedId	*	*	*	a shop script (file 0x7f) entry and its keeper sprite (slot 0x1f, image number and position) or map location, as the developer trace beside each names; files 0xe0..0xff are skipped
 *	*	*	call-argument	PlaySoundEffect(*argument 1	a sound effect number (sound n plays IDR_SOUND_n; the sounds have no names)
 *	*	*	call-argument	IsEventFlagSet(*argument 2	an event flag the developers' flag-name table (ET0018) does not name
 *	*	*	call-argument	ModifyEventFlag(*argument 1	an event-flag bank of a flag the developers' flag-name table (ET0018) does not name
@@ -985,10 +985,8 @@ src/Script/scriptvars.c	StartDebugScene	*	*	*	@identity-TODO: debug scene 0xe0 r
 src/Script/scriptvars.c	Run*Scene	*	*	*	@identity-TODO: a scene window's indent and scroll-top rows
 src/Script/scriptvars.c	*Scene	*	call-argument	*	@identity-TODO: a scene window's indent (0), scroll-top rows (0, 2) and AllocScriptContext's 0
 src/Script/scriptvars.c	WaitForScriptText	1	*	*	a wait of at least one frame
-src/Script/scriptvars.c	ScriptFileListTail	1	*	*	loop until the list's end
 src/Script/scriptvars.c	PreloadScriptFiles	*	*	*	@identity-TODO: the bank script files 0x7f00..0x7f07 and the system script files 0xdb..0xdf kept loaded
 src/Script/scriptvars.c	*ScriptFiles	0	*	*	no holds
-src/Script/scriptvars.c	PurgeScriptFiles	0xdf	*	*	@identity-TODO: script file 0xdf is kept
 src/Script/scriptvars.c	*TextScript	0	*	*	no text script yet; the call frame's and jump's 0 offsets
 src/Script/scriptvars.c	RunTextScript	0x400	*	*	a 0x400-byte text script block
 src/Script/scriptvars.c	OpPrintNumber	*	*	*	the number buffer (32 bytes), no unit, two-byte characters above 0xff
@@ -1432,3 +1430,4 @@ src/Game/statestack.c	RunPictureTransition	0	trivial-function-literal	0 store s_
 src/Gfx/vramcell.c	BuildCellMask	0	trivial-function-literal	0 store mask[]	Clear the current output row mask before ORing its four source bytes; preserve this per-row store order and alias behavior.
 src/Gfx/motion.c	ReleaseEffectPalette	1	call-argument	*	The second member of the contiguous effect-palette pair is one entry after EFFECT_PALETTE_FIRST; preserve release order and native byte argument conversion.
 src/Gfx/vram.c	ResetCachedImageHandle	0	*	*	Return the empty native u32 cached-image slot value without releasing the old argument; callers assign the result back. The original non-Windows ownership API remains unproved.
+src/Script/scriptvars.c	TrimScriptFileCache	0	*	*	Zero hold count terminates the contiguous held prefix; compare signed word storage without a Boolean retype.

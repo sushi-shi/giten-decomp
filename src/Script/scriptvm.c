@@ -1098,8 +1098,8 @@ GZ_ENUM_RETURN(ScriptStatus, i16) ExecScriptOpcode(i16 window, GZ_ENUM_PARAM(Scr
             case SCRIPT_OP_PUSH_GAME_STATE:
                 OpPushGameState();
                 return SCRIPT_YIELD;
-            case SCRIPT_OP_LOAD_RECORD:
-                OpLoadRecord();
+            case SCRIPT_OP_LOAD_SCRIPT_FILE_AS_CACHED_ID:
+                OpLoadScriptFileAsCachedId();
                 return SCRIPT_CONTINUE;
             case SCRIPT_OP_OPEN_ITEM_LIST_WINDOW:
                 OpOpenItemListWindow();

@@ -1241,7 +1241,7 @@ b16 RunScriptScene(void) {
         case SCRIPT_SCENE_STEP_END:
             s_messageHookFile = s_messageHookEntry = SCRIPT_MESSAGE_HOOK_NONE;
             SetCurrentScript(FreeScriptContext(GetCurrentScript()));
-            PurgeScriptFiles();
+            TrimScriptFileCache();
             SaveAndResetTextPlaneAttrs(window);
             SetTextWindowScrollTop(window, 0);
             SetTextPlaneIndent(window, 0);
@@ -1378,7 +1378,7 @@ b16 RunActorScene(void) {
             case SCRIPT_SCENE_STEP_END:
                 s_messageHookFile = s_messageHookEntry = SCRIPT_MESSAGE_HOOK_NONE;
                 SetCurrentScript(FreeScriptContext(GetCurrentScript()));
-                PurgeScriptFiles();
+                TrimScriptFileCache();
                 CloseTextWindow(window);
                 CloseScriptInterface();
                 ReturnFromGameState();
@@ -1415,7 +1415,7 @@ void RunMessageHook(void) {
 
 RVA(0x0003b640, 0xf)
 ScriptFileEntry* ScriptFileListTail(ScriptFileEntry* entry) {
-    while (1) {
+    while (true) {
         if (entry->next == NULL) {
             break;
         }
@@ -1424,9 +1424,8 @@ ScriptFileEntry* ScriptFileListTail(ScriptFileEntry* entry) {
     return entry;
 }
 
-// Loads script file `file` into a new entry at the end of the cache.
 RVA(0x0003b650, 0x61)
-ScriptBlock* CacheScriptFile(i16 file) {
+ScriptBlock* AppendScriptFileToCache(i16 file) {
     ScriptFileEntry* entry;
     if (!g_scriptFiles) {
         entry = AllocCleared(1, sizeof(ScriptFileEntry));
@@ -1436,7 +1435,8 @@ ScriptBlock* CacheScriptFile(i16 file) {
         entry->next = AllocCleared(1, sizeof(ScriptFileEntry));
         entry = entry->next;
     }
-    return entry->block = LoadScriptBlock(NULL, file);
+    entry->block = LoadScriptBlock(NULL, file);
+    return entry->block;
 }
 
 // Preloads the resident script files.
@@ -1444,13 +1444,13 @@ RVA(0x0003b6c0, 0x5a)
 void PreloadScriptFiles(void) {
     u16 file;
     for (file = 0x7f00; file <= 0x7f07; file++) {
-        CacheScriptFile(file);
+        AppendScriptFileToCache(file);
     }
-    CacheScriptFile(0xde);
-    CacheScriptFile(0xdd);
-    CacheScriptFile(0xdc);
-    CacheScriptFile(0xdb);
-    CacheScriptFile(0xdf);
+    AppendScriptFileToCache(0xde);
+    AppendScriptFileToCache(0xdd);
+    AppendScriptFileToCache(0xdc);
+    AppendScriptFileToCache(0xdb);
+    AppendScriptFileToCache(SCRIPT_CACHE_RESIDENT_TAIL_ID);
 }
 
 // The position of `entry` in the cached script file `file`; a zero entry when
@@ -1468,21 +1468,20 @@ ScriptEntry FindCachedScriptEntry(i16 file, i16 entry) {
     return result;
 }
 
-// Loads script data file `file` as cached file `id` (reusing its entry).
 RVA(0x0003b7a0, 0x50)
-void LoadCachedScriptFile(i16 id, i16 file) {
+void LoadScriptFileAsCachedId(i16 cacheId, i16 sourceFile) {
     ScriptFileEntry* cached;
     for (cached = g_scriptFiles; cached != NULL; cached = cached->next) {
-        if (GetScriptBlockId(cached->block) == id) {
+        if (GetScriptBlockId(cached->block) == cacheId) {
             break;
         }
     }
     if (!cached) {
-        CacheScriptFile(file)->id = id;
+        AppendScriptFileToCache(sourceFile)->id = cacheId;
         return;
     }
-    cached->block = LoadScriptBlock(cached->block, file);
-    cached->block->id = id;
+    cached->block = LoadScriptBlock(cached->block, sourceFile);
+    cached->block->id = cacheId;
 }
 
 RVA(0x0003b7f0, 0x14)
@@ -1505,9 +1504,8 @@ void ReleaseScriptFiles(void) {
     }
 }
 
-// Frees the cached files after file 0xdf's entry and the held run after it.
 RVA(0x0003b840, 0x71)
-void PurgeScriptFiles(void) {
+void TrimScriptFileCache(void) {
     ScriptFileEntry* entry;
     ScriptFileEntry* next;
     ScriptFileEntry* dead;
@@ -1515,7 +1513,7 @@ void PurgeScriptFiles(void) {
     if (entry == NULL || entry->block == NULL) {
         return;
     }
-    while (GetScriptBlockId(entry->block) != 0xdf) {
+    while (GetScriptBlockId(entry->block) != SCRIPT_CACHE_RESIDENT_TAIL_ID) {
         entry = entry->next;
         if (entry == NULL || entry->block == NULL) {
             return;
