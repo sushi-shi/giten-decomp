@@ -820,3 +820,24 @@ no-effect; weapon preserves its nonpositive test. Skill/item resolvers can
 subsequently overwrite hit-with-zero as missed. Keep rounding, signed overflow,
 all floating spills and queries, and those later caller decisions unchanged
 in both generated source modes.
+
+### Physical damage coefficients
+
+Weapon and gun damage share a 0.2 defense weight in the radicand, additive
+ratio offsets 2.2 and 1.0, and a 0.25 graze factor. Private literal macros
+name these roles without changing double precision or adding storage. The
+compiler subtracts the stored negative ratio offsets to implement the positive
+additions; source names do not redefine those data referents.
+
+The stronger-ratio branch includes equality. Gun compares its cached signed
+power against defense; weapon compares unboosted shown power even though
+dance/berserk boosts affect its floating numerator. A zero defense skips ratio
+division. Only a negative radicand is replaced by double zero before square
+root; this floor does not normalize the ratio or intermediate damage.
+
+Exact critical result adds the unsigned-byte level plus
+`PHYSICAL_CRITICAL_LEVEL_OFFSET` before the common modifiers. Exact graze
+result applies its quarter factor after facing and before proximity. Other
+nonzero result words remain open inputs. Retained zeros distinguish the early
+amount return, floating radicand comparison/store, grid-distance equality and
+final damage test; none is justified as generic handle validity.

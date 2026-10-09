@@ -120,6 +120,15 @@ GZ_ENUM_CONST_END(ConditionInflictionFormula)
 #define ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR 1.5
 #define ATTACK_DAMAGE_ROUNDING_SCALE 100.0
 
+#define PHYSICAL_DAMAGE_DEFENSE_WEIGHT 0.2
+#define PHYSICAL_DAMAGE_STRONG_RATIO_OFFSET 2.2
+#define PHYSICAL_DAMAGE_WEAK_RATIO_OFFSET 1.0
+#define PHYSICAL_DAMAGE_GRAZE_FACTOR 0.25
+
+GZ_ENUM_CONST_BEGIN(PhysicalCriticalDamageFormula)
+    PHYSICAL_CRITICAL_LEVEL_OFFSET = 5
+GZ_ENUM_CONST_END(PhysicalCriticalDamageFormula)
+
 GZ_ENUM_CONST_BEGIN(SkillElementGuardDamageFormula)
     SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR = 2
 GZ_ENUM_CONST_END(SkillElementGuardDamageFormula)
@@ -2101,7 +2110,7 @@ i32 ComputeGunDamage(CharacterCore* attacker, CharacterCore* target, i16 result)
     power = GetGunAttackPower(attacker);
     defense = GetBattleStatShown(target, BATTLE_STAT_GUN_DEFENSE);
     amount = defense;
-    amount *= 0.2;
+    amount *= PHYSICAL_DAMAGE_DEFENSE_WEIGHT;
     amount = -amount;
     amount += power;
     if (amount < 0.0) {
@@ -2112,13 +2121,13 @@ i32 ComputeGunDamage(CharacterCore* attacker, CharacterCore* target, i16 result)
         ratio /= defense;
     }
     if (power >= defense) {
-        ratio += 2.2;
+        ratio += PHYSICAL_DAMAGE_STRONG_RATIO_OFFSET;
     } else {
-        ratio += 1.0;
+        ratio += PHYSICAL_DAMAGE_WEAK_RATIO_OFFSET;
     }
     amount = sqrt(amount) * ratio;
     if (result == BATTLE_ACTION_CRITICAL) {
-        amount += attacker->level + 5;
+        amount += attacker->level + PHYSICAL_CRITICAL_LEVEL_OFFSET;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
         amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
@@ -2126,7 +2135,7 @@ i32 ComputeGunDamage(CharacterCore* attacker, CharacterCore* target, i16 result)
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
     if (result == BATTLE_ACTION_GRAZED) {
-        amount *= 0.25;
+        amount *= PHYSICAL_DAMAGE_GRAZE_FACTOR;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
         amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
@@ -3018,7 +3027,7 @@ i32 ComputeWeaponDamage(CharacterCore* attacker, CharacterCore* target, i16 resu
     power = GetBattleStatShown(attacker, BATTLE_STAT_WEAPON_POWER);
     ApplyWeaponPowerConditions(attacker, power);
     defense = GetBattleStatShown(target, BATTLE_STAT_WEAPON_DEFENSE);
-    amount = -(defense * 0.2);
+    amount = -(defense * PHYSICAL_DAMAGE_DEFENSE_WEIGHT);
     amount += power;
     if (amount < 0.0) {
         amount = 0.0;
@@ -3027,13 +3036,13 @@ i32 ComputeWeaponDamage(CharacterCore* attacker, CharacterCore* target, i16 resu
         power /= defense;
     }
     if (GetBattleStatShown(attacker, BATTLE_STAT_WEAPON_POWER) >= defense) {
-        power += 2.2;
+        power += PHYSICAL_DAMAGE_STRONG_RATIO_OFFSET;
     } else {
-        power += 1.0;
+        power += PHYSICAL_DAMAGE_WEAK_RATIO_OFFSET;
     }
     amount = sqrt(amount) * power;
     if (result == BATTLE_ACTION_CRITICAL) {
-        amount += attacker->level + 5;
+        amount += attacker->level + PHYSICAL_CRITICAL_LEVEL_OFFSET;
     }
     if (GetPickBlockingCondition(GetCharacterConditions(target))) {
         amount *= ATTACK_DAMAGE_PICK_BLOCK_FACTOR;
@@ -3041,7 +3050,7 @@ i32 ComputeWeaponDamage(CharacterCore* attacker, CharacterCore* target, i16 resu
     facing = GetCombatantFacingDifference(g_actorId, g_targetId);
     ApplyFacingDamageBonus(amount, facing);
     if (result == BATTLE_ACTION_GRAZED) {
-        amount *= 0.25;
+        amount *= PHYSICAL_DAMAGE_GRAZE_FACTOR;
     }
     if (GetCombatantDistance(g_actorId, g_targetId) == 0) {
         amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
