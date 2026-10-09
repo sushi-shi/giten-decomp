@@ -2236,7 +2236,12 @@ b16 RunAutomapState(void) {
             CloseTextWindow(s_mapPlane);
             s_mapPanel = ReleasePanel(s_mapPanel, true);
             RequestFieldRefresh();
-            RunFieldPanelRowAndChangeFlags(7, BIT_CHANGE_CLEAR, PANEL_FLAGS_NONE, PANEL_FLAGS_NONE);
+            RunFieldPanelRowAndChangeFlags(
+                FIELD_PANEL_ROW_MAPPING,
+                BIT_CHANGE_CLEAR,
+                PANEL_FLAGS_NONE,
+                PANEL_FLAGS_NONE
+            );
             ReturnFromGameState();
             s_mapActive = false;
             break;

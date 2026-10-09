@@ -510,7 +510,6 @@ src/Game/treasurebox.c	RunAnalyzeWindow	0	call-argument	InitWordList*	an empty w
 src/Game/clock.c	s_cellKinds	*	data-or-extent	*	cell-kind rows: the kind flags (0 none), the pad byte, and the cell codes still unnamed (@identity-TODO in Game/CellCode.h)
 src/Game/treasurebox.c	s_mapIcons	*	data-or-extent	*	automap icon rows: exit, stair, elevator, area-NPC, kanji-sign and blank images named; image indices 6 and 23 and several cell codes still unnamed (@identity-TODO in Game/CellCode.h)
 *	*	*	call-argument	LatchCellDestination(*argument [2-6]	a byte offset of a destination field within the cell record
-*	*	*	call-argument	SetPanelRowFlags(*argument 2	a row of the panel (its position in the panel's row table)
 *	*	*	call-argument	PrintWindowText(*argument 4	the text style flag (TextState.flag1; its effect is unproven, @identity-TODO in Text/WindowText.h)
 *	*	*	call-argument	AddMenuLine(*argument 4	the value the menu line yields when chosen (-1 none)
 *	*	*	call-argument	PushWaitState(*argument 2	the input mask that ends the wait
@@ -914,7 +913,6 @@ src/Game/fieldmain.c	MarkVisibleFieldCells	*	*	*	the 3D view's occlusion: 4-cell
 src/Game/fieldmain.c	RunFieldExploration	*	*	*	@identity-TODO: exploration's special cases and parameters: the world-map request 1, scene scripts (7, 8), field text scenes (0x1a/6, 0x59/6, 0x16/0xd, 0x2a/0), battle-message scene 0xdd/0x59, script register 1, Chiyoda Line level 3 (5, 0), Hatsudai levels 0xc..0xe, fade speeds 1 and the room rebuild 1
 src/Game/fieldmain.c	RunCellEvent	*	*	*	@identity-TODO: cell event parameters: scene scripts (7, 8) and (5, 6), the stairs' script 0x7f04/7 and sound 4, forced-move steps and turns, traps (1), field maps entered at rates 100 and a map id packed as y << 8 | x
 src/Game/treasurebox.c	DrawMoneyCounter	0xffffb*	store	*attr	a half-width, flag-1, opaque attribute (white or red text) held sign-extended in an i32
-src/Game/treasurebox.c	RunAutomapState	7	call-argument	RunFieldPanelRowAndChangeFlags*argument 1	Physical field-panel row seven has MappingRowHandler and ID seven. Automap close requests its clear operation and supplies no clear/set mask bits; preserve the ignored previous-check result and distinguish the row index from other panel row IDs.
 src/Game/skilluse.c	AddCombatTarget	270	*	*	@identity-TODO: the target list's 270 slots
 src/Game/skilluse.c	NextTarget	*	*	*	the first target of a non-empty list
 src/Game/skilluse.c	FlashHitObject	*	*	*	@identity-TODO: no change; redraw mode 2

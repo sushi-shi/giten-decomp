@@ -176,15 +176,12 @@ i16 g_worldMapOverlayFlags[89] = {
     true,  false, false, false, false, false, false, false, false, false, true,
 };
 
-// The field panel: nine command rows (their ids pick the command; flag
-// PANEL_INPUT_DISABLED, set by SetFieldMenuMode, disables a row). Its picture is set by
-// SetFieldPanelImage.
 DATA(0x000687e8)
 static struct {
     Panel panel;
-    PanelRow more[8];
+    PanelRow more[FIELD_PANEL_ROW_COUNT - 1];
 } s_fieldPanel = {
-    {0, 0, 0, 9, 0, 0, 0, {0}, {{0, 5, 0, ReorderRowHandler}}},
+    {0, 0, 0, FIELD_PANEL_ROW_COUNT, 0, 0, 0, {0}, {{0, 5, 0, ReorderRowHandler}}},
     {
         {0, 8, 0, StatusRowHandler},
         {0, 3, 0, SkillRowHandler},
@@ -534,7 +531,7 @@ void SetFieldPanelImage(u32 image) {
 
 RVA(0x00014e70, 0x5e)
 b32 RunFieldPanelRowAndChangeFlags(
-    i16 row,
+    GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row,
     i32 checkCommand,
     GZ_ENUM_PARAM(PanelFlags, u16) clearMask,
     GZ_ENUM_PARAM(PanelFlags, u16) setMask
@@ -547,7 +544,7 @@ b32 RunFieldPanelRowAndChangeFlags(
 }
 
 RVA(0x00014ed0, 0x30)
-b32 ExchangeFieldPanelRowChecked(i16 row, i16 checked) {
+b32 ExchangeFieldPanelRowChecked(GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row, i16 checked) {
     b32 wasChecked = IsPanelRowChecked(&s_fieldPanel.panel, row);
     SetPanelRowFlags(&s_fieldPanel.panel, row, PANEL_ROW_CHECKED, checked);
     return wasChecked;
@@ -556,47 +553,129 @@ b32 ExchangeFieldPanelRowChecked(i16 row, i16 checked) {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00014f00, 0x1b)
-b32 IsFieldPanelRowChecked(i16 row) {
+b32 IsFieldPanelRowChecked(GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row) {
     return TestFlagBits(&GetPanelRow(&s_fieldPanel.panel, row)->flags, PANEL_ROW_CHECKED);
 }
 
-// Sets which field panel rows menu mode `mode` disables (flag PANEL_INPUT_DISABLED): none
-// in mode 0; rows 2, 3 and 5 in mode 1; 5, 6 and 7 in mode 2; 2, 3, 5 and 7
-// in mode 3. Rows 0, 1, 4 and 8 are always enabled.
 RVA(0x00014f20, 0x1f0)
 void SetFieldMenuMode(GZ_ENUM_PARAM(FieldMenuMode, i16) mode) {
-    SetPanelRowFlags(&s_fieldPanel.panel, 0, PANEL_INPUT_DISABLED, false);
-    SetPanelRowFlags(&s_fieldPanel.panel, 1, PANEL_INPUT_DISABLED, false);
-    SetPanelRowFlags(&s_fieldPanel.panel, 8, PANEL_INPUT_DISABLED, false);
-    SetPanelRowFlags(&s_fieldPanel.panel, 4, PANEL_INPUT_DISABLED, false);
+    SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_REORDER, PANEL_INPUT_DISABLED, false);
+    SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_STATUS, PANEL_INPUT_DISABLED, false);
+    SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_MENU, PANEL_INPUT_DISABLED, false);
+    SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_DDS, PANEL_INPUT_DISABLED, false);
     switch (mode) {
         case FIELD_MENU_ALL:
-            SetPanelRowFlags(&s_fieldPanel.panel, 2, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 3, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 5, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 6, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 7, PANEL_INPUT_DISABLED, false);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_SKILL,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_ITEM,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_FIGHT,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_TALK,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_MAPPING,
+                PANEL_INPUT_DISABLED,
+                false
+            );
             break;
         case FIELD_MENU_NO_SKILL_ITEM_FIGHT:
-            SetPanelRowFlags(&s_fieldPanel.panel, 2, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 3, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 5, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 6, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 7, PANEL_INPUT_DISABLED, false);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_SKILL,
+                PANEL_INPUT_DISABLED,
+                true
+            );
+            SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_ITEM, PANEL_INPUT_DISABLED, true);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_FIGHT,
+                PANEL_INPUT_DISABLED,
+                true
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_TALK,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_MAPPING,
+                PANEL_INPUT_DISABLED,
+                false
+            );
             break;
         case FIELD_MENU_NO_FIGHT_TALK_MAPPING:
-            SetPanelRowFlags(&s_fieldPanel.panel, 2, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 3, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 5, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 6, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 7, PANEL_INPUT_DISABLED, true);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_SKILL,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_ITEM,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_FIGHT,
+                PANEL_INPUT_DISABLED,
+                true
+            );
+            SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_TALK, PANEL_INPUT_DISABLED, true);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_MAPPING,
+                PANEL_INPUT_DISABLED,
+                true
+            );
             break;
         case FIELD_MENU_NO_SKILL_ITEM_FIGHT_MAPPING:
-            SetPanelRowFlags(&s_fieldPanel.panel, 2, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 3, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 5, PANEL_INPUT_DISABLED, true);
-            SetPanelRowFlags(&s_fieldPanel.panel, 6, PANEL_INPUT_DISABLED, false);
-            SetPanelRowFlags(&s_fieldPanel.panel, 7, PANEL_INPUT_DISABLED, true);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_SKILL,
+                PANEL_INPUT_DISABLED,
+                true
+            );
+            SetPanelRowFlags(&s_fieldPanel.panel, FIELD_PANEL_ROW_ITEM, PANEL_INPUT_DISABLED, true);
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_FIGHT,
+                PANEL_INPUT_DISABLED,
+                true
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_TALK,
+                PANEL_INPUT_DISABLED,
+                false
+            );
+            SetPanelRowFlags(
+                &s_fieldPanel.panel,
+                FIELD_PANEL_ROW_MAPPING,
+                PANEL_INPUT_DISABLED,
+                true
+            );
             break;
     }
 }

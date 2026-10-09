@@ -247,6 +247,34 @@ repairing the unused implementation without an independent witness.
 
 ## Field panel checks and handler operations
 
+`FieldPanelRowIndex` names the nine physical positions of the fixed field
+panel, with native signed word boundaries retained by its parameter
+annotations. Its count includes the first row stored in `Panel.rows`; the
+owner stores the remaining count minus one rows directly after it.
+
+| Physical position | Row handler | Stored row ID |
+| --- | --- | --- |
+| 0 | Reorder | 5 |
+| 1 | Status | 8 |
+| 2 | Skill | 3 |
+| 3 | Item | 2 |
+| 4 | DDS | 4 |
+| 5 | Fight | 0 |
+| 6 | Talk | 1 |
+| 7 | Mapping | 7 |
+| 8 | Menu | 6 |
+
+The row IDs consumed by generic panel hit testing remain a separate encoding;
+equal numbers do not make them physical positions. Generic panel helpers
+continue to accept native row words for other panels. The field-specific
+annotations add no bounds validation or storage/mangling change.
+
+`SetFieldMenuMode` always enables reorder, status, menu and DDS in that order,
+then adjusts the other five rows for its four named modes. An unrecognized
+native mode still enables those four rows but leaves the five conditional
+rows unchanged. Preserve this partial update rather than treating an unknown
+mode as all enabled or all disabled; only `PANEL_INPUT_DISABLED` changes.
+
 `ExchangeFieldPanelRowChecked` returns the previous normalized check state
 before setting or clearing the requested field row. Its status-screen and
 DDS-menu close callers discard that state and request clear. The standalone

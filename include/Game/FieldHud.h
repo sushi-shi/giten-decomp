@@ -9,6 +9,19 @@
 #include <Ints.h>
 #include <Ui/Panel.h>
 
+GZ_ENUM_BEGIN_SPLIT(FieldPanelRowIndex, i16)
+    FIELD_PANEL_ROW_REORDER = 0,
+    FIELD_PANEL_ROW_STATUS = 1,
+    FIELD_PANEL_ROW_SKILL = 2,
+    FIELD_PANEL_ROW_ITEM = 3,
+    FIELD_PANEL_ROW_DDS = 4,
+    FIELD_PANEL_ROW_FIGHT = 5,
+    FIELD_PANEL_ROW_TALK = 6,
+    FIELD_PANEL_ROW_MAPPING = 7,
+    FIELD_PANEL_ROW_MENU = 8,
+    FIELD_PANEL_ROW_COUNT = 9
+GZ_ENUM_END_SPLIT(FieldPanelRowIndex)
+
 // Callees of the field-screen unit (Game/fieldscreen.c), label-only until
 // their TUs are claimed. Kept out of the headers field.c and fieldmain.c
 // include (TU state).
@@ -45,13 +58,13 @@ i16 MappingRowHandler(PanelRow* row, i16 value, i16 op);
 i16 MenuRowHandler(PanelRow* row, i16 value, i16 op);
 void SetFieldPanelImage(u32 image);
 b32 RunFieldPanelRowAndChangeFlags(
-    i16 row,
+    GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row,
     i32 checkCommand,
     GZ_ENUM_PARAM(PanelFlags, u16) clearMask,
     GZ_ENUM_PARAM(PanelFlags, u16) setMask
 );
-b32 ExchangeFieldPanelRowChecked(i16 row, i16 checked);
-b32 IsFieldPanelRowChecked(i16 row);
+b32 ExchangeFieldPanelRowChecked(GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row, i16 checked);
+b32 IsFieldPanelRowChecked(GZ_ENUM_PARAM(FieldPanelRowIndex, i16) row);
 void TalkCommand(void);
 void FightCommand(i16 id);
 void GunCommand(i16 id);
