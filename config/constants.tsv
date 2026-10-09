@@ -1,3 +1,7 @@
+src/Game/treasurebox.c	PrepareViewedTreasureBox	0	call-argument	FindTreasureBoxAt(*argument 3	Look up the current cell without selecting/copying its record into scene-cell storage. Native zero controls that separate selection side effect, not whether an open box matches; preserve lookup and query order.
+src/Game/treasurebox.c	EvaluateHotspotTreasureFrame	0	call-argument	FindTreasureBoxAt(*argument 3	Look up the current cell without selecting/copying its record into scene-cell storage. Native zero controls that separate selection side effect, not whether an open box matches; preserve lookup and query order.
+src/Game/treasurebox.c	EvaluateHotspotTreasureFrame	1	trivial-function-literal	1 equality frame	The source frame local initially receives the normalized open-flag result; this equality skips the unused closed-frame calculation for an open box. Native Windows retains the query and normalized local store but eliminates this test/arithmetic. Keep source logic without claiming a returned predicate or a drawing effect.
+src/Game/treasurebox.c	EvaluateHotspotTreasureFrame	2	arithmetic	compound assignment to frame	@identity-TODO: The preserved source falls through three cell-kind arms, advancing two frame indices per texture pair. Windows emits no consumer for this arithmetic. A matched legacy renderer and frame table must prove its drawing boundary and full frame domain before introducing a shared frame enum or changing this increment.
 include/Game/WaitState.h	StartScreenFadeAndPushWait	0	call-argument	PushWaitState(*argument 2	Input-mask payload is stored but unused by WAIT_FADE, whose consumer reads only the current fade mode. Preserve the explicit zero word and delegate call order; it is not a mode or a mouse mask filter for this phase.
 include/Game/WaitState.h	StartScreenFadeAndPushWait	0	call-argument	PushWaitState(*argument 3	Frame-count payload is stored but unused by WAIT_FADE; its completion test reads raw fade mode. Preserve this zero payload, not a zero-duration request or a synchronous wait.
 include/Game/WaitState.h	StartScreenFadeAndPushWait	-1	call-argument	PushWaitState(*argument 4	Native Windows PushWaitState never reads its fourth argument. These fade helpers pass minus one in that ignored slot; preserve ABI and argument evaluation without assigning a text-window identity or adding ownership/cleanup.
@@ -511,9 +515,6 @@ src/Game/fieldobj.c	AssignWorldEncounterGroups	*	*	*	layer 0 or 1
 src/Game/fieldobj.c	LoadFieldTable	0	*	*	no handle loaded
 src/Game/fieldobj.c	LoadFieldTable	0x5000	*	*	the field images start at image file 0x5000
 src/Game/fieldobj.c	AnyObjectInReach	*	call-argument	HasObjectInReach*	@identity-TODO: reach mode 1 from the party (-1)
-src/Game/treasurebox.c	*	0	call-argument	FindTreasureBoxAt(*argument 3	find the box without making it the scene cell
-src/Game/treasurebox.c	IsHotspotTreasureOpen	1	*	*	dead legacy selector skips a box whose open flag selects frame 1
-src/Game/treasurebox.c	IsHotspotTreasureOpen	2	*	*	dead legacy selector advances two frames per treasure-box texture pair
 src/Game/treasurebox.c	SetItemMenuCharacter	-1	*	*	no equipment group or ammunition type (no member chosen)
 src/Game/treasurebox.c	FormatItemMenuEntry	-1	*	*	no equipment group (no member chosen)
 src/Game/treasurebox.c	*	1	call-argument	*ItemMenuTotal(*argument 2	prices scale by 1/priceDivisor (numerator 1)

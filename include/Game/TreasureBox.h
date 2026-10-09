@@ -19,7 +19,7 @@ static __inline b32 IsTreasureBoxOpen(TreasureBox* box) {
 }
 
 void PrepareViewedTreasureBox(void);
-void IsHotspotTreasureOpen(i32 index);
+void EvaluateHotspotTreasureFrame(i32 index);
 void OpenTreasureBox(TreasureBox* box);
 u16 RotateByDirection(u16 mask, i16 direction);
 

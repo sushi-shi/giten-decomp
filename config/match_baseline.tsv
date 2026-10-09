@@ -2390,6 +2390,7 @@ treasurebox	_DrawMoneyCounters	100.0000	100.0000	3	ast4:11f4844d552d	0x1e740	100
 treasurebox	_DrawNpcAt	100.0000	100.0000	2	ast4:d992dbfa106e	0x1f6d0	100.0000	
 treasurebox	_DropTopStatPicks	100.0000	100.0000	3	ast4:b78def6c7824	0x1c5e0	100.0000	
 treasurebox	_EnterRoom	100.0000	100.0000	2	ast4:80d4c38f4ec7	0x1efd0	100.0000	
+treasurebox	_EvaluateHotspotTreasureFrame	100.0000	100.0000	5	ast4:0b1099e22bea	0x1ab40	100.0000	
 treasurebox	_ExchangeActivePanel	100.0000	100.0000	1	ast4:28ce7bed38da	0x1cb00	100.0000	
 treasurebox	_FillEmptyRegions	100.0000	100.0000	1	ast4:2b6574213e11	0x1eb30	100.0000	
 treasurebox	_FillRegionRect	100.0000	100.0000	1	ast4:4548aad6b3f0	0x1ea90	100.0000	
@@ -2422,7 +2423,6 @@ treasurebox	_InitAutomap	100.0000	100.0000	2	ast4:34e1512ef8a6	0x1cde0	100.0000
 treasurebox	_IsAreaNpcGone	100.0000	100.0000	2	ast4:c36c645effbd	0x1f430	100.0000	
 treasurebox	_IsAutomapCellHidden	100.0000	100.0000	6	ast4:60ddd852e195	0x1d120	100.0000	
 treasurebox	_IsCellInView	100.0000	100.0000	2	ast4:29e7f0a9b65d	0x1e300	100.0000	
-treasurebox	_IsHotspotTreasureOpen	100.0000	100.0000	5	ast4:0b1099e22bea	0x1ab40	100.0000	
 treasurebox	_IsObjectCell	100.0000	100.0000	1	ast4:3c4340c5c5a8	0x1eee0	100.0000	
 treasurebox	_IsPanelActive	100.0000	100.0000	3	ast4:de0b21c8f310	0x1caf0	100.0000	
 treasurebox	_IsRegionFlagOn	100.0000	99.5000	3	ast4:b760c5c7580c	0x1ebe0	100.0000	
@@ -2455,7 +2455,7 @@ treasurebox	_PickReorderSlot	100.0000	100.0000	1	ast4:7269d4f0da2d	0x1ad00	100.0
 treasurebox	_PollPanel	100.0000	100.0000	1	ast4:683406837bb7	0x1cd30	100.0000	
 treasurebox	_PollScriptItemMenu	100.0000	100.0000	1	ast4:37cf94119e06	0x1c0e0	100.0000	
 treasurebox	_PrepareNearbyWorldMapEvent	100.0000	100.0000	9	ast4:adbe75e78c33	0x1b430	100.0000	
-treasurebox	_PrepareViewedTreasureBox	100.0000	100.0000	6	ast4:34dada939d7f	0x1aaa0	100.0000	
+treasurebox	_PrepareViewedTreasureBox	100.0000	100.0000	7	ast4:b271813bd2f3	0x1aaa0	100.0000	
 treasurebox	_RaiseAffiliationLevels	100.0000	100.0000	3	ast4:e714403669c8	0x1c8d0	100.0000	
 treasurebox	_RaiseTargetFlag23	100.0000	100.0000	5	ast4:ecf4351e51d8	0x1fc70	100.0000	
 treasurebox	_RaiseTargetFlag25	100.0000	100.0000	5	ast4:bc02d690ac29	0x1fce0	100.0000	

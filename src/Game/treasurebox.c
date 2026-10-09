@@ -394,8 +394,8 @@ static AutomapBitmap s_levelBuffer = {0};
 DATA(0x0007d300)
 static AreaNpc s_npcs[AREA_NPC_COUNT] = {0};
 
-// The viewed box's sprite and party position. Windows fills only the cell
-// and position; the PC-98 renderer consumes the complete sprite.
+// @identity-TODO: Windows writes only the cell bytes and position fields;
+// the enclosing sprite/view aggregate needs a whole-object consumer.
 DATA(0x0007d5a0)
 static TreasureBoxView s_viewedBox = {0};
 
@@ -510,17 +510,17 @@ void PrepareViewedTreasureBox(void) {
         s_viewedBox.position = g_party.field.pos;
         s_viewedBox.position.x = g_viewLateral;
         s_viewedBox.position.y = g_viewDepth;
-        memcpy(&s_viewedBox.sprite.cellX, &box->head, 2);
+        memcpy(&s_viewedBox.sprite.cellX, &box->head, sizeof(box->head.x) + sizeof(box->head.y));
     }
 }
 
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref).
-// @identity-TODO: PC-98 draws the hotspot's closed treasure-box frame after
-// computing it here; the Windows build keeps only the frame arithmetic, and
-// retail retains its first store.
+// @identity-TODO: the legacy drawing boundary is unproven. Windows retains
+// the flag query and normalized local store; subsequent frame arithmetic
+// has no emitted consumer. Recover a matched legacy drawing witness.
 RVA(0x0001ab40, 0x46)
-void IsHotspotTreasureOpen(i32 index) {
+void EvaluateHotspotTreasureFrame(i32 index) {
     SceneSprite* sprite = GetHotspotSprite(index);
     TreasureBox* box = FindTreasureBoxAt(sprite->cellX, sprite->cellY, 0);
     i16 frame;
