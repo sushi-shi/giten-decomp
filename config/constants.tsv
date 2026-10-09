@@ -1,3 +1,6 @@
+src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 initializer	Initialize the native word cumulative weight accumulator to numerical zero before the first stat; bounds remain word stores.
+src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 equality baseStat	An eligible stored base stat of exactly zero receives one weight unit through total increment; other eligible values use the named ten-per-point multiplier. Preserve equality and original branch/store order.
+src/Game/statestack.c	BuildCumulativeStatWeightBounds	0	trivial-function-literal	0 equality total	Return a null output pointer only when the native word cumulative total is exactly zero, after writing the first-pass bounds/sentinels. Do not consume RNG or normalize on this branch.
 src/Game/treasurebox.c	TrainingThreshold	0	trivial-function-literal	0 bound level	Preserve the signed native word negative-level branch. Zero belongs to the middle arm, whose polynomial index is level minus one; this is not a clamp, handle validity, or a training-group selector.
 src/Game/treasurebox.c	RaiseAffiliationLevels	0	trivial-function-literal	0 bound affiliation[]	Skip every negative signed affiliation byte, not only AFFILIATION_NONE. Forward each nonnegative stored value without normalization; values above the valid group range reach ApplyTraining default. Keep three ordered tests and independent slot reads.
 src/Game/treasurebox.c	RaiseAffiliationLevels	0	trivial-function-literal	0 array-index affiliation	Structural position in the three-byte affiliation array; the value stored at this position selects the training group. Keep ordered independent slots, including gaps and duplicate group values; this index is not BATTLE_GROUP_WEAPON/GUN/MAGIC.
@@ -1247,8 +1250,6 @@ src/Game/statestack.c	CountPendingLevels	*	*	*	no pending levels; ExperienceToLe
 src/Game/statestack.c	*LearnableSkills	*	*	*	@identity-TODO: learnable skill lists: at most 63, -1 ends a list, sources 0..2
 src/Game/statestack.c	LearnAllSkills	*	*	*	skills learned from at least one source; none (0); -1 ends a list
 src/Game/statestack.c	ApplyLevelStatGrowth	*	*	*	@identity-TODO: a growth point every third level (bit 1 selects the stat)
-src/Game/statestack.c	BuildStatWeightRanges	*	*	*	stat weights in 1/10000: the ten stats before fortune, ten per base point, -1 for no range
-src/Game/statestack.c	RollWeightedStat	*	*	*	a weighted roll in 1/10000 over the ten stats before fortune; -1 when none
 src/Game/statestack.c	GainLevels	*	*	*	@identity-TODO: level gains: four stat picks (-1 none, index 3 the last), levelBonus +2, CapCharacterLevel's 1, LearnAllSkills' -1
 src/Game/statestack.c	ShareExperience	*	*	*	twice the experience split among the able members (CountPartyMembers' 1)
 src/Game/statestack.c	FindLevelUpSlot	-1	*	*	no member to level up

@@ -114,6 +114,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(StatWeightFormula)
+    STAT_WEIGHT_RANGE_SCALE = 10000,
+    STAT_WEIGHT_BASE_MULTIPLIER = 10
+GZ_ENUM_CONST_END(StatWeightFormula)
+
+GZ_ENUM_CONST_BEGIN(StatWeightBoundSentinel)
+    STAT_WEIGHT_BOUND_NONE = -1
+GZ_ENUM_CONST_END(StatWeightBoundSentinel)
+
 // The conditions a level-up cures.
 DATA(0x00064540)
 static const i16 s_levelUpCures[] = {
@@ -1980,7 +1989,7 @@ b16 RunLevelUp(void) {
                     }
                     NextGameSub();
                     s_raisedStat = RollWeightedStat(member);
-                    if (s_raisedStat == -1) {
+                    if (s_raisedStat == RAISABLE_STAT_NONE) {
                         NextGameStep();
                         return false;
                     }
@@ -2046,23 +2055,23 @@ void ShowStatPointPrompt(i16 points) {
 }
 
 static __inline i16 ScaleStatWeight(i32 value, i16 total) {
-    return value * 10000 / total;
+    return value * STAT_WEIGHT_RANGE_SCALE / total;
 }
 
-static i16* BuildStatWeightRanges(const CharacterCore* character, i16* ranges);
+static i16* BuildCumulativeStatWeightBounds(const CharacterCore* character, i16* bounds);
 
 RVA(0x00019370, 0x5e)
 i16 RollWeightedStat(const CharacterCore* character) {
     i16 stat;
     i16 draw;
-    if (BuildStatWeightRanges(character, s_statPicks) == NULL) {
-        return -1;
+    if (BuildCumulativeStatWeightBounds(character, s_statPicks) == NULL) {
+        return RAISABLE_STAT_NONE;
     }
     draw = ScaleStatWeight(rand(), RAND_MAX);
-    for (stat = 0; stat < STAT_FORTUNE && s_statPicks[stat] < draw; stat++) {
+    for (stat = STAT_INTUITION; stat < STAT_FORTUNE && s_statPicks[stat] < draw; stat++) {
     }
     if (stat >= STAT_FORTUNE) {
-        return -1;
+        return RAISABLE_STAT_NONE;
     }
     return stat;
 }
@@ -2071,33 +2080,33 @@ i16 RollWeightedStat(const CharacterCore* character) {
 // rotate across ebx, esi and edi. Calls, branches, stores and arithmetic
 // align; cursor initialization order does not change the allocation.
 RVA(0x000193d0, 0x9a)
-static i16* BuildStatWeightRanges(const CharacterCore* character, i16* ranges) {
+static i16* BuildCumulativeStatWeightBounds(const CharacterCore* character, i16* bounds) {
     i16 total = 0;
-    i16* range;
+    i16* bound;
     GZ_ENUM_LOCAL(CharacterStat, i16) stat;
-    for (stat = 0, range = ranges; stat < STAT_FORTUNE; stat++, range++) {
+    for (stat = STAT_INTUITION, bound = bounds; stat < STAT_FORTUNE; stat++, bound++) {
         if (GetStatRaiseClampDelta(character, stat)) {
-            *range = -1;
+            *bound = STAT_WEIGHT_BOUND_NONE;
         } else {
             const i16 baseStat = GetBaseStat(character, stat);
             if (baseStat == 0) {
                 total++;
-                *range = total;
+                *bound = total;
             } else {
-                total += baseStat * 10;
-                *range = total;
+                total += baseStat * STAT_WEIGHT_BASE_MULTIPLIER;
+                *bound = total;
             }
         }
     }
     if (total == 0) {
         return NULL;
     }
-    for (stat = 0; stat < STAT_FORTUNE; stat++) {
-        if (ranges[stat] != -1) {
-            ranges[stat] = ScaleStatWeight(ranges[stat], total);
+    for (stat = STAT_INTUITION; stat < STAT_FORTUNE; stat++) {
+        if (bounds[stat] != STAT_WEIGHT_BOUND_NONE) {
+            bounds[stat] = ScaleStatWeight(bounds[stat], total);
         }
     }
-    return ranges;
+    return bounds;
 }
 
 static i16 AppendLearnableSkills(CharacterCore* character, i16 count, i16 source);
@@ -2174,7 +2183,7 @@ void GainLevels(CharacterCore* character, i16 count) {
             }
             for (index = 0; index < 4; index++) {
                 stat = RollWeightedStat(character);
-                if (stat == -1) {
+                if (stat == RAISABLE_STAT_NONE) {
                     break;
                 }
                 character->stats.base[stat]++;

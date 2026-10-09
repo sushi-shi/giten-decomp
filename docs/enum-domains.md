@@ -471,6 +471,35 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Weighted stat bounds and selection
+
+`BuildCumulativeStatWeightBounds` writes one cumulative upper bound per stat
+from `STAT_INTUITION` up to, but not including, `STAT_FORTUNE`. A nonzero
+raise-clamp delta writes `STAT_WEIGHT_BOUND_NONE` and contributes no weight.
+An eligible exact-zero base stat contributes one unit; other eligible base
+values contribute `STAT_WEIGHT_BASE_MULTIPLIER` units per point. The native
+word total and cumulative stores remain in the first pass. A zero total
+returns a null pointer after those writes. Otherwise the second pass scales
+each enabled bound into `STAT_WEIGHT_RANGE_SCALE` units and returns the
+caller's original array pointer.
+
+`ScaleStatWeight` shares that scale between the cumulative bounds and the
+draw. It multiplies a signed dword value, divides by a signed word total with
+truncation toward zero, and narrows the result to a word. `RollWeightedStat`
+uses one CRT `rand()` draw with the native `RAND_MAX` of 32767, producing an
+inclusive 0–10,000 scaled draw. It selects the first signed bound greater
+than or equal to the draw. Disabled minus-one bounds are skipped; equality
+belongs to the earlier bound. Preserve the integer rounding and inclusive
+endpoints rather than treating these as exact normalized probabilities.
+
+The weighted selector returns `RAISABLE_STAT_NONE` when bound construction
+fails or the scan finds no covering bound. Its callers test the optional
+stat result before applying an increment, as the separate uniform selector's
+callers do. This shared output sentinel is distinct from the internal
+disabled-bound payload despite both being minus one. Neither belongs in the
+closed `CharacterStat` domain. The weighted helper writes shared scratch
+storage but does not increment the actor's stats itself.
+
 ## Training thresholds and affiliation slots
 
 `TrainingThreshold` uses a piecewise polynomial index: negative native word
