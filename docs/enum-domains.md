@@ -109,6 +109,11 @@ spelling locations, including repeated arguments. Numbers from the macro's
 replacement list stay in the separate macro census. Newly recovered argument
 sites require review of every expansion before a semantic substitution;
 `--fix` does not automatically replace them from one destination's type.
+Argument positions, direct-value types, comparison operands and loop roles
+follow the AST ancestor path. Macro-expanded siblings can share source
+locations and extents; those locations do not establish which operand owns
+a literal. The constants classifier and destination-identity audit use the
+same expression identity and ancestry checks.
 
 Each AST site also records a `context_key` and readable `context_label` for
 the declaration receiving its value. `build/gen/constant_contexts.tsv` groups

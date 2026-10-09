@@ -43,6 +43,8 @@ from pathlib import Path
 
 from giten.core.paths import BUILD, REPO
 from giten.core.tsv import write_text
+from giten.verify.constant_context import _contains as _cursor_contains
+from giten.verify.constant_context import _same_expression as _same_cursor
 from giten.verify.srcscan import blank_comments
 
 
@@ -380,15 +382,6 @@ def _enum_values(cidx, root) -> dict[str, dict[int, set[str]]]:
     return out
 
 
-def _same_cursor(left, right) -> bool:
-    left_file = left.location.file
-    right_file = right.location.file
-    return (left.kind == right.kind
-            and left_file is not None and right_file is not None
-            and left_file.name == right_file.name
-            and left.location.offset == right.location.offset)
-
-
 def _comparison_sibling(cidx, literal, stack):
     """Return the other direct operand of an equality containing *literal*.
 
@@ -501,11 +494,11 @@ def _typed_value_classification(cidx, value, ty, null_available, reason,
     return None
 
 
-def _direct_value_path(cidx, node, literal) -> bool:
+def _direct_value_path(cidx, node, literal, stack) -> bool:
     """Whether *literal* is the value of *node*, not nested computation/input."""
     if _same_cursor(node, literal):
         return True
-    if not _cursor_contains(node, literal):
+    if not _cursor_contains(node, literal, stack):
         return False
     transparent = {
         cidx.CursorKind.PAREN_EXPR,
@@ -514,13 +507,13 @@ def _direct_value_path(cidx, node, literal) -> bool:
     }
     if node.kind in transparent:
         children = list(node.get_children())
-        return len(children) == 1 and _direct_value_path(cidx, children[0], literal)
+        return len(children) == 1 and _direct_value_path(cidx, children[0], literal, stack)
     if node.kind == cidx.CursorKind.CONDITIONAL_OPERATOR:
         children = list(node.get_children())
-        if len(children) != 3 or _cursor_contains(children[0], literal):
+        if len(children) != 3 or _cursor_contains(children[0], literal, stack):
             return False
-        return any(_cursor_contains(branch, literal)
-                   and _direct_value_path(cidx, branch, literal)
+        return any(_cursor_contains(branch, literal, stack)
+                   and _direct_value_path(cidx, branch, literal, stack)
                    for branch in children[1:])
     return False
 
@@ -530,7 +523,7 @@ def _expected_semantic_context(cidx, literal, stack):
     for pos in range(len(stack) - 1, -1, -1):
         node = stack[pos]
         if node.kind == cidx.CursorKind.CONDITIONAL_OPERATOR:
-            if _direct_value_path(cidx, node, literal):
+            if _direct_value_path(cidx, node, literal, stack):
                 return node.type, "conditional result"
             return None
 
@@ -539,8 +532,8 @@ def _expected_semantic_context(cidx, literal, stack):
             target = node.referenced
             params = list(target.get_arguments()) if target is not None else []
             for index, arg in enumerate(args):
-                if (_cursor_contains(arg, literal)
-                        and _direct_value_path(cidx, arg, literal)):
+                if (_cursor_contains(arg, literal, stack)
+                        and _direct_value_path(cidx, arg, literal, stack)):
                     if index < len(params):
                         return params[index].type, f"argument {index + 1} type"
                     return None
@@ -548,7 +541,7 @@ def _expected_semantic_context(cidx, literal, stack):
 
         if node.kind == cidx.CursorKind.RETURN_STMT:
             children = list(node.get_children())
-            if len(children) != 1 or not _direct_value_path(cidx, children[0], literal):
+            if len(children) != 1 or not _direct_value_path(cidx, children[0], literal, stack):
                 return None
             function_kinds = {
                 cidx.CursorKind.FUNCTION_DECL,
@@ -566,15 +559,15 @@ def _expected_semantic_context(cidx, literal, stack):
                           cidx.CursorKind.PARM_DECL,
                           cidx.CursorKind.FIELD_DECL):
             children = [child for child in node.get_children()
-                        if _cursor_contains(child, literal)]
-            if any(_direct_value_path(cidx, child, literal) for child in children):
+                        if _cursor_contains(child, literal, stack)]
+            if any(_direct_value_path(cidx, child, literal, stack) for child in children):
                 return node.type, "declared initializer type"
             return None
 
         if node.kind == cidx.CursorKind.BINARY_OPERATOR and node.spelling == "=":
             children = list(node.get_children())
-            if (len(children) == 2 and _cursor_contains(children[1], literal)
-                    and _direct_value_path(cidx, children[1], literal)):
+            if (len(children) == 2 and _cursor_contains(children[1], literal, stack)
+                    and _direct_value_path(cidx, children[1], literal, stack)):
                 return children[0].type, "assignment target type"
             return None
     return None
@@ -653,21 +646,13 @@ def _classify(cidx, literal, stack, value, enum_values, null_available):
     return "numeric", "", "", "no uniquely typed semantic replacement"
 
 
-def _cursor_contains(outer, inner) -> bool:
-    outer_file = outer.location.file
-    inner_file = inner.location.file
-    if outer_file is None or inner_file is None or outer_file.name != inner_file.name:
-        return False
-    return outer.extent.start.offset <= inner.location.offset < outer.extent.end.offset
-
-
 def _call_argument_context(cidx, literal, stack):
     for node in reversed(stack):
         if node.kind != cidx.CursorKind.CALL_EXPR:
             continue
         args = list(node.get_arguments())
         for index, arg in enumerate(args):
-            if not _cursor_contains(arg, literal):
+            if not _cursor_contains(arg, literal, stack):
                 continue
             target = node.referenced
             name = ""
@@ -701,11 +686,11 @@ def _expr_name(cidx, node) -> str:
     return ""
 
 
-def _other_operand(cidx, binary, literal) -> str:
+def _other_operand(cidx, binary, literal, stack) -> str:
     children = list(binary.get_children())
     if len(children) != 2:
         return ""
-    other = children[1] if _cursor_contains(children[0], literal) else children[0]
+    other = children[1] if _cursor_contains(children[0], literal, stack) else children[0]
     return _expr_name(cidx, other)
 
 
@@ -735,7 +720,7 @@ def _nearest_expression_context(cidx, stack, literal=None):
             return "store", f"initializer of {node.spelling}"
         if node.kind != cidx.CursorKind.BINARY_OPERATOR:
             continue
-        other = _other_operand(cidx, node, literal) if literal is not None else ""
+        other = _other_operand(cidx, node, literal, stack) if literal is not None else ""
         if node.spelling == "=":
             return "store", f"store to {other}".rstrip()
         if node.spelling in bitwise:
@@ -780,7 +765,7 @@ def _trivial_role(cidx, literal, stack) -> str:
             return "initializer"
         if kind == cidx.CursorKind.FOR_STMT:
             parts = list(node.get_children())
-            return "for-init" if parts and _cursor_contains(parts[0], literal) \
+            return "for-init" if parts and _cursor_contains(parts[0], literal, stack) \
                 else "for-bound"
         if kind == cidx.CursorKind.COMPOUND_ASSIGNMENT_OPERATOR:
             return "compound-assignment"
@@ -791,13 +776,13 @@ def _trivial_role(cidx, literal, stack) -> str:
                              if n.kind == cidx.CursorKind.FOR_STMT), None)
                 if loop is not None:
                     parts = list(loop.get_children())
-                    if parts and _cursor_contains(parts[0], literal):
+                    if parts and _cursor_contains(parts[0], literal, stack):
                         return "for-init"
-                return f"store {_other_operand(cidx, node, literal)}".rstrip()
+                return f"store {_other_operand(cidx, node, literal, stack)}".rstrip()
             if op in ("==", "!="):
-                return f"equality {_other_operand(cidx, node, literal)}".rstrip()
+                return f"equality {_other_operand(cidx, node, literal, stack)}".rstrip()
             if op in ("<", "<=", ">", ">="):
-                return f"bound {_other_operand(cidx, node, literal)}".rstrip()
+                return f"bound {_other_operand(cidx, node, literal, stack)}".rstrip()
             if op in ("+", "-", "*", "/", "%"):
                 return "arithmetic"
             if op in ("&", "|", "^", "<<", ">>"):
