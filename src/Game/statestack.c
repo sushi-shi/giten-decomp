@@ -1180,12 +1180,12 @@ u32 GetSceneEntry(i16 index) {
 }
 
 RVA(0x00017b40, 0x4f)
-void ShowBackground(i16 image, i16 arg) {
+void ShowBackground(i16 image, i16 variant) {
     ImageRequest request;
-    request.file = image + 0x5000;
-    request.variant = arg;
+    request.file = image + SCENE_PICTURE_FILE_BASE;
+    request.variant = variant;
     request.flags = 0;
-    LoadRequestedScenePicture(request, arg);
+    LoadRequestedScenePicture(request, variant);
 }
 
 // @identity-TODO: an empty hook.

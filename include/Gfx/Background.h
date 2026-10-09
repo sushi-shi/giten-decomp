@@ -11,10 +11,10 @@ struct ImageRequest;
 // skips select the first bitmap. Caller resource-selection roles are unproved.
 void* LoadImageBitmap(struct ImageRequest* request, i16 skip);
 
-// Loads background picture `image` (record 0x5000 + image) and draws it.
-// @identity-TODO: the role of `arg` (the request variant and the loader's
-// second argument) is unrecovered.
-void ShowBackground(i16 image, i16 arg);
+// Loads a relative scene-picture ID into the scene surface.
+// @identity-TODO: the same word selects the request variant and BMP skip;
+// no independent record witness establishes the intended selection policy.
+void ShowBackground(i16 image, i16 variant);
 
 // Redraws the background of the party's map position.
 void RestoreBackground(void);

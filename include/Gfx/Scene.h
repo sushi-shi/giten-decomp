@@ -8,6 +8,8 @@
 #include <Gfx/Picture.h>
 #include <Gfx/ScreenLayer.h>
 
+#define SCENE_PICTURE_FILE_BASE 0x5000
+
 // The full-screen scene picture shown by the event scripts.
 extern Picture g_scenePicture;
 
@@ -18,9 +20,9 @@ void ShowScenePicture(void);
 void LoadScenePicture(BmpFile* bmp, u16 id);
 void ClearScenePicture(void);
 
-#define LoadRequestedScenePicture(request, mode)                                                   \
+#define LoadRequestedScenePicture(request, bitmapSkip)                                             \
     do {                                                                                           \
-        void* imageData = LoadImageBitmap(&(request), (mode));                                     \
+        void* imageData = LoadImageBitmap(&(request), (bitmapSkip));                               \
         LoadScenePicture(imageData, (request).file);                                               \
         FreeImageFile(imageData);                                                                  \
     } while (0)

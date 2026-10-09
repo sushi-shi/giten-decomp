@@ -20,10 +20,8 @@ GZ_ENUM_BEGIN(EventCursorPicture)
     EVENT_CURSOR_ACTIVE_SINGLE = 0x50f6
 GZ_ENUM_END(EventCursorPicture)
 
-// A picture: an offscreen surface with the source rectangle blitted from it.
-// CreatePicture (0x457380) zeroes the 0x24-byte record, sizes the surface and
-// sets the rectangle's right and bottom; LoadScenePicture fills it from a
-// bitmap.
+// An offscreen surface, its source blit rectangle, image identity and cached
+// physical surface dimensions. Visibility and rectangle extents are separate.
 typedef struct Picture {
     b32 visible;
     RECT rect;

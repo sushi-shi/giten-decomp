@@ -1,3 +1,12 @@
+src/Script/scriptvars.c	OpShowPicture	0x505c	*	*	@identity-TODO: this scene file ID suppresses the otherwise ten-iteration WaitFrames call; recover the actual image or script witness before assigning a picture identity.
+src/Script/scriptvars.c	OpShowPicture	10	call-argument	WaitFrames(*argument 1	Run ten poll-input/render iterations after loading other pictures. WaitFrames resets render mode and hides text first; this is a native render-iteration count, not milliseconds.
+src/Script/scriptvars.c	OpShow*Picture	1	trivial-function-literal	1 store flags	@identity-TODO: set the existing ImageRequest flags word to one; LoadImageBitmap reads only file and variant plus the separate signed BMP skip. No compression, visibility or ownership flag meaning is proved.
+src/Script/scriptvars.c	OpShowEventPicture	*	*	*	@identity-TODO: native image ranges select WaitFrames zero, which still resets render mode/hides text and clears placed sprites; the separate image ID branch unplaces slot one. Preserve exclusive comparisons and raw IDs until independent scene records establish identities.
+src/Game/statestack.c	ShowBackground	0	*	*	Set the unread ImageRequest flags word to zero. The same signed variant word selects both the file variant and BMP skip; no flag domain or closed selection range is inferred.
+src/Game/fieldmain.c	LoadFieldImage	0x5049	*	*	@identity-TODO: the scene-file base ID is replaced with this specific file ID and zero variant/mode. Preserve the alias operation without inventing the replacement image identity.
+src/Game/fieldmain.c	LoadFieldImage	0	*	*	For the scene-file base alias, reset lookup variant and the stored field-image mode to zero; variant also supplies the BMP skip. These distinct scalar roles do not prove an enum or shared mode domain.
+src/Game/fieldmain.c	LoadFieldImage	1	*	*	@identity-TODO: store the existing unread request flags word one without claiming a rendering or allocation policy.
+*	*	0	call-argument	EnsurePictureSurface(*argument 6	Raw palette-index key zero for a newly allocated palettized picture surface. Direct-color surfaces receive zero independently of this input; zero does not disable keying.
 src/Gfx/displayconfig.c	LoadDisplayConfig	0	call-argument	RegOpenKeyExA(*	Win32 requires reserved open options zero; this is independent from table slot zero, null byte-buffer arguments or API success status.
 src/Gfx/displayconfig.c	LoadDisplayConfig	2	*	*	@identity-TODO: initial query-size local is overwritten with the version byte size before every query. Preserve the existing source initializer; no consumed Windows value proves an original meaning for two.
 src/Gfx/displayconfig.c	SetDefaultDisplayConfig	1	*	*	@identity-TODO: default AutoSelect registry byte is one. No Windows reader uses the byte, so retain its storage without asserting a Boolean, automatic-driver policy or SDK flag domain.
@@ -128,10 +137,10 @@ src/Gfx/bitmapio.cpp	LoadObjectTexture	1	trivial-function-literal	1 arithmetic	C
 *	*	*	call-argument	operator(*argument 3	D3DMATRIX element column
 *	*	*	call-argument	PlaceSprite(*argument 4	sprite x in pixels
 *	*	*	call-argument	PlaceSprite(*argument 5	sprite y in pixels
-*	*	*	call-argument	CreatePicture(struct Picture *, i32, i32, i32, i32, b32) argument 2	picture width in pixels
-*	*	*	call-argument	CreatePicture(struct Picture *, i32, i32, i32, i32, b32) argument 3	picture height in pixels
-*	*	*	call-argument	CreatePicture(struct Picture *, i32, i32, i32, i32, b32) argument 4	surface width in pixels
-*	*	*	call-argument	CreatePicture(struct Picture *, i32, i32, i32, i32, b32) argument 5	surface height in pixels
+*	*	*	call-argument	EnsurePictureSurface(struct Picture *, i32, i32, i32, i32, i32) argument 2	picture width in pixels
+*	*	*	call-argument	EnsurePictureSurface(struct Picture *, i32, i32, i32, i32, i32) argument 3	picture height in pixels
+*	*	*	call-argument	EnsurePictureSurface(struct Picture *, i32, i32, i32, i32, i32) argument 4	surface width in pixels
+*	*	*	call-argument	EnsurePictureSurface(struct Picture *, i32, i32, i32, i32, i32) argument 5	surface height in pixels
 *	*	*	call-argument	DrawPlaneText(i16, i16, i16, const char *, i32) argument 2	text x in pixels
 *	*	*	call-argument	DrawPlaneText(i16, i16, i16, const char *, i32) argument 3	text y in pixels
 *	*	*	call-argument	DrawLayerText*argument 2	text x in pixels
@@ -676,7 +685,7 @@ src/Sound/midistream.cpp	CMidiStream::SetVolume	*	*	*	Zero per-channel scale mea
 src/Sound/midistream.cpp	CMidiStream::StreamProc	*	*	*	Zero instance means no player callback target; the nonzero DWORD is converted back to the player at the WinMM callback boundary.
 src/Sound/midistream.cpp	CMidiStream::OnMessage	*	*	*	Filename index zero tests whether the loop part path is empty; completed-buffer count zero begins a newly queued part.
 src/Gfx/bitmapio.cpp	LoadEnemyLayerTextures	0	trivial-function-literal	0 store consumed	Zero begins the byte count for traversal of packed complete BMP files; frame counters use the common loop-origin rule.
-src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0 equality id	@identity-TODO: the loader refuses a nonzero first fallback picture id. CreatePicture clears it and the loader does not set it; no current named writer establishes a loaded-state interpretation. Trace aliases or an independent source witness before naming this guard.
+src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0 equality id	@identity-TODO: the loader refuses a nonzero first fallback picture id. EnsurePictureSurface clears it and the loader does not set it; no current named writer establishes a loaded-state interpretation. Trace aliases or an independent source witness before naming this guard.
 src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0 array-index g_enemyPictures	The first fallback picture record supplies the id guard; index zero identifies that record, independently of the guarded id value.
 src/Gfx/bitmapio.cpp	LoadEnemyLayerFallbackPictures	0	trivial-function-literal	0 store consumed	Zero restarts the packed BMP byte count separately for the five retained texture copies and six fallback surface copies.
 src/Gfx/bitmapio.cpp	*	*	*	*	BMP reading: 256-entry colour tables, 2 bytes per 16-bit pixel, fread/fseek results, the 640x328 view rectangle, six world-map tile slots (0..5), the diffuse material colour, and API arguments left 0
@@ -886,7 +895,6 @@ src/Script/scriptvars.c	*ScriptLongVar*	0	*	*	a cleared variable reads 0
 src/Script/scriptvars.c	OpWaitMessage	*	*	*	@identity-TODO: wait kinds: frames from 0, input mask 0xffff or 2, PollIdle's (1, 0x18)
 src/Script/scriptvars.c	*CallFrame*	*	*	*	call frames: one element, unlinked (0), an empty stack, discard 0/1
 src/Script/scriptvars.c	OpShowBackground	*	*	*	@identity-TODO: background image 0x31 with arg 4 by default; images 0x4c and 7 unplace sprites 0x1f and 0
-src/Script/scriptvars.c	OpShow*Picture	*	*	*	@identity-TODO: event pictures 0x5000 + n: the ranges that wait, the 10-frame pause, and 0x505c/0x506e's special cases
 src/Script/scriptvars.c	OpSaveRestoreScreen	*	*	*	the saved screen's 80-byte rows, empty draw-state token and handle initialization; the operation flags are named
 src/Script/scriptvars.c	ClearSystemVars	0	*	*	a cleared variable reads 0
 src/Script/scriptvars.c	Call*Name	*	call-argument	GetTextToken(*	the second member is slot 1's ref (SCRIPT_REF_SLOT_BASE - 1)
@@ -910,7 +918,6 @@ src/Game/fieldmain.c	*ObjectEvent*	0x100	*	*	object event ids stay below the 0x1
 src/Game/fieldmain.c	*View*	*	*	*	the 3D view's occlusion: 4-cell rows (along -3..0, across -3..3), 4-bit occlusion nibbles per side, 0xff for unoccluded
 src/Game/fieldmain.c	*FieldImageCache	-1	*	*	no cached field image
 src/Game/fieldmain.c	SelectFieldImageCache	*	*	*	@identity-TODO: the cache key packs 0x100 | id with the variant in bits 4 and up
-src/Game/fieldmain.c	LoadFieldImage	*	*	*	@identity-TODO: field image 0x5000 shows as 0x5049; variant, mode 0 and flags 1
 src/Game/fieldmain.c	VisitVisibleCellWalls	*	*	*	the 3D view's occlusion nibbles (0x0f, 0xf0), 0xffff for no cell, the sides (-1, 0, 1) and the cell ahead
 src/Game/fieldmain.c	MarkVisibleFieldCells	*	*	*	the 3D view's occlusion: 4-cell rows from -3, 0xff for unoccluded, the centre column 0
 src/Game/fieldmain.c	RunFieldExploration	*	*	*	@identity-TODO: exploration's special cases and parameters: the world-map request 1, scene scripts (7, 8), field text scenes (0x1a/6, 0x59/6, 0x16/0xd, 0x2a/0), battle-message scene 0xdd/0x59, script register 1, Chiyoda Line level 3 (5, 0), Hatsudai levels 0xc..0xe, fade speeds 1 and the room rebuild 1
@@ -1201,7 +1208,6 @@ src/Game/statestack.c	RunItemUse	*	*	*	@identity-TODO: item use: screen layer 1 
 src/Game/statestack.c	RunLevelUp	*	*	*	@identity-TODO: level-up screen parameters: fades (1), the status screen entered and left (0), picture surface 0x36, reward experience cleared
 src/Game/statestack.c	RunStatusScreen	*	*	*	@identity-TODO: status screen parameters: menu items shown (0), not nested (0), the analyze member slot 15, field panel row 1 unchecked, the member reset
 src/Game/statestack.c	RunWorldMap	*	*	*	@identity-TODO: world-map parameters: the start cell (3, 3) and level 0, the request cleared, field menu mode 2, the world map active, its phases and panels
-src/Game/statestack.c	ShowBackground	0x5000	*	*	@identity-TODO: background pictures 0x5000 + n
 src/Game/statestack.c	ShowStatPointPrompt	-1	*	*	no prompt shown
 src/Game/statestack.c	SwapSceneCellParams	*	*	*	@identity-TODO: scene-cell parameter words 9, 10, 12 and 13 swapped
 src/Game/statestack.c	TickStepCounter	*	*	*	idle after 50 ticks; the counter reset

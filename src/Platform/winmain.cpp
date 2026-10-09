@@ -763,6 +763,8 @@ static b32 s_cursorArmed = false;
 DATA(0x00090abc)
 static GZ_ENUM_STORAGE(SpriteLayerMode, i16) s_spriteMode = SPRITE_LAYERS_ALL;
 
+#define INPUT_DELAY_FRAMES 60
+
 DATA(0x00090ac0)
 static i16 s_frameCount = 0;
 
@@ -3535,7 +3537,7 @@ void RenderEventMode(BOOL draw) {
     if ((g_scenePicture.id > EVENT_CURSOR_DELAY_EXCLUSIVE_BEGIN
          && g_scenePicture.id < EVENT_CURSOR_DELAY_END)
         || g_scenePicture.id == EVENT_CURSOR_DELAY_SINGLE) {
-        if (GetFrameCount() < 60) {
+        if (GetFrameCount() < INPUT_DELAY_FRAMES) {
             TickFrameCount();
             s_cursorArmed = false;
         } else {
@@ -4653,11 +4655,6 @@ b32 RunJoystickMove(void) {
     return false;
 }
 
-// The frames the input waits once TickFrameCount starts counting (unless
-// AllowImmediateInput lets the next frame through); a click after them
-// releases the graphics and quits.
-#define INPUT_DELAY_FRAMES 60
-
 // The menu bar shows while the cursor is at the top of the screen and hides
 // once it is below this.
 #define MENU_BAR_HIDE_Y 32
@@ -5061,7 +5058,7 @@ b32 LoadGraphics(void) {
     b32 failed;
 
     ClearHandleTable();
-    CreatePicture(&g_scenePicture, 640, 480, 640, 480, true);
+    EnsurePictureSurface(&g_scenePicture, 640, 480, 640, 480, BMP_TRANSPARENT_INDEX);
     if (StartGame()) {
         return false;
     }
@@ -5071,31 +5068,38 @@ b32 LoadGraphics(void) {
     BuildRoomMesh(&g_roomMesh, ROOM_SPAN, ROOM_SPAN);
     AllocWallMesh(&g_wallMesh);
     BuildQuadMesh(&g_doorMesh);
-    CreatePicture(&g_viewCachePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, true);
-    CreatePicture(&g_targetPicture, MARK_SIZE, MARK_SIZE, MARK_SIZE, MARK_SIZE, false);
+    EnsurePictureSurface(
+        &g_viewCachePicture,
+        SCREEN_WIDTH,
+        VIEW_HEIGHT,
+        SCREEN_WIDTH,
+        VIEW_HEIGHT,
+        BMP_TRANSPARENT_INDEX
+    );
+    EnsurePictureSurface(&g_targetPicture, MARK_SIZE, MARK_SIZE, MARK_SIZE, MARK_SIZE, 0);
     LoadPictureFile(&g_targetPicture, "w\\target.bmp");
-    CreatePicture(&g_fightBannerPicture, 224, 48, 224, 48, false);
+    EnsurePictureSurface(&g_fightBannerPicture, 224, 48, 224, 48, 0);
     LoadPictureFile(&g_fightBannerPicture, "w\\fight.bmp");
-    CreatePicture(&g_titleMenuPicture, 128, 56, 128, 56, false);
-    CreatePicture(&g_statusPortraitPicture, 256, 256, 256, 256, false);
-    CreatePicture(&g_commandBarPicture, 608, 24, 608, 24, false);
-    CreatePicture(&g_statusPicture, 640, 440, 640, 440, false);
-    CreatePicture(&g_leftFieldMessagePicture, 176, 16, 176, 16, false);
-    CreatePicture(&g_centerFieldMessagePicture, 176, 16, 176, 16, false);
-    CreatePicture(&g_rightFieldMessagePicture, 176, 16, 176, 16, false);
-    CreatePicture(&g_iconStagingPicture, 24, 16, 24, 16, false);
-    CreatePicture(&g_backdropPicture, 640, 480, 640, 480, true);
-    CreatePicture(
+    EnsurePictureSurface(&g_titleMenuPicture, 128, 56, 128, 56, 0);
+    EnsurePictureSurface(&g_statusPortraitPicture, 256, 256, 256, 256, 0);
+    EnsurePictureSurface(&g_commandBarPicture, 608, 24, 608, 24, 0);
+    EnsurePictureSurface(&g_statusPicture, 640, 440, 640, 440, 0);
+    EnsurePictureSurface(&g_leftFieldMessagePicture, 176, 16, 176, 16, 0);
+    EnsurePictureSurface(&g_centerFieldMessagePicture, 176, 16, 176, 16, 0);
+    EnsurePictureSurface(&g_rightFieldMessagePicture, 176, 16, 176, 16, 0);
+    EnsurePictureSurface(&g_iconStagingPicture, 24, 16, 24, 16, 0);
+    EnsurePictureSurface(&g_backdropPicture, 640, 480, 640, 480, BMP_TRANSPARENT_INDEX);
+    EnsurePictureSurface(
         &g_effectFramePicture,
         SCREEN_WIDTH,
         VIEW_HEIGHT,
         SCREEN_WIDTH,
         VIEW_HEIGHT,
-        false
+        0
     );
-    CreatePicture(&g_whitePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, false);
+    EnsurePictureSurface(&g_whitePicture, SCREEN_WIDTH, VIEW_HEIGHT, SCREEN_WIDTH, VIEW_HEIGHT, 0);
     LoadPictureFile(&g_whitePicture, "w\\white.bmp");
-    CreatePicture(&g_mapMarkerPicture, 6, 6, 6, 6, false);
+    EnsurePictureSurface(&g_mapMarkerPicture, 6, 6, 6, 6, 0);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST);
     g_markerColors[0].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 1);
@@ -5105,13 +5109,13 @@ b32 LoadGraphics(void) {
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_FIRST + 3);
     g_markerColors[1].color = ReadSurfaceWord(g_mapMarkerPicture.surface, 0, 0, 6);
     DrawResourceBitmap(g_mapMarkerPicture.surface, MARKER_BITMAP_PARTY);
-    CreatePicture(&g_cursorPicture, 32, 32, 32, 32, false);
+    EnsurePictureSurface(&g_cursorPicture, 32, 32, 32, 32, 0);
     BlitImage(g_cursorPicture.surface, CURSOR_IMAGE, 0, 0);
-    CreatePicture(&g_busyCursorPicture, 32, 32, 32, 32, false);
+    EnsurePictureSurface(&g_busyCursorPicture, 32, 32, 32, 32, 0);
     BlitImage(g_busyCursorPicture.surface, BUSY_CURSOR_IMAGE, 0, 0);
-    CreatePicture(&g_spritePicture, 640, 400, 640, 400, false);
+    EnsurePictureSurface(&g_spritePicture, 640, 400, 640, 400, 0);
     for (i = 0; i < ENEMY_PICTURE_COUNT; i++) {
-        CreatePicture(&g_enemyPictures[i], 512, 256, 512, 256, false);
+        EnsurePictureSurface(&g_enemyPictures[i], 512, 256, 512, 256, 0);
     }
     LoadTexture(&g_textBoxTexture, "w\\txrtbox.bmp", true);
     LoadTexture(&g_stairsUpTexture, "w\\up.bmp", true);

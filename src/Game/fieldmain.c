@@ -1537,7 +1537,7 @@ void ReleaseFieldImage(void) {
 RVA(0x000144c0, 0x70)
 void LoadFieldImage(i16 image, i16 variant, i16 mode) {
     ImageRequest request;
-    if (image == 0x5000) {
+    if (image == SCENE_PICTURE_FILE_BASE) {
         image = 0x5049;
         variant = 0;
         mode = 0;

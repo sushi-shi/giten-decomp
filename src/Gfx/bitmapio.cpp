@@ -328,13 +328,13 @@ b32 DrawResourceBitmap(IDirectDrawSurface* surface, u16 bitmap) {
 }
 
 RVA(0x00057380, 0x191)
-b32 CreatePicture(
+b32 EnsurePictureSurface(
     Picture* picture,
     i32 width,
     i32 height,
     i32 surfaceWidth,
     i32 surfaceHeight,
-    b32 colorKey
+    i32 paletteKeyIndex
 ) {
     DDSURFACEDESC primaryDesc;
     DDSURFACEDESC desc;
@@ -362,7 +362,7 @@ b32 CreatePicture(
     result = picture->surface->GetSurfaceDesc(&desc);
     if (result == DD_OK) {
         if (IsPalettizedSurface(desc)) {
-            key.dwColorSpaceLowValue = key.dwColorSpaceHighValue = colorKey;
+            key.dwColorSpaceLowValue = key.dwColorSpaceHighValue = paletteKeyIndex;
         } else {
             ZeroMemory(&key, sizeof(key));
         }
@@ -650,13 +650,13 @@ void LoadWorldMapTile(BmpFile* bmp, i16 slot) {
         RECT source;
         RECT dest;
         memset(&tile, 0, sizeof(tile));
-        CreatePicture(
+        EnsurePictureSurface(
             &tile,
             bmp->info.biWidth,
             bmp->info.biHeight,
             bmp->info.biWidth,
             bmp->info.biHeight,
-            true
+            BMP_TRANSPARENT_INDEX
         );
         LoadBitmapToSurface16(bmp, &tile.surface, NULL);
         GetWorldMapBlitRects(slot, &dest, &source);
@@ -683,13 +683,13 @@ void LoadWorldMapOverlay(BmpFile* bmp, i16 slot) {
         RECT source;
         RECT dest;
         memset(&tile, 0, sizeof(tile));
-        CreatePicture(
+        EnsurePictureSurface(
             &tile,
             bmp->info.biWidth,
             bmp->info.biHeight,
             bmp->info.biWidth,
             bmp->info.biHeight,
-            true
+            BMP_TRANSPARENT_INDEX
         );
         LoadBitmapToSurface16(bmp, &tile.surface, NULL);
         GetWorldMapBlitRects(slot, &dest, &source);
@@ -1200,13 +1200,13 @@ void LoadSpriteFrames(BmpFile* data, i16 slot, i16 image, i32 size) {
             displayWidth /= 2;
             displayHeight /= 2;
         }
-        if (!CreatePicture(
+        if (!EnsurePictureSurface(
                 GetSpriteFramePicture(slot, frame),
                 displayWidth,
                 displayHeight,
                 width,
                 height,
-                false
+                0
             )) {
             return;
         }

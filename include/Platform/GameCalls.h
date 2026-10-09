@@ -77,21 +77,19 @@ b32 AnyObjectInReach(void);
 // Draws visible field messages in the left, center and right bands.
 void UpdateFieldHud(i16 x, i16 y, i16 direction);
 
-// The picture helpers of the texture TU: create a picture's surface (keyed
-// when `colorKey` is set), load a .bmp into one, draw a bitmap resource onto
-// a surface.
-// @identity-TODO: label-only until 0x457380, 0x457520 and 0x4572e0 are
-// reconstructed.
+// Picture surface allocation is skipped when one already exists. A newly
+// allocated palettized surface receives the raw palette-key index; a direct-
+// color surface receives a zero key regardless of that argument.
 struct Picture;
 struct IDirectDrawSurface;
 RVA_DECL(0x00057380)
-b32 CreatePicture(
+b32 EnsurePictureSurface(
     struct Picture* picture,
     i32 width,
     i32 height,
     i32 surfaceWidth,
     i32 surfaceHeight,
-    b32 colorKey
+    i32 paletteKeyIndex
 );
 RVA_DECL(0x00057520)
 b32 LoadPictureFile(struct Picture* picture, const char* path);

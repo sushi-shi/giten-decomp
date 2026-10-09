@@ -2096,13 +2096,13 @@ void OpShowPicture(void) {
     ImageRequest request;
     i16 image = ReadScriptValue();
     i16 variant = ReadScriptValue();
-    i16 mode = ReadScriptValue();
+    i16 bitmapSkip = ReadScriptValue();
     ReadScriptValue();
-    image += 0x5000;
+    image += SCENE_PICTURE_FILE_BASE;
     request.file = image;
     request.variant = variant;
     request.flags = 1;
-    LoadRequestedScenePicture(request, mode);
+    LoadRequestedScenePicture(request, bitmapSkip);
     if (image != 0x505c) {
         WaitFrames(10);
     }
@@ -2113,14 +2113,14 @@ void OpShowEventPicture(void) {
     ImageRequest request;
     i16 image = ReadScriptValue();
     i16 variant = ReadScriptValue();
-    i16 mode = ReadScriptValue();
+    i16 bitmapSkip = ReadScriptValue();
     ReadScriptValue();
     ReadScriptValue();
-    image += 0x5000;
+    image += SCENE_PICTURE_FILE_BASE;
     request.file = image;
     request.variant = variant;
     request.flags = 1;
-    LoadRequestedScenePicture(request, mode);
+    LoadRequestedScenePicture(request, bitmapSkip);
     if ((image > 0x507f && image < 0x5090) || (image > 0x5091 && image < 0x5099)
         || (image > 0x5099 && image < 0x50c8)) {
         WaitFrames(0);

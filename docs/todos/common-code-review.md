@@ -19,7 +19,7 @@ function inventory, as the King's Field common-code review does.
 | `ApplyFacingDamageBonus` | The same four damage paths apply the same behind/side floating-point multipliers. |
 | `ShowPendingLevelUpMessage` | Field exploration and both encounter handlers mark pending rewards, format the next level-up message, and show it for the same lifetime. |
 | `ClearPanelLayerSurface` | Four `winmain.cpp` paths and both `font.cpp` paths color-fill the panel surface; the visibility decision stays with each caller. Both consumer objects are byte identical to their pre-extraction objects. |
-| `InitOffscreenSurfaceDesc` | `CreatePicture`, `CreateTextPlane`, and `CreateScreenLayer` prepare the same DirectDraw system-memory description with caller-selected dimensions and pixel format. Their edited function bodies retain their pre-extraction bytes. |
+| `InitOffscreenSurfaceDesc` | `EnsurePictureSurface`, `CreateTextPlane`, and `CreateScreenLayer` prepare the same DirectDraw system-memory description with caller-selected dimensions and pixel format. Their edited function bodies retain their pre-extraction bytes. |
 
 ## Remaining source readings
 
