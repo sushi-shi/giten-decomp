@@ -471,6 +471,44 @@ count and random interval. Keep the selector and return as native words rather
 than a closed `CharacterStat` return domain. The output sentinel minus one is
 separate from the input rule accepting every negative word as a random request.
 
+## Training thresholds and affiliation slots
+
+`TrainingThreshold` uses a piecewise polynomial index: negative native word
+levels use zero, levels above `TRAINING_THRESHOLD_LEVEL_CUTOFF` use
+`TRAINING_THRESHOLD_HIGH_LEVEL_INDEX`, and all remaining levels use level
+minus `TRAINING_THRESHOLD_LEVEL_ORIGIN`. The threshold is three times the
+index squared plus seven. Thus level zero yields ten points, negative levels
+and level one yield seven, level 99 yields 28,819, and levels above 99 yield
+29,410. This is not a clamp of the level or of level minus one. The two equal
+99 constants describe different operations within the formula.
+
+`AddTrainingPointsRaw` indexes a counter without validating the group, adds
+in native unsigned dword arithmetic, then applies an upper cap computed at
+the separately named `TRAINING_POINT_CAP_LEVEL`. Addition wraps before the
+cap; the cap is 28,819 rather than the largest threshold returned by the
+formula. The checked `AddTrainingPoints` wrapper accepts only the four
+battle groups and passes its signed word amount through the native unsigned
+dword conversion. Its invalid-group path has no defined C return value.
+
+`ApplyTraining` returns a native word count of level increments. Each valid
+group selects its own level word and training counter; an invalid group
+returns zero. `RaiseTrainedLevel` compares the next level's unsigned threshold
+with the stored counter, including equality, then increments the level word
+and the returned count without consuming points. It does not recompute other
+stats or impose a separate level cap. The ordinary capped counter stops at
+level 99. Raw scripted counters at or above 29,410 can keep this loop true
+through level-word wrap; the naming cleanup preserves that unchecked path.
+
+`GetCharacterAffiliation` exposes an unchecked signed-byte lvalue at a slot
+index. Slot positions zero, one and two are distinct from the battle-group
+values stored there. `RaiseAffiliationLevels` checks those slots separately
+in order and skips every negative byte. It forwards any nonnegative byte to
+`ApplyTraining`, ignores each returned count, and neither validates nor
+normalizes the array. Gaps and repeated groups remain meaningful inputs;
+positive out-of-range groups reach the callee's default path. Script writes
+can create these states directly, so the storage remains an open signed byte
+rather than a closed battle-group enum.
+
 ## Shared skill and item hit comparison formula
 
 `RollSkillHit` and `RollItemHit` share the same comparison units, but read

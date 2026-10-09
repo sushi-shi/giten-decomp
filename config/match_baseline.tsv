@@ -87,7 +87,7 @@ statuspanel	59	57
 textapi	5	5
 textchar	1	0
 textstate	21	20
-treasurebox	150	148
+treasurebox	150	146
 vec3	10	8
 videostate	5	5
 vram	44	37
@@ -2396,7 +2396,7 @@ treasurebox	_FillEmptyRegions	100.0000	100.0000	1	ast4:2b6574213e11	0x1eb30	100.
 treasurebox	_FillRegionRect	100.0000	100.0000	1	ast4:4548aad6b3f0	0x1ea90	100.0000	
 treasurebox	_FindCellObject	100.0000	100.0000	2	ast4:11538dcf1801	0x1f1d0	100.0000	
 treasurebox	_FindPanelRowAt	100.0000	100.0000	7	ast4:3a26dfd6752a	0x1cc00	100.0000	
-treasurebox	_FindRegionData	100.0000	100.0000	1	ast4:918d532456d1	0x1ecc0	100.0000	
+treasurebox	_FindRegionData	100.0000	99.5833	1	ast4:918d532456d1	0x1ecc0	100.0000	
 treasurebox	_FinishDoorStep	100.0000	100.0000	2	ast4:d9c6c0eb0a68	0x1f130	100.0000	
 treasurebox	_FormatItemMenuEntry	100.0000	100.0000	12	ast4:cd8b0e1803c5	0x1b960	100.0000	
 treasurebox	_FreeAutomap	100.0000	100.0000	5	ast4:a890f0477b3b	0x1cf40	100.0000	
@@ -2407,7 +2407,7 @@ treasurebox	_GetAreaNpcCount	100.0000	100.0000	1	ast4:d55746da311d	0x1f420	100.0
 treasurebox	_GetAreaNpcTextureSlot	100.0000	100.0000	2	ast4:8275daeef11d	0x1f480	100.0000	
 treasurebox	_GetCellObjectTable	100.0000	100.0000	2	ast4:3323fa5c4320	0x1efb0	100.0000	
 treasurebox	_GetCellSpawnRate	100.0000	100.0000	2	ast4:d019d64d9be7	0x1eef0	100.0000	
-treasurebox	_GetCellTrapDamage	100.0000	100.0000	4	ast4:1edb8b715d6d	0x1c920	100.0000	
+treasurebox	_GetCellTrapDamage	100.0000	98.8571	4	ast4:1edb8b715d6d	0x1c920	100.0000	
 treasurebox	_GetGridByte	100.0000	100.0000	3	ast4:0cf11f404c5d	0x1eba0	100.0000	
 treasurebox	_GetItemMenuStock	100.0000	100.0000	2	ast4:3d24e7938324	0x1c120	100.0000	
 treasurebox	_GetItemMenuTotal	100.0000	100.0000	6	ast4:d108c9d8168a	0x1bb60	100.0000	
@@ -2495,7 +2495,7 @@ treasurebox	_StoreAutomapLevel	100.0000	100.0000	8	ast4:663343ab5c5e	0x1cfc0	100
 treasurebox	_TakeLearnableSkill	100.0000	100.0000	6	ast4:d25f397c32cd	0x1c330	100.0000	
 treasurebox	_TrainingThreshold	100.0000	100.0000	1	ast4:ef653e6fe1ad	0x1c650	100.0000	
 treasurebox	_TransformAutomapPoint	100.0000	100.0000	1	ast4:52170a1be960	0x1d380	100.0000	
-treasurebox	_UpdateAutomapScrollPanel	100.0000	98.9510	3	ast4:0d20708e69ab	0x1d890	100.0000	
+treasurebox	_UpdateAutomapScrollPanel	100.0000	98.1469	3	ast4:0d20708e69ab	0x1d890	100.0000	
 treasurebox	_UpdateCurrentRoom	100.0000	100.0000	2	ast4:e1d142da7cf8	0x1f070	100.0000	
 treasurebox	_UpdateInfoBar	100.0000	100.0000	3	ast4:da7f1c8a2bf9	0x1ea50	100.0000	
 treasurebox	_WriteAutomapAreas	100.0000	100.0000	8	ast4:991d721f9276	0x1e3c0	100.0000	

@@ -108,6 +108,19 @@
 #include <stdlib.h>
 #include <string.h>
 
+GZ_ENUM_CONST_BEGIN(TrainingThresholdFormula)
+    TRAINING_THRESHOLD_NEGATIVE_LEVEL_INDEX = 0,
+    TRAINING_THRESHOLD_LEVEL_CUTOFF = 99,
+    TRAINING_THRESHOLD_HIGH_LEVEL_INDEX = 99,
+    TRAINING_THRESHOLD_LEVEL_ORIGIN = 1,
+    TRAINING_THRESHOLD_QUADRATIC_MULTIPLIER = 3,
+    TRAINING_THRESHOLD_BASE_POINTS = 7
+GZ_ENUM_CONST_END(TrainingThresholdFormula)
+
+GZ_ENUM_CONST_BEGIN(TrainingPointCapLevel)
+    TRAINING_POINT_CAP_LEVEL = 99
+GZ_ENUM_CONST_END(TrainingPointCapLevel)
+
 DATA(0x000919fc)
 i16 g_effectCondition;
 
@@ -1509,19 +1522,17 @@ void DropTopStatPicks(CharacterCore* character, i16* picks) {
     }
 }
 
-// The training points a level needs: 3 (level - 1)^2 + 7, levels clamped to
-// 0..99 (level 0 counting as 1).
 RVA(0x0001c650, 0x33)
 u32 TrainingThreshold(i16 level) {
     i32 n;
     if (level < 0) {
-        n = 0;
-    } else if (level > 99) {
-        n = 99;
+        n = TRAINING_THRESHOLD_NEGATIVE_LEVEL_INDEX;
+    } else if (level > TRAINING_THRESHOLD_LEVEL_CUTOFF) {
+        n = TRAINING_THRESHOLD_HIGH_LEVEL_INDEX;
     } else {
-        n = level - 1;
+        n = level - TRAINING_THRESHOLD_LEVEL_ORIGIN;
     }
-    return n * n * 3 + 7;
+    return n * n * TRAINING_THRESHOLD_QUADRATIC_MULTIPLIER + TRAINING_THRESHOLD_BASE_POINTS;
 }
 
 // Adds `amount` to training counter `kind`, capped at level 99's threshold;
@@ -1535,7 +1546,7 @@ u32 AddTrainingPointsRaw(
     u32* points = &GetTrainingPoints(character, kind);
     u32 limit;
     amount += *points;
-    limit = TrainingThreshold(99);
+    limit = TrainingThreshold(TRAINING_POINT_CAP_LEVEL);
     amount = min(limit, amount);
     *points = amount;
     return amount;
