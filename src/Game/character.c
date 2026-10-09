@@ -2700,7 +2700,7 @@ void UnequipPart(i16 slot, GZ_ENUM_PARAM(EquipPart, i16) part) {
     item = GetRosterEquipSlot(slot, part);
     SetEquipSlot(slot, part, empty, 1);
     if (item.item != ITEM_ID_EMPTY && item.item != ITEM_ID_NONE) {
-        NormalizeReturnedItemSlot(&item);
+        EnsurePositiveReturnedItemQuantity(&item);
         StoreBagItem(item.item, item.quantity, item.attachment);
     }
 }
@@ -2790,7 +2790,7 @@ ItemSlot EquipItem(i16 slot, ItemSlot item, i16 count, i16 index) {
             }
         }
         if (old.item != ITEM_ID_EMPTY) {
-            NormalizeReturnedItemSlot(&old);
+            EnsurePositiveReturnedItemQuantity(&old);
             StoreBagItem(old.item, old.quantity, old.attachment);
         }
         CompactBag();

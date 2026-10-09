@@ -63,7 +63,7 @@ static __inline void SetResistanceResult(
 static __inline void
 SetFlaggedActionResult(CharacterCore* actor, GZ_ENUM_PARAM(BattleActionResult, i16) result) {
     g_actionResult = result;
-    SetCharacterResult(actor, result, 1);
+    SetCharacterResult(actor, result, true);
 }
 
 static __inline i32 GetConditionDamageThreshold(CharacterCore* target) {

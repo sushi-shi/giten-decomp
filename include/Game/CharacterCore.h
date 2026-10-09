@@ -52,7 +52,7 @@ static __inline void ClearItemSlot(ItemSlot* slot) {
     slot->quantity = 0;
 }
 
-static __inline void NormalizeReturnedItemSlot(ItemSlot* slot) {
+static __inline void EnsurePositiveReturnedItemQuantity(ItemSlot* slot) {
     if (slot->quantity < 1) {
         slot->quantity = 1;
     }

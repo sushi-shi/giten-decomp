@@ -246,7 +246,7 @@ character	_DrawPartyStatusSlot	100.0000	100.0000	6	ast4:d903ffd430c6	0x3e1f0	100
 character	_EaseCondition	100.0000	100.0000	4	ast4:048ecb83ca73	0x3f220	100.0000	
 character	_EaseSleep	100.0000	100.0000	3	ast4:f565aa560749	0x3f290	100.0000	
 character	_EmptyPoolMask	100.0000	100.0000	3	ast4:20e911158bb9	0x3d050	100.0000	
-character	_EquipItem	99.8936	99.8936	8	ast4:29c7b21d064f	0x40710	100.0000	
+character	_EquipItem	99.8936	99.8936	9	ast4:ceed6db11a82	0x40710	100.0000	
 character	_EquipPartOfItem	100.0000	100.0000	7	ast4:4716434aa37d	0x40290	100.0000	
 character	_EscalateCondition	100.0000	100.0000	4	ast4:49af7e51192d	0x3f1c0	100.0000	
 character	_ExchangePartySlot	100.0000	100.0000	1	ast4:83a84bfeb7cc	0x3f910	100.0000	
@@ -354,7 +354,7 @@ character	_TickPartyActionWaits	100.0000	100.0000	4	ast4:b096c4b0d6f2	0x3f570	10
 character	_TickPartyConditions	100.0000	100.0000	3	ast4:3512e968263a	0x3f9b0	100.0000	
 character	_TickPartySteps	100.0000	100.0000	9	ast4:bbdd3df7d4cb	0x3fd70	100.0000	
 character	_TickPartyTimers	100.0000	100.0000	12	ast4:2706f09796cd	0x412a0	100.0000	
-character	_UnequipPart	100.0000	100.0000	6	ast4:f94db6b020ab	0x404f0	100.0000	
+character	_UnequipPart	100.0000	100.0000	7	ast4:073aae06cfe5	0x404f0	100.0000	
 character	_UpdateStatTotals	100.0000	100.0000	2	ast4:cba2b2634ff0	0x3dee0	100.0000	
 character	_WriteCharacter	100.0000	100.0000	6	ast4:2b71f2ee43fa	0x415b0	100.0000	
 character	_WriteCharacters	100.0000	100.0000	1	ast4:a2ab5e47ce82	0x41610	100.0000	
@@ -2312,7 +2312,7 @@ statuspanel	_ResetStatusMenu	100.0000	100.0000	2	ast4:988b51361b40	0x419e0	100.0
 statuspanel	_ResumeStatusPage	100.0000	100.0000	2	ast4:9576287eccc4	0x423e0	100.0000	
 statuspanel	_RunAlignmentPage	100.0000	100.0000	4	ast4:4492ecc116b2	0x42b00	100.0000	
 statuspanel	_RunAttachScreen	100.0000	100.0000	7	ast4:62d4e5fa37ab	0x43d10	100.0000	
-statuspanel	_RunEquipScreen	98.4465	98.4465	23	ast4:25edda696698	0x42e60	98.4465	
+statuspanel	_RunEquipScreen	98.4465	98.4465	24	ast4:4209047458f0	0x42e60	98.4465	
 statuspanel	_RunItemPage	100.0000	100.0000	5	ast4:82742e32b982	0x44650	100.0000	
 statuspanel	_RunSkillPage	100.0000	100.0000	3	ast4:7719aad087e3	0x44c30	100.0000	
 statuspanel	_RunStatPage	100.0000	100.0000	4	ast4:c690252ec675	0x426a0	100.0000	

@@ -1688,7 +1688,7 @@ static __inline void PrepareBattleStatSkill(CharacterCore* user) {
     g_statusCondition = INFLICT_NONE;
     g_hpChange = 0;
     g_actionResult = 0;
-    SetCharacterResult(user, 0, 0);
+    SetCharacterResult(user, 0, false);
 }
 
 RVA(0x0002d060, 0x2e0)

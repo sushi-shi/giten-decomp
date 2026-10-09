@@ -2154,7 +2154,7 @@ b16 ResolveGunAttack(CharacterCore* attacker, CharacterCore* target, i16 mode) {
                 AddTrainingPoints(attacker, BATTLE_GROUP_GUN, 1);
             }
         } else {
-            SetCharacterResult(attacker, result, 1);
+            SetCharacterResult(attacker, result, true);
         }
         amount = ComputeGunDamage(attacker, target, attacker->result);
         SetCharacterChanges(attacker, amount, 0);
@@ -3105,7 +3105,7 @@ b16 ResolveWeaponAttack(CharacterCore* attacker, CharacterCore* target, i16 mode
                 AddTrainingPoints(attacker, BATTLE_GROUP_WEAPON, 1);
             }
         } else {
-            SetCharacterResult(attacker, result, 1);
+            SetCharacterResult(attacker, result, true);
         }
         amount = ComputeWeaponDamage(attacker, target, attacker->result);
         SetCharacterChanges(attacker, amount, 0);

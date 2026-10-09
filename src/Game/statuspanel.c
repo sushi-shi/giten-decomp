@@ -1191,7 +1191,7 @@ i16 RunEquipScreen(i16 key) {
             }
             if (s_equipPage.pick != EQUIP_PART_AMMO) {
                 slot = GetRosterEquipSlot(g_statusMember, s_equipPage.pick);
-                NormalizeReturnedItemSlot(&slot);
+                EnsurePositiveReturnedItemQuantity(&slot);
                 StoreBagItem(slot.item, slot.quantity, slot.attachment);
                 ClearItemSlot(&slot);
                 SetEquipSlot(g_statusMember, s_equipPage.pick, slot, 0);
