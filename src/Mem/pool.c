@@ -14,8 +14,12 @@
 // Eight-row screen cells with four, three, two or one colour planes.
 // @bug: ResetPool admits index 4, beyond the four pool entries.
 DATA(0x00064288)
-static const i16 s_poolElementSizes[ELEMENT_POOL_COUNT] =
-    {8 * sizeof(CellRow), 8 * sizeof(CellRow3), 8 * sizeof(CellRow2), 8 * sizeof(CellRow1)};
+static const i16 s_poolElementSizes[ELEMENT_POOL_COUNT] = {
+    VRAM_CELL_ROWS * sizeof(CellRow),
+    VRAM_CELL_ROWS * sizeof(CellRow3),
+    VRAM_CELL_ROWS * sizeof(CellRow2),
+    VRAM_CELL_ROWS * sizeof(CellRow1)
+};
 
 // @identity-TODO: the original names are unknown; the decoder has no Windows reader.
 DATA(0x00068304)

@@ -616,8 +616,6 @@ src/Gfx/vram.c	FindPaletteEntry	2	return	*	dead: the legacy colour lookup always
 src/Gfx/vram.c	GrbToRgb	*	*	*	PC-98 0xGRB palette words: swap the G and R nibbles
 src/Gfx/vram.c	FreeImageHandle	0	*	*	a freed image handle is none (0)
 src/Gfx/vram.c	CopySpriteBitmap	2	arithmetic	*	two bytes per 16-bit pixel
-src/Gfx/vramcell.c	*	*	*	*	PC-98 VRAM cells: 8 rows of up to 4 colour planes
-include/Gfx/VramCell.h	*	4	unresolved	*	PC-98 VRAM cells: 8 rows of up to 4 colour planes
 src/Gfx/vramaccess.c	*	*	*	*	screen-save buffers of 4 planes x 128 bytes and 640-pixel rows (8 lines per band); the 0x55aa checkerboard dither patterns and their inverse
 src/Gfx/blit.c	PrepareFullSceneSprite	*	call-argument	PrepareSceneSprite(*	the full 80x400 sprite cell with no origin or offset
 src/Gfx/videostate.c	GetPlane*	*	*	*	@identity-TODO: video planes 0..2 map to their data and headers; which screen layer each is is unrecovered
@@ -1364,4 +1362,4 @@ src/Game/statestack.c	RunPictureTransition	0x2d	call-argument	StartDebugScene(i1
 src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, i16, i16) argument 2	the fixed scene script starts at entry zero
 src/Game/statestack.c	RunPictureTransition	0	call-argument	StartDebugScene(i16, i16, i16) argument 3	@identity-TODO: fixed scene script call argument three is zero
 src/Game/statestack.c	RunPictureTransition	0	trivial-function-literal	0 store s_sceneHold	clears the scene hold before returning to field exploration
-src/Mem/pool.c	s_poolElementSizes	8	data-or-extent	*	Each cell element contains eight rows of the corresponding complete CellRow/CellRow3/CellRow2/CellRow1 type; this factor is a row count, not a byte bit count.
+src/Gfx/vramcell.c	BuildCellMask	0	trivial-function-literal	0 store mask[]	Clear the current output row mask before ORing its four source bytes; preserve this per-row store order and alias behavior.

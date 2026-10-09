@@ -771,8 +771,8 @@ void OpDrawImage(void) {
 
 RVA(0x0003a530, 0x80)
 void OpFillScreenCells(void) {
-    CellRow cell[8];
-    u8 mask[8];
+    CellRow cell[VRAM_CELL_ROWS];
+    u8 mask[VRAM_CELL_ROWS];
     i16 masked = ReadScriptValue();
     i16 color;
     i16 state;
@@ -780,7 +780,7 @@ void OpFillScreenCells(void) {
     ReadScriptValue();
     color = ReadScriptValue() & 15;
     state = SaveCellState();
-    for (y = 0; y < 400; y += 8) {
+    for (y = 0; y < 400; y += VRAM_CELL_ROWS) {
         for (x = 0; x < 80; x++) {
             FillCell(cell, color);
             if (masked) {
@@ -794,13 +794,13 @@ void OpFillScreenCells(void) {
 
 RVA(0x0003a5b0, 0x8d)
 void OpMaskScreenCells(void) {
-    CellRow cell[8];
-    u8 mask[8];
+    CellRow cell[VRAM_CELL_ROWS];
+    u8 mask[VRAM_CELL_ROWS];
     i16 state = SaveCellState();
     i16 masked = ReadScriptValue();
     i16 x, y;
     ReadScriptValue();
-    for (y = 0; y < 400; y += 8) {
+    for (y = 0; y < 400; y += VRAM_CELL_ROWS) {
         for (x = 0; x < 80; x++) {
             if (masked) {
                 ReadMaskColumn(mask, x, y);
@@ -808,7 +808,7 @@ void OpMaskScreenCells(void) {
             } else {
                 i16 row;
                 memset(mask, 0xff, sizeof(mask));
-                for (row = 0; row < 8; row++) {
+                for (row = 0; row < VRAM_CELL_ROWS; row++) {
                     cell[row].mask = mask[row];
                 }
             }

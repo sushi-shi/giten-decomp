@@ -4,6 +4,7 @@
 #include <rva.h>
 
 #include <Gfx/VramAccess.h>
+#include <Gfx/VramCell.h>
 #include <Mem/Alloc.h>
 #include <Mem/Handle.h>
 
@@ -37,7 +38,7 @@ ScreenSaveHeader* AllocScreenSaveBuffer(i16 columns, i16 scanlines) {
 // Zero-ref: no retail call, jump, or relocated pointer reaches this helper.
 RVA(0x00002930, 0x32)
 ScreenSaveHeader* AllocRegionScreenSave(ScreenSaveRegion* region) {
-    ScreenSaveHeader* save = AllocScreenSaveBuffer(region->columns, region->rows * 8);
+    ScreenSaveHeader* save = AllocScreenSaveBuffer(region->columns, region->rows * VRAM_CELL_ROWS);
     save->offset = region->row * 640;
     save->offset += region->column;
     return save;

@@ -11,6 +11,7 @@
 #include <Gfx/Bitmap.h>
 #include <Gfx/SpriteBitmap.h>
 #include <Gfx/Vram.h>
+#include <Gfx/VramCell.h>
 #include <Mem/Alloc.h>
 #include <Mem/Handle.h>
 #include <Platform/PlatformApi.h>
@@ -121,11 +122,11 @@ void GetMaskColumn(u8* out, i16 column, i16 line) {
     i16 i;
     i16 start;
     if (!IsMaskColumnInBounds(s_mask, column)) {
-        memset(out, 0, 8);
+        memset(out, 0, VRAM_CELL_ROWS);
         return;
     }
     start = GetMaskGridOffset(s_mask, column, line);
-    for (i = start; i < start + 8; i++) {
+    for (i = start; i < start + VRAM_CELL_ROWS; i++) {
         if (line >= s_mask->rect.top && line <= s_mask->rect.bottom) {
             *out++ = s_mask->bits[i];
         } else {
@@ -163,7 +164,7 @@ void WriteMaskColumn(const u8* src, i16 column, i16 line, i16 set) {
         return;
     }
     start = GetMaskGridOffset(s_mask, column, line);
-    for (k = 0; k < 8; line++, k++) {
+    for (k = 0; k < VRAM_CELL_ROWS; line++, k++) {
         if (line >= s_mask->rect.top && line <= s_mask->rect.bottom) {
             if (set) {
                 s_mask->bits[start + k] |= src[k];

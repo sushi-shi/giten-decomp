@@ -9,12 +9,12 @@
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x000022e0, 0x32)
-u8* BuildCellMask(const u8 (*planes)[4], u8* mask) {
+u8* BuildCellMask(const u8 (*planes)[VRAM_CELL_PLANES], u8* mask) {
     i16 i;
     i16 j;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
         mask[i] = 0;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < VRAM_CELL_PLANES; j++) {
             mask[i] |= planes[i][j];
         }
     }
@@ -24,7 +24,7 @@ u8* BuildCellMask(const u8 (*planes)[4], u8* mask) {
 RVA(0x00002320, 0x24)
 void AndCellMask(CellRow* cell, const u8* mask) {
     i16 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
         cell[i].mask &= mask[i];
     }
 }
@@ -33,7 +33,7 @@ void AndCellMask(CellRow* cell, const u8* mask) {
 // Legacy palette-index remapping of an 8x8 planar cell is disabled on Windows.
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00002350, 0x1)
-void RemapCellPlanes(u8 (*planes)[4], const u8* entries) {}
+void RemapCellPlanes(u8 (*planes)[VRAM_CELL_PLANES], const u8* entries) {}
 
 // @identity-TODO: the script cell commands call this with a 4-bit colour
 // before masking the cell; the Windows build keeps an empty body.
@@ -45,19 +45,19 @@ void FillCell(CellRow* cell, i16 color) {}
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00002370, 0x37)
-void PackCell(CellRow* cell, const u8 (*planes)[4], const u8* mask) {
+void PackCell(CellRow* cell, const u8 (*planes)[VRAM_CELL_PLANES], const u8* mask) {
     i16 i;
-    for (i = 0; i < 8; i++) {
-        PackCellRow(&cell[i], planes[i], mask[i], 4);
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
+        PackCellRow(&cell[i], planes[i], mask[i], VRAM_CELL_PLANES);
     }
 }
 
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x000023b0, 0x45)
-void PackCell3(CellRow3* cell, const u8 (*planes)[4], const u8* mask) {
+void PackCell3(CellRow3* cell, const u8 (*planes)[VRAM_CELL_PLANES], const u8* mask) {
     i16 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
         PackCellRow(&cell[i], planes[i], mask[i], 3);
     }
 }
@@ -65,9 +65,9 @@ void PackCell3(CellRow3* cell, const u8 (*planes)[4], const u8* mask) {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00002400, 0x46)
-void PackCell2(CellRow2* cell, const u8 (*planes)[4], const u8* mask) {
+void PackCell2(CellRow2* cell, const u8 (*planes)[VRAM_CELL_PLANES], const u8* mask) {
     i16 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
         PackCellRow(&cell[i], planes[i], mask[i], 2);
     }
 }
@@ -75,9 +75,9 @@ void PackCell2(CellRow2* cell, const u8 (*planes)[4], const u8* mask) {
 // @dead-code
 // Zero-ref: no rel32 caller, data slot or address-taking (giten sema xref --tree).
 RVA(0x00002450, 0x46)
-void PackCell1(CellRow1* cell, const u8 (*planes)[4], const u8* mask) {
+void PackCell1(CellRow1* cell, const u8 (*planes)[VRAM_CELL_PLANES], const u8* mask) {
     i16 i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < VRAM_CELL_ROWS; i++) {
         PackCellRow(&cell[i], planes[i], mask[i], 1);
     }
 }
