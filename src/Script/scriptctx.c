@@ -274,7 +274,7 @@ RVA(0x00038d90, 0x34)
 void StartScriptInCode(u32 code, i16 arg, i16 entry, ScriptContext* script) {
     i16 pc;
     SetCurrentScript(script);
-    pc = ScriptEntryPc(code, entry);
+    pc = GetScriptEntryOffset(code, entry);
     ScriptJumpWithArgs(code, pc, arg, entry);
 }
 

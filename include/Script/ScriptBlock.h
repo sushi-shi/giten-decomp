@@ -3,12 +3,12 @@
 
 #include <rva.h>
 
+#include <EnumDomain.h>
 #include <Ints.h>
 
 #include <stdio.h>
 
-// A loaded block of script code. `id` names it: the script data file it was
-// loaded from, 0xe0 + n for a field layer's scripts, 0xff for an object's.
+// The signed ID is mutable: loaders assign disk, cache or layer identities.
 // `code` is a memory handle that starts with a 256-entry table of
 // {offset, length} words, one per entry point.
 typedef struct ScriptBlock {
@@ -36,7 +36,7 @@ static __inline void ClearScriptEntry(ScriptEntry* entry) {
 }
 
 // Reads a script block from `file` (allocating the block when NULL).
-ScriptBlock* ReadScriptBlock(ScriptBlock* block, void* file);
+ScriptBlock* ReadScriptBlock(ScriptBlock* block, FILE* file);
 
 // Frees the block and its code; returns NULL.
 RVA_DECL(0x0003ad60)
@@ -51,6 +51,19 @@ typedef struct ScriptRange {
 } ScriptRange;
 
 #define SCRIPT_ENTRY_COUNT 256
+
+// clang-format off
+GZ_ENUM_CONST_BEGIN(ScriptCodeLayout)
+    SCRIPT_CODE_TABLE_BYTES = sizeof(ScriptRange) * SCRIPT_ENTRY_COUNT,
+    SCRIPT_CODE_INITIAL_BYTES = SCRIPT_CODE_TABLE_BYTES + SCRIPT_ENTRY_COUNT
+GZ_ENUM_CONST_END(ScriptCodeLayout);
+
+GZ_ENUM_CONST_BEGIN(ScriptEntryEncoding)
+    SCRIPT_ENTRY_CONDITIONAL_LENGTH = 0xffff,
+    SCRIPT_ENTRY_HEADER_BYTES = 3,
+    SCRIPT_ENTRY_CONDITIONAL_HEADER_BYTES = 7
+GZ_ENUM_CONST_END(ScriptEntryEncoding);
+// clang-format on
 
 typedef struct ScriptCode {
     ScriptRange ranges[SCRIPT_ENTRY_COUNT];
@@ -67,6 +80,7 @@ u8* ResizeScriptEntry(ScriptBlock* block, i16 entry, i16 length);
 void ShiftScriptEntries(ScriptCode* code, i16 entry, i16 delta, u16 size);
 
 ScriptBlock* LoadScriptBlock(ScriptBlock* block, i16 file);
+i16 GetScriptEntryOffset(u32 code, i16 entry);
 ScriptEntry MakeScriptEntry(ScriptBlock* block, i16 entry);
 
 #endif // GITEN_SCRIPT_SCRIPTBLOCK_H

@@ -976,10 +976,10 @@ ScriptBlock* NewScriptBlock(void) {
     ScriptBlock* block = AllocCleared(1, sizeof(ScriptBlock));
     ScriptCode* code;
     u16 i;
-    block->code = AllocArrayHandle(1, 0x500);
+    block->code = AllocArrayHandle(1, SCRIPT_CODE_INITIAL_BYTES);
     code = HandleWritePtr(block->code);
     for (i = 0; i < SCRIPT_ENTRY_COUNT; i++) {
-        GetScriptRange(code, i)->offset = i + 0x400;
+        GetScriptRange(code, i)->offset = i + SCRIPT_CODE_TABLE_BYTES;
         GetScriptRange(code, i)->length = 1;
         code->bytes[i] = 0;
     }
@@ -989,7 +989,7 @@ ScriptBlock* NewScriptBlock(void) {
 // Reads a script block from `file` (allocating the block when NULL): its
 // byte size (the decryption seed), an entry count and the entries.
 RVA(0x0003aa90, 0x7b)
-ScriptBlock* ReadScriptBlock(ScriptBlock* block, void* file) {
+ScriptBlock* ReadScriptBlock(ScriptBlock* block, FILE* file) {
     u16 size;
     u16 count;
     if (block == NULL) {
@@ -1013,21 +1013,21 @@ RVA(0x0003ab10, 0xab)
 u16 ReadScriptEntry(ScriptBlock* block, FILE* fp) {
     u8 entry = ReadCryptByte(fp);
     u16 length = ReadCryptWord(fp);
-    u16 header = 3;
+    u16 headerBytes = SCRIPT_ENTRY_HEADER_BYTES;
     u8 bank;
     u8 index;
-    if (length == 0xffff) {
+    if (length == SCRIPT_ENTRY_CONDITIONAL_LENGTH) {
         bank = ReadCryptByte(fp);
         index = ReadCryptByte(fp);
         length = ReadCryptWord(fp);
-        header = 7;
+        headerBytes = SCRIPT_ENTRY_CONDITIONAL_HEADER_BYTES;
         if (!IsEventFlagConditionFalse(bank, index)) {
             SkipBytes(fp, length);
-            return length + 7;
+            return length + SCRIPT_ENTRY_CONDITIONAL_HEADER_BYTES;
         }
     }
     ReadCryptBytes(fp, length, ResizeScriptEntry(block, entry, length));
-    return length + header;
+    return length + headerBytes;
 }
 
 // Resizes entry `entry`'s code to `length` bytes (at least 1), moving the
@@ -1042,7 +1042,7 @@ u8* ResizeScriptEntry(ScriptBlock* block, i16 entry, i16 length) {
         length = 1;
     }
     code = HandleWritePtr(block->code);
-    size = 0x400;
+    size = SCRIPT_CODE_TABLE_BYTES;
     for (i = 0; i < SCRIPT_ENTRY_COUNT; i++) {
         size += GetScriptRange(code, i)->length;
     }
@@ -1745,7 +1745,7 @@ i16 FindFavouredMember(void) {
 
 // The position of entry `entry` in the entry table that starts a code block.
 RVA(0x0003bcf0, 0x17)
-i16 ScriptEntryPc(u32 code, i16 entry) {
+i16 GetScriptEntryOffset(u32 code, i16 entry) {
     ScriptCode* data = HandleReadPtr(code);
     return GetScriptRange(data, entry)->offset;
 }
@@ -1754,7 +1754,7 @@ RVA(0x0003bd10, 0x26)
 ScriptEntry MakeScriptEntry(ScriptBlock* block, i16 entry) {
     ScriptEntry result;
     result.code = block->code;
-    result.pc = ScriptEntryPc(result.code, entry);
+    result.pc = GetScriptEntryOffset(result.code, entry);
     return result;
 }
 

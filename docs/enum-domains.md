@@ -1383,3 +1383,33 @@ fallback without changing the stored result. These are numerical scales and
 draw bounds, not percentages already normalized by the RNG or finite result
 parameter types. Preserve floating precision, signed native transports, draw
 order, modulo behavior, globals and the two distinct retail function copies.
+
+## Script block layout and record encoding
+
+`ScriptCodeLayout` names byte quantities: 256 four-byte `ScriptRange` records
+occupy 1,024 bytes. A fresh code handle adds one zero byte for each entry,
+for 1,280 bytes total. The single-byte tail declaration describes variable
+payload storage. These quantities do not identify unrelated scratch buffers
+with the same size. `GetScriptEntryOffset` returns the table's word offset,
+transported as a signed word; it does not advance the script position.
+
+`ScriptEntryEncoding` describes the encrypted record reader. The ordinary
+header contains an entry byte and length word. Length 65535 introduces two
+flag bytes and a replacement length word, making a seven-byte header. It is
+a conditional-record marker, not an absent entry or EOF. When the condition
+predicate chooses a skip, `SkipBytes` reads raw bytes without advancing the
+crypt key. The block reader's encrypted count drives iteration; its size
+subtractions do not enforce payload bounds or detect read failures.
+
+The resizer replaces exactly zero signed length with one. It preserves
+negative transport and word narrowing at the move boundary. Shrinking moves
+the tail before resizing the handle; growing resizes first. The tail mover
+updates the current length and later offsets only when trailing bytes exist.
+A zero tail leaves that metadata unchanged. The cleanup retains these native
+boundaries rather than adding validation or changing record semantics.
+
+Block IDs remain mutable signed words. Disk loading assigns a file ID, cache
+loading may replace it with a lookup ID, and layer/object loaders assign their
+own identities. `SCRIPT_BLOCK_OBJECT` selects the object-script path;
+`SCRIPT_ENTRY_COUNT` describes the table extent. Neither establishes a closed
+domain for all block IDs or entry parameters.

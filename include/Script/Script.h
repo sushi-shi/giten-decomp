@@ -73,7 +73,6 @@ void PopCallFrame(ScriptContext* script, i16 discard);
 void UnwindCallFrames(ScriptContext* script);
 void SwapTopCallFrames(ScriptContext* script);
 b16 ScriptJumpWithArgs(u32 codeBase, i16 pc, i16 argA, i16 argB);
-i16 ScriptEntryPc(u32 code, i16 entry);
 
 void StartScript(i16 file, i16 entry, ScriptContext* script);
 void StartScriptInCode(u32 code, i16 arg, i16 entry, ScriptContext* script);
