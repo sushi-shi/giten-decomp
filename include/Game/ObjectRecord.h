@@ -4,8 +4,10 @@
 #include <rva.h>
 
 #include <EnumDomain.h>
+#include <Game/EquipSlotIndex.h>
 #include <Game/FieldObject.h>
 #include <Game/GameState.h>
+#include <Game/ItemId.h>
 #include <Game/ObjectRecordId.h>
 #include <Ints.h>
 
@@ -37,14 +39,14 @@ typedef struct ObjectRecord {
     i16 mp;
     i16 skills[OBJECT_SKILL_COUNT];
     i16 equipGroup;
-    i16 items[8];
+    GZ_ENUM_STORAGE(ItemId, i16) equipmentItems[EQUIP_SLOT_COUNT];
     i16 pickItem;
     GZ_ENUM_STORAGE(ObjectRecordId, i16) id;
     char name[17];
     u8 level;
     u8 alignB[2];
     u8 alignA[2];
-    u8 stats[11];
+    u8 stats[STAT_COUNT];
     u8 levelBonus;
     i8 moonRow;
     u8 resistance[10];
@@ -69,7 +71,7 @@ typedef struct ObjectPicture {
 void LoadObjectRecord(i16 kind, FieldObject* object);
 void LoadLayerRecord(i16 kind, ObjectRecord* out);
 void InitObjectFromRecord(FieldObject* object, const ObjectRecord* record);
-void CopyLeaderIntoObject(FieldObject* object);
+void CopyFirstCharacterIntoObject(FieldObject* object);
 void ReadObjectRecord(i16 kind);
 i16 GetObjectRecordScriptSet(i16 kind);
 char* GetObjectRecordName(i16 kind);

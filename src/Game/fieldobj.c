@@ -2130,9 +2130,6 @@ static __inline void RecalcObjectStats(FieldObject* object) {
     ResetBattleStatsToBase(&object->actor.core);
 }
 
-// Builds object `object` from its record: identity, pools, stats, item slots
-// (an empty gun clears its ammunition, else the ammunition count is the gun's
-// magazine size) and skills; Doppelganger then mirrors the first party member.
 RVA(0x00010470, 0x4b1)
 void InitObjectFromRecord(FieldObject* object, const ObjectRecord* record) {
     i16 i;
@@ -2166,14 +2163,38 @@ void InitObjectFromRecord(FieldObject* object, const ObjectRecord* record) {
     for (i = 0; i < sizeof(object->actor.core.battleTally); i++) {
         SetCharacterBattleTally(&object->actor.core, i, 0);
     }
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_HEAD], record->items[0]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_BODY], record->items[1]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_ARMS], record->items[2]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_LEGS], record->items[3]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_ACCESSORY], record->items[4]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_WEAPON], record->items[5]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_GUN], record->items[6]);
-    SetItemSlotItem(&GetFieldObjectEquipment(object)[EQUIP_SLOT_AMMO], record->items[7]);
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_HEAD],
+        record->equipmentItems[EQUIP_SLOT_HEAD]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_BODY],
+        record->equipmentItems[EQUIP_SLOT_BODY]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_ARMS],
+        record->equipmentItems[EQUIP_SLOT_ARMS]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_LEGS],
+        record->equipmentItems[EQUIP_SLOT_LEGS]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_ACCESSORY],
+        record->equipmentItems[EQUIP_SLOT_ACCESSORY]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_WEAPON],
+        record->equipmentItems[EQUIP_SLOT_WEAPON]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_GUN],
+        record->equipmentItems[EQUIP_SLOT_GUN]
+    );
+    SetItemSlotItem(
+        &GetFieldObjectEquipment(object)[EQUIP_SLOT_AMMO],
+        record->equipmentItems[EQUIP_SLOT_AMMO]
+    );
     if (GetFieldObjectEquipment(object)[EQUIP_SLOT_GUN].item < 1) {
         EmptyItemSlot(&GetFieldObjectEquipment(object)[EQUIP_SLOT_GUN]);
         GetFieldObjectEquipment(object)[EQUIP_SLOT_GUN].attachment = GEM_ITEM_INDEX_NONE;
@@ -2228,24 +2249,22 @@ void InitObjectFromRecord(FieldObject* object, const ObjectRecord* record) {
     InitCurMax(GetFieldObjectHpPool(object), record->hp);
     InitCurMax(GetFieldObjectMpPool(object), record->mp);
     if (object->actor.core.id == OBJECT_RECORD_DOPPELGANGER) {
-        CopyLeaderIntoObject(object);
+        CopyFirstCharacterIntoObject(object);
     }
 }
 
-// Doppelganger takes over the first party member's
-// level, title, the bytes +0x69 (twice), stats, fieldMarkValue and full pools.
 RVA(0x00010930, 0xcb)
-void CopyLeaderIntoObject(FieldObject* object) {
-    CharacterCore* leader = GetCharacterCore(GetCharacters());
-    object->actor.core.level = leader->level;
-    object->actor.core.title = leader->title;
+void CopyFirstCharacterIntoObject(FieldObject* object) {
+    CharacterCore* firstCharacter = GetCharacterCore(GetCharacters());
+    object->actor.core.level = firstCharacter->level;
+    object->actor.core.title = firstCharacter->title;
     object->actor.core.gender = object->actor.core.unknownIdentityByte =
-        leader->unknownIdentityByte;
-    object->actor.core.stats = leader->stats;
-    GetFieldObjectActionWait(object)->remaining = GetCharacterActionWait(leader)->remaining;
+        firstCharacter->unknownIdentityByte;
+    object->actor.core.stats = firstCharacter->stats;
+    GetFieldObjectActionWait(object)->remaining = GetCharacterActionWait(firstCharacter)->remaining;
     RecalcObjectStats(object);
-    InitCurMax(GetFieldObjectHpPool(object), GetCharacterHpPool(leader)->max);
-    InitCurMax(GetFieldObjectMpPool(object), GetCharacterMpPool(leader)->max);
+    InitCurMax(GetFieldObjectHpPool(object), GetCharacterHpPool(firstCharacter)->max);
+    InitCurMax(GetFieldObjectMpPool(object), GetCharacterMpPool(firstCharacter)->max);
 }
 
 // Loads the object record `kind` into `object`.

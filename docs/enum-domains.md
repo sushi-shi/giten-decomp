@@ -302,3 +302,22 @@ prevents an HP change. They call `ApplyEmptyPools` after each processed member;
 damage alone supports Newton exclusion. Preserve the actor reward caller's
 native ID-word argument to `HealParty`: the function interprets that word
 through this amount/percent protocol, without a replacement reward value.
+
+## Object record equipment and mirroring
+
+[ObjectRecord.h](../include/Game/ObjectRecord.h) stores eight native signed
+item-ID words in the same `EquipSlotIndex` order as the destination equipment.
+`equipmentItems` uses `ItemId` with the native `i16` storage annotation and
+`EQUIP_SLOT_COUNT` extent; the serialized stat byte array uses `STAT_COUNT`.
+Keep the distinction between source item IDs and destination packed
+`ItemSlot` records. Initialization preserves the original eleven-bit item
+narrowing, independent attachment reset, gun/ammunition branches and quantity
+normalization. The serialized record layout stays unchanged.
+
+`CopyFirstCharacterIntoObject` uses the base pointer from `GetCharacters`,
+not a party or roster lookup. It copies selected metadata and the stat block,
+then recomputes stats using the object's equipment and fills its pools from
+that first stored character's maxima. It does not clone the character's ID,
+name, equipment, skills or current pool values. First storage position does
+not imply current party-leader identity. The raw record-state byte and
+uninterpreted serialized spans retain their explicit identity deferrals.
