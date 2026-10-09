@@ -226,7 +226,8 @@ b32 CMidiStream::ReadBuffers(void* data, DWORD size, GZ_ENUM_PARAM(MidiPart, int
             MIDIHDR source;
             // The pun: the events stay in the block buffer.
             source.lpData = reinterpret_cast<LPSTR>(next);
-            source.dwBufferLength = source.dwBytesRecorded = block->byteCount;
+            source.dwBytesRecorded = block->byteCount;
+            source.dwBufferLength = block->byteCount;
             if (!ConvertBuffer(&buffer->header, &source)) {
                 GlobalFreePtr(blocks);
                 return false;

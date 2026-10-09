@@ -190,8 +190,8 @@ blit	_SkipViewportSceneSprite	100.0000	100.0000	1	ast4:a600eb0f3418	0x16e0	100.0
 blit	_TestSceneSpritePixel	100.0000	100.0000	4	ast4:699e52c9e01f	0x17c0	100.0000	
 character	_AddCondition	99.9419	99.9419	7	ast4:53c7512ed001	0x3e6d0	99.9419	
 character	_AddHundredths	100.0000	100.0000	2	ast4:af917aa30abc	0x41130	100.0000	
-character	_AddMacca	100.0000	100.0000	2	ast4:281e0fa299d7	0x408f0	100.0000	
-character	_AddMagnetite	100.0000	100.0000	2	ast4:f12a3d63cde0	0x40920	100.0000	
+character	_AddMacca	100.0000	100.0000	3	ast4:e41ac65b70a2	0x408f0	100.0000	
+character	_AddMagnetite	100.0000	100.0000	3	ast4:4c9a2acc637a	0x40920	100.0000	
 character	_AddToParty	100.0000	100.0000	1	ast4:8ef7976392e8	0x3f8b0	100.0000	
 character	_AddToRoster	100.0000	100.0000	4	ast4:a2198b239841	0x3f7c0	100.0000	
 character	_AgeCondition	100.0000	100.0000	5	ast4:79d0b9f59ae6	0x3efa0	100.0000	
@@ -563,7 +563,7 @@ fieldmain	_RaiseObjectEvent	100.0000	100.0000	3	ast4:37d2bce22123	0x13b60	100.00
 fieldmain	_RedrawFieldAt	100.0000	100.0000	1	ast4:4d2ddeeada72	0x140a0	100.0000	
 fieldmain	_ReleaseFieldImage	100.0000	100.0000	2	ast4:5fdd46b77f36	0x144a0	100.0000	
 fieldmain	_RequestReturnToCurrentCell	100.0000	100.0000	3	ast4:9f7000b47f25	0x13a80	100.0000	
-fieldmain	_RequestTalk	100.0000	100.0000	1	ast4:cf4f8ae0fd86	0x12870	100.0000	
+fieldmain	_RequestTalk	100.0000	100.0000	2	ast4:d8a1fe69d0e5	0x12870	100.0000	
 fieldmain	_ResetAutoMoves	100.0000	100.0000	1	ast4:a67c55dfa94d	0x12710	100.0000	
 fieldmain	_ResetFieldMemory	100.0000	100.0000	1	ast4:158dc70796b1	0x13ac0	100.0000	
 fieldmain	_ResetLevelEvents	100.0000	100.0000	1	ast4:d57599297dbb	0x13b00	100.0000	
@@ -1378,7 +1378,7 @@ midistream	?Play@CMidiStream@@QAEHPBD0HKPAK@Z	100.0000	100.0000	3	ast4:1e6bf28f4
 midistream	?Prepare@CMidiStream@@IAEHXZ	100.0000	100.0000	2	ast4:c5d1fdecab34	0x56340	100.0000	
 midistream	?QueueBuffers@CMidiStream@@IAEHXZ	100.0000	100.0000	5	ast4:cfa7088e7c74	0x562b0	100.0000	
 midistream	?Read@CMMIO@@QAEJPAXJ@Z	100.0000	100.0000	1	cpp:3324492bb851	0x56990	100.0000	
-midistream	?ReadBuffers@CMidiStream@@IAEHPAXKH@Z	100.0000	100.0000	4	ast4:6d70c885d914	0x55e50	100.0000	
+midistream	?ReadBuffers@CMidiStream@@IAEHPAXKH@Z	100.0000	100.0000	5	ast4:06d9488b7a17	0x55e50	100.0000	
 midistream	?ReadFormat@CMidiStream@@IAEHPAXKH@Z	100.0000	100.0000	2	ast4:266be39d29f0	0x55c90	100.0000	
 midistream	?Replay@CMidiStream@@QAEHHKPAK@Z	100.0000	100.0000	2	ast4:377f0e8114e1	0x565b0	100.0000	
 midistream	?Restore@CMidiStream@@QAEHXZ	100.0000	100.0000	4	ast4:76106efd3343	0x56640	100.0000	

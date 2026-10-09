@@ -2860,7 +2860,8 @@ i32 AddMacca(CharacterCore* character, i32 amount) {
     if (!character) {
         return 0;
     }
-    return character->macca = AddClampInt(character->macca, amount, 0, 9999999);
+    character->macca = AddClampInt(character->macca, amount, 0, 9999999);
+    return character->macca;
 }
 
 // The same for magnetite.
@@ -2869,7 +2870,8 @@ i32 AddMagnetite(CharacterCore* character, i32 amount) {
     if (!character) {
         return 0;
     }
-    return character->magnetite = AddClampInt(character->magnetite, amount, 0, 9999999);
+    character->magnetite = AddClampInt(character->magnetite, amount, 0, 9999999);
+    return character->magnetite;
 }
 
 // -1 when script object `who` has less macca than `amount`, 0 when exactly

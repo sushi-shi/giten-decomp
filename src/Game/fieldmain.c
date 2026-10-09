@@ -465,7 +465,8 @@ i16 GetFieldActivity(void) {
 
 RVA(0x00012870, 0xc)
 i16 RequestTalk(void) {
-    return g_pendingTalk = true;
+    g_pendingTalk = true;
+    return g_pendingTalk;
 }
 
 RVA(0x00012880, 0x53)

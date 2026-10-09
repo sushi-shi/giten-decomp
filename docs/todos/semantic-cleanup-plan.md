@@ -426,6 +426,50 @@ layout and mangling with the retail build.
 
 ## Phase 5 Resolve constants by role
 
+### Recover statement shape around assignments
+
+Include assignments whose result feeds another expression in the source review:
+call arguments, conditions, returns, initializers, comma operands and assignment
+chains. KF1's local `scripts/kf/expression_assignments.py` is a useful AST
+reference for distinguishing these from ordinary assignment statements and
+`for` initializer/increment clauses. Comparative HoMM findings are leads;
+Giten's native code decides the reconstruction.
+
+Inventory both retail and fixed views, project headers and macro expansions.
+Retain expansion and spelling locations, function/owner identity and every
+compilation context. Distinguish SDK implementation assignments from project
+arguments passed through SDK macros. Reject incomplete parsing, including
+macro-generated loops whose clause boundaries cannot be established. Report
+uncompiled branches separately; a successful subset is not a whole-project
+census. Do not weaken diagnostics to manufacture a zero count.
+
+For each family, inspect complete functions, declarations, actual member types,
+callers, producers and consumers, then the native instructions and ordered
+referents. Establish sequencing, short-circuit paths, terminating reads, alias
+possibilities, conversions at each store, and the value ultimately returned or
+passed. A chained narrow store can return a converted value; splitting it must
+preserve that conversion. Moving an argument assignment ahead of a call must
+respect the observed evaluation order and other arguments' side effects.
+
+Try ordinary statements first, preserving actual source operations and owners.
+Use shared values or recovered helpers only when their roles are independently
+supported. Do not add fake locals, unused declarations, volatile carriers,
+layout views or compiler perturbations. Test one hypothesis at a time with the
+real MSVC 5.0 TU. Inspect instructions, constants and relocations as well as the
+score; compare complete affected objects when practical.
+
+Existing MAX 100 functions remain eligible for this user-requested semantic
+cleanup, but their exact matches must survive. If the first statement form
+changes code, investigate the types, ownership, helper boundaries, lifetimes
+and control flow before retaining an exception. Keep the original exact source
+when no supported clean form has yet passed; keep the remaining assignment
+visible as unfinished work. Do not bank a lower match to close the inventory.
+
+Propagate accepted shapes to generated `source` through the same committed
+main revision. Require the matching/modeling gates and both standalone export
+modes, including complete object and image parity. Reconcile affected semantic
+review anchors only after fresh coverage confirms their contracts still hold.
+
 Review each destination or operation as a family. The order is:
 
 1. Use an existing canonical name when its domain and representation match.
