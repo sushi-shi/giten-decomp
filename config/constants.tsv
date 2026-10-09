@@ -1,3 +1,11 @@
+src/Game/skilluse.c	ReadOrExpireBattleTally	0	trivial-function-literal	0 return	Null combatant returns zero without random work or tracking mutation. This is a numeric empty read result, distinct from mode zero and tally index zero.
+src/Game/skilluse.c	ReadOrExpireBattleTally	0	trivial-function-literal	0 bound tallyIndex	In expiry modes a signed negative selected index returns before random work. Preserve the zero lower bound independently of the unchecked remember/read branch; no upper bound is added.
+src/Game/skilluse.c	ReadOrExpireBattleTally	-1	trivial-function-literal	-1 return	Every negative selected expiry index returns the native signed-word error minus one. The returned sentinel is not an array index or mode selector; do not return the supplied negative index or normalize to Boolean.
+src/Game/skilluse.c	ReadOrExpireBattleTally	0	trivial-function-literal	0 store value	Expiry clears the selected tally byte to empty numerical zero and records its index whenever the byte is strictly below the averaged random threshold, including an already-zero byte. Do not decrement or omit the tracking write.
+src/Game/skilluse.c	ClearBattleTallyPrefix	0	trivial-function-literal	0 for-init	Start clearing the fourteen-byte native prefix at array index zero; preserve the distinct named stopping boundary and untouched final tally byte.
+src/Game/skilluse.c	ClearBattleTallyPrefix	0	trivial-function-literal	0 store	Clear each visited prefix tally byte to numerical zero; do not clear the fifteenth byte, shield or tracking globals.
+include/Game/SkillUse.h	ClearAllBattleTallies	0	trivial-function-literal	0 for-init	Begin at index zero and visit every byte of the fifteen-entry array using sizeof; this helper is distinct from the fourteen-byte prefix reset.
+include/Game/SkillUse.h	ClearAllBattleTallies	0	trivial-function-literal	0 store	Clear each visited tally byte to empty numerical zero, including the final slot. Preserve shield and remembered/expired tracking state.
 src/Game/skilluse.c	UseBattleTallySkill	0	trivial-function-literal	0 store g_hpChange	Clear the reported HP-change word to numerical zero twice, preserving the native repeated bookkeeping stores and their ordering around flagged success.
 src/Game/skilluse.c	UseBattleTallySkill	0	trivial-function-literal	0 store lastChange	Clear only the user last-change dword to numerical zero twice. Do not clear target lastChange, MP change or selfChange; preserve the native repeated stores.
 src/Game/skilluse.c	UseBattleTallySkill	0	trivial-function-literal	0 store	Clear the opposite elemental protection tally byte: selecting fire block clears ice block, selecting ice block clears fire block. Preserve the unchecked indexed macro store; zero is an empty tally value, not a tally index or action result.
@@ -849,7 +857,6 @@ include/Game/CombatantId.h	*	-1	*	*	party combatant ids count down from -1 (posi
 include/Game/BattleEffect.h	GetConditionDamageThreshold	2	*	*	half the target's level
 include/Game/AutomapData.h	GetAutomapLevelTableSize	4	*	*	four bytes per automap level entry after a 4-byte header
 src/Platform/devicesettings.cpp	LoadDeviceSettings	0	call-argument	RegOpenKeyExA(*	RegOpenKeyEx's reserved options (0)
-include/Game/SkillUse.h	ClearAllBattleTallies	0	*	*	battle tallies start at 0
 include/Game/FieldView.h	ApplyFacingOffset	3	*	*	the four directions (a 2-bit value)
 include/Game/Attack.h	GetExceptionalAttackLuckScore	0.5	*	*	Half the signed total intuition stat in native double precision, before adding the full signed total fortune stat. The helper returns a score without rounding; its callers apply separate random scaling and RoundToInt.
 include/Game/ActionWait.h	QueueActionWait	1	*	*remaining	a queued wait runs at least one more tick
@@ -1024,7 +1031,6 @@ src/Game/skilluse.c	FlashHitObject	*	*	*	@identity-TODO: no change; redraw mode 
 src/Game/skilluse.c	ApplyCombatDamage	*	*	*	item ids below 1 are absent; the named weapon passives return HP or MP to the attacker on hit
 src/Game/skilluse.c	ResolveCombatAction	*	*	*	@identity-TODO: knockout sentinel 0x7fff, Noelem's special pair (-2, -2), resistance results -1..-6 (see SetActionResult's row), the reply alert bits 0x40/0x80 and alert level 2, the counter-attack kinds
 src/Game/skilluse.c	ResolveKnockout	*	*	*	a knocked-out combatant's HP 0; analyzed (1) and one drop added
-src/Game/skilluse.c	*BattleTall*	*	*	*	@identity-TODO: unidentified tally slots; the report modes and absent index are named
 src/Game/skilluse.c	ShowKnockoutMessage	*	*	*	@identity-TODO: battle-message script 221 (0xdd), entries 79 and 80; the knockout sentinel 0x7fff
 src/Game/skilluse.c	OpenMemberSkillMenu	0x1e	*	*	@identity-TODO: menu flags 0x1e
 src/Game/skilluse.c	MemberSkillMenuHandler	*	*	*	an empty skill word; the usable and blocked tests (1)

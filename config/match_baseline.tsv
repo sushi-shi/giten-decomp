@@ -81,7 +81,7 @@ scripttext	59	56
 scriptvars	110	109
 scriptvm	2	2
 shot	15	14
-skilluse	53	50
+skilluse	53	49
 statestack	127	125
 statuspanel	59	56
 textapi	5	5
@@ -331,7 +331,7 @@ character	_RefreshStatusPanel	100.0000	100.0000	2	ast4:91d357dc9379	0x3e390	100.
 character	_RemoveFromParty	100.0000	100.0000	1	ast4:1df580bc2628	0x3f950	100.0000	
 character	_RemoveFromRoster	100.0000	100.0000	4	ast4:1c0a636ba98c	0x3f850	100.0000	
 character	_RequestStatusRedraw	100.0000	100.0000	2	ast4:dec3fadde769	0x3e6a0	100.0000	
-character	_ResetRosterBattleState	100.0000	100.0000	6	ast4:2dd917e691c8	0x3fb30	100.0000	
+character	_ResetRosterBattleState	100.0000	100.0000	7	ast4:394db18e4b4a	0x3fb30	100.0000	
 character	_ResetRosterStatModifiers	100.0000	100.0000	7	ast4:4f793d4ddf50	0x3ce20	100.0000	
 character	_RosterSlotOfId	100.0000	100.0000	1	ast4:f1464c926f34	0x40020	100.0000	
 character	_RunStatusListPicker	100.0000	100.0000	1	ast4:db9a63108e05	0x409a0	100.0000	
@@ -1453,7 +1453,7 @@ partyaction	_ActorCommandMenuHandler	100.0000	100.0000	4	ast4:e5bdc2efc097	0x639
 partyaction	_AdjustActorAction	100.0000	100.0000	3	ast4:2212cb54fafa	0x6180	100.0000	
 partyaction	_ApplyResistanceOutcome	100.0000	100.0000	5	ast4:1840a2dc2ec7	0x6f20	100.0000	
 partyaction	_ApplySkillResistanceOutcome	100.0000	100.0000	2	ast4:3d09b2eb6856	0xaf70	100.0000	
-partyaction	_CheckBattleProtection	100.0000	100.0000	3	ast4:9b3604e03c71	0x6a80	100.0000	
+partyaction	_CheckBattleProtection	100.0000	100.0000	4	ast4:076cd1462d39	0x6a80	100.0000	
 partyaction	_CheckPickTarget	100.0000	100.0000	5	ast4:3d535502d16a	0x9420	100.0000	
 partyaction	_CloseFieldWindows	100.0000	100.0000	3	ast4:ba29f6114a50	0x93e0	100.0000	
 partyaction	_ComputeGunBurstPower	100.0000	100.0000	3	ast4:ecf94d1343d5	0x92e0	100.0000	
@@ -2093,7 +2093,7 @@ skilluse	_CancelFieldTargetMenu	100.0000	100.0000	1	ast4:64dcba22f178	0x2d7a0	10
 skilluse	_CannotPaySkill	100.0000	100.0000	6	ast4:caf081501086	0x2c2c0	100.0000	
 skilluse	_ChangeBattleStat	100.0000	100.0000	2	ast4:2b74b72e6a03	0x2d340	100.0000	
 skilluse	_CheckSkillUseModes	100.0000	100.0000	5	ast4:cd19d19c39be	0x2c440	100.0000	
-skilluse	_ClearBattleTally	100.0000	100.0000	5	ast4:b0182c6078e3	0x2b680	100.0000	
+skilluse	_ClearBattleTallyPrefix	100.0000	100.0000	5	ast4:b0182c6078e3	0x2b680	100.0000	
 skilluse	_CollectTargets	100.0000	100.0000	1	ast4:a519c2fd66bb	0x2c740	100.0000	
 skilluse	_CollectTargetsAlongLine	100.0000	100.0000	3	ast4:86265ad7a556	0x2cb60	100.0000	
 skilluse	_CollectTargetsAtCell	100.0000	100.0000	4	ast4:dae0894500ca	0x2c800	100.0000	
@@ -2114,11 +2114,11 @@ skilluse	_PaySkillCost	100.0000	100.0000	5	ast4:15a8df421046	0x2c3c0	100.0000
 skilluse	_PlayActionEffect	100.0000	100.0000	8	ast4:04b3fe105e9a	0x2c050	100.0000	
 skilluse	_PrepareSkillAction	100.0000	100.0000	7	ast4:cadc61489495	0x2db90	100.0000	
 skilluse	_PushPromptState	100.0000	100.0000	2	ast4:eb3e27ffec92	0x2ab40	100.0000	
+skilluse	_ReadOrExpireBattleTally	100.0000	99.5556	4	ast4:9988dcd4b06f	0x2b5f0	100.0000	
 skilluse	_RemoveCombatTarget	100.0000	100.0000	2	ast4:c3b5b2e13407	0x2aae0	100.0000	
-skilluse	_ReportBattleTally	100.0000	99.5556	3	ast4:c93887177fff	0x2b5f0	100.0000	
 skilluse	_ResolveCombatAction	96.1504	96.1504	34	ast4:7617ab15c31b	0x2ac90	96.1504	
 skilluse	_ResolveKnockout	100.0000	100.0000	14	ast4:e603c6fa1f17	0x2b490	100.0000	
-skilluse	_RunBattleAction	99.9817	99.9817	29	ast4:1c86f2327396	0x2b6a0	100.0000	
+skilluse	_RunBattleAction	99.9817	99.9817	30	ast4:c7d5d1013ffc	0x2b6a0	100.0000	
 skilluse	_RunFieldSkillUse	100.0000	100.0000	10	ast4:930a9a6001b9	0x2d7c0	100.0000	
 skilluse	_SetActionOutcome	100.0000	100.0000	1	ast4:efc88edbbee4	0x2c2b0	100.0000	
 skilluse	_SetFieldSkillUser	100.0000	100.0000	1	ast4:87064b9eecf9	0x2dbe0	100.0000	
@@ -2127,7 +2127,7 @@ skilluse	_SetWorldMapActive	100.0000	100.0000	1	ast4:04d45992d885	0x2aa20	100.00
 skilluse	_ShowKnockoutMessage	100.0000	100.0000	2	ast4:f9b742643b0c	0x2c210	100.0000	
 skilluse	_UseAttackSkill	100.0000	100.0000	8	ast4:d194551872fa	0x2cd80	100.0000	
 skilluse	_UseBattleStatSkill	100.0000	100.0000	14	ast4:e75681f5eebe	0x2d060	100.0000	
-skilluse	_UseBattleTallySkill	100.0000	100.0000	11	ast4:c2fcc56ecc5c	0x2cf90	100.0000	
+skilluse	_UseBattleTallySkill	100.0000	99.7826	11	ast4:c2fcc56ecc5c	0x2cf90	100.0000	
 skilluse	_UseClearBattleTallySkill	100.0000	100.0000	6	ast4:7de218caeb78	0x2d390	100.0000	
 skilluse	_UseFieldEffectSkill	100.0000	100.0000	5	ast4:c236600f1e68	0x2d700	100.0000	
 skilluse	_UseFieldEffectSkillAndReportSuccess	100.0000	100.0000	7	ast4:3f20373d8744	0x2d6a0	100.0000	
@@ -2202,7 +2202,7 @@ statestack	_OpenPartyPicker	100.0000	100.0000	4	ast4:43eb429893d1	0x19f50	100.00
 statestack	_PartyPickerHandler	100.0000	100.0000	6	ast4:81b48241a9f7	0x19fb0	100.0000	
 statestack	_PickDdsPurgeMember	100.0000	100.0000	1	ast4:a59746bf640f	0x17900	100.0000	
 statestack	_PickDdsRosterMember	100.0000	100.0000	1	ast4:357b5156b734	0x176f0	100.0000	
-statestack	_PickDdsSummon	100.0000	100.0000	8	ast4:a949a892a4a7	0x17520	100.0000	
+statestack	_PickDdsSummon	100.0000	100.0000	9	ast4:96d0e75c01ab	0x17520	100.0000	
 statestack	_PickStatusMember	100.0000	100.0000	2	ast4:0860ae5a5d5a	0x16d30	100.0000	
 statestack	_PlaceSceneSprites	100.0000	100.0000	1	ast4:6e5fa040c50e	0x18170	100.0000	
 statestack	_PollRewardClick	100.0000	100.0000	6	ast4:c1e626c92aaa	0x18740	100.0000	
@@ -2219,7 +2219,7 @@ statestack	_ResolveRaisableStat	100.0000	100.0000	4	ast4:1bfd7bb3758e	0x18a30	10
 statestack	_RestoreBackground	100.0000	100.0000	2	ast4:23c04e3a3da6	0x17ba0	100.0000	
 statestack	_RestoreBackgroundParameter	100.0000	100.0000	1	ast4:a54d64c88fa8	0x17cb0	100.0000	
 statestack	_RestoreSceneFrame	100.0000	100.0000	1	ast4:f99af8d2a944	0x17d40	100.0000	
-statestack	_ReturnDdsMember	100.0000	100.0000	5	ast4:2556b9ea349b	0x17870	100.0000	
+statestack	_ReturnDdsMember	100.0000	100.0000	6	ast4:c3c5d1fff32a	0x17870	100.0000	
 statestack	_ReturnFromGameState	100.0000	100.0000	1	ast4:5ebeb7a134b6	0x16c20	100.0000	
 statestack	_RollWeightedStat	100.0000	100.0000	5	ast4:4a4c36ca80ab	0x19370	100.0000	
 statestack	_RunBackgroundScene	100.0000	100.0000	7	ast4:d36cd3b5304c	0x18590	100.0000	

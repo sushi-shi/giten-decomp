@@ -966,12 +966,12 @@ GZ_ENUM_RETURN(DdsActionResult, i16) PickDdsSummon(void) {
             if (summoned != NULL) {
                 ClearActionWait(GetCharacterActionWait(summoned));
                 AddMagnetite(GetRosterCharacter(ROSTER_LEADER), -GetSummonMagnetiteCost(summoned));
-                ResetBattleTally(summoned);
+                ClearBattleTallyPrefixAndShield(summoned);
             }
             replaced = GetRosterCharacter(replacedRosterSlot);
             if (replaced != NULL) {
                 ClearBattleConditions(GetCharacterConditions(replaced));
-                ResetBattleTally(replaced);
+                ClearBattleTallyPrefixAndShield(replaced);
             }
             MarkPickDone();
             PlaySoundEffect(0x20);
@@ -1078,7 +1078,7 @@ GZ_ENUM_RETURN(DdsActionResult, i16) ReturnDdsMember(void) {
         return DDS_ACTION_PENDING;
     }
     ClearBattleConditions(GetCharacterConditions(character));
-    ResetBattleTally(character);
+    ClearBattleTallyPrefixAndShield(character);
     MarkPickDone();
     ClearPartyPosition(g_selectedObjectId);
     PlaySoundEffect(0x55);

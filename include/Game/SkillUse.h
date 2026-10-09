@@ -174,22 +174,22 @@ GZ_ENUM_BEGIN_SPLIT(BattleTallyIndex, i16)
 GZ_ENUM_END_SPLIT(BattleTallyIndex)
 // clang-format on
 
-// Remember an index and read its byte, or test whether the selected byte
-// clears. The remembered mode uses the index from the previous read.
-GZ_ENUM_BEGIN_SPLIT(BattleTallyReportMode, i16)
-    BATTLE_TALLY_TEST_REMEMBERED = -1,
-    BATTLE_TALLY_TEST_INDEX = 0,
-    BATTLE_TALLY_REMEMBER = 1
-GZ_ENUM_END_SPLIT(BattleTallyReportMode)
+// Remember an index and read its byte, or roll to expire a selected tally.
+// Remembered expiry uses the index from the previous remember/read call.
+GZ_ENUM_BEGIN_SPLIT(BattleTallyReadMode, i16)
+    BATTLE_TALLY_EXPIRE_REMEMBERED = -1,
+    BATTLE_TALLY_EXPIRE_SELECTED = 0,
+    BATTLE_TALLY_REMEMBER_AND_READ = 1
+GZ_ENUM_END_SPLIT(BattleTallyReadMode)
 
-i16 ReportBattleTally(
+i16 ReadOrExpireBattleTally(
     CharacterCore* combatant,
     GZ_ENUM_PARAM(BattleTallyIndex, i16) index,
-    GZ_ENUM_PARAM(BattleTallyReportMode, i16) mode
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) mode
 );
 
-// Clears the combatant's 14 battle tally bytes.
-void ClearBattleTally(CharacterCore* combatant);
+// Clears the first fourteen tally bytes; preserves the fifteenth.
+void ClearBattleTallyPrefix(CharacterCore* combatant);
 
 static __inline void ClearAllBattleTallies(CharacterCore* combatant) {
     i16 index;
@@ -198,10 +198,10 @@ static __inline void ClearAllBattleTallies(CharacterCore* combatant) {
     }
 }
 
-// Clears action tallies and the absorbed-damage shield.
-#define ResetBattleTally(combatant)                                                                \
+// Clears the fourteen-byte tally prefix, then the absorbed-damage shield.
+#define ClearBattleTallyPrefixAndShield(combatant)                                                 \
     do {                                                                                           \
-        ClearBattleTally(combatant);                                                               \
+        ClearBattleTallyPrefix(combatant);                                                         \
         (combatant)->shield = 0;                                                                   \
     } while (0)
 

@@ -2250,7 +2250,7 @@ void ResetRosterBattleState(void) {
         character = GetRosterCharacter(slot);
         if (character) {
             ClearBattleConditions(GetCharacterConditions(character));
-            ResetBattleTally(character);
+            ClearBattleTallyPrefixAndShield(character);
             ClearActionWait(GetCharacterActionWait(character));
         }
     }

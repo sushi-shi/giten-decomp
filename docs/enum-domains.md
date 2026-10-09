@@ -1585,3 +1585,31 @@ a hit, apply a condition or clear all tallies. It reports flagged success and
 sets the battle-tally action outcome after storing the header's condition as
 the reported condition. Preserve the repeated bookkeeping stores and initial
 `BATTLE_ACTION_MISSED` result before that success report.
+
+## Battle-tally reads, expiry and resets
+
+`ReadOrExpireBattleTally` returns zero for a null combatant. Exactly
+`BATTLE_TALLY_REMEMBER_AND_READ` remembers the supplied index and returns its
+byte without random work. `BATTLE_TALLY_EXPIRE_REMEMBERED` selects the
+remembered index; every other mode uses the supplied index. In the expiry path
+a negative selected index returns minus one before random work. Neither path
+adds an upper bound, and the remember/read path does not reject a negative
+index.
+
+Expiry compares the byte against the integer mean of three inclusive draws
+from one through forty. The two additional samples are added to the initial
+draw by `RandomAverage`. Strictly less clears the byte and remembers the
+expired index; equality retains it. Return the byte after that check. The
+value is not decremented, and these values are not a duration or a percentage.
+Remembering a slot does not clear a previous expiry marker.
+
+`ResetBattleTallyTracking` clears both remembered and expired indices before
+target collection and after the report phase for a non-null actor. A qualifying action report
+checks expiry against the current target, then may run the existing message
+script if an expired index is stored. The reader itself displays no message.
+
+`ClearBattleTallyPrefix` clears exactly fourteen leading bytes and preserves
+the fifteenth. `ClearBattleTallyPrefixAndShield` performs that reset and then
+clears the shield, retaining its repeated combatant-expression evaluation.
+`ClearAllBattleTallies` separately clears all fifteen bytes. These reset
+lengths are distinct from the tally skill's inclusive selector guard.

@@ -80,6 +80,16 @@ GZ_ENUM_CONST_BEGIN(BattleTallySkillSelectorRange)
     BATTLE_TALLY_SKILL_MAX_DIRECT_SELECTOR = 15
 GZ_ENUM_CONST_END(BattleTallySkillSelectorRange)
 
+GZ_ENUM_CONST_BEGIN(BattleTallyExpiryFormula)
+    BATTLE_TALLY_EXPIRY_RANDOM_MIN = 1,
+    BATTLE_TALLY_EXPIRY_RANDOM_MAX = 40,
+    BATTLE_TALLY_EXPIRY_ADDITIONAL_SAMPLES = 2
+GZ_ENUM_CONST_END(BattleTallyExpiryFormula)
+
+GZ_ENUM_CONST_BEGIN(BattleTallyResetPrefixLength)
+    BATTLE_TALLY_RESET_PREFIX_LENGTH = 14
+GZ_ENUM_CONST_END(BattleTallyResetPrefixLength)
+
 // The conditions that block a skill as they would a spell: severe poison and
 // sealed magic.
 DATA(0x00064678)
@@ -126,10 +136,10 @@ DATA(0x000690dc)
 static i16 s_knockedOut = KNOCKOUT_NONE;
 
 DATA(0x000690e0)
-static GZ_ENUM_STORAGE(BattleTallyIndex, i16) s_reportedTally = BATTLE_TALLY_NONE;
+static GZ_ENUM_STORAGE(BattleTallyIndex, i16) s_rememberedTally = BATTLE_TALLY_NONE;
 
 DATA(0x000690e4)
-static GZ_ENUM_STORAGE(BattleTallyIndex, i16) s_tallyMessage = BATTLE_TALLY_NONE;
+static GZ_ENUM_STORAGE(BattleTallyIndex, i16) s_expiredTally = BATTLE_TALLY_NONE;
 
 DATA(0x00091542)
 i16 g_battleOutcome;
@@ -671,36 +681,40 @@ void ResolveKnockout(i16 previousHp, i16 id) {
 }
 
 RVA(0x0002b5f0, 0x82)
-i16 ReportBattleTally(
+i16 ReadOrExpireBattleTally(
     CharacterCore* combatant,
     GZ_ENUM_PARAM(BattleTallyIndex, i16) index,
-    GZ_ENUM_PARAM(BattleTallyReportMode, i16) mode
+    GZ_ENUM_PARAM(BattleTallyReadMode, i16) mode
 ) {
-    GZ_ENUM_LOCAL(BattleTallyIndex, i16) tally;
+    GZ_ENUM_LOCAL(BattleTallyIndex, i16) tallyIndex;
     u8* value;
     if (combatant == NULL) {
         return 0;
     }
-    if (mode == BATTLE_TALLY_REMEMBER) {
-        s_reportedTally = index;
+    if (mode == BATTLE_TALLY_REMEMBER_AND_READ) {
+        s_rememberedTally = index;
         return GetCharacterBattleTallies(combatant)[index];
     }
-    tally = mode == BATTLE_TALLY_TEST_REMEMBERED ? s_reportedTally : index;
-    if (tally < 0) {
+    tallyIndex = mode == BATTLE_TALLY_EXPIRE_REMEMBERED ? s_rememberedTally : index;
+    if (tallyIndex < 0) {
         return -1;
     }
-    value = &GetCharacterBattleTallies(combatant)[tally];
-    if (*value < RandomAverage(1, 40, 2)) {
+    value = &GetCharacterBattleTallies(combatant)[tallyIndex];
+    if (*value < RandomAverage(
+            BATTLE_TALLY_EXPIRY_RANDOM_MIN,
+            BATTLE_TALLY_EXPIRY_RANDOM_MAX,
+            BATTLE_TALLY_EXPIRY_ADDITIONAL_SAMPLES
+        )) {
         *value = 0;
-        s_tallyMessage = tally;
+        s_expiredTally = tallyIndex;
     }
     return *value;
 }
 
 RVA(0x0002b680, 0x18)
-void ClearBattleTally(CharacterCore* combatant) {
+void ClearBattleTallyPrefix(CharacterCore* combatant) {
     i16 index;
-    for (index = 0; index < 14; index++) {
+    for (index = 0; index < BATTLE_TALLY_RESET_PREFIX_LENGTH; index++) {
         SetCharacterBattleTally(combatant, index, 0);
     }
 }
@@ -742,9 +756,9 @@ static __inline void RefreshAfterDeferredRemoval(void) {
 // target, 3..5 apply and settle the change, 6 reports a battle byte, 7 moves
 // to the next living target, 8 ends the action (the summoning skill swaps its
 // demon into the command position).
-static __inline void ResetReportedBattleTally(void) {
-    s_tallyMessage = BATTLE_TALLY_NONE;
-    s_reportedTally = BATTLE_TALLY_NONE;
+static __inline void ResetBattleTallyTracking(void) {
+    s_expiredTally = BATTLE_TALLY_NONE;
+    s_rememberedTally = BATTLE_TALLY_NONE;
 }
 
 // Codegen constraint: keep next-target success outside the phase switch;
@@ -770,7 +784,7 @@ b16 RunBattleAction(void) {
             skipEffects = s_skipEffects;
             goto complete;
         case BATTLE_ACTION_PHASE_COLLECT_TARGETS:
-            ResetReportedBattleTally();
+            ResetBattleTallyTracking();
             if (actor == NULL) {
                 CancelPendingAction();
                 return false;
@@ -967,16 +981,20 @@ b16 RunBattleAction(void) {
             if (actor == NULL) {
                 break;
             }
-            if (s_reportedTally != BATTLE_TALLY_NONE) {
+            if (s_rememberedTally != BATTLE_TALLY_NONE) {
                 if (g_actionResult >= BATTLE_ACTION_GRAZED) {
                     CharacterCore* target = GetCombatant(g_targetId);
-                    ReportBattleTally(target, s_reportedTally, BATTLE_TALLY_TEST_REMEMBERED);
+                    ReadOrExpireBattleTally(
+                        target,
+                        s_rememberedTally,
+                        BATTLE_TALLY_EXPIRE_REMEMBERED
+                    );
                 }
-                if (s_tallyMessage != BATTLE_TALLY_NONE) {
+                if (s_expiredTally != BATTLE_TALLY_NONE) {
                     RunMessageScript(0xdf, 3, -1);
                 }
             }
-            ResetReportedBattleTally();
+            ResetBattleTallyTracking();
             break;
 
         case BATTLE_ACTION_PHASE_NEXT_TARGET:
@@ -1020,11 +1038,11 @@ b16 RunBattleAction(void) {
                         GetRosterCharacter(ROSTER_LEADER),
                         -GetSummonMagnetiteCost(s_actionTarget)
                     );
-                    ResetBattleTally(s_actionTarget);
+                    ClearBattleTallyPrefixAndShield(s_actionTarget);
                     s_actionTarget = GetRosterCharacter(slot);
                     if (s_actionTarget != NULL) {
                         ClearBattleConditions(GetCharacterConditions(s_actionTarget));
-                        ResetBattleTally(s_actionTarget);
+                        ClearBattleTallyPrefixAndShield(s_actionTarget);
                     }
                     RequestFieldRefresh();
                 }
