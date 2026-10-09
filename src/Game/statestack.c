@@ -1714,9 +1714,9 @@ b16 ApplyLevelStatGrowth(CharacterCore* character) {
     return true;
 }
 
-// Nonzero when one more point would take `stat` past its cap.
+// Word narrowing occurs before clamping and in the returned delta.
 RVA(0x000189d0, 0x24)
-i16 IsStatCapped(const CharacterCore* character, GZ_ENUM_PARAM(CharacterStat, i16) stat) {
+i16 GetStatRaiseClampDelta(const CharacterCore* character, GZ_ENUM_PARAM(CharacterStat, i16) stat) {
     i16 raised = GetBaseStat(character, stat) + 1;
     return raised - ClampCharacterStatValue(raised);
 }
@@ -1726,24 +1726,23 @@ RVA(0x00018a00, 0x2b)
 i16 CountRaisableStats(const CharacterCore* character) {
     i16 count = 0;
     GZ_ENUM_LOCAL(CharacterStat, i16) i;
-    for (i = 0; i < STAT_FORTUNE; i++) {
-        count += !IsStatCapped(character, i);
+    for (i = STAT_INTUITION; i < STAT_FORTUNE; i++) {
+        count += !GetStatRaiseClampDelta(character, i);
     }
     return count;
 }
 
-// `stat`, or a random stat when negative, re-rolled until one can take a
-// point; -1 when none can.
+// Nonnegative selectors remain unchecked; negative inputs request a random stat.
 RVA(0x00018a30, 0x67)
 i16 ResolveRaisableStat(const CharacterCore* character, i16 stat) {
     if (!CountRaisableStats(character)) {
-        return -1;
+        return RAISABLE_STAT_NONE;
     }
     if (stat < 0) {
-        stat = RandomAverage(0, 9, 0);
+        stat = RandomAverage(STAT_INTUITION, STAT_CHARM, 0);
     }
-    while (IsStatCapped(character, stat)) {
-        stat = RandomAverage(0, 9, 0);
+    while (GetStatRaiseClampDelta(character, stat)) {
+        stat = RandomAverage(STAT_INTUITION, STAT_CHARM, 0);
     }
     return stat;
 }
@@ -1906,7 +1905,8 @@ b16 RunLevelUp(void) {
                     if (key == TEXT_EVENT_NONE) {
                         break;
                     }
-                    if (key == TEXT_EVENT_CHOOSE && !IsStatCapped(member, g_selectedObjectId)) {
+                    if (key == TEXT_EVENT_CHOOSE
+                        && !GetStatRaiseClampDelta(member, g_selectedObjectId)) {
                         s_statPicks[g_selectedObjectId]++;
                         member->stats.base[g_selectedObjectId]++;
                         s_remaining--;
@@ -2076,7 +2076,7 @@ static i16* BuildStatWeightRanges(const CharacterCore* character, i16* ranges) {
     i16* range;
     GZ_ENUM_LOCAL(CharacterStat, i16) stat;
     for (stat = 0, range = ranges; stat < STAT_FORTUNE; stat++, range++) {
-        if (IsStatCapped(character, stat)) {
+        if (GetStatRaiseClampDelta(character, stat)) {
             *range = -1;
         } else {
             const i16 baseStat = GetBaseStat(character, stat);

@@ -789,7 +789,8 @@ src/Script/scriptctx.c	RetakeDeferredChar	*	*	*	PutTextChar's -2 (deferred) and 
 src/Game/*.c	*	*	call-argument	Set*Result(*	@identity-TODO: mixed action-result codes outside the base combat outcomes; they are sent through GetActionValue to the message scripts
 src/Game/*.c	*	*	*	*g_actionResult*	@identity-TODO: the shared result word also holds restoration and field-effect codes and drain tags
 src/Game/*.c	*	*	*	*g_attackResistance*	@identity-TODO: GetActionResistance also holds ordinary damage rates alongside its named special results
-src/Game/partyaction.c	ResolveSkillAttack	0	call-argument	*argument 3	@identity-TODO: the weapon and gun attacks' mode, and RollSkillHit's sameSide, 0 against the enemy side
+src/Game/partyaction.c	ResolveSkillAttack	0	call-argument	ResolveWeaponAttack(*argument 3	@identity-TODO: Preserve native i16 mode zero when the target ID is negative (party side); for a nonnegative field target the wrapper instead forwards IsFieldModeAtLeast(false). This input is separate from RollSkillHit sameSide and the cleared Boolean hit result. Complete the weapon/gun mode consumers and field-mode query contract before assigning a closed selector domain or normalizing this raw mode to bool.
+src/Game/partyaction.c	ResolveSkillAttack	0	call-argument	ResolveGunAttack(*argument 3	@identity-TODO: Preserve native i16 mode zero when the target ID is negative (party side); for a nonnegative field target the wrapper instead forwards IsFieldModeAtLeast(false). This input is separate from RollSkillHit sameSide and the cleared Boolean hit result. Complete the weapon/gun mode consumers and field-mode query contract before assigning a closed selector domain or normalizing this raw mode to bool.
 src/Game/*.c	*	0	call-argument	SetCharacterChanges(*	no change to that side (target or self)
 src/Game/treasurebox.c	s_swappedPairOrder	*	data-or-extent	*	@identity-TODO: an unread table of the order 0..3 with the middle pair swapped (see its comment)
 src/Game/treasurebox.c	ComputeRestoreAmount	*	*	*	the zero and fixed-share amount codes are named; the magic roll is clamped at 0 and scaled by a percent
@@ -1185,7 +1186,6 @@ src/Game/statestack.c	LearnAllSkills	*	*	*	skills learned from at least one sour
 src/Game/statestack.c	ApplyLevelStatGrowth	*	*	*	@identity-TODO: a growth point every third level (bit 1 selects the stat)
 src/Game/statestack.c	BuildStatWeightRanges	*	*	*	stat weights in 1/10000: the ten stats before fortune, ten per base point, -1 for no range
 src/Game/statestack.c	RollWeightedStat	*	*	*	a weighted roll in 1/10000 over the ten stats before fortune; -1 when none
-src/Game/statestack.c	ResolveRaisableStat	-1	*	*	no raisable stat
 src/Game/statestack.c	GainLevels	*	*	*	@identity-TODO: level gains: four stat picks (-1 none, index 3 the last), levelBonus +2, CapCharacterLevel's 1, LearnAllSkills' -1
 src/Game/statestack.c	ShareExperience	*	*	*	twice the experience split among the able members (CountPartyMembers' 1)
 src/Game/statestack.c	FindLevelUpSlot	-1	*	*	no member to level up

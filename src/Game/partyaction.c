@@ -3301,8 +3301,8 @@ b16 ResolveSkillAttack(CharacterCore* attacker, CharacterCore* target) {
     }
     damage = ComputeSkillDamage(attacker, target, hit);
     if (hit && !damage) {
-        g_actionResult = 0;
-        hit = 0;
+        g_actionResult = BATTLE_ACTION_MISSED;
+        hit = false;
     }
     attacker->resultFlag = hit;
     attacker->result = g_actionResult;

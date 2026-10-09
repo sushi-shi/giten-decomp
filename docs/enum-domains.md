@@ -443,6 +443,40 @@ flags are set, a shown value of three becomes one after halving and remains
 one after the boost. Combining the factors into a single 75-percent scale
 would produce two and change the original behavior.
 
+`GetStatRaiseClampDelta` reads the unchecked base-stat word, adds one and
+narrows that candidate to `i16` before `ClampCharacterStatValue`. It subtracts
+the clamped value and narrows the difference again for its `i16` return. The
+callers test zero/nonzero, but the helper returns a difference rather than a
+Boolean upper-cap predicate. A base value of minus one returns minus one;
+zero and 99 return zero; 100 returns one. A base value of 32767 wraps the
+candidate to minus 32768 and the returned difference to 32767. Preserve both
+word boundaries and the lower clamp.
+
+`CountRaisableStats` counts zero deltas from `STAT_INTUITION` up to, but not
+including, `STAT_FORTUNE`. `ResolveRaisableStat` first requires that count to be
+nonzero, returning `RAISABLE_STAT_NONE` otherwise. Any negative selector draws
+one sample in inclusive `STAT_INTUITION` through `STAT_CHARM`; a rejected
+candidate redraws from the same interval. A supplied nonnegative selector is
+tested directly without an upper-bound check, so fortune can be returned when
+the initial count gate passes even though fortune is excluded from both the
+count and random interval. Keep the selector and return as native words rather
+than a closed `CharacterStat` return domain. The output sentinel minus one is
+separate from the input rule accepting every negative word as a random request.
+
+## Skill-attack hit and result storage
+
+`ResolveSkillAttack` forwards weapon/gun modes to their respective resolvers;
+their mode argument remains a native word. Other modes roll the skill hit,
+award hit training before computing damage, then turn a hit with zero computed
+damage into `BATTLE_ACTION_MISSED` and `false`. This overwrites a preceding
+`BATTLE_ACTION_NO_EFFECT` from the damage helper. Preserve that native outcome,
+the separate result-code and Boolean stores, and the attacker snapshot into
+its one-bit hit and signed seven-bit result fields before resistance processing.
+The final return is the condition-roll result;
+the sole attack-skill caller discards it. It does not report overall attack
+success, hit status or damage amount. The later resistance/condition calls and
+their global side effects remain in their original order.
+
 ## Character level ceiling and fusion levels
 
 `CapCharacterLevel` in [Stats.h](../include/Game/Stats.h) applies only the

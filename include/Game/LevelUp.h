@@ -38,8 +38,12 @@ i16 FindLevelUpSlot(void);
 
 // The level's stat growth and the stat-point picks.
 b16 ApplyLevelStatGrowth(struct CharacterCore* character);
-i16 IsStatCapped(const struct CharacterCore* character, GZ_ENUM_PARAM(CharacterStat, i16) stat);
+i16 GetStatRaiseClampDelta(
+    const struct CharacterCore* character,
+    GZ_ENUM_PARAM(CharacterStat, i16) stat
+);
 i16 CountRaisableStats(const struct CharacterCore* character);
+#define RAISABLE_STAT_NONE (-1)
 i16 ResolveRaisableStat(const struct CharacterCore* character, i16 stat);
 
 // The battle rewards: the reward screen's click, paying them out, and
