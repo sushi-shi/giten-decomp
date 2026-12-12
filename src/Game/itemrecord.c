@@ -1177,7 +1177,7 @@ i16 GetBagEntryDetail(i16 index) {
 }
 
 RVA(0x000243f0, 0x80)
-i16 ReadBagEntry(i16 index, ItemSlot* slot, i16* count) {
+i16 ReadBagEntry(i16 index, ItemSlot* slot, i16* detail) {
     slot->item = GetBagItem(index);
     if (!HasItemStackAttachment(&g_bagItems[index])) {
         slot->attachment = GEM_ITEM_INDEX_NONE;
@@ -1185,7 +1185,7 @@ i16 ReadBagEntry(i16 index, ItemSlot* slot, i16* count) {
         slot->attachment = g_bagItems[index].attachment;
     }
     slot->quantity = 1;
-    *count = GetBagEntryDetail(index);
+    *detail = GetBagEntryDetail(index);
     return HasItemStackAttachment(&g_bagItems[index]);
 }
 
@@ -1787,7 +1787,7 @@ i16 ScaleResistanceByEquipment(
 }
 
 RVA(0x00025350, 0x48)
-b16 IsItemGuardingElement(i16 item, i16 element) {
+b16 ItemGuardsAttackAttribute(i16 item, GZ_ENUM_PARAM(AttackAttribute, i16) attribute) {
     if (item < 1) {
         return false;
     }
@@ -1795,30 +1795,53 @@ b16 IsItemGuardingElement(i16 item, i16 element) {
     if (GetItemEquipCode(&g_loadedItem) < 0) {
         return false;
     }
-    if (element >= ATTACK_ATTRIBUTE_FIRE && element <= ATTACK_ATTRIBUTE_ELECTRIC
-        && element == GetEquipmentAttribute(&g_loadedItem)) {
+    if (attribute >= ATTACK_ATTRIBUTE_FIRE && attribute <= ATTACK_ATTRIBUTE_ELECTRIC
+        && attribute == GetEquipmentAttribute(&g_loadedItem)) {
         return true;
     }
     return false;
 }
 
 RVA(0x000253a0, 0x104)
-i16 CountElementGuards(CharacterCore* character, i16 element) {
+i16 CountEquippedAttributeGuards(
+    CharacterCore* character,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute
+) {
     i16 count;
 
-    if (element < 0 || element >= 10) {
+    if (attribute < 0 || attribute >= EQUIPMENT_RESISTANCE_ATTRIBUTE_COUNT) {
         return 0;
     }
-    count = IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_HEAD].item, element);
-    count += IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_BODY].item, element);
-    count += IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_ARMS].item, element);
-    count += IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_LEGS].item, element);
+    count = ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_HEAD].item,
+        attribute
+    );
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_BODY].item,
+        attribute
+    );
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_ARMS].item,
+        attribute
+    );
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_LEGS].item,
+        attribute
+    );
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_ACCESSORY].item,
+        attribute
+    );
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_WEAPON].item,
+        attribute
+    );
     count +=
-        IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_ACCESSORY].item, element);
-    count +=
-        IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_WEAPON].item, element);
-    count += IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_GUN].item, element);
-    count += IsItemGuardingElement(GetCharacterEquipment(character)[EQUIP_SLOT_AMMO].item, element);
+        ItemGuardsAttackAttribute(GetCharacterEquipment(character)[EQUIP_SLOT_GUN].item, attribute);
+    count += ItemGuardsAttackAttribute(
+        GetCharacterEquipment(character)[EQUIP_SLOT_AMMO].item,
+        attribute
+    );
     return count;
 }
 

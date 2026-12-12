@@ -1,3 +1,7 @@
+src/Game/itemrecord.c	ItemGuardsAttackAttribute	1	trivial-function-literal	1 bound item	Decode a record only for positive item IDs.
+src/Game/itemrecord.c	ItemGuardsAttackAttribute	0	trivial-function-literal	0 bound GetItemEquipCode()	Negative equipment codes cannot confer a guard.
+src/Game/itemrecord.c	CountEquippedAttributeGuards	0	trivial-function-literal	0 bound attribute	Reject negative indices before visiting the eight equipment slots.
+src/Game/itemrecord.c	CountEquippedAttributeGuards	0	trivial-function-literal	0 return	Out-of-range attributes have no equipped guards.
 src/Game/itemrecord.c	ApplyItemResistanceMultiplier	1	trivial-function-literal	1 bound item	Positive item IDs begin at one. Negative IDs and zero return before shared record decoding and pointer access; do not treat the ordered signed bound as an item-kind selector.
 src/Game/itemrecord.c	ApplyItemResistanceMultiplier	0	trivial-function-literal	0 bound GetItemEquipCode()	Negative signed equipment code means inapplicable. Positive-ID decoding has already mutated the shared record before this zero lower bound is tested.
 src/Game/itemrecord.c	ApplyItemResistanceMultiplier	0	trivial-function-literal	0 bound effectOffset	Zero is the first offset after subtracting the packed-code base. Native signed lower bound remains distinct from the byte code family and from a zero multiplier variant.
@@ -371,8 +375,8 @@ src/Text/font.cpp	s_glyphRowOffset	*	data-or-extent	*	glyph-buffer offset of a g
 src/Game/fieldscreen.c	s_worldBlocks	*	data-or-extent	*	@identity-TODO: six cached viewport records begin with zero reserved dword and signed index minus one. The extent is MAP_SCREEN_COUNT; the original reserved-field role and cache record declaration require independent evidence.
 src/Game/statuspanel.c	s_statusCommandHotspots	*	data-or-extent	*	hotspot of each status command (-1 none)
 src/Platform/winmain.cpp	g_mapScreenOffsets	*	data-or-extent	*	world-map screen offsets in pixels
-src/Game/character.c	s_itemCountSlots	*	data-or-extent	*	ammoCounts entry of each equipment kind (-1 ammunition)
-src/Game/statuspanel.c	s_equipCountSlots	*	data-or-extent	*	ammoCounts entry of each equipment kind (-1 ammunition)
+src/Game/character.c	s_itemDetailSlots	*	data-or-extent	*	equipmentDetails entry of each equipment kind (-1 ammunition)
+src/Game/statuspanel.c	s_previewDetailSlots	*	data-or-extent	*	equipmentDetails entry of each equipment kind (-1 ammunition)
 src/Gfx/bitmapio.cpp	s_textureDiffuse	*	data-or-extent	*	texture diffuse colour components
 src/Platform/winmain.cpp	s_cellCorner	*	data-or-extent	*	room cell corner offsets in world units
 src/Platform/winmain.cpp	s_cameraOffsets	*	data-or-extent	*	camera offset per facing in world units
@@ -1070,7 +1074,6 @@ src/Game/itemrecord.c	UseAttackItem	*	*	*	@identity-TODO: an attack item's resul
 src/Game/itemrecord.c	SetInertItemOutcome	0	*	*	@identity-TODO: result 0
 src/Game/itemrecord.c	SumEquippedMagicDefenseBonus	*	*	*	@identity-TODO: equipment groups bits 1 and 2
 src/Game/itemrecord.c	GetItem*Bonus	0	*	*	no item: no bonus
-src/Game/itemrecord.c	CountElementGuards	*	*	*	@identity-TODO: the ten elements; no guards
 src/Game/itemrecord.c	*Regen	*	*	*	regeneration: none yet; item ids from 1; the regeneration amounts
 src/Game/itemrecord.c	ResolveInflictedCondition	*	*	*	@identity-TODO: the inflict codes' chances (50, 75 percent) and the roll's two outcomes; the demon class is named
 src/Game/itemrecord.c	*Condition*	1	trivial-function-literal	1 bound condition	condition codes start at 1 (0 is none)

@@ -68,9 +68,8 @@ void NormalizeItemSlot(ItemSlot* slot);
 ItemSlot GetRosterEquipSlot(i16 slot, GZ_ENUM_PARAM(EquipPart, i16) part);
 
 ItemSlot SwapEquipSlot(i16 slot, ItemSlot item, GZ_ENUM_STORAGE(EquipPart, i16) * result);
-// @identity-TODO: `count` is ReadBagEntry's count; for ammunition it is kept
-// in the character's `ammoCounts` entry.
-ItemSlot EquipItem(i16 slot, ItemSlot item, i16 count, i16 index);
+// The ammunition detail write is skipped because its slot is -1.
+ItemSlot EquipItem(i16 slot, ItemSlot item, i16 detail, i16 index);
 
 // Sets equipment part `part` of roster member `slot`. When `check` is set,
 // changing the gun unequips ammunition that no longer fits it.

@@ -8,8 +8,8 @@
 // A counted item entry of the bag and the gem item table. An empty
 // entry has item -1; attachment is a gem index valid when hasAttachment
 // is set. Otherwise the entry carries no attached item.
-// @identity-TODO: what `detail` (read by 0x4243d0 into ReadBagEntry's count
-// output) holds is unrecovered.
+// @identity-TODO: the equipment preview copies the seven detail bits. Their
+// gameplay meaning is unknown.
 typedef union ItemStack {
     // Script long variables carry the complete packed entry.
     u32 value;

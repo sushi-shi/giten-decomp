@@ -11,9 +11,9 @@
 i16 GetBagItem(i16 index);
 
 // Copies one item and its optional attachment from bag entry `index` into
-// `slot`, and the entry's detail into `count`; returns hasAttachment.
-// @identity-TODO: the entry detail returned through `count` is unrecovered.
-i16 ReadBagEntry(i16 index, ItemSlot* slot, i16* count);
+// `slot` with quantity one. Returns hasAttachment and reports the separate
+// seven-bit entry detail through `detail`.
+i16 ReadBagEntry(i16 index, ItemSlot* slot, i16* detail);
 
 // The total count of `item` in the bag.
 i16 CountBagItem(i16 item);

@@ -77,10 +77,11 @@ i16 ScaleResistanceByEquipment(
     GZ_ENUM_PARAM(AttackAttribute, i16) attribute
 );
 
-// Whether item `item` guards element `element` (2..5, its record byte +0x28);
-// how many equipped items of `character` guard it.
-b16 IsItemGuardingElement(i16 item, i16 element);
-i16 CountElementGuards(CharacterCore* character, i16 element);
+b16 ItemGuardsAttackAttribute(i16 item, GZ_ENUM_PARAM(AttackAttribute, i16) attribute);
+i16 CountEquippedAttributeGuards(
+    CharacterCore* character,
+    GZ_ENUM_PARAM(AttackAttribute, i16) attribute
+);
 
 // The HP and MP an item's regeneration code (0x70..0x74) adds per turn.
 typedef struct PoolRegen {

@@ -898,10 +898,10 @@ i16 AlignmentChartCell(i16 value) {
     return 23 - (i16)(((value - -128.0) / 256.0) * 24.0);
 }
 
-// The Character `ammoCounts` entry of equipment kinds 11 through 19 (-1 for
-// ammunition). character has an identical copy of its own (s_itemCountSlots).
+// The Character `equipmentDetails` entry of equipment kinds 11 through 19 (-1 for
+// ammunition). character has an identical copy of its own (s_itemDetailSlots).
 DATA(0x000649a0)
-static const i16 s_equipCountSlots[9] = {0, 1, -1, 4, 3, 4, 5, 6, 7};
+static const i16 s_previewDetailSlots[9] = {0, 1, -1, 4, 3, 4, 5, 6, 7};
 
 // The equipment page's state: the menu of bag items to equip, the equipment
 // panel, the picked item's name and description, the picked bag entry or
@@ -1138,7 +1138,7 @@ i16 RunEquipScreen(i16 key) {
             return STATUS_COMMAND_NONE;
 
         case EQUIP_STEP_EQUIP: {
-            i16 count;
+            i16 detail;
             if (key == STATUS_COMMAND_CANCEL) {
                 SetGameSub(MENU_STEP_RUN);
                 ClearEquipPreview();
@@ -1147,7 +1147,7 @@ i16 RunEquipScreen(i16 key) {
             if (TakeClickUnlessCancel(key) <= 0) {
                 return STATUS_COMMAND_NONE;
             }
-            ReadBagEntry(s_equipPage.pick, &slot, &count);
+            ReadBagEntry(s_equipPage.pick, &slot, &detail);
             if (GetItemKind(slot.item) == ITEM_KIND_AMMO) {
                 slot.quantity =
                     GetItemMagazineSize(GetRosterEquipSlot(g_statusMember, EQUIP_PART_GUN).item);
@@ -1167,7 +1167,7 @@ i16 RunEquipScreen(i16 key) {
             } else {
                 slot.quantity = 1;
             }
-            EquipItem(g_statusMember, slot, count, s_equipPage.pick);
+            EquipItem(g_statusMember, slot, detail, s_equipPage.pick);
             FinishEquipChange(g_statusMember);
             return STATUS_COMMAND_NONE;
         }
@@ -1415,7 +1415,7 @@ void PreviewEquipChange(i16 index, i16 fromEquipped) {
     CharacterCore* member = GetRosterCharacter(g_statusMember);
     Character* saved;
     ItemSlot slot;
-    i16 count;
+    i16 detail;
     GZ_ENUM_STORAGE(EquipPart, i16) result;
     GZ_ENUM_LOCAL(ItemKind, i16) kind;
     i16 gun;
@@ -1426,7 +1426,7 @@ void PreviewEquipChange(i16 index, i16 fromEquipped) {
     saved = GetCharacter(14);
     saved->core = *member;
     if (!fromEquipped) {
-        ReadBagEntry(index, &slot, &count);
+        ReadBagEntry(index, &slot, &detail);
         kind = GetItemKind(slot.item);
         if (kind == ITEM_KIND_AMMO) {
             slot.quantity = GetItemMagazineSize(GetCharacterEquipment(member)[EQUIP_SLOT_GUN].item);
@@ -1436,9 +1436,9 @@ void PreviewEquipChange(i16 index, i16 fromEquipped) {
             EmptyItemSlot(&GetCharacterEquipment(member)[EQUIP_SLOT_ARMS]);
             EmptyItemSlot(&GetCharacterEquipment(member)[EQUIP_SLOT_LEGS]);
         } else {
-            // Kind 19 selects index 7, overwriting returnPosition.area in
+            // Accessories select index 7, overwriting returnPosition.area in
             // the saved preview copy; retain this original store.
-            saved->core.ammoCounts[s_equipCountSlots[kind - ITEM_KIND_WEAPON]] = count;
+            saved->core.equipmentDetails[s_previewDetailSlots[kind - ITEM_KIND_WEAPON]] = detail;
             slot.quantity = 1;
         }
         if (kind == ITEM_KIND_GUN) {

@@ -1680,3 +1680,49 @@ The three local constant groups distinguish the ten-column extent, the
 packed-code family and variants, and multiplier percentages. Multiplier
 percentages act on the resistance rate; they are not additional special
 resistance outcomes or extra members of `AttackAttribute`.
+
+## Equipped attribute guards
+
+`ItemGuardsAttackAttribute` returns false without decoding for item IDs below
+one. Every positive ID first decodes into the shared loaded record. A negative
+signed equipment code rejects the item; otherwise an attribute from fire
+through electric, including ice and force, guards only when it equals the
+record's unsigned attribute byte. There is no item-kind check or fallback
+attribute, and decoding still occurs for positive items that do not guard.
+
+`GetEquipmentAttribute` remains the shared byte accessor. Its consumers use
+the same byte both for the equipped-item guard comparison and for picked
+weapon, gun, and item attack attributes. Restricting its name or result to
+guards would misrepresent those attack consumers. Unknown byte values remain
+unchanged; the caller supplies the guard-range restriction.
+
+`CountEquippedAttributeGuards` rejects attributes outside the ten stored
+columns before reading the character. For an in-range attribute it checks all
+eight slots in equipment order and sums their Boolean word results. It does
+not stop at the first guard, deduplicate item IDs, or inspect attachments or
+quantities. The shared loaded record reflects the last positive-ID decode,
+even if no item guards the requested attribute.
+
+The sole damage consumer, `ComputeSkillDamage`, queries this count for the
+selected skill's attribute after rounding its hundredfold floating amount.
+A nonzero count divides the signed dword damage by the named divisor two,
+with truncation toward zero, once. Multiple guarded items do not stack further
+halvings. Resistance, moon and random finalization follow this operation; item,
+gun and weapon damage retain their independent formulas.
+
+## Equipment details and quantities
+
+The second word of `ItemStack` holds an eight-bit quantity, seven detail
+bits and one attachment flag. `FillBagEntry` writes the detail before
+adding to the quantity. `ReadBagEntry` returns the attachment flag, writes
+the separate detail through its third argument and sets the output slot
+quantity to one. The meaning of the detail bits is still unknown.
+
+The equipment and preview routines use the same nine-entry mapping in separate
+tables. Ammunition maps to −1, so `EquipItem` skips the detail write.
+The magazine size, current load and available ammunition determine the
+quantity in the slot. The preview handles ammunition and full-body armor
+separately. For other items it writes the detail into the saved member
+before restoring that copy. The accessory index reaches the first byte
+of `returnPosition` immediately after the seven detail bytes. Both the
+layout and the original write are preserved.

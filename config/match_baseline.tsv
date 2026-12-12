@@ -199,7 +199,7 @@ character	_AgeConditions	100.0000	100.0000	3	ast4:3c1bb1c4ce86	0x3ef60	100.0000
 character	_AlignmentClass	100.0000	100.0000	1	ast4:20167ea1c383	0x3e080	100.0000	
 character	_ApplyEmptyPools	100.0000	100.0000	6	ast4:e60ce3b4fc6a	0x3f0f0	100.0000	
 character	_ApplyItemStatBonuses	100.0000	100.0000	4	ast4:6afa4df41b17	0x3dce0	100.0000	
-character	_ApplyMoonPhase	95.5479	95.5479	7	ast4:26573eb6984d	0x413f0	97.2603	
+character	_ApplyMoonPhase	95.5479	95.5479	8	ast4:d8de15a233a6	0x413f0	97.2603	
 character	_ApplyStatFlags	100.0000	100.0000	7	ast4:8c3f9cf3a4d1	0x3da90	100.0000	
 character	_AsCharacter	100.0000	100.0000	2	ast4:504574e183dc	0x3fe30	100.0000	
 character	_AttachEquipItem	100.0000	100.0000	2	ast4:323d15267af5	0x40590	100.0000	
@@ -246,7 +246,7 @@ character	_DrawPartyStatusSlot	100.0000	100.0000	6	ast4:d903ffd430c6	0x3e1f0	100
 character	_EaseCondition	100.0000	100.0000	4	ast4:048ecb83ca73	0x3f220	100.0000	
 character	_EaseSleep	100.0000	100.0000	3	ast4:f565aa560749	0x3f290	100.0000	
 character	_EmptyPoolMask	100.0000	100.0000	3	ast4:20e911158bb9	0x3d050	100.0000	
-character	_EquipItem	99.8936	99.8936	9	ast4:ceed6db11a82	0x40710	100.0000	
+character	_EquipItem	100.0000	99.8936	10	ast4:3e1139d9bdde	0x40710	100.0000	
 character	_EquipPartOfItem	100.0000	100.0000	7	ast4:4716434aa37d	0x40290	100.0000	
 character	_EscalateCondition	100.0000	100.0000	4	ast4:49af7e51192d	0x3f1c0	100.0000	
 character	_ExchangePartySlot	100.0000	100.0000	1	ast4:83a84bfeb7cc	0x3f910	100.0000	
@@ -298,7 +298,7 @@ character	_GetRosterId	100.0000	100.0000	2	ast4:32004a1942c7	0x3feb0	100.0000
 character	_GetRosterLeader	100.0000	100.0000	2	ast4:f24b1f5286f4	0x3fe40	100.0000	
 character	_HasCondition	100.0000	100.0000	3	ast4:16f2687e4d3e	0x3e6b0	100.0000	
 character	_HealParty	100.0000	100.0000	7	ast4:6b9b247bd5c9	0x3faa0	100.0000	
-character	_InitCharacterSlot	100.0000	100.0000	4	ast4:887c40ea11e6	0x3cc00	100.0000	
+character	_InitCharacterSlot	100.0000	100.0000	5	ast4:c6c7a328313b	0x3cc00	100.0000	
 character	_InitCharacters	100.0000	100.0000	5	ast4:aad378eeb0ec	0x3ca40	100.0000	
 character	_IsFieldConditionRestricted	100.0000	100.0000	3	ast4:01c35ad0143f	0x3eea0	100.0000	
 character	_IsPartyMemberFallen	100.0000	100.0000	3	ast4:cef3c2441fb4	0x3fcb0	100.0000	
@@ -1113,7 +1113,7 @@ fusion	_GetSecondFusionSlot	100.0000	100.0000	1	ast4:67da8a953772	0x288b0	100.00
 fusion	_GetThirdFusionSlot	100.0000	100.0000	1	ast4:66f45a359de5	0x288c0	100.0000	
 fusion	_GetTripleFusionLevel	100.0000	100.0000	3	ast4:16431345edef	0x278d0	100.0000	
 fusion	_GetTripleFusionLevelBonus	100.0000	100.0000	1	ast4:82e2118ee61b	0x27880	100.0000	
-fusion	_GetTripleFusionSummary	96.7188	96.7188	8	ast4:233cf1226021	0x27c30	100.0000	
+fusion	_GetTripleFusionSummary	100.0000	96.7188	8	ast4:233cf1226021	0x27c30	100.0000	
 fusion	_InheritFusionStat	100.0000	100.0000	5	ast4:b564ace0a3a4	0x27130	100.0000	
 fusion	_InheritFusionStats	100.0000	96.8511	3	ast4:f145db511944	0x270b0	100.0000	
 fusion	_IsFusionDemonRestricted	100.0000	100.0000	2	ast4:b44ec53f24c5	0x28650	100.0000	
@@ -1235,7 +1235,7 @@ itemrecord	_CompactBagCore	98.3557	98.3557	12	ast4:db209df3a39f	0x23f20	98.3557
 itemrecord	_CopyBagEntries	100.0000	100.0000	4	ast4:f8a0bee75677	0x23aa0	100.0000	
 itemrecord	_CountBagEntries	100.0000	100.0000	3	ast4:b6bf1f637d9a	0x24280	100.0000	
 itemrecord	_CountBagItem	100.0000	100.0000	3	ast4:aac11f48a6b8	0x23d10	100.0000	
-itemrecord	_CountElementGuards	100.0000	100.0000	4	ast4:29fd59f407ec	0x253a0	100.0000	
+itemrecord	_CountEquippedAttributeGuards	100.0000	100.0000	5	ast4:322131df1167	0x253a0	100.0000	
 itemrecord	_CountGemItems	100.0000	100.0000	4	ast4:27684ef36ead	0x24780	100.0000	
 itemrecord	_CountGemItemsAt	100.0000	100.0000	4	ast4:f090ce1e2274	0x24750	100.0000	
 itemrecord	_CountHeldItem	100.0000	100.0000	2	ast4:e066f3a68d48	0x236b0	100.0000	
@@ -1277,13 +1277,13 @@ itemrecord	_GivePooledItems	100.0000	100.0000	6	ast4:fb2ad3f4894f	0x23990	100.00
 itemrecord	_InflictCondition	100.0000	100.0000	6	ast4:5dab67fbc923	0x25840	100.0000	
 itemrecord	_IsConditionResisted	100.0000	100.0000	4	ast4:59d2d660a703	0x258c0	100.0000	
 itemrecord	_IsEquipCurseActive	100.0000	100.0000	7	ast4:dca69642a9e9	0x235a0	100.0000	
-itemrecord	_IsItemGuardingElement	100.0000	100.0000	5	ast4:7859e25afe65	0x25350	100.0000	
 itemrecord	_IsSpecialItemExpired	100.0000	100.0000	1	ast4:bff9d22c2a1b	0x25c30	100.0000	
+itemrecord	_ItemGuardsAttackAttribute	100.0000	100.0000	6	ast4:191935618d85	0x25350	100.0000	
 itemrecord	_ItemResistsCondition	100.0000	100.0000	5	ast4:de3dbcb6b046	0x259d0	100.0000	
 itemrecord	_LoadItemFiles	100.0000	100.0000	5	ast4:c40c502f6ead	0x232c0	100.0000	
 itemrecord	_PooledItemsFit	100.0000	100.0000	5	ast4:6aed73616166	0x23b40	100.0000	
 itemrecord	_ReadBag	100.0000	100.0000	1	ast4:aaec25718186	0x24550	100.0000	
-itemrecord	_ReadBagEntry	100.0000	100.0000	5	ast4:5b93a0707b1c	0x243f0	100.0000	
+itemrecord	_ReadBagEntry	100.0000	100.0000	6	ast4:a60304d4ac33	0x243f0	100.0000	
 itemrecord	_ReadGemItems	100.0000	100.0000	3	ast4:fd0833118048	0x24860	100.0000	
 itemrecord	_ReadItemEquipEffect	100.0000	100.0000	2	ast4:00864341bea1	0x23240	100.0000	
 itemrecord	_ReadItemExtraPair	100.0000	100.0000	2	ast4:395385378c77	0x23270	100.0000	
@@ -1459,7 +1459,7 @@ partyaction	_CloseFieldWindows	100.0000	100.0000	3	ast4:ba29f6114a50	0x93e0	100.
 partyaction	_ComputeGunBurstPower	100.0000	100.0000	3	ast4:ecf94d1343d5	0x92e0	100.0000	
 partyaction	_ComputeGunDamage	100.0000	100.0000	10	ast4:0c7e4052fc13	0x8b40	100.0000	
 partyaction	_ComputeItemDamage	100.0000	100.0000	11	ast4:bc5d803cf672	0xb320	100.0000	
-partyaction	_ComputeSkillDamage	100.0000	98.4266	12	ast4:77d5d3d3c4e4	0xac50	100.0000	
+partyaction	_ComputeSkillDamage	100.0000	98.4266	13	ast4:a5bffb0010d1	0xac50	100.0000	
 partyaction	_ComputeWeaponDamage	100.0000	100.0000	8	ast4:5b1daa63cf87	0xa270	100.0000	
 partyaction	_CountPickablePartyMembers	100.0000	100.0000	1	ast4:369e30c28b32	0x5b50	100.0000	
 partyaction	_DelayActionSide	100.0000	100.0000	7	ast4:ae793f3a6563	0x5ff0	100.0000	
@@ -2118,7 +2118,7 @@ skilluse	_ReadOrExpireBattleTally	100.0000	99.5556	4	ast4:9988dcd4b06f	0x2b5f0	1
 skilluse	_RemoveCombatTarget	100.0000	100.0000	2	ast4:c3b5b2e13407	0x2aae0	100.0000	
 skilluse	_ResolveCombatAction	96.1504	96.1504	34	ast4:7617ab15c31b	0x2ac90	96.1504	
 skilluse	_ResolveKnockout	100.0000	100.0000	14	ast4:e603c6fa1f17	0x2b490	100.0000	
-skilluse	_RunBattleAction	99.9817	99.9817	30	ast4:c7d5d1013ffc	0x2b6a0	100.0000	
+skilluse	_RunBattleAction	100.0000	99.9817	30	ast4:c7d5d1013ffc	0x2b6a0	100.0000	
 skilluse	_RunFieldSkillUse	100.0000	100.0000	10	ast4:930a9a6001b9	0x2d7c0	100.0000	
 skilluse	_SetActionOutcome	100.0000	100.0000	1	ast4:efc88edbbee4	0x2c2b0	100.0000	
 skilluse	_SetFieldSkillUser	100.0000	100.0000	1	ast4:87064b9eecf9	0x2dbe0	100.0000	
@@ -2307,12 +2307,12 @@ statuspanel	_OpenItemInfoPlane	100.0000	100.0000	2	ast4:c31aca401dd6	0x44bb0	100
 statuspanel	_OpenStatListWindow	100.0000	100.0000	2	ast4:0bf0cc45e7aa	0x42670	100.0000	
 statuspanel	_PollEquipPart	99.1191	99.1191	11	ast4:f1ef54b1a6e7	0x44fb0	99.1191	
 statuspanel	_PollStatusMenu	100.0000	100.0000	1	ast4:192e422fbbd3	0x41990	100.0000	
-statuspanel	_PreviewEquipChange	100.0000	100.0000	17	ast4:3cf5a2e54846	0x43ac0	100.0000	
+statuspanel	_PreviewEquipChange	100.0000	100.0000	18	ast4:6089f48ca126	0x43ac0	100.0000	
 statuspanel	_ResetStatusMenu	100.0000	100.0000	2	ast4:988b51361b40	0x419e0	100.0000	
 statuspanel	_ResumeStatusPage	100.0000	100.0000	2	ast4:9576287eccc4	0x423e0	100.0000	
 statuspanel	_RunAlignmentPage	100.0000	100.0000	4	ast4:4492ecc116b2	0x42b00	100.0000	
 statuspanel	_RunAttachScreen	100.0000	100.0000	7	ast4:62d4e5fa37ab	0x43d10	100.0000	
-statuspanel	_RunEquipScreen	98.4465	98.4465	24	ast4:4209047458f0	0x42e60	98.4465	
+statuspanel	_RunEquipScreen	98.4465	98.4465	25	ast4:b78d4e945ce4	0x42e60	98.4465	
 statuspanel	_RunItemPage	100.0000	100.0000	5	ast4:82742e32b982	0x44650	100.0000	
 statuspanel	_RunSkillPage	100.0000	100.0000	3	ast4:7719aad087e3	0x44c30	100.0000	
 statuspanel	_RunStatPage	100.0000	100.0000	4	ast4:c690252ec675	0x426a0	100.0000	

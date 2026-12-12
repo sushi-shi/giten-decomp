@@ -154,9 +154,9 @@ GZ_ENUM_CONST_BEGIN(PhysicalLethalDamageAmount)
     PHYSICAL_LETHAL_DAMAGE_AMOUNT = 32767
 GZ_ENUM_CONST_END(PhysicalLethalDamageAmount)
 
-GZ_ENUM_CONST_BEGIN(SkillElementGuardDamageFormula)
-    SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR = 2
-GZ_ENUM_CONST_END(SkillElementGuardDamageFormula)
+GZ_ENUM_CONST_BEGIN(SkillAttributeGuardDamageFormula)
+    SKILL_ATTRIBUTE_GUARD_DAMAGE_DIVISOR = 2
+GZ_ENUM_CONST_END(SkillAttributeGuardDamageFormula)
 
 GZ_ENUM_CONST_BEGIN(GunRequirementPenaltyFormula)
     GUN_REQUIREMENT_MIN = 1,
@@ -3379,8 +3379,8 @@ i32 ComputeSkillDamage(CharacterCore* attacker, CharacterCore* target, b16 hit) 
         amount *= ATTACK_DAMAGE_ZERO_DISTANCE_FACTOR;
     }
     damage = RoundToInt(amount * ATTACK_DAMAGE_ROUNDING_SCALE);
-    if (CountElementGuards(target, GetSkillAttackAttribute(skill))) {
-        damage /= SKILL_ELEMENT_GUARD_DAMAGE_DIVISOR;
+    if (CountEquippedAttributeGuards(target, GetSkillAttackAttribute(skill))) {
+        damage /= SKILL_ATTRIBUTE_GUARD_DAMAGE_DIVISOR;
     }
     FinalizeAttackDamage(damage, attacker);
     if (damage == 0) {

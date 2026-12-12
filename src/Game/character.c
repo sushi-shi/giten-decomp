@@ -229,10 +229,10 @@ static const ConditionName s_conditionNames[] = {
     {CONDITION_INJURY, "\212O\217\235"},           // 外傷
 };
 
-// The Character `ammoCounts` entry of equipment kinds 11 through 19 (-1 for
-// ammunition). statuspanel has an identical copy of its own (s_equipCountSlots).
+// The Character `equipmentDetails` entry of equipment kinds 11 through 19 (-1 for
+// ammunition). statuspanel has an identical copy of its own (s_previewDetailSlots).
 DATA(0x000648f8)
-static const i16 s_itemCountSlots[9] = {0, 1, -1, 4, 3, 4, 5, 6, 7};
+static const i16 s_itemDetailSlots[9] = {0, 1, -1, 4, 3, 4, 5, 6, 7};
 
 // "CNL" / "DNL": the letters for alignment classes -1/0/1 on the two axes.
 DATA(0x00064910)
@@ -416,7 +416,11 @@ void InitCharacterSlot(
     g_characters[slot].core.id = id;
     memset(g_characters[slot].core.namePrefix, 0, sizeof(g_characters[slot].core.namePrefix));
     memset(g_characters[slot].core.name, 0, sizeof(g_characters[slot].core.name));
-    memset(g_characters[slot].core.ammoCounts, 0, sizeof(g_characters[slot].core.ammoCounts));
+    memset(
+        g_characters[slot].core.equipmentDetails,
+        0,
+        sizeof(g_characters[slot].core.equipmentDetails)
+    );
     memset(
         &g_characters[slot].core.returnPosition,
         0,
@@ -2797,7 +2801,7 @@ ItemSlot SwapEquipSlot(i16 slot, ItemSlot item, GZ_ENUM_STORAGE(EquipPart, i16) 
 }
 
 RVA(0x00040710, 0x11a)
-ItemSlot EquipItem(i16 slot, ItemSlot item, i16 count, i16 index) {
+ItemSlot EquipItem(i16 slot, ItemSlot item, i16 detail, i16 index) {
     GZ_ENUM_STORAGE(EquipPart, i16) result;
     ItemSlot old = SwapEquipSlot(slot, item, &result);
     if (result != EQUIP_PART_NONE) {
@@ -2813,9 +2817,9 @@ ItemSlot EquipItem(i16 slot, ItemSlot item, i16 count, i16 index) {
                 }
             } else {
                 TakeBagItems(item.item, item.quantity);
-                if (character && s_itemCountSlots[ITEM_KIND_AMMO - ITEM_KIND_WEAPON] >= 0) {
-                    i16 at = s_itemCountSlots[ITEM_KIND_AMMO - ITEM_KIND_WEAPON];
-                    character->ammoCounts[at] = (u8)count;
+                if (character && s_itemDetailSlots[ITEM_KIND_AMMO - ITEM_KIND_WEAPON] >= 0) {
+                    i16 at = s_itemDetailSlots[ITEM_KIND_AMMO - ITEM_KIND_WEAPON];
+                    character->equipmentDetails[at] = (u8)detail;
                 }
             }
         }
@@ -3231,7 +3235,7 @@ GZ_ENUM_RETURN(PartyTimerOutcome, i16) TickPartyTimers(u16 minutes) {
 // @early-stop prologue: retail saves esi before the null guard and forms the
 // flags pointer after it; cl defers the save until the pointer is needed.
 RVA(0x000413f0, 0xb6)
-i16 ApplyMoonPhase(CharacterCore* character, const GZ_ENUM_PARAM(MoonPhase, i16) moonPhase) {
+i16 ApplyMoonPhase(CharacterCore* character, GZ_ENUM_PARAM(MoonPhase, i16) moonPhase) {
     i16 changed = 0;
     if (character == NULL) {
         return 0;
