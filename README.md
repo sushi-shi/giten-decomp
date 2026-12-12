@@ -8,8 +8,12 @@ cursor and icon payloads come from your original disc's `DDS.EXE` and are never 
 Correct rendering and gameplay have not been validated.
 `giten play` builds a playable image with retail bug fixes and starts it under Wine;
 see [Playing](docs/play.md).
-`giten branch` generates the readable `source` and `classic` branches;
-see [Generated branches](docs/branches.md).
+
+Matching is paused. The [source branch](https://github.com/sushi-shi/giten-decomp/tree/source)
+has the readable C and C++ project, including a Visual Studio solution for
+the retail and bug-fixed builds. Both require your own original files.
+See [Generated branches](docs/branches.md) to reproduce the export.
+Run `giten walls inventory --todo` on `main` to resume matching.
 
 ## Quickstart
 

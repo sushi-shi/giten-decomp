@@ -230,6 +230,8 @@ def generate(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
     for name, data in files.items():
         if name.startswith(TEMPLATE):
             relative = name.removeprefix(TEMPLATE)
+            if relative.startswith("vs/") and variant != "source":
+                continue
             if relative.startswith("README."):
                 if relative == f"README.{variant}.md":
                     output["README.md"] = data

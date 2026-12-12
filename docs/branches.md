@@ -1,7 +1,8 @@
 # Generated branches
 
-`giten branch` derives readable source from `main`. The model follows the
-King's Field reconstruction: two generated branches and one maintained by hand.
+GitHub hosts `main` and [`source`](https://github.com/sushi-shi/giten-decomp/tree/source).
+The latter includes `vs/Giten.sln` for the Retail and Fixes builds.
+`giten branch` can also generate a local `classic` tree or seed a local `port`.
 
 ```text
              main (you are here)

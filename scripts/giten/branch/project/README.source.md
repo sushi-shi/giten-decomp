@@ -4,31 +4,15 @@ Source for the 1999 Windows release of 偽典・女神転生 東京黙示録
 (ASCII / Yū-Kikaku), `DDS.EXE`: the game logic in C and the Windows layer
 in C++, built with Microsoft Visual C++ 5.0.
 
-```text
-             main
-               |
-     +---------+---------+
-     |                   |
-     v                   v
-  source              classic
-(you are here)
-     |
-     v
-   port
-```
-
-| Branch | Purpose |
-| --- | --- |
-| `main` | Reconstruction and matching |
-| `source` | Readable source; retail build, or with the bug fixes |
-| `classic` | Retail source without the bug fixes |
-| `port` | Bug fixes and modernisation, maintained by hand |
+This branch is generated from [`main`](https://github.com/sushi-shi/giten-decomp).
+Both builds are checked against the corresponding reconstruction builds.
+Matching is incomplete. Rendering and gameplay remain unverified.
 
 The bug fixes are kept beside the retail code under two flags. `GITEN_COMPAT`
 covers crashes, undefined behaviour, frame pacing and differences between
 Windows, drivers and Wine. `GITEN_BUGFIX` covers defects in the game logic,
 such as dropped input and soft-locks, and implies `GITEN_COMPAT`. A plain build
-defines neither and is the retail game.
+defines neither and follows the original code paths.
 
 ## Build
 
@@ -51,14 +35,33 @@ python3 build.py --toolchain /path/to/toolchain --exe /path/to/DDS.EXE \
   --library dxguid.lib=/path/to/dxguid.lib --runtime /path/to/MSVCRT.DLL --fixes
 ```
 
-The first command writes the retail game to `build/DDS.EXE`, the second the
-game with the bug fixes to `build/fixes/DDS.EXE`. `GITEN_TOOLCHAIN` and
+The first command writes the retail build to `build/DDS.EXE`, the second the
+build with the bug fixes to `build/fixes/DDS.EXE`. `GITEN_TOOLCHAIN` and
 `GITEN_RETAIL_EXE` can stand in for the two options.
 
 `build.json` records the original compiler profiles, reviewed object order,
 link flags, and pinned library/runtime identities. `build_support/` provides
 the resource readers and Wine tool drivers used by the standalone build.
 LINK runs with the verified native CRT in a separate build prefix.
+
+## Visual Studio
+
+Install the Desktop development with C++ workload and enable Nix flakes in
+your default x86-64 WSL distribution. Put the same inputs under the checkout
+where WSL can read them.
+
+```text
+build/local/DDS.EXE
+build/local/toolchain/msvc/{bin,include,lib}/
+build/local/toolchain/dx/{Include,Lib}/
+build/local/lib/dxguid.lib
+build/local/runtime/msvcrt.dll
+```
+
+Open [vs/Giten.sln](vs/Giten.sln), select **Retail** or **Fixes** for Win32
+and build the solution. Visual Studio runs the same `build.py` through WSL.
+The output is `build/vs/Retail/DDS.EXE` or `build/vs/Fixes/DDS.EXE`.
+Clean removes only the selected configuration's output directory.
 
 ## Run
 
@@ -71,6 +74,5 @@ read as such.
 
 ## Regeneration
 
-This branch is generated from `main`, where changes are made. Every
-regeneration replaces the branch with a single commit that names its `main`
-commit.
+Make changes on `main`. Each regeneration replaces this branch with a
+single commit that records the corresponding `main` revision.

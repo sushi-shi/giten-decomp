@@ -178,8 +178,8 @@ def main(argv=None) -> int:
             link_units = [by_name[name] for name in link["fixes_order"]]
         response = out / "DDS.rsp"
         response.write_text("\n".join([
-            f"/OUT:{wine.path(exe)}", f"/MAP:{wine.path(out / 'DDS.map')}", *link["flags"],
-            f"/LIBPATH:{wine.path(dx / 'Lib')}", f"/LIBPATH:{wine.path(msvc / 'lib')}",
+            f'/OUT:"{wine.path(exe)}"', f'/MAP:"{wine.path(out / "DDS.map")}"', *link["flags"],
+            f'/LIBPATH:"{wine.path(dx / "Lib")}"', f'/LIBPATH:"{wine.path(msvc / "lib")}"',
             *libraries(link, args.library, wine, out),
             *(f'"{wine.path(objects / (unit["name"] + ".obj"))}"' for unit in link_units),
             f'"{wine.path(res)}"']) + "\n")
