@@ -1,0 +1,2247 @@
+{
+  "include": [
+    "include"
+  ],
+  "units": [
+    {
+      "name": "debugmenu",
+      "source": "src/Game/debugmenu.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "blit",
+      "source": "src/Gfx/blit.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "gameloop",
+      "source": "src/Game/gameloop.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "textchar",
+      "source": "src/Text/textchar.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "datafile",
+      "source": "src/File/datafile.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "vramcell",
+      "source": "src/Gfx/vramcell.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "message",
+      "source": "src/Ui/message.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "vramaccess",
+      "source": "src/Gfx/vramaccess.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "mouse",
+      "source": "src/Input/mouse.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "vram",
+      "source": "src/Gfx/vram.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "pool",
+      "source": "src/Mem/pool.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "playtime",
+      "source": "src/Game/playtime.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "screensave",
+      "source": "src/Gfx/screensave.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "savegame",
+      "source": "src/Game/savegame.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "modeflags",
+      "source": "src/Game/modeflags.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "handle",
+      "source": "src/Mem/handle.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "motion",
+      "source": "src/Gfx/motion.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "shot",
+      "source": "src/Gfx/shot.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "partyaction",
+      "source": "src/Game/partyaction.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "bitset",
+      "source": "src/Util/bitset.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "fieldview",
+      "source": "src/Game/fieldview.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "vec3",
+      "source": "src/Math/vec3.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "fieldobj",
+      "source": "src/Game/fieldobj.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "worldtravel",
+      "source": "src/Game/worldtravel.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "fieldmain",
+      "source": "src/Game/fieldmain.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "fieldscreen",
+      "source": "src/Game/fieldscreen.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "statestack",
+      "source": "src/Game/statestack.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "waitstate",
+      "source": "src/Game/waitstate.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "treasurebox",
+      "source": "src/Game/treasurebox.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "menubox",
+      "source": "src/Ui/menubox.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "clock",
+      "source": "src/Game/clock.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "itemrecord",
+      "source": "src/Game/itemrecord.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "equipeffect",
+      "source": "src/Game/equipeffect.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "fusion",
+      "source": "src/Game/fusion.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "skilluse",
+      "source": "src/Game/skilluse.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "recordcache",
+      "source": "src/Script/recordcache.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "windowcolor",
+      "source": "src/Script/windowcolor.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scripttext",
+      "source": "src/Script/scripttext.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptop",
+      "source": "src/Script/scriptop.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptvm",
+      "source": "src/Script/scriptvm.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptfield",
+      "source": "src/Script/scriptfield.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptswitch",
+      "source": "src/Script/scriptswitch.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "textstate",
+      "source": "src/Script/textstate.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptactor",
+      "source": "src/Script/scriptactor.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptctx",
+      "source": "src/Script/scriptctx.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "eventflags",
+      "source": "src/Script/eventflags.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "scriptvars",
+      "source": "src/Script/scriptvars.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "gamestate",
+      "source": "src/Game/gamestate.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "character",
+      "source": "src/Game/character.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "statuspanel",
+      "source": "src/Game/statuspanel.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "nibble",
+      "source": "src/Util/nibble.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "textapi",
+      "source": "src/Text/textapi.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "menuresult",
+      "source": "src/Ui/menuresult.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "windowtext",
+      "source": "src/Text/windowtext.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "abortflag",
+      "source": "src/Game/abortflag.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "videostate",
+      "source": "src/Gfx/videostate.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "displayconfig",
+      "source": "src/Gfx/displayconfig.c",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "devicesettings",
+      "source": "src/Platform/devicesettings.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "d3dapp",
+      "source": "src/Platform/d3dapp.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "joystick",
+      "source": "src/Platform/joystick.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "winmain",
+      "source": "src/Platform/winmain.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML",
+        "/GX"
+      ]
+    },
+    {
+      "name": "font",
+      "source": "src/Text/font.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML"
+      ]
+    },
+    {
+      "name": "midistream",
+      "source": "src/Sound/midistream.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML",
+        "/GX"
+      ]
+    },
+    {
+      "name": "mmio",
+      "source": "src/Sound/mmio.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Ob0",
+        "/Zp1",
+        "/ML",
+        "/GX"
+      ]
+    },
+    {
+      "name": "bitmapio",
+      "source": "src/Gfx/bitmapio.cpp",
+      "flags": [
+        "/nologo",
+        "/c",
+        "/Ox",
+        "/Zp1",
+        "/ML"
+      ]
+    }
+  ],
+  "resource_script": "src/Giten/Giten.rc",
+  "link": {
+    "flags": [
+      "/NOLOGO",
+      "/SUBSYSTEM:WINDOWS",
+      "/BASE:0x400000",
+      "/INCREMENTAL:NO",
+      "/FIXED",
+      "/OPT:REF",
+      "/OPT:ICF"
+    ],
+    "libraries": [
+      "kernel32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "advapi32.lib",
+      "ddraw.lib",
+      "dsound.lib",
+      "dinput.lib",
+      "winmm.lib",
+      "dxguid.lib",
+      "uuid.lib"
+    ],
+    "runtime": {
+      "artifact": "build/local/runtime/msvcrt.dll",
+      "sha256": "e390b0529fb9ee1214bb68302a4658b578134d92ab76bc5eb48f3badd843d210",
+      "version": "5.00.7303",
+      "source_file": "MSVCRT.DLL",
+      "iso_lba": 412,
+      "file_size": 277776,
+      "sector_format": "MODE1/2352, 2048-byte payload at offset 16",
+      "raw_range_start": 969024,
+      "raw_range_end": 1288895,
+      "linker_sha256": "04c892989f4cc8076ef45e033215eb7aefbdf1459cbee9b13a81f8ddb718b579",
+      "dependencies": {
+        "msdis100.dll": "c54d1bf7bc7bf321ad8a903f083f34b0f12ec984761c0280ff9a72190798c0cb",
+        "mspdb50.dll": "06aaaca9c928bdef790259c9c30328529e10d1ec2f77da09c4ff74de7734fe69",
+        "msvcp50.dll": "91cd76f9fa3b25008decb12c005c194bdf66c8d6526a954de7051bec9aae462a"
+      }
+    },
+    "imports": [
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "GetWindowsDirectoryA",
+        "hint_or_ordinal": "337",
+        "caller": "_GetWindowsDirectoryA@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "1",
+        "kind": "name",
+        "lookup": "GetProcAddress",
+        "hint_or_ordinal": "278",
+        "caller": "_GetProcAddress@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "2",
+        "kind": "name",
+        "lookup": "FindResourceA",
+        "hint_or_ordinal": "137",
+        "caller": "_FindResourceA@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "3",
+        "kind": "name",
+        "lookup": "LoadResource",
+        "hint_or_ordinal": "405",
+        "caller": "_LoadResource@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "4",
+        "kind": "name",
+        "lookup": "LockResource",
+        "hint_or_ordinal": "419",
+        "caller": "_LockResource@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "5",
+        "kind": "name",
+        "lookup": "GlobalUnlock",
+        "hint_or_ordinal": "358",
+        "caller": "_GlobalUnlock@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "6",
+        "kind": "name",
+        "lookup": "ReadFile",
+        "hint_or_ordinal": "470",
+        "caller": "_ReadFile@20",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "7",
+        "kind": "name",
+        "lookup": "CreateFileA",
+        "hint_or_ordinal": "49",
+        "caller": "_CreateFileA@28",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "8",
+        "kind": "name",
+        "lookup": "GetFileSize",
+        "hint_or_ordinal": "237",
+        "caller": "_GetFileSize@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "9",
+        "kind": "name",
+        "lookup": "GlobalLock",
+        "hint_or_ordinal": "352",
+        "caller": "_GlobalLock@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "10",
+        "kind": "name",
+        "lookup": "CloseHandle",
+        "hint_or_ordinal": "24",
+        "caller": "_CloseHandle@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "11",
+        "kind": "name",
+        "lookup": "GlobalAlloc",
+        "hint_or_ordinal": "341",
+        "caller": "_GlobalAlloc@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "12",
+        "kind": "name",
+        "lookup": "GlobalFree",
+        "hint_or_ordinal": "348",
+        "caller": "_GlobalFree@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "13",
+        "kind": "name",
+        "lookup": "GlobalHandle",
+        "hint_or_ordinal": "351",
+        "caller": "_GlobalHandle@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "14",
+        "kind": "name",
+        "lookup": "LoadLibraryA",
+        "hint_or_ordinal": "400",
+        "caller": "_LoadLibraryA@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "15",
+        "kind": "name",
+        "lookup": "FreeLibrary",
+        "hint_or_ordinal": "152",
+        "caller": "_FreeLibrary@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "16",
+        "kind": "name",
+        "lookup": "SetErrorMode",
+        "hint_or_ordinal": "531",
+        "caller": "_SetErrorMode@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "17",
+        "kind": "name",
+        "lookup": "GetOEMCP",
+        "hint_or_ordinal": "265",
+        "caller": "_GetOEMCP@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "18",
+        "kind": "name",
+        "lookup": "HeapReAlloc",
+        "hint_or_ordinal": "369",
+        "caller": "_HeapReAlloc@16",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "19",
+        "kind": "name",
+        "lookup": "UnhandledExceptionFilter",
+        "hint_or_ordinal": "592",
+        "caller": "_UnhandledExceptionFilter@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "20",
+        "kind": "name",
+        "lookup": "VirtualAlloc",
+        "hint_or_ordinal": "603",
+        "caller": "_VirtualAlloc@16",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "21",
+        "kind": "name",
+        "lookup": "WriteFile",
+        "hint_or_ordinal": "635",
+        "caller": "_WriteFile@20",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "22",
+        "kind": "name",
+        "lookup": "GetFileType",
+        "hint_or_ordinal": "239",
+        "caller": "_GetFileType@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "23",
+        "kind": "name",
+        "lookup": "GetStdHandle",
+        "hint_or_ordinal": "298",
+        "caller": "_GetStdHandle@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "24",
+        "kind": "name",
+        "lookup": "SetHandleCount",
+        "hint_or_ordinal": "539",
+        "caller": "_SetHandleCount@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "25",
+        "kind": "name",
+        "lookup": "SetFilePointer",
+        "hint_or_ordinal": "537",
+        "caller": "_SetFilePointer@16",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "26",
+        "kind": "name",
+        "lookup": "HeapFree",
+        "hint_or_ordinal": "366",
+        "caller": "_HeapFree@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "27",
+        "kind": "name",
+        "lookup": "GetLastError",
+        "hint_or_ordinal": "244",
+        "caller": "_GetLastError@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "28",
+        "kind": "name",
+        "lookup": "GetStringTypeW",
+        "hint_or_ordinal": "302",
+        "caller": "_GetStringTypeW@16",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "29",
+        "kind": "name",
+        "lookup": "GetStringTypeA",
+        "hint_or_ordinal": "299",
+        "caller": "_GetStringTypeA@20",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "30",
+        "kind": "name",
+        "lookup": "LCMapStringW",
+        "hint_or_ordinal": "398",
+        "caller": "_LCMapStringW@24",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "31",
+        "kind": "name",
+        "lookup": "LCMapStringA",
+        "hint_or_ordinal": "397",
+        "caller": "_LCMapStringA@24",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "32",
+        "kind": "name",
+        "lookup": "WideCharToMultiByte",
+        "hint_or_ordinal": "622",
+        "caller": "_WideCharToMultiByte@32",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "33",
+        "kind": "name",
+        "lookup": "MultiByteToWideChar",
+        "hint_or_ordinal": "427",
+        "caller": "_MultiByteToWideChar@24",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "34",
+        "kind": "name",
+        "lookup": "GetVersion",
+        "hint_or_ordinal": "332",
+        "caller": "_GetVersion@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "35",
+        "kind": "name",
+        "lookup": "GetCommandLineA",
+        "hint_or_ordinal": "170",
+        "caller": "_GetCommandLineA@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "36",
+        "kind": "name",
+        "lookup": "IsBadCodePtr",
+        "hint_or_ordinal": "384",
+        "caller": "_IsBadCodePtr@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "37",
+        "kind": "name",
+        "lookup": "SetEndOfFile",
+        "hint_or_ordinal": "528",
+        "caller": "_SetEndOfFile@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "38",
+        "kind": "name",
+        "lookup": "OutputDebugStringA",
+        "hint_or_ordinal": "442",
+        "caller": "_OutputDebugStringA@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "39",
+        "kind": "name",
+        "lookup": "IsBadWritePtr",
+        "hint_or_ordinal": "390",
+        "caller": "_IsBadWritePtr@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "40",
+        "kind": "name",
+        "lookup": "IsBadReadPtr",
+        "hint_or_ordinal": "387",
+        "caller": "_IsBadReadPtr@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "41",
+        "kind": "name",
+        "lookup": "SetUnhandledExceptionFilter",
+        "hint_or_ordinal": "566",
+        "caller": "_SetUnhandledExceptionFilter@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "42",
+        "kind": "name",
+        "lookup": "SetStdHandle",
+        "hint_or_ordinal": "553",
+        "caller": "_SetStdHandle@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "43",
+        "kind": "name",
+        "lookup": "FlushFileBuffers",
+        "hint_or_ordinal": "142",
+        "caller": "_FlushFileBuffers@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "44",
+        "kind": "name",
+        "lookup": "GetEnvironmentStringsW",
+        "hint_or_ordinal": "227",
+        "caller": "_GetEnvironmentStringsW@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "45",
+        "kind": "name",
+        "lookup": "GetEnvironmentStrings",
+        "hint_or_ordinal": "225",
+        "caller": "_GetEnvironmentStrings@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "46",
+        "kind": "name",
+        "lookup": "FreeEnvironmentStringsW",
+        "hint_or_ordinal": "151",
+        "caller": "_FreeEnvironmentStringsW@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "47",
+        "kind": "name",
+        "lookup": "FreeEnvironmentStringsA",
+        "hint_or_ordinal": "150",
+        "caller": "_FreeEnvironmentStringsA@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "48",
+        "kind": "name",
+        "lookup": "GetModuleFileNameA",
+        "hint_or_ordinal": "252",
+        "caller": "_GetModuleFileNameA@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "49",
+        "kind": "name",
+        "lookup": "GetModuleHandleA",
+        "hint_or_ordinal": "254",
+        "caller": "_GetModuleHandleA@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "50",
+        "kind": "name",
+        "lookup": "GetStartupInfoA",
+        "hint_or_ordinal": "296",
+        "caller": "_GetStartupInfoA@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "51",
+        "kind": "name",
+        "lookup": "VirtualFree",
+        "hint_or_ordinal": "606",
+        "caller": "_VirtualFree@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "52",
+        "kind": "name",
+        "lookup": "HeapCreate",
+        "hint_or_ordinal": "362",
+        "caller": "_HeapCreate@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "53",
+        "kind": "name",
+        "lookup": "HeapDestroy",
+        "hint_or_ordinal": "364",
+        "caller": "_HeapDestroy@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "54",
+        "kind": "name",
+        "lookup": "HeapSize",
+        "hint_or_ordinal": "370",
+        "caller": "_HeapSize@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "55",
+        "kind": "name",
+        "lookup": "GetCPInfo",
+        "hint_or_ordinal": "163",
+        "caller": "_GetCPInfo@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "56",
+        "kind": "name",
+        "lookup": "GetACP",
+        "hint_or_ordinal": "157",
+        "caller": "_GetACP@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "57",
+        "kind": "name",
+        "lookup": "TerminateProcess",
+        "hint_or_ordinal": "582",
+        "caller": "_TerminateProcess@8",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "58",
+        "kind": "name",
+        "lookup": "HeapAlloc",
+        "hint_or_ordinal": "360",
+        "caller": "_HeapAlloc@12",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "59",
+        "kind": "name",
+        "lookup": "RtlUnwind",
+        "hint_or_ordinal": "485",
+        "caller": "_RtlUnwind@16",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "60",
+        "kind": "name",
+        "lookup": "ExitProcess",
+        "hint_or_ordinal": "107",
+        "caller": "_ExitProcess@4",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "dll_order": "0",
+        "lookup_order": "61",
+        "kind": "name",
+        "lookup": "GetCurrentProcess",
+        "hint_or_ordinal": "211",
+        "caller": "_GetCurrentProcess@0",
+        "member": "KERNEL32.dll/",
+        "sdk_library": "KERNEL32.LIB",
+        "sdk_sha256": "095f231e13cb3e6a6c4913d33ca8048506011034c89774b6ba0857466abba3cf"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "PeekMessageA",
+        "hint_or_ordinal": "437",
+        "caller": "_PeekMessageA@20",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "1",
+        "kind": "name",
+        "lookup": "GetAsyncKeyState",
+        "hint_or_ordinal": "215",
+        "caller": "_GetAsyncKeyState@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "2",
+        "kind": "name",
+        "lookup": "ClipCursor",
+        "hint_or_ordinal": "55",
+        "caller": "_ClipCursor@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "3",
+        "kind": "name",
+        "lookup": "GetWindowRect",
+        "hint_or_ordinal": "317",
+        "caller": "_GetWindowRect@8",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "4",
+        "kind": "name",
+        "lookup": "GetDesktopWindow",
+        "hint_or_ordinal": "240",
+        "caller": "_GetDesktopWindow@0",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "5",
+        "kind": "name",
+        "lookup": "GetClipCursor",
+        "hint_or_ordinal": "229",
+        "caller": "_GetClipCursor@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "6",
+        "kind": "name",
+        "lookup": "GetCursorPos",
+        "hint_or_ordinal": "237",
+        "caller": "_GetCursorPos@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "7",
+        "kind": "name",
+        "lookup": "SetCursor",
+        "hint_or_ordinal": "500",
+        "caller": "_SetCursor@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "8",
+        "kind": "name",
+        "lookup": "DestroyWindow",
+        "hint_or_ordinal": "138",
+        "caller": "_DestroyWindow@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "9",
+        "kind": "name",
+        "lookup": "MessageBoxA",
+        "hint_or_ordinal": "411",
+        "caller": "_MessageBoxA@16",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "10",
+        "kind": "name",
+        "lookup": "DefWindowProcA",
+        "hint_or_ordinal": "128",
+        "caller": "_DefWindowProcA@16",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "11",
+        "kind": "name",
+        "lookup": "PostQuitMessage",
+        "hint_or_ordinal": "441",
+        "caller": "_PostQuitMessage@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "12",
+        "kind": "name",
+        "lookup": "CreateWindowExA",
+        "hint_or_ordinal": "85",
+        "caller": "_CreateWindowExA@48",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "13",
+        "kind": "name",
+        "lookup": "RegisterClassA",
+        "hint_or_ordinal": "452",
+        "caller": "_RegisterClassA@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "14",
+        "kind": "name",
+        "lookup": "LoadIconA",
+        "hint_or_ordinal": "380",
+        "caller": "_LoadIconA@8",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "15",
+        "kind": "name",
+        "lookup": "DispatchMessageA",
+        "hint_or_ordinal": "144",
+        "caller": "_DispatchMessageA@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "16",
+        "kind": "name",
+        "lookup": "TranslateMessage",
+        "hint_or_ordinal": "589",
+        "caller": "_TranslateMessage@4",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "USER32.dll",
+        "dll_order": "1",
+        "lookup_order": "17",
+        "kind": "name",
+        "lookup": "FindWindowA",
+        "hint_or_ordinal": "205",
+        "caller": "_FindWindowA@8",
+        "member": "USER32.dll/",
+        "sdk_library": "USER32.LIB",
+        "sdk_sha256": "5badb752dbcd6355a666d5b88aa9fd5e27291c16edc76f1b5258468d994f1809"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "SetTextColor",
+        "hint_or_ordinal": "379",
+        "caller": "_SetTextColor@8",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "1",
+        "kind": "name",
+        "lookup": "GetGlyphOutlineA",
+        "hint_or_ordinal": "220",
+        "caller": "_GetGlyphOutlineA@28",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "2",
+        "kind": "name",
+        "lookup": "StretchDIBits",
+        "hint_or_ordinal": "392",
+        "caller": "_StretchDIBits@52",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "3",
+        "kind": "name",
+        "lookup": "GetStockObject",
+        "hint_or_ordinal": "256",
+        "caller": "_GetStockObject@4",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "4",
+        "kind": "name",
+        "lookup": "CreateFontA",
+        "hint_or_ordinal": "43",
+        "caller": "_CreateFontA@56",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "5",
+        "kind": "name",
+        "lookup": "DeleteObject",
+        "hint_or_ordinal": "70",
+        "caller": "_DeleteObject@4",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "6",
+        "kind": "name",
+        "lookup": "SelectObject",
+        "hint_or_ordinal": "339",
+        "caller": "_SelectObject@8",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "7",
+        "kind": "name",
+        "lookup": "StretchBlt",
+        "hint_or_ordinal": "391",
+        "caller": "_StretchBlt@44",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "8",
+        "kind": "name",
+        "lookup": "SetStretchBltMode",
+        "hint_or_ordinal": "375",
+        "caller": "_SetStretchBltMode@8",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "9",
+        "kind": "name",
+        "lookup": "SetBkColor",
+        "hint_or_ordinal": "345",
+        "caller": "_SetBkColor@8",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "GDI32.dll",
+        "dll_order": "2",
+        "lookup_order": "10",
+        "kind": "name",
+        "lookup": "TextOutA",
+        "hint_or_ordinal": "396",
+        "caller": "_TextOutA@20",
+        "member": "GDI32.dll/",
+        "sdk_library": "GDI32.LIB",
+        "sdk_sha256": "3c202569b76ec990be85393d484261fdb9b67614b35d7abd169eecf845d070f8"
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "dll_order": "3",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "RegCloseKey",
+        "hint_or_ordinal": "279",
+        "caller": "_RegCloseKey@4",
+        "member": "ADVAPI32.dll/",
+        "sdk_library": "ADVAPI32.LIB",
+        "sdk_sha256": "2d7da3304b3f0b21fd5a3ddcec1aa91c7d64b270087793eb8e1dfd5be21e6ae5"
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "dll_order": "3",
+        "lookup_order": "1",
+        "kind": "name",
+        "lookup": "RegQueryValueExA",
+        "hint_or_ordinal": "310",
+        "caller": "_RegQueryValueExA@24",
+        "member": "ADVAPI32.dll/",
+        "sdk_library": "ADVAPI32.LIB",
+        "sdk_sha256": "2d7da3304b3f0b21fd5a3ddcec1aa91c7d64b270087793eb8e1dfd5be21e6ae5"
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "dll_order": "3",
+        "lookup_order": "2",
+        "kind": "name",
+        "lookup": "RegOpenKeyExA",
+        "hint_or_ordinal": "302",
+        "caller": "_RegOpenKeyExA@20",
+        "member": "ADVAPI32.dll/",
+        "sdk_library": "ADVAPI32.LIB",
+        "sdk_sha256": "2d7da3304b3f0b21fd5a3ddcec1aa91c7d64b270087793eb8e1dfd5be21e6ae5"
+      },
+      {
+        "dll": "DDRAW.dll",
+        "dll_order": "4",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "DirectDrawCreate",
+        "hint_or_ordinal": "7",
+        "caller": "_DirectDrawCreate@12",
+        "member": "DDRAW.dll/",
+        "sdk_library": "ddraw.lib",
+        "sdk_sha256": "09632af2299d3d7ea44c86cea9ca267671488d87abeaecd7c8d99ac0ac71c7d1"
+      },
+      {
+        "dll": "DSOUND.dll",
+        "dll_order": "5",
+        "lookup_order": "0",
+        "kind": "ordinal",
+        "lookup": "",
+        "hint_or_ordinal": "1",
+        "caller": "_DirectSoundCreate@12",
+        "member": "DSOUND.dll/",
+        "sdk_library": "dsound.lib",
+        "sdk_sha256": "a1480afd1857da878317bde91b306bc3f6d494ab12a84aecd869e2d6a6e3ae97"
+      },
+      {
+        "dll": "DINPUT.dll",
+        "dll_order": "6",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "DirectInputCreateA",
+        "hint_or_ordinal": "0",
+        "caller": "_DirectInputCreateA@16",
+        "member": "DINPUT.dll/",
+        "sdk_library": "dinput.lib",
+        "sdk_sha256": "4164d8a8f4f866d0826f24a2a1a80819836c08e5a5b1fa07614c286f2285d211"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "0",
+        "kind": "name",
+        "lookup": "mmioDescend",
+        "hint_or_ordinal": "124",
+        "caller": "_mmioDescend@16",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "1",
+        "kind": "name",
+        "lookup": "mmioOpenA",
+        "hint_or_ordinal": "129",
+        "caller": "_mmioOpenA@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "2",
+        "kind": "name",
+        "lookup": "midiStreamRestart",
+        "hint_or_ordinal": "98",
+        "caller": "_midiStreamRestart@4",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "3",
+        "kind": "name",
+        "lookup": "midiOutShortMsg",
+        "hint_or_ordinal": "90",
+        "caller": "_midiOutShortMsg@8",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "4",
+        "kind": "name",
+        "lookup": "midiOutPrepareHeader",
+        "hint_or_ordinal": "87",
+        "caller": "_midiOutPrepareHeader@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "5",
+        "kind": "name",
+        "lookup": "midiStreamOut",
+        "hint_or_ordinal": "94",
+        "caller": "_midiStreamOut@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "6",
+        "kind": "name",
+        "lookup": "midiStreamOpen",
+        "hint_or_ordinal": "93",
+        "caller": "_midiStreamOpen@24",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "7",
+        "kind": "name",
+        "lookup": "midiStreamProperty",
+        "hint_or_ordinal": "97",
+        "caller": "_midiStreamProperty@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "8",
+        "kind": "name",
+        "lookup": "mmioAscend",
+        "hint_or_ordinal": "121",
+        "caller": "_mmioAscend@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "9",
+        "kind": "name",
+        "lookup": "mmioRead",
+        "hint_or_ordinal": "131",
+        "caller": "_mmioRead@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "10",
+        "kind": "name",
+        "lookup": "midiStreamStop",
+        "hint_or_ordinal": "99",
+        "caller": "_midiStreamStop@4",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "11",
+        "kind": "name",
+        "lookup": "midiOutReset",
+        "hint_or_ordinal": "88",
+        "caller": "_midiOutReset@4",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "12",
+        "kind": "name",
+        "lookup": "midiOutUnprepareHeader",
+        "hint_or_ordinal": "91",
+        "caller": "_midiOutUnprepareHeader@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "13",
+        "kind": "name",
+        "lookup": "midiStreamClose",
+        "hint_or_ordinal": "92",
+        "caller": "_midiStreamClose@4",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "14",
+        "kind": "name",
+        "lookup": "timeGetTime",
+        "hint_or_ordinal": "151",
+        "caller": "_timeGetTime@0",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "15",
+        "kind": "name",
+        "lookup": "joyGetDevCapsA",
+        "hint_or_ordinal": "26",
+        "caller": "_joyGetDevCapsA@12",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "16",
+        "kind": "name",
+        "lookup": "joyGetNumDevs",
+        "hint_or_ordinal": "28",
+        "caller": "_joyGetNumDevs@0",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      },
+      {
+        "dll": "WINMM.dll",
+        "dll_order": "7",
+        "lookup_order": "17",
+        "kind": "name",
+        "lookup": "joyGetPosEx",
+        "hint_or_ordinal": "30",
+        "caller": "_joyGetPosEx@8",
+        "member": "WINMM.dll/",
+        "sdk_library": "WINMM.LIB",
+        "sdk_sha256": "a996cf8e569b6f2dd0a478119a57c325733af545ffee2e6c6fa7dba40bfba260"
+      }
+    ],
+    "static_libraries": [
+      {
+        "library": "dxguid.lib",
+        "artifact": "build/local/lib/dxguid.lib",
+        "archive_size": "43688",
+        "archive_sha256": "92944ec5d1d68779f907d9c95557a2e70d01bb32220c79aefb8b780174ebd492",
+        "member": "obj\\i386\\dxguid.obj",
+        "member_sha256": "535ce17346f4f984b2343379211385960b6e614508b9c5338eca75e18001cb43",
+        "section": ".rdata",
+        "alignment": "8",
+        "guid_count": "391",
+        "retail_rva": "0x064ab8",
+        "payload_size": "6256",
+        "payload_sha256": "cb7e08f821be27f234f4b9dd7c3a94a1a5c5ec0b12fe708ba6ab74cdef863b5e",
+        "provenance": "Microsoft DirectX Foundations 6.1 SDK; dx61sdkimage.exe lib/dxguid.lib",
+        "package_url": "https://archive.org/download/dx61sdkimage/dx61sdkimage.exe",
+        "package_size": "75224112",
+        "package_sha256": "4ce3b6737683cb2ee4a59edd1fbc25f73691acdaa3d5b80d7135d2c0b5dd39b1",
+        "package_sha1": "6944788e4927ee5c2345fe73ae9d531f9657ab0e",
+        "package_md5": "c43d0071c84244858d40a94ed9a37ceb"
+      }
+    ],
+    "fixes_order": [
+      "abortflag",
+      "bitmapio",
+      "bitset",
+      "blit",
+      "character",
+      "clock",
+      "d3dapp",
+      "datafile",
+      "debugmenu",
+      "devicesettings",
+      "displayconfig",
+      "equipeffect",
+      "eventflags",
+      "fieldmain",
+      "fieldobj",
+      "fieldscreen",
+      "fieldview",
+      "font",
+      "fusion",
+      "gameloop",
+      "gamestate",
+      "handle",
+      "itemrecord",
+      "joystick",
+      "menubox",
+      "menuresult",
+      "message",
+      "midistream",
+      "mmio",
+      "modeflags",
+      "motion",
+      "mouse",
+      "nibble",
+      "partyaction",
+      "playtime",
+      "pool",
+      "recordcache",
+      "savegame",
+      "screensave",
+      "scriptactor",
+      "scriptctx",
+      "scriptfield",
+      "scriptop",
+      "scriptswitch",
+      "scripttext",
+      "scriptvars",
+      "scriptvm",
+      "shot",
+      "skilluse",
+      "statestack",
+      "statuspanel",
+      "textapi",
+      "textchar",
+      "textstate",
+      "treasurebox",
+      "vec3",
+      "videostate",
+      "vram",
+      "vramaccess",
+      "vramcell",
+      "waitstate",
+      "windowcolor",
+      "windowtext",
+      "winmain",
+      "worldtravel"
+    ]
+  },
+  "fixes": [
+    "/DGITEN_BUGFIX"
+  ]
+}

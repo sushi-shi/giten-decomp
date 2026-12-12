@@ -1,0 +1,133 @@
+#include <rva.h>
+
+#include <Win32.h>
+
+#include <Platform/Joystick.h>
+#include <Platform/WinMM.h>
+
+#include <string.h>
+
+static i32 s_joystickCount = -1;
+
+static JoystickRange s_joystickRanges[1];
+
+void InitJoystick(void) {
+    JOYCAPS caps;
+    i32 i;
+
+    s_joystickCount = joyGetNumDevs();
+    s_joystickCount = min(1, s_joystickCount);
+    for (i = 0; i < s_joystickCount; i++) {
+        ZeroMemory(&caps, sizeof(caps));
+        joyGetDevCaps(i, &caps, sizeof(caps));
+        SetJoystickAxisRange(
+            s_joystickRanges[i].xCenter,
+            s_joystickRanges[i].xHalf,
+            caps.wXmin,
+            caps.wXmax
+        );
+        SetJoystickAxisRange(
+            s_joystickRanges[i].yCenter,
+            s_joystickRanges[i].yHalf,
+            caps.wYmin,
+            caps.wYmax
+        );
+        SetJoystickAxisRange(
+            s_joystickRanges[i].zCenter,
+            s_joystickRanges[i].zHalf,
+            caps.wZmin,
+            caps.wZmax
+        );
+        SetJoystickAxisRange(
+            s_joystickRanges[i].rCenter,
+            s_joystickRanges[i].rHalf,
+            caps.wRmin,
+            caps.wRmax
+        );
+    }
+}
+
+u32 ReadJoystick(JoystickState* state) {
+    u32 buttons = 0;
+    JoystickKey* key;
+    BOOL read;
+    JOYINFOEX info;
+    i32 axis;
+
+    if (state != NULL) {
+        memset(state, 0, sizeof(*state));
+    }
+    if (s_joystickCount < 0) {
+        return 0;
+    }
+    for (key = g_joystickKeys; key->bit != 0; key++) {
+        if (GetAsyncKeyState(key->key) & 0x8000) {
+            buttons |= key->bit;
+        }
+    }
+    read = false;
+    if (s_joystickCount > 0) {
+        info.dwSize = sizeof(info);
+        info.dwFlags = JOY_RETURNX | JOY_RETURNY | JOY_RETURNZ | JOY_RETURNR | JOY_RETURNBUTTONS
+                       | JOY_RETURNCENTERED;
+        if (joyGetPosEx(0, &info) == JOYERR_NOERROR) {
+            read = true;
+        }
+    }
+    if (read) {
+        i32 x = info.dwXpos;
+        i32 y = info.dwYpos;
+        i32 threshold = s_joystickRanges[0].xHalf / 4;
+        if (x < s_joystickRanges[0].xCenter - threshold) {
+            buttons |= JOY_LEFT;
+        } else if (x > s_joystickRanges[0].xCenter + threshold) {
+            buttons |= JOY_RIGHT;
+        }
+        threshold = s_joystickRanges[0].yHalf / 4;
+        if (y < s_joystickRanges[0].yCenter - threshold) {
+            buttons |= JOY_UP;
+        } else if (y > s_joystickRanges[0].yCenter + threshold) {
+            buttons |= JOY_DOWN;
+        }
+        buttons |= (info.dwButtons & 0xff) << JOY_BUTTON_SHIFT;
+        if (state != NULL) {
+            state->x = info.dwXpos - s_joystickRanges[0].xCenter;
+            state->y = info.dwYpos - s_joystickRanges[0].yCenter;
+            state->z = info.dwZpos - s_joystickRanges[0].zCenter;
+            state->r = info.dwRpos - s_joystickRanges[0].rCenter;
+            state->xHalf = s_joystickRanges[0].xHalf;
+            state->yHalf = s_joystickRanges[0].yHalf;
+            state->zHalf = s_joystickRanges[0].zHalf;
+            state->rHalf = s_joystickRanges[0].rHalf;
+        }
+    } else {
+        axis = 0;
+        if (buttons & JOY_LEFT) {
+            axis = -1;
+        }
+        if (buttons & JOY_RIGHT) {
+            axis++;
+        }
+        if (state != NULL) {
+            state->x = axis;
+            state->xHalf = 1;
+        }
+        axis = 0;
+        if (buttons & JOY_UP) {
+            axis = -1;
+        }
+        if (buttons & JOY_DOWN) {
+            axis++;
+        }
+        if (state != NULL) {
+            state->y = axis;
+            state->yHalf = 1;
+            state->zHalf = 0;
+            state->rHalf = 0;
+        }
+    }
+    if (state != NULL) {
+        state->buttons = buttons;
+    }
+    return buttons;
+}

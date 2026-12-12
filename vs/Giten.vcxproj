@@ -1,0 +1,44 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Retail|Win32">
+      <Configuration>Retail</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Fixes|Win32">
+      <Configuration>Fixes</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{42268DF1-3B55-490E-AC54-A0E1140F0C85}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <ReadOnlyProject>true</ReadOnlyProject>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Makefile</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)..\build\vs\$(Configuration)\</OutDir>
+    <IntDir>$(OutDir)obj\</IntDir>
+    <NMakeOutput>$(OutDir)DDS.EXE</NMakeOutput>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+    <BuildCommand>wsl.exe --cd "$(ProjectDir).." --exec bash -lc</BuildCommand>
+    <BuildScript>nix develop . -c bash vs/build.sh $(Configuration)</BuildScript>
+    <NMakeBuildCommandLine>$(BuildCommand) "$(BuildScript) build"</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(BuildCommand) "$(BuildScript) rebuild"</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(BuildCommand) "$(BuildScript) clean"</NMakeCleanCommandLine>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\include;$(ProjectDir)..\build\local\toolchain\dx\Include;$(ProjectDir)..\build\local\toolchain\msvc\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakePreprocessorDefinitions Condition="'$(Configuration)'=='Fixes'">GITEN_BUGFIX;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="..\src\**\*.c" />
+    <ClCompile Include="..\src\**\*.cpp" />
+    <ClInclude Include="..\include\**\*.h" />
+    <None Include="..\src\**\*.rc" />
+    <None Include="..\build.py;..\build.json;..\flake.nix;build.sh" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

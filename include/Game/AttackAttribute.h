@@ -1,0 +1,24 @@
+#ifndef GITEN_GAME_ATTACKATTRIBUTE_H
+#define GITEN_GAME_ATTACKATTRIBUTE_H
+
+#include <EnumDomain.h>
+#include <Enums.h>
+#include <Ints.h>
+
+// clang-format off
+typedef enum AttackAttribute {
+    ATTACK_ATTRIBUTE_SWORD = 0,
+    ATTACK_ATTRIBUTE_PHYSICAL = 1,
+    ATTACK_ATTRIBUTE_FIRE = 2,
+    ATTACK_ATTRIBUTE_ICE = 3,
+    ATTACK_ATTRIBUTE_FORCE = 4,
+    ATTACK_ATTRIBUTE_ELECTRIC = 5,
+    ATTACK_ATTRIBUTE_EXPEL = 6,
+    ATTACK_ATTRIBUTE_MENTAL = 7,
+    ATTACK_ATTRIBUTE_DARK = 8,
+    ATTACK_ATTRIBUTE_RUIN = 9,
+    ATTACK_ATTRIBUTE_FIXED_HALF_RESISTANCE = 10
+} AttackAttribute;
+// clang-format on
+
+#endif

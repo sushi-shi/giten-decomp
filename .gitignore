@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.pyc
+*.EXE
+*.exe
+*.BIN
+*.bin
+.vs/
+*.vcxproj.user

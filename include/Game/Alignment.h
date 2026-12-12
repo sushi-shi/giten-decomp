@@ -1,0 +1,49 @@
+#ifndef GITEN_GAME_ALIGNMENT_H
+#define GITEN_GAME_ALIGNMENT_H
+
+#include <rva.h>
+
+#include <Game/AlignmentSide.h>
+#include <Ints.h>
+
+typedef struct AlignmentInfo {
+    i16 value;
+    i16 last0 : 2;
+    i16 last1 : 2;
+    i16 last2 : 2;
+    i16 last3 : 2;
+    i16 last4 : 2;
+    i16 last5 : 2;
+    i16 last6 : 2;
+    i16 last7 : 2;
+    i32 negativeMoves;
+    i32 neutralMoves;
+    i32 positiveMoves;
+} AlignmentInfo;
+
+#define GetAlignmentValue(info) ((info)->value)
+
+#define InitAlignmentInfo(info)                                                                    \
+    do {                                                                                           \
+        (info)->value = 0;                                                                         \
+        (info)->last0 = 0;                                                                         \
+        (info)->last1 = 0;                                                                         \
+        (info)->negativeMoves = 0;                                                                 \
+        (info)->positiveMoves = 0;                                                                 \
+    } while (0)
+
+i16 MoveAlignment(AlignmentInfo* info, i16 weight, i16 side);
+i16 GetAlignmentAffinity(AlignmentInfo* info, i16 side);
+i16 AlignmentClass(i16 value);
+i16 AlignmentChartCell(i16 value);
+
+struct Character;
+struct CharacterCore;
+
+void ShiftAlignmentB(struct Character* character, i16 amount, i16 step);
+
+void ShiftAlignmentA(struct Character* character, i16 amount, i16 step);
+
+i16 AlignmentConflicts(const struct CharacterCore* character);
+
+#endif

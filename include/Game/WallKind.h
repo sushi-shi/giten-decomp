@@ -1,0 +1,19 @@
+#ifndef GITEN_GAME_WALLKIND_H
+#define GITEN_GAME_WALLKIND_H
+
+#include <EnumDomain.h>
+#include <Enums.h>
+
+typedef enum WallKind {
+    WALL_KIND_NONE = 0,
+    WALL_KIND_DOOR = 1,
+    WALL_KIND_FLAG_BARRED_DOOR = 2,
+    WALL_KIND_SOLID = 3,
+    WALL_KIND_INVISIBLE_BARRIER = 6,
+    WALL_KIND_UNBARRED_DOOR = 11,
+    WALL_KIND_PASSABLE_WALL = 12
+} WallKind;
+
+#define WALL_KIND_PLAIN_ATLAS_LAST WALL_KIND_FLAG_BARRED_DOOR
+
+#endif
