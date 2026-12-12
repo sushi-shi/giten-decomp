@@ -61,24 +61,17 @@ as the formulas' endpoints established. A value called a percentage was a
 fraction. These are semantic checks that a spelling linter or exact object
 match cannot perform.
 
-Reference material inspected:
+### Reference revisions
 
-- [HoMM1 constants](../../../../homm1/homm1-decomp-buka/docs/constants.md)
-  and [enum reuse](../../../../homm1/homm1-decomp-buka/docs/enum-reuse.md).
-- [HoMM1 naming findings](../../../../homm1/naming-findings.md) and its
-  [adventure naming ledger](../../../../homm1/homm1-decomp-buka/config/reviews/naming-adventure.tsv).
-- [HoMM2 constants audit](../../../../homm2/homm2-buka/docs/constants-audit.md),
-  [enum reuse](../../../../homm2/homm2-buka/docs/enum-reuse.md), and
-  [per-file review ledger](../../../../homm2/homm2-buka/config/reviews/constants.tsv).
-- [HoMM2 semantic naming audit](../../../../homm2/homm2-buka/docs/semantic-naming-audit.md)
-  and [cleanup brief](../../../../homm2/constants-cleanup-brief.md).
-
-These links refer to sibling local projects. The inspected HoMM1 Buka revision
-is `efdfdf0fb0df55ad589249e657d37c7a8f058367`; HoMM2 is
-`7c9582ff09829826e4f7670851408fcc7868e0a3`. Their Git histories contain the
-applied changes, including HoMM1 `fda31d09` and `443c0166`, and HoMM2
-`766393b3f`, `ab607ae14`, and `d2ea73ab1`. The external briefs are supporting
-context, not instructions to copy their old worktree or release procedures.
+- Heroes I Buka has a [constants audit](https://github.com/sushi-shi/homm1-decomp/blob/efdfdf0fb0df55ad589249e657d37c7a8f058367/docs/constants.md),
+  an [enum reuse guide](https://github.com/sushi-shi/homm1-decomp/blob/efdfdf0fb0df55ad589249e657d37c7a8f058367/docs/enum-reuse.md) and an
+  [adventure naming ledger](https://github.com/sushi-shi/homm1-decomp/blob/efdfdf0fb0df55ad589249e657d37c7a8f058367/config/reviews/naming-adventure.tsv).
+  See also commits `fda31d09` and `443c0166`.
+- Heroes II Buka has a [constants audit](https://github.com/sushi-shi/homm2-decomp/blob/7c9582ff09829826e4f7670851408fcc7868e0a3/docs/constants-audit.md),
+  an [enum reuse guide](https://github.com/sushi-shi/homm2-decomp/blob/7c9582ff09829826e4f7670851408fcc7868e0a3/docs/enum-reuse.md), a
+  [per-file review ledger](https://github.com/sushi-shi/homm2-decomp/blob/7c9582ff09829826e4f7670851408fcc7868e0a3/config/reviews/constants.tsv) and a
+  [semantic naming audit](https://github.com/sushi-shi/homm2-decomp/blob/7c9582ff09829826e4f7670851408fcc7868e0a3/docs/semantic-naming-audit.md).
+  See also commits `766393b3f`, `ab607ae14` and `d2ea73ab1`.
 
 ## Review boundaries in Giten
 
